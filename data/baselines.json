@@ -1423,5 +1423,625 @@
       "https://openai.com/index/introducing-swe-bench-verified/"
     ],
     "project": "swe-verified"
+  },
+  "gpqa-diamond-human": {
+    "project": "gpqa",
+    "benchmark": "GPQA Diamond",
+    "edition": "Diamond · 198 题",
+    "metric": "准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "human_reference",
+    "value": "81.2",
+    "reference": "原论文表 5 的专业验证者成绩，Diamond 筛题会抬高这个数值。",
+    "sources": [
+      "https://arxiv.org/html/2311.12022#S4.T5"
+    ]
+  },
+  "mmmu-val-expert": {
+    "project": "mmmu",
+    "benchmark": "MMMU",
+    "edition": "原版 · 验证集",
+    "metric": "准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "human_reference",
+    "value": "88.6",
+    "reference": "原论文和作者榜单的较高专家参照。",
+    "sources": [
+      "https://github.com/MMMU-Benchmark/mmmu-benchmark.github.io/blob/main/leaderboard_data.json",
+      "https://arxiv.org/html/2311.16502v1"
+    ]
+  },
+  "mmmu-pro-expert": {
+    "project": "mmmu",
+    "benchmark": "MMMU-Pro",
+    "edition": "作者榜单 · 总体",
+    "metric": "准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "human_reference",
+    "value": "85.4",
+    "reference": "论文附录 B 根据原版 MMMU 人类数据估算的较高专家参照。",
+    "sources": [
+      "https://github.com/MMMU-Benchmark/mmmu-benchmark.github.io/blob/main/leaderboard_data.json",
+      "https://aclanthology.org/2025.acl-long.736.pdf"
+    ]
+  },
+  "aut-2025-replication": {
+    "project": "aut",
+    "benchmark": "AUT",
+    "edition": "四种日常物品 · 复现实验",
+    "metric": "盲评创意评分均值",
+    "unit": "分",
+    "direction": "higher",
+    "kind": "human_mean",
+    "value": "1.945",
+    "reference": "表 5 原版方法的人类四项均值等权平均，样本及评分者和 2023 年研究不同。",
+    "sources": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC12181282/#Tab5"
+    ]
+  },
+  "clue-afqmc": {
+    "project": "clue",
+    "benchmark": "CLUE",
+    "edition": "AFQMC",
+    "metric": "准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "human_reference",
+    "value": "80.0",
+    "reference": "原版论文表 3 的人类样本成绩。",
+    "sources": [
+      "https://aclanthology.org/2020.coling-main.419.pdf"
+    ]
+  },
+  "ioaa-theory-2022": {
+    "project": "ioaa",
+    "benchmark": "IOAA",
+    "edition": "2022 · 理论卷",
+    "metric": "理论卷得分率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "human_reference",
+    "value": "48.7",
+    "reference": "表 2 以该分卷的人类中位数乘 1.6 估算金牌参照。正式金牌采用完整赛事总分。",
+    "sources": [
+      "https://arxiv.org/html/2510.05016v1"
+    ]
+  },
+  "ioaa-theory-2023": {
+    "project": "ioaa",
+    "benchmark": "IOAA",
+    "edition": "2023 · 理论卷",
+    "metric": "理论卷得分率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "human_reference",
+    "value": "62.0",
+    "reference": "表 2 以该分卷的人类中位数乘 1.6 估算金牌参照。正式金牌采用完整赛事总分。",
+    "sources": [
+      "https://arxiv.org/html/2510.05016v1"
+    ]
+  },
+  "ioaa-theory-2024": {
+    "project": "ioaa",
+    "benchmark": "IOAA",
+    "edition": "2024 · 理论卷",
+    "metric": "理论卷得分率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "human_reference",
+    "value": "41.1",
+    "reference": "表 2 以该分卷的人类中位数乘 1.6 估算金牌参照。正式金牌采用完整赛事总分。",
+    "sources": [
+      "https://arxiv.org/html/2510.05016v1"
+    ]
+  },
+  "ioaa-theory-2025": {
+    "project": "ioaa",
+    "benchmark": "IOAA",
+    "edition": "2025 · 理论卷",
+    "metric": "理论卷得分率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "human_reference",
+    "value": "31.3",
+    "reference": "表 2 以该分卷的人类中位数乘 1.6 估算金牌参照。正式金牌采用完整赛事总分。",
+    "sources": [
+      "https://arxiv.org/html/2510.05016v1"
+    ]
+  },
+  "ioaa-analysis-2022": {
+    "project": "ioaa",
+    "benchmark": "IOAA",
+    "edition": "2022 · 数据分析卷",
+    "metric": "数据分析卷得分率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "human_reference",
+    "value": "44.2",
+    "reference": "表 3 以该分卷的人类中位数乘 1.6 估算金牌参照。正式金牌采用完整赛事总分。",
+    "sources": [
+      "https://arxiv.org/html/2510.05016v1"
+    ]
+  },
+  "ioaa-analysis-2023": {
+    "project": "ioaa",
+    "benchmark": "IOAA",
+    "edition": "2023 · 数据分析卷",
+    "metric": "数据分析卷得分率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "human_reference",
+    "value": "64.0",
+    "reference": "表 3 以该分卷的人类中位数乘 1.6 估算金牌参照。正式金牌采用完整赛事总分。",
+    "sources": [
+      "https://arxiv.org/html/2510.05016v1"
+    ]
+  },
+  "ioaa-analysis-2024": {
+    "project": "ioaa",
+    "benchmark": "IOAA",
+    "edition": "2024 · 数据分析卷",
+    "metric": "数据分析卷得分率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "human_reference",
+    "value": "84.0",
+    "reference": "表 3 以该分卷的人类中位数乘 1.6 估算金牌参照。正式金牌采用完整赛事总分。",
+    "sources": [
+      "https://arxiv.org/html/2510.05016v1"
+    ]
+  },
+  "ioaa-analysis-2025": {
+    "project": "ioaa",
+    "benchmark": "IOAA",
+    "edition": "2025 · 数据分析卷",
+    "metric": "数据分析卷得分率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "human_reference",
+    "value": "56.8",
+    "reference": "表 3 以该分卷的人类中位数乘 1.6 估算金牌参照。正式金牌采用完整赛事总分。",
+    "sources": [
+      "https://arxiv.org/html/2510.05016v1"
+    ]
+  },
+  "ipho-2025-top-theory": {
+    "project": "ipho",
+    "benchmark": "IPhO",
+    "edition": "2025 · 理论卷",
+    "metric": "理论卷得分",
+    "unit": "分",
+    "direction": "higher",
+    "kind": "human_reference",
+    "value": "29.2",
+    "reference": "2025 正式赛事理论卷的最高人类成绩。",
+    "sources": [
+      "https://www.ipho2025.fr/final-results-ipho-france-2025",
+      "https://arxiv.org/html/2608.30517v1#S3.T6"
+    ]
+  },
+  "icho-2025-top-theory": {
+    "project": "icho",
+    "benchmark": "IChO",
+    "edition": "2025 · 理论卷",
+    "metric": "理论卷得分",
+    "unit": "分",
+    "direction": "higher",
+    "kind": "human_reference",
+    "value": "57.09",
+    "reference": "2025 正式赛事理论卷的最高人类成绩。",
+    "sources": [
+      "https://www.chem.msu.ru/rus/olimpiad/olimp57/IChO_2025_Final_Scores.pdf",
+      "https://arxiv.org/html/2608.30517v1#S3.T6"
+    ]
+  },
+  "icpc-2025-gold-solves": {
+    "project": "icpc",
+    "benchmark": "ICPC World Finals",
+    "edition": "2025 · Baku",
+    "metric": "通过题数",
+    "unit": "题",
+    "direction": "higher",
+    "kind": "human_reference",
+    "value": "9",
+    "reference": "金牌队伍通过题数的最低值。官方名次同时考虑罚时。",
+    "sources": [
+      "https://worldfinals.icpc.global/scoreboard/2025/finals/index.html"
+    ]
+  },
+  "icpc-retro-2011": {
+    "project": "icpc",
+    "benchmark": "ICPC World Finals",
+    "edition": "2011 · HLCE 回测",
+    "metric": "通过题数",
+    "unit": "题",
+    "direction": "higher",
+    "kind": "human_reference",
+    "value": "8",
+    "reference": "HLCE 表 5 所列金牌队伍题数参照。比赛排名还考虑罚时。",
+    "sources": [
+      "https://arxiv.org/html/2506.12713v1#S4.T5"
+    ]
+  },
+  "icpc-retro-2012": {
+    "project": "icpc",
+    "benchmark": "ICPC World Finals",
+    "edition": "2012 · HLCE 回测",
+    "metric": "通过题数",
+    "unit": "题",
+    "direction": "higher",
+    "kind": "human_reference",
+    "value": "7",
+    "reference": "HLCE 表 5 所列金牌队伍题数参照。比赛排名还考虑罚时。",
+    "sources": [
+      "https://arxiv.org/html/2506.12713v1#S4.T5"
+    ]
+  },
+  "icpc-retro-2013": {
+    "project": "icpc",
+    "benchmark": "ICPC World Finals",
+    "edition": "2013 · HLCE 回测",
+    "metric": "通过题数",
+    "unit": "题",
+    "direction": "higher",
+    "kind": "human_reference",
+    "value": "8",
+    "reference": "HLCE 表 5 所列金牌队伍题数参照。比赛排名还考虑罚时。",
+    "sources": [
+      "https://arxiv.org/html/2506.12713v1#S4.T5"
+    ]
+  },
+  "icpc-retro-2014": {
+    "project": "icpc",
+    "benchmark": "ICPC World Finals",
+    "edition": "2014 · HLCE 回测",
+    "metric": "通过题数",
+    "unit": "题",
+    "direction": "higher",
+    "kind": "human_reference",
+    "value": "6",
+    "reference": "HLCE 表 5 所列金牌队伍题数参照。比赛排名还考虑罚时。",
+    "sources": [
+      "https://arxiv.org/html/2506.12713v1#S4.T5"
+    ]
+  },
+  "icpc-retro-2015": {
+    "project": "icpc",
+    "benchmark": "ICPC World Finals",
+    "edition": "2015 · HLCE 回测",
+    "metric": "通过题数",
+    "unit": "题",
+    "direction": "higher",
+    "kind": "human_reference",
+    "value": "10",
+    "reference": "HLCE 表 5 所列金牌队伍题数参照。比赛排名还考虑罚时。",
+    "sources": [
+      "https://arxiv.org/html/2506.12713v1#S4.T5"
+    ]
+  },
+  "icpc-retro-2016": {
+    "project": "icpc",
+    "benchmark": "ICPC World Finals",
+    "edition": "2016 · HLCE 回测",
+    "metric": "通过题数",
+    "unit": "题",
+    "direction": "higher",
+    "kind": "human_reference",
+    "value": "10",
+    "reference": "HLCE 表 5 所列金牌队伍题数参照。比赛排名还考虑罚时。",
+    "sources": [
+      "https://arxiv.org/html/2506.12713v1#S4.T5"
+    ]
+  },
+  "icpc-retro-2017": {
+    "project": "icpc",
+    "benchmark": "ICPC World Finals",
+    "edition": "2017 · HLCE 回测",
+    "metric": "通过题数",
+    "unit": "题",
+    "direction": "higher",
+    "kind": "human_reference",
+    "value": "10",
+    "reference": "HLCE 表 5 所列金牌队伍题数参照。比赛排名还考虑罚时。",
+    "sources": [
+      "https://arxiv.org/html/2506.12713v1#S4.T5"
+    ]
+  },
+  "icpc-retro-2018": {
+    "project": "icpc",
+    "benchmark": "ICPC World Finals",
+    "edition": "2018 · HLCE 回测",
+    "metric": "通过题数",
+    "unit": "题",
+    "direction": "higher",
+    "kind": "human_reference",
+    "value": "8",
+    "reference": "HLCE 表 5 所列金牌队伍题数参照。比赛排名还考虑罚时。",
+    "sources": [
+      "https://arxiv.org/html/2506.12713v1#S4.T5"
+    ]
+  },
+  "icpc-retro-2019": {
+    "project": "icpc",
+    "benchmark": "ICPC World Finals",
+    "edition": "2019 · HLCE 回测",
+    "metric": "通过题数",
+    "unit": "题",
+    "direction": "higher",
+    "kind": "human_reference",
+    "value": "8",
+    "reference": "HLCE 表 5 所列金牌队伍题数参照。比赛排名还考虑罚时。",
+    "sources": [
+      "https://arxiv.org/html/2506.12713v1#S4.T5"
+    ]
+  },
+  "icpc-retro-2020": {
+    "project": "icpc",
+    "benchmark": "ICPC World Finals",
+    "edition": "2020 · HLCE 回测",
+    "metric": "通过题数",
+    "unit": "题",
+    "direction": "higher",
+    "kind": "human_reference",
+    "value": "11",
+    "reference": "HLCE 表 5 所列金牌队伍题数参照。比赛排名还考虑罚时。",
+    "sources": [
+      "https://arxiv.org/html/2506.12713v1#S4.T5"
+    ]
+  },
+  "icpc-retro-2021": {
+    "project": "icpc",
+    "benchmark": "ICPC World Finals",
+    "edition": "2021 · HLCE 回测",
+    "metric": "通过题数",
+    "unit": "题",
+    "direction": "higher",
+    "kind": "human_reference",
+    "value": "9",
+    "reference": "HLCE 表 5 所列金牌队伍题数参照。比赛排名还考虑罚时。",
+    "sources": [
+      "https://arxiv.org/html/2506.12713v1#S4.T5"
+    ]
+  },
+  "icpc-retro-2022": {
+    "project": "icpc",
+    "benchmark": "ICPC World Finals",
+    "edition": "2022 · HLCE 回测",
+    "metric": "通过题数",
+    "unit": "题",
+    "direction": "higher",
+    "kind": "human_reference",
+    "value": "9",
+    "reference": "HLCE 表 5 所列金牌队伍题数参照。比赛排名还考虑罚时。",
+    "sources": [
+      "https://arxiv.org/html/2506.12713v1#S4.T5"
+    ]
+  },
+  "icpc-retro-2023": {
+    "project": "icpc",
+    "benchmark": "ICPC World Finals",
+    "edition": "2023 · HLCE 回测",
+    "metric": "通过题数",
+    "unit": "题",
+    "direction": "higher",
+    "kind": "human_reference",
+    "value": "9",
+    "reference": "HLCE 表 5 所列金牌队伍题数参照。比赛排名还考虑罚时。",
+    "sources": [
+      "https://arxiv.org/html/2506.12713v1#S4.T5"
+    ]
+  },
+  "ioi-retro-2011": {
+    "benchmark": "IOI",
+    "edition": "2011 · HLCE 回测",
+    "metric": "总分",
+    "unit": "分",
+    "direction": "higher",
+    "kind": "human_reference",
+    "value": "478",
+    "reference": "HLCE 表 4 所列当届金牌分数参照。该轨记录同一次论文回测。",
+    "sources": [
+      "https://arxiv.org/html/2506.12713v1#S4.T4"
+    ],
+    "project": "ioi"
+  },
+  "ioi-retro-2012": {
+    "benchmark": "IOI",
+    "edition": "2012 · HLCE 回测",
+    "metric": "总分",
+    "unit": "分",
+    "direction": "higher",
+    "kind": "human_reference",
+    "value": "364",
+    "reference": "HLCE 表 4 所列当届金牌分数参照。该轨记录同一次论文回测。",
+    "sources": [
+      "https://arxiv.org/html/2506.12713v1#S4.T4"
+    ],
+    "project": "ioi"
+  },
+  "ioi-retro-2013": {
+    "benchmark": "IOI",
+    "edition": "2013 · HLCE 回测",
+    "metric": "总分",
+    "unit": "分",
+    "direction": "higher",
+    "kind": "human_reference",
+    "value": "480",
+    "reference": "HLCE 表 4 所列当届金牌分数参照。该轨记录同一次论文回测。",
+    "sources": [
+      "https://arxiv.org/html/2506.12713v1#S4.T4"
+    ],
+    "project": "ioi"
+  },
+  "ioi-retro-2014": {
+    "benchmark": "IOI",
+    "edition": "2014 · HLCE 回测",
+    "metric": "总分",
+    "unit": "分",
+    "direction": "higher",
+    "kind": "human_reference",
+    "value": "449",
+    "reference": "HLCE 表 4 所列当届金牌分数参照。该轨记录同一次论文回测。",
+    "sources": [
+      "https://arxiv.org/html/2506.12713v1#S4.T4"
+    ],
+    "project": "ioi"
+  },
+  "ioi-retro-2015": {
+    "benchmark": "IOI",
+    "edition": "2015 · HLCE 回测",
+    "metric": "总分",
+    "unit": "分",
+    "direction": "higher",
+    "kind": "human_reference",
+    "value": "440",
+    "reference": "HLCE 表 4 所列当届金牌分数参照。该轨记录同一次论文回测。",
+    "sources": [
+      "https://arxiv.org/html/2506.12713v1#S4.T4"
+    ],
+    "project": "ioi"
+  },
+  "ioi-retro-2016": {
+    "benchmark": "IOI",
+    "edition": "2016 · HLCE 回测",
+    "metric": "总分",
+    "unit": "分",
+    "direction": "higher",
+    "kind": "human_reference",
+    "value": "416",
+    "reference": "HLCE 表 4 所列当届金牌分数参照。该轨记录同一次论文回测。",
+    "sources": [
+      "https://arxiv.org/html/2506.12713v1#S4.T4"
+    ],
+    "project": "ioi"
+  },
+  "ioi-retro-2020": {
+    "benchmark": "IOI",
+    "edition": "2020 · HLCE 回测",
+    "metric": "总分",
+    "unit": "分",
+    "direction": "higher",
+    "kind": "human_reference",
+    "value": "480",
+    "reference": "HLCE 表 4 所列当届金牌分数参照。该轨记录同一次论文回测。",
+    "sources": [
+      "https://arxiv.org/html/2506.12713v1#S4.T4"
+    ],
+    "project": "ioi"
+  },
+  "ioi-retro-2021": {
+    "benchmark": "IOI",
+    "edition": "2021 · HLCE 回测",
+    "metric": "总分",
+    "unit": "分",
+    "direction": "higher",
+    "kind": "human_reference",
+    "value": "373",
+    "reference": "HLCE 表 4 所列当届金牌分数参照。该轨记录同一次论文回测。",
+    "sources": [
+      "https://arxiv.org/html/2506.12713v1#S4.T4"
+    ],
+    "project": "ioi"
+  },
+  "ioi-retro-2022": {
+    "benchmark": "IOI",
+    "edition": "2022 · HLCE 回测",
+    "metric": "总分",
+    "unit": "分",
+    "direction": "higher",
+    "kind": "human_reference",
+    "value": "416",
+    "reference": "HLCE 表 4 所列当届金牌分数参照。该轨记录同一次论文回测。",
+    "sources": [
+      "https://arxiv.org/html/2506.12713v1#S4.T4"
+    ],
+    "project": "ioi"
+  },
+  "ioi-retro-2023": {
+    "benchmark": "IOI",
+    "edition": "2023 · HLCE 回测",
+    "metric": "总分",
+    "unit": "分",
+    "direction": "higher",
+    "kind": "human_reference",
+    "value": "334",
+    "reference": "HLCE 表 4 所列当届金牌分数参照。该轨记录同一次论文回测。",
+    "sources": [
+      "https://arxiv.org/html/2506.12713v1#S4.T4"
+    ],
+    "project": "ioi"
+  },
+  "ioi-retro-2024": {
+    "benchmark": "IOI",
+    "edition": "2024 · HLCE 回测",
+    "metric": "总分",
+    "unit": "分",
+    "direction": "higher",
+    "kind": "human_reference",
+    "value": "360",
+    "reference": "HLCE 表 4 所列当届金牌分数参照。该轨记录同一次论文回测。",
+    "sources": [
+      "https://arxiv.org/html/2506.12713v1#S4.T4"
+    ],
+    "project": "ioi"
+  },
+  "livebench-2024-orig": {
+    "project": "livebench",
+    "benchmark": "LiveBench",
+    "edition": "2024 年 6 月原版",
+    "metric": "六类总分",
+    "unit": "分",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "原版六类任务平均分，满分 100。",
+    "sources": [
+      "https://arxiv.org/html/2406.19314v1"
+    ]
+  },
+  "livebench-2026-jan": {
+    "project": "livebench",
+    "benchmark": "LiveBench",
+    "edition": "2026-01-08 题集",
+    "metric": "七类总分",
+    "unit": "分",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "同一榜单七类任务平均分，满分 100。",
+    "sources": [
+      "https://livebench.github.io/"
+    ]
+  },
+  "livecodebench-pro-original-medium": {
+    "project": "livecodebench-pro",
+    "benchmark": "LiveCodeBench Pro",
+    "edition": "原版 · 中等",
+    "metric": "pass@1",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "原版中等题全部通过为 100%。",
+    "sources": [
+      "https://arxiv.org/html/2506.11928v1"
+    ]
+  },
+  "webarena-verified-812": {
+    "project": "webarena-verified",
+    "benchmark": "WebArena-Verified",
+    "edition": "完整 812 题",
+    "metric": "任务成功率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "812 项任务的全部成功对应 100%。",
+    "sources": [
+      "https://servicenow.github.io/webarena-verified/"
+    ]
   }
 }

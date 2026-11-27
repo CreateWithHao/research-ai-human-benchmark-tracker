@@ -48,6 +48,13 @@
           <span><i class="key-changed" aria-hidden="true"></i><span data-text="changedLine">Protocol or edition changed</span></span>
           <span><i class="key-hollow" aria-hidden="true"></i><span data-text="retrievedLine">Snapshot date</span></span>
         </div>
+        <div class="chart-controls">
+        <label class="period" id="scale-control"><span data-text="axes">Axes</span>
+          <select id="scale">
+            <option value="focus" data-text="focusedAxes">Focused</option>
+            <option value="linear" data-text="linearAxes">Linear</option>
+          </select>
+        </label>
         <label class="period"><span data-text="time">Time</span>
           <select id="period">
             <option value="0" data-text="allYears">All years</option>
@@ -56,9 +63,11 @@
             <option id="latest-period" value="2026" data-year>Since 2026</option>
           </select>
         </label>
+        </div>
       </div>
+      <p class="chart-note scale-note" id="scale-note" hidden></p>
       <div class="plot-wrap" id="plot-wrap">
-        <canvas id="plot" role="img" aria-label="AI benchmark trend chart" aria-describedby="chart-caption chart-note" data-text="accessibleScores">Scores and sources are listed below.</canvas>
+        <canvas id="plot" role="img" aria-label="AI benchmark trend chart" aria-describedby="chart-caption scale-note chart-note" data-text="accessibleScores">Scores and sources are listed below.</canvas>
         <div id="plot-tip" class="plot-tip" hidden aria-hidden="true"></div>
       </div>
       <div id="chart-detail" class="chart-detail" hidden></div>
@@ -70,6 +79,7 @@
         <button type="button" class="text-button" id="clear-series" data-text="clear">Clear</button>
       </div>
       <div class="legend" id="legend" aria-label="Benchmark chart filters" data-aria="filters"></div>
+      <p class="chart-note" id="plot-coverage"></p>
       <p class="chart-note" id="chart-note" data-text="chartNote">Curves connect published observations. IMO and IOI use the highest recorded ratio to the gold cutoff for each edition. Dense leaderboards show annual best scores. Hover for the nearest published score and click for evidence.</p>
     </section>
 

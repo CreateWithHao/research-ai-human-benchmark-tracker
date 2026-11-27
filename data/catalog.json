@@ -261,9 +261,9 @@
     "category": "编程与工程",
     "legacy": true,
     "featured": false,
-    "note": "原2887 Elo→90%没有合法换算公式；Elo不能除以理想满分或任意人类常数。",
+    "note": "原版按中等难度 pass@1 绘制。难度分组、滚动题集与 Elo 有独立含义。",
     "sources": [
-      "https://deepmind.google/models/model-cards/gemini-3-1-pro/"
+      "https://arxiv.org/html/2506.11928v1"
     ]
   },
   {
@@ -383,9 +383,11 @@
     "category": "通用与抽象推理",
     "legacy": true,
     "featured": false,
-    "note": "保留 2.0 版总体量表的榜单快照。此结果单独显示，以保留版本与权重语义。",
+    "note": "不同 LiveBench 题集各自绘制；2.0 动态权重快照保留原值。",
     "sources": [
-      "https://livebench.ai/"
+      "https://livebench.github.io/",
+      "https://livebench.ai/",
+      "https://arxiv.org/html/2406.19314v1"
     ]
   },
   {
@@ -509,9 +511,10 @@
     "category": "智能体与任务",
     "legacy": true,
     "featured": false,
-    "note": "已确认基准存在，原69的模型和harness未在本次原始来源中完整核实；不以二手榜替代。",
+    "note": "完整 Verified 题集与原版 WebArena 及 Hard 子集分开。",
     "sources": [
-      "https://servicenow.github.io/webarena-verified/"
+      "https://servicenow.github.io/webarena-verified/",
+      "https://arxiv.org/html/2611.02102v3"
     ]
   },
   {

@@ -2705,5 +2705,892 @@
     "sources": [
       "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-2-5-Pro-Model-Card.pdf"
     ]
+  },
+  {
+    "id": "clockbench-gemini25-2025",
+    "baseline": "clockbench-human",
+    "model": "Gemini 2.5 Pro",
+    "score": "18.9",
+    "date": "2025-09-02",
+    "date_kind": "published",
+    "track": "All clocks · 2025 paper",
+    "protocol": "论文图 3 的全部 180 面钟结果，AI Index 图 2.4.8 也列出 18.9%。该论文的仅有效钟结果为 13.3%。",
+    "evidence": "study",
+    "sources": [
+      "https://clockbench.ai/ClockBench.pdf",
+      "https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_2_technical.pdf"
+    ]
+  },
+  {
+    "id": "clockbench-gpt54-2026",
+    "baseline": "clockbench-human",
+    "model": "GPT-5.4 High",
+    "score": "50.6",
+    "date": "2026-03",
+    "date_kind": "month",
+    "track": "All clocks · March 2026 leaderboard",
+    "protocol": "AI Index 图 2.4.8 存档的 2026 年 3 月总体榜，图中基准为 90.7%。",
+    "evidence": "archived_leaderboard",
+    "sources": [
+      "https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_2_technical.pdf",
+      "https://clockbench.ai/"
+    ]
+  },
+  {
+    "id": "gpqa-diamond-gpt4-human",
+    "baseline": "gpqa-diamond-human",
+    "model": "GPT-4",
+    "score": "38.8",
+    "date": "2023-11-20",
+    "date_kind": "published",
+    "track": "Few-shot CoT",
+    "protocol": "原论文表 5 的 Diamond 题集，少样本思维链。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/2311.12022#S4.T5"
+    ]
+  },
+  {
+    "id": "gpqa-diamond-o1-human",
+    "baseline": "gpqa-diamond-human",
+    "model": "OpenAI o1",
+    "score": "77.3",
+    "date": "2024-09-12",
+    "date_kind": "published",
+    "track": "OpenAI pass@1",
+    "protocol": "OpenAI 附录 A，GPQA Diamond 的 pass@1，和投票结果分列。",
+    "evidence": "provider",
+    "sources": [
+      "https://openai.com/index/learning-to-reason-with-llms/"
+    ]
+  },
+  {
+    "id": "gpqa-diamond-gpt52-human",
+    "baseline": "gpqa-diamond-human",
+    "model": "GPT-5.2 Thinking",
+    "score": "92.4",
+    "date": "2025-12-11",
+    "date_kind": "published",
+    "track": "OpenAI no tools",
+    "protocol": "模型发布评测的无工具 GPQA Diamond。",
+    "evidence": "provider",
+    "sources": [
+      "https://openai.com/index/introducing-gpt-5-2/"
+    ]
+  },
+  {
+    "id": "mmmu-val-gpt4v-human",
+    "baseline": "mmmu-val-expert",
+    "model": "GPT-4V (Playground)",
+    "score": "56.8",
+    "date": "2023-11-27",
+    "date_kind": "published",
+    "track": "Original zero-shot",
+    "protocol": "原论文验证集成绩。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/2311.16502v1",
+      "https://github.com/MMMU-Benchmark/mmmu-benchmark.github.io/blob/main/leaderboard_data.json"
+    ]
+  },
+  {
+    "id": "mmmu-val-o1-human",
+    "baseline": "mmmu-val-expert",
+    "model": "OpenAI o1",
+    "score": "78.2",
+    "date": "2024-09-12",
+    "date_kind": "published",
+    "track": "OpenAI pass@1",
+    "protocol": "OpenAI 附录 A 的 MMMU 验证集，pass@1。",
+    "evidence": "provider",
+    "sources": [
+      "https://openai.com/index/learning-to-reason-with-llms/"
+    ]
+  },
+  {
+    "id": "mmmu-val-gpt5-human",
+    "baseline": "mmmu-val-expert",
+    "model": "GPT-5 (thinking)",
+    "score": "84.2",
+    "date": "2025-08-07",
+    "date_kind": "published",
+    "track": "Provider-reported validation",
+    "protocol": "作者榜单标注为厂商报告的 MMMU 验证集成绩，日期取自发布报告。",
+    "evidence": "provider",
+    "sources": [
+      "https://github.com/MMMU-Benchmark/mmmu-benchmark.github.io/blob/main/leaderboard_data.json",
+      "https://openai.com/index/introducing-gpt-5/"
+    ]
+  },
+  {
+    "id": "mmmu-pro-gpt5-human",
+    "baseline": "mmmu-pro-expert",
+    "model": "GPT-5 (thinking)",
+    "score": "78.4",
+    "date": "2025-08-07",
+    "date_kind": "model_release",
+    "track": "Organizer-listed provider score",
+    "protocol": "作者榜单所列 GPT-5 思考模式总体成绩。日期采用榜单给出的模型日期。",
+    "evidence": "organizer",
+    "sources": [
+      "https://github.com/MMMU-Benchmark/mmmu-benchmark.github.io/blob/main/leaderboard_data.json",
+      "https://mmmu-benchmark.github.io/"
+    ]
+  },
+  {
+    "id": "mmmu-pro-chance-human",
+    "baseline": "mmmu-pro-expert",
+    "model": "Chance Vision 1.5",
+    "score": "86.9",
+    "date": "2026-07-01",
+    "date_kind": "model_release",
+    "track": "Organizer-listed result",
+    "protocol": "作者榜单所列总体成绩，采用榜单给出的模型日期。",
+    "evidence": "organizer",
+    "sources": [
+      "https://github.com/MMMU-Benchmark/mmmu-benchmark.github.io/blob/main/leaderboard_data.json",
+      "https://mmmu-benchmark.github.io/"
+    ]
+  },
+  {
+    "id": "aut-four-items-2025",
+    "baseline": "aut-2025-replication",
+    "model": "Combined AI group",
+    "score": "2.4925",
+    "date": "2025-06-20",
+    "date_kind": "published",
+    "track": "Replication · original approach",
+    "protocol": "研究 1 表 5，采用原版方法四项均值的等权平均。AI 组和人工组各使用该研究样本。",
+    "evidence": "study",
+    "sources": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC12181282/#Tab5"
+    ]
+  },
+  {
+    "id": "rebench-gemini3-reference",
+    "baseline": "rebench-card",
+    "model": "Gemini 3 Pro",
+    "score": "1.04",
+    "date": "2025-11-18",
+    "date_kind": "model_release",
+    "track": "Comparison quoted in 2026 model card",
+    "protocol": "与 1.27 同见 2026 年 2 月模型卡，日期是 Gemini 3 Pro 发布日。两个版本的计算预算未在该比较中统一说明。",
+    "evidence": "provider",
+    "sources": [
+      "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-3-1-Pro-Model-Card.pdf#page=9",
+      "https://blog.google/products-and-platforms/products/gemini/gemini-3/"
+    ]
+  },
+  {
+    "id": "hss-gemini-carbon",
+    "baseline": "hss-human",
+    "model": "Gemini 4 Carbon (high)",
+    "score": "71.10",
+    "date": "2026-11-10",
+    "date_kind": "model_release",
+    "track": "Scale · one-pass agent",
+    "protocol": "Scale 榜单的 522 道题、one-pass-agent。横轴日期为模型公开时间，榜单评测时间未知。",
+    "evidence": "organizer",
+    "sources": [
+      "https://labs.scale.com/leaderboard/hss",
+      "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/"
+    ]
+  },
+  {
+    "id": "hss-gemini-neon",
+    "baseline": "hss-human",
+    "model": "Gemini 4 Neon (xhigh)",
+    "score": "75.86",
+    "date": "2026-11-18",
+    "date_kind": "model_release",
+    "track": "Scale · one-pass agent",
+    "protocol": "Scale 榜单的 522 道题、one-pass-agent。横轴日期为模型公开时间，榜单评测时间未知。",
+    "evidence": "organizer",
+    "sources": [
+      "https://labs.scale.com/leaderboard/hss",
+      "https://deepmind.google/models/model-cards/gemini-4-neon/"
+    ]
+  },
+  {
+    "id": "clue-afqmc-paper",
+    "baseline": "clue-afqmc",
+    "model": "Best model in original CLUE paper",
+    "score": "76.5",
+    "date": "2020-11-05",
+    "date_kind": "published",
+    "track": "Original CLUE test",
+    "protocol": "原版论文表 3 的 AFQMC 测试结果。",
+    "evidence": "study",
+    "sources": [
+      "https://aclanthology.org/2020.coling-main.419.pdf"
+    ]
+  },
+  {
+    "id": "clue-afqmc-mengzi",
+    "baseline": "clue-afqmc",
+    "model": "Mengzi (~1B)",
+    "score": "81.79",
+    "date": "2021-10-13",
+    "date_kind": "published",
+    "track": "Official leaderboard test",
+    "protocol": "孟子论文表 1 的 CLUE 测试榜单。人类参照沿用原版论文样本。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/2110.06696"
+    ]
+  },
+  {
+    "id": "clue-iflytek-mengzi",
+    "baseline": "clue-iflytek",
+    "model": "Mengzi (~1B)",
+    "score": "65.08",
+    "date": "2021-10-13",
+    "date_kind": "published",
+    "track": "Official leaderboard test",
+    "protocol": "孟子论文表 1 的 CLUE 测试榜单。人类参照沿用原版论文样本。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/2110.06696"
+    ]
+  },
+  {
+    "id": "ioaa-theory-2022-retro",
+    "baseline": "ioaa-theory-2022",
+    "model": "GPT-5",
+    "score": "93.0",
+    "date": "2025-10-06",
+    "date_kind": "published",
+    "track": "Retrospective · Theory",
+    "protocol": "论文表 2，2025 年统一复测历届理论卷。不参与当届赛事。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/2510.05016v1"
+    ]
+  },
+  {
+    "id": "ioaa-theory-2023-retro",
+    "baseline": "ioaa-theory-2023",
+    "model": "GPT-5",
+    "score": "89.6",
+    "date": "2025-10-06",
+    "date_kind": "published",
+    "track": "Retrospective · Theory",
+    "protocol": "论文表 2，2025 年统一复测历届理论卷。不参与当届赛事。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/2510.05016v1"
+    ]
+  },
+  {
+    "id": "ioaa-theory-2024-retro",
+    "baseline": "ioaa-theory-2024",
+    "model": "Gemini 2.5 Pro",
+    "score": "83.0",
+    "date": "2025-10-06",
+    "date_kind": "published",
+    "track": "Retrospective · Theory",
+    "protocol": "论文表 2，2025 年统一复测历届理论卷。不参与当届赛事。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/2510.05016v1"
+    ]
+  },
+  {
+    "id": "ioaa-theory-2025-retro",
+    "baseline": "ioaa-theory-2025",
+    "model": "GPT-5",
+    "score": "86.8",
+    "date": "2025-10-06",
+    "date_kind": "published",
+    "track": "Retrospective · Theory",
+    "protocol": "论文表 2，2025 年统一复测历届理论卷。不参与当届赛事。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/2510.05016v1"
+    ]
+  },
+  {
+    "id": "ioaa-analysis-2022-retro",
+    "baseline": "ioaa-analysis-2022",
+    "model": "GPT-5",
+    "score": "90.7",
+    "date": "2025-10-06",
+    "date_kind": "published",
+    "track": "Retrospective · Data analysis",
+    "protocol": "论文表 3，2025 年统一复测历届数据分析卷。不参与当届赛事。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/2510.05016v1"
+    ]
+  },
+  {
+    "id": "ioaa-analysis-2023-retro",
+    "baseline": "ioaa-analysis-2023",
+    "model": "GPT-5",
+    "score": "100",
+    "date": "2025-10-06",
+    "date_kind": "published",
+    "track": "Retrospective · Data analysis",
+    "protocol": "论文表 3，2025 年统一复测历届数据分析卷。不参与当届赛事。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/2510.05016v1"
+    ]
+  },
+  {
+    "id": "ioaa-analysis-2024-retro",
+    "baseline": "ioaa-analysis-2024",
+    "model": "GPT-5",
+    "score": "91.0",
+    "date": "2025-10-06",
+    "date_kind": "published",
+    "track": "Retrospective · Data analysis",
+    "protocol": "论文表 3，2025 年统一复测历届数据分析卷。不参与当届赛事。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/2510.05016v1"
+    ]
+  },
+  {
+    "id": "ioaa-analysis-2025-retro",
+    "baseline": "ioaa-analysis-2025",
+    "model": "GPT-5",
+    "score": "72.3",
+    "date": "2025-10-06",
+    "date_kind": "published",
+    "track": "Retrospective · Data analysis",
+    "protocol": "论文表 3，2025 年统一复测历届数据分析卷。不参与当届赛事。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/2510.05016v1"
+    ]
+  },
+  {
+    "id": "ipho-2025-top-theory-deepthink",
+    "baseline": "ipho-2025-top-theory",
+    "model": "Gemini 3.1 Deep Think",
+    "score": "26.31",
+    "date": "2026-02-12",
+    "date_kind": "published",
+    "track": "DeepMind · eight-run average",
+    "protocol": "模型发布时对 2025 理论卷的复测。公开得分率按理论卷满分换算，报告为八次运行均值。",
+    "evidence": "provider",
+    "sources": [
+      "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-deep-think/",
+      "https://deepmind.google/models/evals-methodology/gemini-3-deep-think",
+      "https://deepmind.google/models/gemini/deep-think/"
+    ]
+  },
+  {
+    "id": "ipho-2025-top-theory-sciencearena",
+    "baseline": "ipho-2025-top-theory",
+    "model": "Gemini 3.1 Pro",
+    "score": "29.45",
+    "date": "2026-08-31",
+    "date_kind": "published",
+    "track": "ScienceArena · calibrated grading",
+    "protocol": "ScienceArena 表 6，2025 理论卷，使用经过校准的模型评分。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/2608.30517v1#S3.T6"
+    ]
+  },
+  {
+    "id": "icho-2025-top-theory-deepthink",
+    "baseline": "icho-2025-top-theory",
+    "model": "Gemini 3.1 Deep Think",
+    "score": "49.68",
+    "date": "2026-02-12",
+    "date_kind": "published",
+    "track": "DeepMind · eight-run average",
+    "protocol": "模型发布时对 2025 理论卷的复测。公开得分率按理论卷满分换算，报告为八次运行均值。",
+    "evidence": "provider",
+    "sources": [
+      "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-deep-think/",
+      "https://deepmind.google/models/evals-methodology/gemini-3-deep-think",
+      "https://deepmind.google/models/gemini/deep-think/"
+    ]
+  },
+  {
+    "id": "icho-2025-top-theory-sciencearena",
+    "baseline": "icho-2025-top-theory",
+    "model": "Gemini 3.1 Pro",
+    "score": "48.95",
+    "date": "2026-08-31",
+    "date_kind": "published",
+    "track": "ScienceArena · calibrated grading",
+    "protocol": "ScienceArena 表 6，2025 理论卷，使用经过校准的模型评分。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/2608.30517v1#S3.T6"
+    ]
+  },
+  {
+    "id": "ipho-supernova-2025",
+    "baseline": "ipho-2025-top-theory",
+    "model": "Physics Supernova (Gemini 2.5 Pro)",
+    "score": "23.5",
+    "date": "2025-09-01",
+    "date_kind": "published",
+    "track": "Physics Supernova · five trials",
+    "protocol": "论文表 2，五次测试平均，专家依据 2025 理论卷规则评分。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/2509.01659v1"
+    ]
+  },
+  {
+    "id": "putnam-2025-deepseek-v4",
+    "baseline": "putnam-2025-mean",
+    "model": "DeepSeek-V4",
+    "score": "120",
+    "date": "2026-04-26",
+    "date_kind": "published",
+    "track": "Provider · formal and informal",
+    "protocol": "技术报告图 8，采用形式化与非形式化结合及扩展计算。此分数为厂商复测。",
+    "evidence": "provider",
+    "sources": [
+      "https://arxiv.org/html/2606.19348v1#S3.F8",
+      "https://arxiv.org/abs/2606.19348"
+    ]
+  },
+  {
+    "id": "icpc-2025-reference-gemini",
+    "baseline": "icpc-2025-gold-solves",
+    "model": "Gemini 2.5 Deep Think",
+    "score": "10",
+    "date": "2025-09-17",
+    "date_kind": "published",
+    "track": "Parallel remote run",
+    "protocol": "赛事裁判接受 10 题的同期远程运行。参照仅为题数。",
+    "evidence": "external_grading",
+    "sources": [
+      "https://worldfinals.icpc.global/2025/gdm.html",
+      "https://deepmind.google/blog/gemini-achieves-gold-medal-level-at-the-international-collegiate-programming-contest-world-finals/"
+    ]
+  },
+  {
+    "id": "icpc-2025-reference-deepseek",
+    "baseline": "icpc-2025-gold-solves",
+    "model": "DeepSeek-V3.2-Speciale",
+    "score": "10",
+    "date": "2025-12-02",
+    "date_kind": "published",
+    "track": "Provider retrospective",
+    "protocol": "技术报告表 4，在同一届 12 道题上赛后复测。",
+    "evidence": "provider",
+    "sources": [
+      "https://arxiv.org/html/2512.02556v1#S3.T4",
+      "https://arxiv.org/abs/2512.02556v1"
+    ]
+  },
+  {
+    "id": "icpc-retro-2011-best",
+    "baseline": "icpc-retro-2011",
+    "model": "o4-mini (high)",
+    "score": "6",
+    "date": "2025-06-15",
+    "date_kind": "published",
+    "track": "HLCE · best of five",
+    "protocol": "统一在 2025 年发布的历届回测。取每题五次回答中的最好结果，部分赛题因缺失测试用例而排除。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/2506.12713v1#S4.T5"
+    ]
+  },
+  {
+    "id": "icpc-retro-2012-best",
+    "baseline": "icpc-retro-2012",
+    "model": "o4-mini (high)",
+    "score": "8",
+    "date": "2025-06-15",
+    "date_kind": "published",
+    "track": "HLCE · best of five",
+    "protocol": "统一在 2025 年发布的历届回测。取每题五次回答中的最好结果，部分赛题因缺失测试用例而排除。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/2506.12713v1#S4.T5"
+    ]
+  },
+  {
+    "id": "icpc-retro-2013-best",
+    "baseline": "icpc-retro-2013",
+    "model": "o4-mini (high)",
+    "score": "6",
+    "date": "2025-06-15",
+    "date_kind": "published",
+    "track": "HLCE · best of five",
+    "protocol": "统一在 2025 年发布的历届回测。取每题五次回答中的最好结果，部分赛题因缺失测试用例而排除。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/2506.12713v1#S4.T5"
+    ]
+  },
+  {
+    "id": "icpc-retro-2014-best",
+    "baseline": "icpc-retro-2014",
+    "model": "Gemini 2.5 Pro / o4-mini (high)",
+    "score": "4",
+    "date": "2025-06-15",
+    "date_kind": "published",
+    "track": "HLCE · best of five",
+    "protocol": "统一在 2025 年发布的历届回测。取每题五次回答中的最好结果，部分赛题因缺失测试用例而排除。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/2506.12713v1#S4.T5"
+    ]
+  },
+  {
+    "id": "icpc-retro-2015-best",
+    "baseline": "icpc-retro-2015",
+    "model": "o3-mini (high)",
+    "score": "9",
+    "date": "2025-06-15",
+    "date_kind": "published",
+    "track": "HLCE · best of five",
+    "protocol": "统一在 2025 年发布的历届回测。取每题五次回答中的最好结果，部分赛题因缺失测试用例而排除。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/2506.12713v1#S4.T5"
+    ]
+  },
+  {
+    "id": "icpc-retro-2016-best",
+    "baseline": "icpc-retro-2016",
+    "model": "o4-mini (high)",
+    "score": "6",
+    "date": "2025-06-15",
+    "date_kind": "published",
+    "track": "HLCE · best of five",
+    "protocol": "统一在 2025 年发布的历届回测。取每题五次回答中的最好结果，部分赛题因缺失测试用例而排除。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/2506.12713v1#S4.T5"
+    ]
+  },
+  {
+    "id": "icpc-retro-2017-best",
+    "baseline": "icpc-retro-2017",
+    "model": "o3-mini (high) / o4-mini (high)",
+    "score": "4",
+    "date": "2025-06-15",
+    "date_kind": "published",
+    "track": "HLCE · best of five",
+    "protocol": "统一在 2025 年发布的历届回测。取每题五次回答中的最好结果，部分赛题因缺失测试用例而排除。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/2506.12713v1#S4.T5"
+    ]
+  },
+  {
+    "id": "icpc-retro-2018-best",
+    "baseline": "icpc-retro-2018",
+    "model": "o4-mini (high)",
+    "score": "2",
+    "date": "2025-06-15",
+    "date_kind": "published",
+    "track": "HLCE · best of five",
+    "protocol": "统一在 2025 年发布的历届回测。取每题五次回答中的最好结果，部分赛题因缺失测试用例而排除。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/2506.12713v1#S4.T5"
+    ]
+  },
+  {
+    "id": "icpc-retro-2019-best",
+    "baseline": "icpc-retro-2019",
+    "model": "Gemini 2.5 Pro / o4-mini (high)",
+    "score": "2",
+    "date": "2025-06-15",
+    "date_kind": "published",
+    "track": "HLCE · best of five",
+    "protocol": "统一在 2025 年发布的历届回测。取每题五次回答中的最好结果，部分赛题因缺失测试用例而排除。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/2506.12713v1#S4.T5"
+    ]
+  },
+  {
+    "id": "icpc-retro-2020-best",
+    "baseline": "icpc-retro-2020",
+    "model": "o4-mini (high)",
+    "score": "6",
+    "date": "2025-06-15",
+    "date_kind": "published",
+    "track": "HLCE · best of five",
+    "protocol": "统一在 2025 年发布的历届回测。取每题五次回答中的最好结果，部分赛题因缺失测试用例而排除。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/2506.12713v1#S4.T5"
+    ]
+  },
+  {
+    "id": "icpc-retro-2021-best",
+    "baseline": "icpc-retro-2021",
+    "model": "o3-mini (high) / o4-mini (high)",
+    "score": "5",
+    "date": "2025-06-15",
+    "date_kind": "published",
+    "track": "HLCE · best of five",
+    "protocol": "统一在 2025 年发布的历届回测。取每题五次回答中的最好结果，部分赛题因缺失测试用例而排除。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/2506.12713v1#S4.T5"
+    ]
+  },
+  {
+    "id": "icpc-retro-2022-best",
+    "baseline": "icpc-retro-2022",
+    "model": "o4-mini (high)",
+    "score": "4",
+    "date": "2025-06-15",
+    "date_kind": "published",
+    "track": "HLCE · best of five",
+    "protocol": "统一在 2025 年发布的历届回测。取每题五次回答中的最好结果，部分赛题因缺失测试用例而排除。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/2506.12713v1#S4.T5"
+    ]
+  },
+  {
+    "id": "icpc-retro-2023-best",
+    "baseline": "icpc-retro-2023",
+    "model": "o3-mini (high) / Gemini 2.5 Pro / o4-mini (high)",
+    "score": "3",
+    "date": "2025-06-15",
+    "date_kind": "published",
+    "track": "HLCE · best of five",
+    "protocol": "统一在 2025 年发布的历届回测。取每题五次回答中的最好结果，部分赛题因缺失测试用例而排除。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/2506.12713v1#S4.T5"
+    ]
+  },
+  {
+    "id": "ioi-retro-2011-best",
+    "baseline": "ioi-retro-2011",
+    "model": "Gemini 2.5 Pro",
+    "score": "224",
+    "date": "2025-06-15",
+    "date_kind": "published",
+    "track": "HLCE · best of five",
+    "protocol": "同一篇 2025 年论文回测历史赛题，各题取五次回答的最高成绩。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/2506.12713v1#S4.T4"
+    ]
+  },
+  {
+    "id": "ioi-retro-2012-best",
+    "baseline": "ioi-retro-2012",
+    "model": "Gemini 2.5 Pro",
+    "score": "224",
+    "date": "2025-06-15",
+    "date_kind": "published",
+    "track": "HLCE · best of five",
+    "protocol": "同一篇 2025 年论文回测历史赛题，各题取五次回答的最高成绩。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/2506.12713v1#S4.T4"
+    ]
+  },
+  {
+    "id": "ioi-retro-2013-best",
+    "baseline": "ioi-retro-2013",
+    "model": "o4-mini (high)",
+    "score": "323",
+    "date": "2025-06-15",
+    "date_kind": "published",
+    "track": "HLCE · best of five",
+    "protocol": "同一篇 2025 年论文回测历史赛题，各题取五次回答的最高成绩。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/2506.12713v1#S4.T4"
+    ]
+  },
+  {
+    "id": "ioi-retro-2014-best",
+    "baseline": "ioi-retro-2014",
+    "model": "Gemini 2.5 Pro",
+    "score": "224",
+    "date": "2025-06-15",
+    "date_kind": "published",
+    "track": "HLCE · best of five",
+    "protocol": "同一篇 2025 年论文回测历史赛题，各题取五次回答的最高成绩。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/2506.12713v1#S4.T4"
+    ]
+  },
+  {
+    "id": "ioi-retro-2015-best",
+    "baseline": "ioi-retro-2015",
+    "model": "o3-mini (high)",
+    "score": "211",
+    "date": "2025-06-15",
+    "date_kind": "published",
+    "track": "HLCE · best of five",
+    "protocol": "同一篇 2025 年论文回测历史赛题，各题取五次回答的最高成绩。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/2506.12713v1#S4.T4"
+    ]
+  },
+  {
+    "id": "ioi-retro-2016-best",
+    "baseline": "ioi-retro-2016",
+    "model": "Gemini 2.5 Pro",
+    "score": "317",
+    "date": "2025-06-15",
+    "date_kind": "published",
+    "track": "HLCE · best of five",
+    "protocol": "同一篇 2025 年论文回测历史赛题，各题取五次回答的最高成绩。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/2506.12713v1#S4.T4"
+    ]
+  },
+  {
+    "id": "ioi-retro-2020-best",
+    "baseline": "ioi-retro-2020",
+    "model": "Gemini 2.5 Pro",
+    "score": "237",
+    "date": "2025-06-15",
+    "date_kind": "published",
+    "track": "HLCE · best of five",
+    "protocol": "同一篇 2025 年论文回测历史赛题，各题取五次回答的最高成绩。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/2506.12713v1#S4.T4"
+    ]
+  },
+  {
+    "id": "ioi-retro-2021-best",
+    "baseline": "ioi-retro-2021",
+    "model": "Gemini 2.5 Pro",
+    "score": "292",
+    "date": "2025-06-15",
+    "date_kind": "published",
+    "track": "HLCE · best of five",
+    "protocol": "同一篇 2025 年论文回测历史赛题，各题取五次回答的最高成绩。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/2506.12713v1#S4.T4"
+    ]
+  },
+  {
+    "id": "ioi-retro-2022-best",
+    "baseline": "ioi-retro-2022",
+    "model": "Gemini 2.5 Pro",
+    "score": "150",
+    "date": "2025-06-15",
+    "date_kind": "published",
+    "track": "HLCE · best of five",
+    "protocol": "同一篇 2025 年论文回测历史赛题，各题取五次回答的最高成绩。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/2506.12713v1#S4.T4"
+    ]
+  },
+  {
+    "id": "ioi-retro-2023-best",
+    "baseline": "ioi-retro-2023",
+    "model": "Gemini 2.5 Pro",
+    "score": "157",
+    "date": "2025-06-15",
+    "date_kind": "published",
+    "track": "HLCE · best of five",
+    "protocol": "同一篇 2025 年论文回测历史赛题，各题取五次回答的最高成绩。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/2506.12713v1#S4.T4"
+    ]
+  },
+  {
+    "id": "ioi-retro-2024-best",
+    "baseline": "ioi-retro-2024",
+    "model": "Gemini 2.5 Pro",
+    "score": "138",
+    "date": "2025-06-15",
+    "date_kind": "published",
+    "track": "HLCE · best of five",
+    "protocol": "同一篇 2025 年论文回测历史赛题，各题取五次回答的最高成绩。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/2506.12713v1#S4.T4"
+    ]
+  },
+  {
+    "id": "livebench-gpt4o-jun24",
+    "baseline": "livebench-2024-orig",
+    "model": "GPT-4o (2024-05-13)",
+    "score": "55.0",
+    "date": "2024-06-27",
+    "date_kind": "published",
+    "track": "Original benchmark paper",
+    "protocol": "原论文表 1 的 2024 年 6 月版本。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/2406.19314v1"
+    ]
+  },
+  {
+    "id": "livebench-jan26-gpt54",
+    "baseline": "livebench-2026-jan",
+    "model": "GPT-5.4 Thinking (xhigh)",
+    "score": "80.28",
+    "date": "2026-03-05",
+    "date_kind": "model_release",
+    "track": "Authors’ leaderboard",
+    "protocol": "同一个 2026-01-08 版榜单。横轴为有原始公告的模型发布日期。",
+    "evidence": "organizer",
+    "sources": [
+      "https://livebench.github.io/",
+      "https://openai.com/index/introducing-gpt-5-4/"
+    ]
+  },
+  {
+    "id": "livebench-jan26-gpt55",
+    "baseline": "livebench-2026-jan",
+    "model": "GPT-5.5 Thinking (xhigh)",
+    "score": "80.71",
+    "date": "2026-04-23",
+    "date_kind": "model_release",
+    "track": "Authors’ leaderboard",
+    "protocol": "同一个 2026-01-08 版榜单。横轴为有原始公告的模型发布日期。",
+    "evidence": "organizer",
+    "sources": [
+      "https://livebench.github.io/",
+      "https://openai.com/index/introducing-gpt-5-5/"
+    ]
+  },
+  {
+    "id": "livecodebench-pro-o4-mini-medium",
+    "baseline": "livecodebench-pro-original-medium",
+    "model": "o4-mini (high)",
+    "score": "53.5",
+    "date": "2025-06-13",
+    "date_kind": "published",
+    "track": "Original medium, no tools",
+    "protocol": "原论文原版中等题，无工具，pass@1。Inspect Evals 重载原论文的结果行。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/2506.11928v1",
+      "https://ukgovernmentbeis.github.io/inspect_evals/evals/coding/livecodebench_pro/index.html"
+    ]
+  },
+  {
+    "id": "web-verified-northcua-pro",
+    "baseline": "webarena-verified-812",
+    "model": "NorthCUA-Pro (RL)",
+    "score": "73.9",
+    "date": "2026-11-04",
+    "date_kind": "published",
+    "track": "NorthCUA-Pro final RL",
+    "protocol": "NorthCUA 技术报告表 10 及附录 I.2，完整 812 题一次运行。",
+    "evidence": "provider",
+    "sources": [
+      "https://arxiv.org/html/2611.02102v3"
+    ]
   }
 ]

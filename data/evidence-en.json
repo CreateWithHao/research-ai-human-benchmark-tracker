@@ -463,6 +463,270 @@
       "edition": "Original 500 tasks",
       "metric": "Task completion rate",
       "reference": "Full score on the original 500 Verified tasks. Filtered subsets have separate records."
+    },
+    "gpqa-diamond-human": {
+      "edition": "Diamond · 198 questions",
+      "metric": "Accuracy",
+      "unit": "%",
+      "reference": "Expert validator accuracy from original Table 5, subject to selection effects in the Diamond subset."
+    },
+    "mmmu-val-expert": {
+      "edition": "Original · validation set",
+      "metric": "Accuracy",
+      "unit": "%",
+      "reference": "High human expert reference in the original study and authors’ leaderboard."
+    },
+    "mmmu-pro-expert": {
+      "edition": "Authors’ leaderboard · overall",
+      "metric": "Accuracy",
+      "unit": "%",
+      "reference": "High expert estimate in Appendix B, derived from the original MMMU human data."
+    },
+    "aut-2025-replication": {
+      "edition": "Four objects · replication",
+      "metric": "Mean blinded creativity rating",
+      "unit": "points",
+      "reference": "Equal-weight average of the four human item means in Table 5, original approach. The sample and raters differ from the 2023 study."
+    },
+    "clue-afqmc": {
+      "edition": "AFQMC",
+      "metric": "Accuracy",
+      "unit": "%",
+      "reference": "Human sample score in original paper Table 3."
+    },
+    "ioaa-theory-2022": {
+      "edition": "2022 · Theory",
+      "metric": "Theory score",
+      "unit": "%",
+      "reference": "Study’s section-only medal estimate at 1.6 times the human median. Official medals use the full competition."
+    },
+    "ioaa-theory-2023": {
+      "edition": "2023 · Theory",
+      "metric": "Theory score",
+      "unit": "%",
+      "reference": "Study’s section-only medal estimate at 1.6 times the human median. Official medals use the full competition."
+    },
+    "ioaa-theory-2024": {
+      "edition": "2024 · Theory",
+      "metric": "Theory score",
+      "unit": "%",
+      "reference": "Study’s section-only medal estimate at 1.6 times the human median. Official medals use the full competition."
+    },
+    "ioaa-theory-2025": {
+      "edition": "2025 · Theory",
+      "metric": "Theory score",
+      "unit": "%",
+      "reference": "Study’s section-only medal estimate at 1.6 times the human median. Official medals use the full competition."
+    },
+    "ioaa-analysis-2022": {
+      "edition": "2022 · Data analysis",
+      "metric": "Data analysis score",
+      "unit": "%",
+      "reference": "Study’s section-only medal estimate at 1.6 times the human median. Official medals use the full competition."
+    },
+    "ioaa-analysis-2023": {
+      "edition": "2023 · Data analysis",
+      "metric": "Data analysis score",
+      "unit": "%",
+      "reference": "Study’s section-only medal estimate at 1.6 times the human median. Official medals use the full competition."
+    },
+    "ioaa-analysis-2024": {
+      "edition": "2024 · Data analysis",
+      "metric": "Data analysis score",
+      "unit": "%",
+      "reference": "Study’s section-only medal estimate at 1.6 times the human median. Official medals use the full competition."
+    },
+    "ioaa-analysis-2025": {
+      "edition": "2025 · Data analysis",
+      "metric": "Data analysis score",
+      "unit": "%",
+      "reference": "Study’s section-only medal estimate at 1.6 times the human median. Official medals use the full competition."
+    },
+    "ipho-2025-top-theory": {
+      "edition": "2025 · theory",
+      "metric": "Theory score",
+      "unit": "points",
+      "reference": "Highest human theory score in the 2025 competition."
+    },
+    "icho-2025-top-theory": {
+      "edition": "2025 · theory",
+      "metric": "Theory score",
+      "unit": "points",
+      "reference": "Highest human theory score in the 2025 competition."
+    },
+    "icpc-2025-gold-solves": {
+      "edition": "2025 · Baku",
+      "metric": "Problems solved",
+      "unit": "problems",
+      "reference": "Fewest accepted solutions among gold teams. Official ranks also depend on penalty time."
+    },
+    "icpc-retro-2011": {
+      "edition": "2011 · HLCE retrospective",
+      "metric": "Problems solved",
+      "unit": "problems",
+      "reference": "Gold-team solve count in HLCE Table 5. Contest rankings also use penalty time."
+    },
+    "icpc-retro-2012": {
+      "edition": "2012 · HLCE retrospective",
+      "metric": "Problems solved",
+      "unit": "problems",
+      "reference": "Gold-team solve count in HLCE Table 5. Contest rankings also use penalty time."
+    },
+    "icpc-retro-2013": {
+      "edition": "2013 · HLCE retrospective",
+      "metric": "Problems solved",
+      "unit": "problems",
+      "reference": "Gold-team solve count in HLCE Table 5. Contest rankings also use penalty time."
+    },
+    "icpc-retro-2014": {
+      "edition": "2014 · HLCE retrospective",
+      "metric": "Problems solved",
+      "unit": "problems",
+      "reference": "Gold-team solve count in HLCE Table 5. Contest rankings also use penalty time."
+    },
+    "icpc-retro-2015": {
+      "edition": "2015 · HLCE retrospective",
+      "metric": "Problems solved",
+      "unit": "problems",
+      "reference": "Gold-team solve count in HLCE Table 5. Contest rankings also use penalty time."
+    },
+    "icpc-retro-2016": {
+      "edition": "2016 · HLCE retrospective",
+      "metric": "Problems solved",
+      "unit": "problems",
+      "reference": "Gold-team solve count in HLCE Table 5. Contest rankings also use penalty time."
+    },
+    "icpc-retro-2017": {
+      "edition": "2017 · HLCE retrospective",
+      "metric": "Problems solved",
+      "unit": "problems",
+      "reference": "Gold-team solve count in HLCE Table 5. Contest rankings also use penalty time."
+    },
+    "icpc-retro-2018": {
+      "edition": "2018 · HLCE retrospective",
+      "metric": "Problems solved",
+      "unit": "problems",
+      "reference": "Gold-team solve count in HLCE Table 5. Contest rankings also use penalty time."
+    },
+    "icpc-retro-2019": {
+      "edition": "2019 · HLCE retrospective",
+      "metric": "Problems solved",
+      "unit": "problems",
+      "reference": "Gold-team solve count in HLCE Table 5. Contest rankings also use penalty time."
+    },
+    "icpc-retro-2020": {
+      "edition": "2020 · HLCE retrospective",
+      "metric": "Problems solved",
+      "unit": "problems",
+      "reference": "Gold-team solve count in HLCE Table 5. Contest rankings also use penalty time."
+    },
+    "icpc-retro-2021": {
+      "edition": "2021 · HLCE retrospective",
+      "metric": "Problems solved",
+      "unit": "problems",
+      "reference": "Gold-team solve count in HLCE Table 5. Contest rankings also use penalty time."
+    },
+    "icpc-retro-2022": {
+      "edition": "2022 · HLCE retrospective",
+      "metric": "Problems solved",
+      "unit": "problems",
+      "reference": "Gold-team solve count in HLCE Table 5. Contest rankings also use penalty time."
+    },
+    "icpc-retro-2023": {
+      "edition": "2023 · HLCE retrospective",
+      "metric": "Problems solved",
+      "unit": "problems",
+      "reference": "Gold-team solve count in HLCE Table 5. Contest rankings also use penalty time."
+    },
+    "ioi-retro-2011": {
+      "edition": "2011 · HLCE retrospective",
+      "metric": "Total score",
+      "unit": "points",
+      "reference": "Gold-score reference for this edition in HLCE Table 4. The series traces exams re-evaluated in the same study."
+    },
+    "ioi-retro-2012": {
+      "edition": "2012 · HLCE retrospective",
+      "metric": "Total score",
+      "unit": "points",
+      "reference": "Gold-score reference for this edition in HLCE Table 4. The series traces exams re-evaluated in the same study."
+    },
+    "ioi-retro-2013": {
+      "edition": "2013 · HLCE retrospective",
+      "metric": "Total score",
+      "unit": "points",
+      "reference": "Gold-score reference for this edition in HLCE Table 4. The series traces exams re-evaluated in the same study."
+    },
+    "ioi-retro-2014": {
+      "edition": "2014 · HLCE retrospective",
+      "metric": "Total score",
+      "unit": "points",
+      "reference": "Gold-score reference for this edition in HLCE Table 4. The series traces exams re-evaluated in the same study."
+    },
+    "ioi-retro-2015": {
+      "edition": "2015 · HLCE retrospective",
+      "metric": "Total score",
+      "unit": "points",
+      "reference": "Gold-score reference for this edition in HLCE Table 4. The series traces exams re-evaluated in the same study."
+    },
+    "ioi-retro-2016": {
+      "edition": "2016 · HLCE retrospective",
+      "metric": "Total score",
+      "unit": "points",
+      "reference": "Gold-score reference for this edition in HLCE Table 4. The series traces exams re-evaluated in the same study."
+    },
+    "ioi-retro-2020": {
+      "edition": "2020 · HLCE retrospective",
+      "metric": "Total score",
+      "unit": "points",
+      "reference": "Gold-score reference for this edition in HLCE Table 4. The series traces exams re-evaluated in the same study."
+    },
+    "ioi-retro-2021": {
+      "edition": "2021 · HLCE retrospective",
+      "metric": "Total score",
+      "unit": "points",
+      "reference": "Gold-score reference for this edition in HLCE Table 4. The series traces exams re-evaluated in the same study."
+    },
+    "ioi-retro-2022": {
+      "edition": "2022 · HLCE retrospective",
+      "metric": "Total score",
+      "unit": "points",
+      "reference": "Gold-score reference for this edition in HLCE Table 4. The series traces exams re-evaluated in the same study."
+    },
+    "ioi-retro-2023": {
+      "edition": "2023 · HLCE retrospective",
+      "metric": "Total score",
+      "unit": "points",
+      "reference": "Gold-score reference for this edition in HLCE Table 4. The series traces exams re-evaluated in the same study."
+    },
+    "ioi-retro-2024": {
+      "edition": "2024 · HLCE retrospective",
+      "metric": "Total score",
+      "unit": "points",
+      "reference": "Gold-score reference for this edition in HLCE Table 4. The series traces exams re-evaluated in the same study."
+    },
+    "livebench-2024-orig": {
+      "edition": "Original June 2024",
+      "metric": "Six-category global score",
+      "unit": "points",
+      "reference": "Average of six category scores on a 100-point scale."
+    },
+    "livebench-2026-jan": {
+      "edition": "2026-01-08 question set",
+      "metric": "Seven-category global score",
+      "unit": "points",
+      "reference": "Average of seven category scores on the same 100-point leaderboard."
+    },
+    "livecodebench-pro-original-medium": {
+      "edition": "Original · medium tier",
+      "metric": "pass@1",
+      "unit": "%",
+      "reference": "100% corresponds to passing all medium-tier problems."
+    },
+    "webarena-verified-812": {
+      "edition": "Full 812 tasks",
+      "metric": "Task success rate",
+      "unit": "%",
+      "reference": "100% corresponds to success on all 812 tasks."
     }
   },
   "observations": {
@@ -654,6 +918,159 @@
     },
     "videomme-gemini25-pro": {
       "protocol": "Gemini model card, original Video-MME with audio, visuals and subtitles."
+    },
+    "clockbench-gemini25-2025": {
+      "protocol": "Original paper Figure 3 covers all 180 clocks. AI Index Figure 2.4.8 also reports 18.9%. The paper’s valid-clock-only score was 13.3%."
+    },
+    "clockbench-gpt54-2026": {
+      "protocol": "AI Index Figure 2.4.8 archives the overall board as of March 2026, with a human reference of 90.7%."
+    },
+    "gpqa-diamond-gpt4-human": {
+      "protocol": "Diamond set in original Table 5 with few-shot chain-of-thought."
+    },
+    "gpqa-diamond-o1-human": {
+      "protocol": "OpenAI Appendix A, GPQA Diamond pass@1. The consensus result is reported separately."
+    },
+    "gpqa-diamond-gpt52-human": {
+      "protocol": "GPQA Diamond without tools, as reported at model release."
+    },
+    "mmmu-val-gpt4v-human": {
+      "protocol": "Validation-set result in the original paper."
+    },
+    "mmmu-val-o1-human": {
+      "protocol": "OpenAI Appendix A, MMMU validation set, pass@1."
+    },
+    "mmmu-val-gpt5-human": {
+      "protocol": "Validation-set score listed in the authors’ leaderboard as provider-reported. The date is from the release page."
+    },
+    "mmmu-pro-gpt5-human": {
+      "protocol": "GPT-5 Thinking overall score in the authors’ leaderboard, indexed by the leaderboard’s model date."
+    },
+    "mmmu-pro-chance-human": {
+      "protocol": "Overall score in the authors’ leaderboard, indexed by the leaderboard’s model date."
+    },
+    "aut-four-items-2025": {
+      "protocol": "Study 1, Table 5. Equal-weight average of four item means using the original approach. The AI and human groups both come from this replication."
+    },
+    "rebench-gemini3-reference": {
+      "protocol": "The February 2026 card compares this score to 1.27. The x-axis date is Gemini 3 Pro’s release date. The comparison does not specify a matching compute budget."
+    },
+    "hss-gemini-carbon": {
+      "protocol": "Scale’s 522-task one-pass-agent leaderboard. The x-axis date is model availability. The run date is unknown."
+    },
+    "hss-gemini-neon": {
+      "protocol": "Scale’s 522-task one-pass-agent leaderboard. The x-axis date is model availability. The run date is unknown."
+    },
+    "clue-afqmc-paper": {
+      "protocol": "AFQMC test result in the original paper’s Table 3."
+    },
+    "clue-afqmc-mengzi": {
+      "protocol": "CLUE test leaderboard in Mengzi paper Table 1. The human reference uses the original study’s sample."
+    },
+    "clue-iflytek-mengzi": {
+      "protocol": "CLUE test leaderboard in Mengzi paper Table 1. The human reference uses the original study’s sample."
+    },
+    "ioaa-theory-2022-retro": {
+      "protocol": "Table 2, a retrospective evaluation of past theory papers published in 2025."
+    },
+    "ioaa-theory-2023-retro": {
+      "protocol": "Table 2, a retrospective evaluation of past theory papers published in 2025."
+    },
+    "ioaa-theory-2024-retro": {
+      "protocol": "Table 2, a retrospective evaluation of past theory papers published in 2025."
+    },
+    "ioaa-theory-2025-retro": {
+      "protocol": "Table 2, a retrospective evaluation of past theory papers published in 2025."
+    },
+    "ioaa-analysis-2022-retro": {
+      "protocol": "Table 3, a retrospective evaluation of past data analysis papers published in 2025."
+    },
+    "ioaa-analysis-2023-retro": {
+      "protocol": "Table 3, a retrospective evaluation of past data analysis papers published in 2025."
+    },
+    "ioaa-analysis-2024-retro": {
+      "protocol": "Table 3, a retrospective evaluation of past data analysis papers published in 2025."
+    },
+    "ioaa-analysis-2025-retro": {
+      "protocol": "Table 3, a retrospective evaluation of past data analysis papers published in 2025."
+    },
+    "ipho-2025-top-theory-deepthink": {
+      "protocol": "Retest of the 2025 theory exam at model release. Converted from the published percentage using the exam maximum. Mean of eight runs."
+    },
+    "ipho-2025-top-theory-sciencearena": {
+      "protocol": "ScienceArena Table 6 on the 2025 theory exam, using calibrated model grading."
+    },
+    "icho-2025-top-theory-deepthink": {
+      "protocol": "Retest of the 2025 theory exam at model release. Converted from the published percentage using the exam maximum. Mean of eight runs."
+    },
+    "icho-2025-top-theory-sciencearena": {
+      "protocol": "ScienceArena Table 6 on the 2025 theory exam, using calibrated model grading."
+    },
+    "ipho-supernova-2025": {
+      "protocol": "Paper Table 2, mean of five trials scored by experts on the 2025 theory exam."
+    },
+    "putnam-2025-deepseek-v4": {
+      "protocol": "Technical report Figure 8. Provider retest using hybrid formal and informal reasoning with substantial compute scaling."
+    },
+    "icpc-2025-reference-gemini": {
+      "protocol": "Parallel remote run with 10 accepted solutions, compared by solve count."
+    },
+    "icpc-2025-reference-deepseek": {
+      "protocol": "Technical report Table 4, a retrospective run on the same 12 tasks."
+    },
+    "icpc-retro-2011-best": {
+      "protocol": "Retrospective results published together in 2025. Best of five responses per problem. Problems with missing test cases were excluded."
+    },
+    "icpc-retro-2012-best": {
+      "protocol": "Retrospective results published together in 2025. Best of five responses per problem. Problems with missing test cases were excluded."
+    },
+    "icpc-retro-2013-best": {
+      "protocol": "Retrospective results published together in 2025. Best of five responses per problem. Problems with missing test cases were excluded."
+    },
+    "icpc-retro-2014-best": {
+      "protocol": "Retrospective results published together in 2025. Best of five responses per problem. Problems with missing test cases were excluded."
+    },
+    "icpc-retro-2015-best": {
+      "protocol": "Retrospective results published together in 2025. Best of five responses per problem. Problems with missing test cases were excluded."
+    },
+    "icpc-retro-2016-best": {
+      "protocol": "Retrospective results published together in 2025. Best of five responses per problem. Problems with missing test cases were excluded."
+    },
+    "icpc-retro-2017-best": {
+      "protocol": "Retrospective results published together in 2025. Best of five responses per problem. Problems with missing test cases were excluded."
+    },
+    "icpc-retro-2018-best": {
+      "protocol": "Retrospective results published together in 2025. Best of five responses per problem. Problems with missing test cases were excluded."
+    },
+    "icpc-retro-2019-best": {
+      "protocol": "Retrospective results published together in 2025. Best of five responses per problem. Problems with missing test cases were excluded."
+    },
+    "icpc-retro-2020-best": {
+      "protocol": "Retrospective results published together in 2025. Best of five responses per problem. Problems with missing test cases were excluded."
+    },
+    "icpc-retro-2021-best": {
+      "protocol": "Retrospective results published together in 2025. Best of five responses per problem. Problems with missing test cases were excluded."
+    },
+    "icpc-retro-2022-best": {
+      "protocol": "Retrospective results published together in 2025. Best of five responses per problem. Problems with missing test cases were excluded."
+    },
+    "icpc-retro-2023-best": {
+      "protocol": "Retrospective results published together in 2025. Best of five responses per problem. Problems with missing test cases were excluded."
+    },
+    "livebench-gpt4o-jun24": {
+      "protocol": "Original paper Table 1, June 2024 benchmark."
+    },
+    "livebench-jan26-gpt54": {
+      "protocol": "Same 2026-01-08 leaderboard. The x-axis date comes from the original model-release announcement."
+    },
+    "livebench-jan26-gpt55": {
+      "protocol": "Same 2026-01-08 leaderboard. The x-axis date comes from the original model-release announcement."
+    },
+    "livecodebench-pro-o4-mini-medium": {
+      "protocol": "Original medium tier, no tools, pass@1. Inspect Evals reproduces this result from the paper."
+    },
+    "web-verified-northcua-pro": {
+      "protocol": "NorthCUA technical report Table 10 and Appendix I.2. One evaluation over all 812 tasks."
     }
   },
   "protocols": {
@@ -776,7 +1193,9 @@
     "动态目录当日公开标签的计数，随题库和归类规则更新。": "Public tag counts in the live directory on the observation date. The corpus and categorization can change.",
     "官网索引快照中的总体加权分。": "Overall weighted score in the official directory snapshot.",
     "模型五次平均。配置随榜单条目而异，unknown 表示存档未说明。": "Average of five model runs. Settings vary by leaderboard entry. Unknown means the archive does not specify them.",
-    "官方隐藏测试集 EM；单模型和集成配置见榜单。": "Exact match on the official hidden test set. The leaderboard identifies single-model and ensemble settings."
+    "官方隐藏测试集 EM；单模型和集成配置见榜单。": "Exact match on the official hidden test set. The leaderboard identifies single-model and ensemble settings.",
+    "模型五次平均。配置随榜单条目而异，unknown 表示存档未说明。 日期为 Epoch 记录的模型版本发布日期，评测发生时间未公开。": "Mean of five model responses. Settings vary by leaderboard entry. “Unknown” marks unspecified settings. The date is the model-version release date listed by Epoch. The run date is unavailable.",
+    "同一篇 2025 年论文回测历史赛题，各题取五次回答的最高成绩。": "In the same 2025 paper, the authors ran a retrospective test on historical papers and took the best of five responses per problem."
   },
   "tracks": {
     "标准 harness": "Standard harness",

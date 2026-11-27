@@ -127,7 +127,7 @@
   "livecodebench-pro": {
     "name": "LiveCodeBench Pro",
     "category": "Coding and engineering",
-    "note": "The conversion of 2,887 Elo to 90% lacked a defined denominator. Elo is a relative rating."
+    "note": "Original medium-tier pass@1 is plotted. Difficulty tiers, rolling question sets and Elo have distinct meanings."
   },
   "hlce": {
     "name": "Humanity’s Last Code Exam",
@@ -187,7 +187,7 @@
   "livebench": {
     "name": "LiveBench",
     "category": "General and abstract reasoning",
-    "note": "A snapshot of the version 2.0 leaderboard's overall score. The snapshot preserves the version and weighting."
+    "note": "Different LiveBench question sets are plotted independently. The 2.0 weighted snapshot retains its original score."
   },
   "videomme": {
     "name": "Video-MME",
@@ -247,7 +247,7 @@
   "webarena-verified": {
     "name": "WebArena-Verified",
     "category": "Agents and tasks",
-    "note": "The benchmark is confirmed. The model and harness behind the earlier score of 69 remain unverified in the primary sources."
+    "note": "The full Verified set is tracked separately from original WebArena and the Hard subset."
   },
   "frontierswe": {
     "name": "FrontierSWE",

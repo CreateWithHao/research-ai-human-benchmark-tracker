@@ -29,6 +29,8 @@ const taskProtocols = new Set([
   "audit-rli-01", "videomme-with-subs",
 ]);
 
+const pairedReferences = new Map([["aut-human", "aut-replication"], ["aut-2025-replication", "aut-replication"]]);
+
 function valueOnChart(row, mode) {
   if (row.reference_value === null) return null;
   const reference = Number(row.reference_value);
@@ -50,12 +52,13 @@ function plotGroups(rows, mode) {
   for (const row of rows) {
     const value = valueOnChart(row, mode);
     if (!Number.isFinite(value)) continue;
-    const contest = row.reference_kind === "gold_cutoff" && /^(imo|ioi)-\d{4}$/.test(row.baseline);
+    const editionSeries = mode === "reference" && /^(?:imo-\d{4}|ioi-\d{4}|ioaa-(?:theory|analysis)-\d{4}|(?:icpc|ioi)-retro-\d{4})$/.test(row.baseline);
+    const contest = editionSeries ? row.edition.match(/^\d{4}/)?.[0] : null;
     const series = mode === "task" ? taskSeries[row.baseline] : null;
-    const time = yearValue(contest ? row.baseline.slice(-4) : row.date);
+    const time = yearValue(contest ?? row.date);
     const key = JSON.stringify(contest ? [row.project, row.metric, row.reference_kind]
       : series ? [series, row.project, row.project === "hle" ? row.track : ""]
-        : [row.project, row.baseline, row.metric, row.direction,
+        : [row.project, pairedReferences.get(row.baseline) ?? row.baseline, row.metric, row.direction,
           mode === "task" && !taskProtocols.has(row.baseline) ? row.track : ""]);
     if (!tracks.has(key)) tracks.set(key, []);
     tracks.get(key).push({row, value, time, contest});
@@ -80,6 +83,19 @@ function datedPoints(points) {
 
 function crossedReference(points) {
   return points.some(({row, value}) => row.reference_kind === "gold_cutoff" ? value >= 100 : value > 100);
+}
+
+function focusYear(value, start, end, divider) {
+  if (!divider) return (value - start) / (end - start);
+  if (value <= divider) return .36 * (value - start) / (divider - start);
+  return .36 + .64 * (value - divider) / (end - divider);
+}
+
+function focusScore(value, lo, hi, focus) {
+  if (!focus) return (value - lo) / (hi - lo);
+  if (value <= 50) return .14 * (value - lo) / (50 - lo);
+  if (value <= 160) return .14 + .65 * (value - 50) / 110;
+  return .79 + .21 * Math.log1p((value - 160) / 75) / Math.log1p((hi - 160) / 75);
 }
 
 function curveDistance(first, second, x, y) {
@@ -107,7 +123,7 @@ class TrendChart {
     this.onSelect = onSelect;
     this.labels = labels;
     const style = getComputedStyle(canvas);
-    this.ink = Object.fromEntries(["muted", "outline-soft", "surface-white", "plot", "plot-above", "gold", "below"]
+    this.ink = Object.fromEntries(["muted", "outline", "outline-soft", "surface-white", "plot", "plot-above", "gold", "below"]
       .map(name => [name, style.getPropertyValue("--" + name).trim()]));
     this.points = [];
     this.curves = [];
@@ -185,13 +201,15 @@ class TrendChart {
   }
 
   draw() {
-    const {groups, selected, mode, from, colors} = this.data;
+    const {groups, selected, mode, from, colors, focus} = this.data;
     const lines = groups.filter(points => selected.has(points[0].row.project))
       .map(points => ({points: points.filter(point => point.time >= from), project: points[0].row.project,
         below: mode === "reference" && !crossedReference(points)})).filter(line => line.points.length);
     lines.sort((a, b) => Number(a.project === this.highlight) - Number(b.project === this.highlight)
       || Number(b.below) - Number(a.below));
     const visible = lines.flatMap(line => line.points);
+    const connections = lines.filter(line => datedPoints(line.points).length > 1).length;
+    this.summary = {projects: new Set(lines.map(line => line.project)).size, connections, timeDivider: null, scoreFocus: false};
     const canvas = this.canvas;
     const width = canvas.clientWidth, height = canvas.clientHeight;
     if (!width || !height) return;
@@ -226,8 +244,13 @@ class TrendChart {
     const step = [1, 2, 2.5, 5, 10].find(value => value * power >= targetStep) * power;
     const lo = Math.floor(minValue / step) * step;
     const hi = mode === "task" && maxValue <= 100 ? 100 : Math.ceil((maxValue + 2) / step) * step;
-    const x = value => left + (right - left) * (value - start) / (end - start);
-    const y = value => bottom - (bottom - top) * (value - lo) / (hi - lo);
+    const recent = Math.floor(maxTime) - 3;
+    const timeDivider = focus && end - start >= 9 && recent - start >= 4 ? recent : null;
+    const scoreFocus = focus && maxValue >= 260;
+    this.summary.timeDivider = timeDivider;
+    this.summary.scoreFocus = scoreFocus;
+    const x = value => left + (right - left) * focusYear(value, start, end, timeDivider);
+    const y = value => bottom - (bottom - top) * focusScore(value, lo, hi, scoreFocus);
 
     context.fillStyle = this.ink.plot;
     context.fillRect(left, top, right - left, bottom - top);
@@ -238,12 +261,20 @@ class TrendChart {
     context.font = (small ? 11 : 12) + "px system-ui, sans-serif";
     context.lineWidth = 1;
     const horizontal = new Set([lo, hi, 100]);
-    for (let tick = lo; tick <= hi; tick += step) horizontal.add(tick);
+    if (scoreFocus) {
+      for (const value of [25, 50, 75, 125, 150, 160, 200, 300, 600, 1000]) {
+        if (value < hi) horizontal.add(value);
+      }
+    } else for (let tick = lo; tick <= hi; tick += step) horizontal.add(tick);
+    const requiredTicks = new Set([lo, hi, 100, ...(scoreFocus ? [50, 160] : [])]);
+    const usedLabels = [...requiredTicks];
     for (const value of [...horizontal].sort((a, b) => a - b)) {
-      if (value !== 100 && value !== lo && value !== hi && Math.abs(y(value) - y(100)) < 17) continue;
+      const divider = scoreFocus && (value === 50 || value === 160);
+      if (!requiredTicks.has(value) && usedLabels.some(label => Math.abs(y(label) - y(value)) < 20)) continue;
+      if (!requiredTicks.has(value)) usedLabels.push(value);
       const row = y(value);
-      context.strokeStyle = value === 100 ? this.ink.gold : this.ink["outline-soft"];
-      context.setLineDash(value === 100 ? [6, 4] : []);
+      context.strokeStyle = value === 100 ? this.ink.gold : divider ? this.ink.outline : this.ink["outline-soft"];
+      context.setLineDash(value === 100 ? [6, 4] : divider ? [2, 4] : []);
       context.beginPath();
       context.moveTo(left, row);
       context.lineTo(right, row);
@@ -258,15 +289,17 @@ class TrendChart {
     context.textBaseline = "top";
     const yearStep = Math.max(1, Math.ceil((end - start) / (small ? 4 : 8)));
     const years = [];
-    for (let year = start; year <= maxTime; year += yearStep) years.push(year);
     const recentYear = Math.floor(maxTime);
-    if (years.at(-1) !== recentYear) {
-      if (years.length > 1 && x(recentYear) - x(years.at(-1)) < 40) years.pop();
-      years.push(recentYear);
+    const priority = new Set([start, recentYear, ...(timeDivider ? [timeDivider] : [])]);
+    for (let year = start; year <= recentYear; year++) {
+      if (priority.has(year)) { years.push(year); continue; }
+      if ((!timeDivider || year < timeDivider) && (year - start) % yearStep) continue;
+      if ([...priority, ...years].every(mark => Math.abs(x(year) - x(mark)) >= (small ? 39 : 44))) years.push(year);
     }
     for (const year of years) {
       const col = x(year);
-      context.strokeStyle = this.ink["outline-soft"];
+      context.strokeStyle = year === timeDivider ? this.ink.outline : this.ink["outline-soft"];
+      context.setLineDash(year === timeDivider ? [2, 4] : []);
       context.beginPath();
       context.moveTo(col, top);
       context.lineTo(col, bottom);
@@ -274,6 +307,7 @@ class TrendChart {
       context.fillStyle = this.ink.muted;
       context.fillText(String(year), col, bottom + 9);
     }
+    context.setLineDash([]);
 
     for (const line of lines) {
       const active = line.project === this.highlight;
@@ -315,7 +349,6 @@ class TrendChart {
       }
     }
 
-    const connections = lines.filter(line => datedPoints(line.points).length > 1).length;
     canvas.setAttribute("aria-label", this.labels("plotSummary", connections, this.points.length));
   }
 }

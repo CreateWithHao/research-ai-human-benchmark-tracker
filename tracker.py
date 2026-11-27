@@ -170,9 +170,18 @@ def simplebench_rows(text, observed):
         # Epoch exports binary floats. Preserve the published precision with decimal rounding.
         score = f"{100 * score_value(row['Score (AVG@5)']):.6f}".rstrip("0").rstrip(".")
         source = row["Source"] if row["Source"].startswith("https://") else SIMPLEBENCH_SITE
+        model_date = (row.get("Version release date") or "").strip()
+        try:
+            dated = bool(model_date) and valid_date(model_date, "model_release") and model_date <= observed
+        except ValueError:
+            dated = False
+        protocol = "模型五次平均。配置随榜单条目而异，unknown 表示存档未说明。"
+        if dated:
+            protocol += " 日期为 Epoch 记录的模型版本发布日期，评测发生时间未公开。"
         results.append(record(
-            f"simplebench:{row['id']}", "simplebench-mcq", model, score, observed, "retrieved",
-            "MCQ AVG@5", "模型五次平均。配置随榜单条目而异，unknown 表示存档未说明。",
+            f"simplebench:{row['id']}", "simplebench-mcq", model, score,
+            model_date if dated else observed, "model_release" if dated else "retrieved",
+            "MCQ AVG@5", protocol,
             "archived_leaderboard", [source, SIMPLEBENCH],
         ))
     if not results:

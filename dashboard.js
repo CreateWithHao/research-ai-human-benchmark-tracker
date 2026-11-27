@@ -55,7 +55,7 @@ function addSources(container, label, urls) {
 function chartPointText(point, chartMode) {
   const row = recordText(point.row);
   const label = t(chartMode === "task" ? "taskScore" : "referenceIndex", relativeNumber.format(point.value));
-  const date = (point.contest ? t("editionDate", row.baseline.slice(-4)) + " · " : "") + row.date + " (" + t(row.date_kind) + ")";
+  const date = (point.contest ? t("editionDate", point.contest) + " · " : "") + row.date + " (" + t(row.date_kind) + ")";
   const proximity = point.fromCurve ? t("nearestScore") + " · " : "";
   return projectText(projects.get(row.project)).name + "\n" + row.edition + " · " + proximity + row.model + " · " + date
     + "\n" + label + " · " + scoreText(row) + " " + row.unit + " · " + t(row.reference_kind);
@@ -80,8 +80,13 @@ function useFeatured() {
 function plot() {
   const selection = selections[mode];
   if (!selection) return;
-  chart.update({groups: graphs[mode], selected: selection, mode, from: Number(byId("period").value), colors});
-  byId("legend-count").textContent = t("selectedCount", selection.size, eligible[mode].length);
+  const focus = mode === "reference" && byId("scale").value === "focus";
+  chart.update({groups: graphs[mode], selected: selection, mode, from: Number(byId("period").value), colors, focus});
+  const {projects, connections, timeDivider, scoreFocus} = chart.summary;
+  byId("legend-count").textContent = t("selectedCount", projects, eligible[mode].length, connections);
+  const note = byId("scale-note");
+  note.hidden = !timeDivider && !scoreFocus;
+  if (!note.hidden) note.textContent = t(timeDivider ? (scoreFocus ? "focusBoth" : "focusYears") : "focusScores", timeDivider);
   activePoint = null;
   byId("chart-detail").hidden = true;
 }
@@ -117,12 +122,13 @@ function renderLegend() {
 function switchMode(next) {
   if (!eligible[next]) return;
   mode = next;
-  if (!selections[mode]) useFeatured();
+  if (!selections[mode]) selections[mode] = new Set(eligible[mode].map(item => item.id));
   byId("reference-mode").setAttribute("aria-pressed", mode === "reference");
   byId("task-mode").setAttribute("aria-pressed", mode === "task");
   byId("chart-caption").textContent = t(mode === "reference" ? "referenceCaption" : "taskCaption");
   byId("reference-label").textContent = t(mode === "reference" ? "refLine" : "taskLine");
   byId("below-key").hidden = mode !== "reference";
+  byId("scale-control").hidden = mode !== "reference";
   renderLegend();
   plot();
 }
@@ -291,6 +297,8 @@ function renderLanguage() {
   }
   const inherited = catalog.filter(item => item.legacy).length;
   const verified = catalog.filter(item => recordsByProject.get(item.id).length).length;
+  const charted = new Set([...eligible.reference, ...eligible.task].map(item => item.id)).size;
+  byId("plot-coverage").textContent = t("plotCoverage", charted, catalog.length, verified - charted, catalog.length - verified);
   byId("catalog-caption").textContent = t("coverage", inherited, verified);
   const point = activePoint;
   switchMode(mode);
@@ -307,6 +315,7 @@ byId("language").addEventListener("click", () => {
 byId("reference-mode").addEventListener("click", () => switchMode("reference"));
 byId("task-mode").addEventListener("click", () => switchMode("task"));
 byId("period").addEventListener("change", plot);
+byId("scale").addEventListener("change", plot);
 byId("legend-expand").addEventListener("click", () => {
   if (!eligible[mode]?.length) return;
   legendExpanded = !legendExpanded;

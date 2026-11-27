@@ -57,6 +57,13 @@ class TrackerTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "baseline changed"):
             tracker.check_simplebench_baseline(SIMPLE_SITE, "83.6")
 
+    def test_simplebench_model_dates_keep_their_provenance(self):
+        header, first, second = SIMPLE.splitlines()
+        feed = "\n".join([header + ",Version release date", first + ",2024-09-12", second + ",not known"])
+        dated, snapshot = tracker.simplebench_rows(feed, "2026-11-28")
+        self.assertEqual((dated["date"], dated["date_kind"]), ("2024-09-12", "model_release"))
+        self.assertEqual((snapshot["date"], snapshot["date_kind"]), ("2026-11-28", "retrieved"))
+
     def test_gzipped_feed_decoded(self):
         with patch("tracker.urlopen", return_value=io.BytesIO(gzip.compress(b"<rss/>"))):
             self.assertEqual(tracker.download("https://example.org/feed"), "<rss/>")
