@@ -1,0 +1,812 @@
+[
+  {
+    "id": "imagenet",
+    "name": "ImageNet 图像分类",
+    "label": "ImageNet",
+    "category": "视觉与多模态",
+    "legacy": true,
+    "featured": true,
+    "note": "原50–115近似值撤回。2010/2012/2014为官方历史赛果，早期类别有变化；2015为PReLU集成模型。未把2015结果延长到2026。",
+    "sources": []
+  },
+  {
+    "id": "squad",
+    "name": "SQuAD 阅读理解",
+    "label": "SQuAD",
+    "category": "语言与知识",
+    "legacy": true,
+    "featured": true,
+    "note": "SQuAD 1.1 和 2.0 分开，EM 与 F1 分开。两版的人类评分方式不同。",
+    "sources": []
+  },
+  {
+    "id": "glue",
+    "name": "GLUE / SuperGLUE",
+    "label": "GLUE / SuperGLUE",
+    "category": "语言与知识",
+    "legacy": true,
+    "featured": true,
+    "note": "GLUE 和 SuperGLUE 是两套基准，分别展示。",
+    "sources": []
+  },
+  {
+    "id": "vqa",
+    "name": "VQA 视觉问答",
+    "label": "VQA",
+    "category": "视觉与多模态",
+    "legacy": true,
+    "featured": false,
+    "note": "采用 VQA v2.0 的 test-standard 子集和官方指标。",
+    "sources": []
+  },
+  {
+    "id": "mmlu",
+    "name": "MMLU 多学科知识",
+    "label": "MMLU",
+    "category": "语言与知识",
+    "legacy": true,
+    "featured": false,
+    "note": "原用67.6%与约88%构造130%未对应专家口径。采用论文明确说明的89.8%估计参考；不是一般人类平均。采样/提示不同，连线仅展示公开结果。",
+    "sources": []
+  },
+  {
+    "id": "mmlu-pro",
+    "name": "MMLU-Pro 更难版",
+    "label": "MMLU-Pro",
+    "category": "语言与知识",
+    "legacy": true,
+    "featured": false,
+    "note": "删除2023（基准尚未发布）以及无引证近似值。该旧评测页面当前最高公开值不等于2026所有模型的前沿。",
+    "sources": []
+  },
+  {
+    "id": "gsm8k",
+    "name": "GSM8K 数学推理",
+    "label": "GSM8K",
+    "category": "数学与科学",
+    "legacy": true,
+    "featured": false,
+    "note": "原105%、115%不是任务准确率；恢复GPT-4报告的真实92%。",
+    "sources": []
+  },
+  {
+    "id": "gpqa",
+    "name": "GPQA Diamond",
+    "label": "GPQA Diamond",
+    "category": "数学与科学",
+    "legacy": true,
+    "featured": true,
+    "note": "Extended 保留同题集的博士专家均值。Diamond 的专家样本经过筛选，任务成绩单独绘制。",
+    "sources": []
+  },
+  {
+    "id": "mmmu",
+    "name": "MMMU 多模态任务",
+    "label": "MMMU",
+    "category": "视觉与多模态",
+    "legacy": true,
+    "featured": false,
+    "note": "固定MMMU；不把MMMU-Pro新版接入同一曲线。",
+    "sources": []
+  },
+  {
+    "id": "humaneval",
+    "name": "HumanEval 代码生成",
+    "label": "HumanEval",
+    "category": "编程与工程",
+    "legacy": true,
+    "featured": false,
+    "note": "删除原47/93/98近似值；HumanEval+不是原HumanEval。",
+    "sources": []
+  },
+  {
+    "id": "alphageometry",
+    "name": "几何奥赛（AlphaGeometry2）",
+    "label": "AlphaGeometry2",
+    "category": "国际竞赛",
+    "legacy": true,
+    "featured": false,
+    "note": "2025论文84%对应过去25年题集，不能当作2025现场参赛得分；撤回125%的粗略金牌归一化。",
+    "sources": []
+  },
+  {
+    "id": "imo",
+    "name": "IMO 国际数学奥林匹克",
+    "label": "IMO",
+    "category": "国际竞赛",
+    "legacy": true,
+    "featured": true,
+    "note": "修正2024=28/29、2025=35/35、2026=42/29。题卷及阈值逐年变化；2024形式化/时间条件不同，单独不连线。2026为团队原始报告，不称官方人类参赛名次。",
+    "sources": []
+  },
+  {
+    "id": "ioi",
+    "name": "IOI 国际信息学奥林匹克",
+    "label": "IOI",
+    "category": "国际竞赛",
+    "legacy": true,
+    "featured": true,
+    "note": "删除原2023–2026未引证的85/95/135/135。专用模型现场前瞻运行，比较为分数比，不等于对人类生产力的倍数。",
+    "sources": []
+  },
+  {
+    "id": "ipho",
+    "name": "IPhO 国际物理奥林匹克",
+    "label": "IPhO",
+    "category": "国际竞赛",
+    "legacy": true,
+    "featured": false,
+    "note": "原金牌比130/145删除；理论卷与含实验的完整IPhO不同。2026最高点为非官方团队复测，自评性质用空心符号标出。",
+    "sources": []
+  },
+  {
+    "id": "ioaa",
+    "name": "IOAA 国际天文奥林匹克",
+    "label": "IOAA",
+    "category": "国际竞赛",
+    "legacy": true,
+    "featured": false,
+    "note": "原130未有可复算分母；2025研究在2022–2025卷上的平均85.6%，非2026新金牌。",
+    "sources": []
+  },
+  {
+    "id": "icpc",
+    "name": "ICPC 世界总决赛",
+    "label": "ICPC",
+    "category": "国际竞赛",
+    "legacy": true,
+    "featured": false,
+    "note": "采用DeepMind可核验10/12；比赛排名另受罚时影响，不构造140%金牌倍数。",
+    "sources": []
+  },
+  {
+    "id": "hle",
+    "name": "HLE 人类终极考试",
+    "label": "HLE",
+    "category": "通用与抽象推理",
+    "legacy": true,
+    "featured": true,
+    "note": "原9→59混合子集和模式撤回。HLE-Diamond为另一数据集不接续。工具开启与关闭分别成轨。",
+    "sources": [
+      "https://labs.scale.com/leaderboard/humanitys_last_exam",
+      "https://epoch.ai/data/external_benchmarks/hle.csv"
+    ]
+  },
+  {
+    "id": "arc-agi-2",
+    "name": "ARC-AGI-2 抽象推理",
+    "label": "ARC-AGI-2",
+    "category": "通用与抽象推理",
+    "legacy": true,
+    "featured": true,
+    "note": "同时保留原始任务分和官方半私有人类样本基线，多种评测设置分轨。",
+    "sources": []
+  },
+  {
+    "id": "swe-verified",
+    "name": "SWE-Bench Verified 代码修复",
+    "label": "SWE-bench Verified",
+    "category": "编程与工程",
+    "legacy": true,
+    "featured": true,
+    "note": "删除2023点（Verified于2024发布）；Epoch harness及任务版本按运行记录保留。不是工程岗位自动化比例。",
+    "sources": []
+  },
+  {
+    "id": "frontiermath",
+    "name": "FrontierMath 高难度数学",
+    "label": "FrontierMath",
+    "category": "数学与科学",
+    "legacy": true,
+    "featured": true,
+    "note": "原89%混用Tier和版本。旧私有集2025版与2026 v2分轨；Tier4单独记附件，不混合取最大。",
+    "sources": []
+  },
+  {
+    "id": "aime",
+    "name": "AIME 2025",
+    "label": "AIME 2025",
+    "category": "数学与科学",
+    "legacy": true,
+    "featured": false,
+    "note": "删除2024点（试卷尚未发生）及130%的未定义人类归一化。",
+    "sources": []
+  },
+  {
+    "id": "otis",
+    "name": "OTIS Mock AIME",
+    "label": "OTIS Mock AIME",
+    "category": "数学与科学",
+    "legacy": true,
+    "featured": false,
+    "note": "仅使用Epoch运行记录；不沿用未引证的2024/2025数值。",
+    "sources": []
+  },
+  {
+    "id": "matharena",
+    "name": "MathArena",
+    "label": "MathArena",
+    "category": "数学与科学",
+    "legacy": true,
+    "featured": false,
+    "note": "不是固定试卷的历史正确率。当前80.6%混合观测与IRT填补值；本图禁止用估计填补长期曲线，故保留附件不共轴绘制。",
+    "sources": [
+      "https://matharena.ai/"
+    ]
+  },
+  {
+    "id": "terminal-bench2",
+    "name": "Terminal-Bench 2.0",
+    "label": "Terminal-Bench 2.0",
+    "category": "智能体与任务",
+    "legacy": true,
+    "featured": false,
+    "note": "保留2.0；不把2.1、4.0或4.1接续。",
+    "sources": []
+  },
+  {
+    "id": "swe-pro",
+    "name": "SWE-Bench Pro",
+    "label": "SWE-bench Pro",
+    "category": "编程与工程",
+    "legacy": true,
+    "featured": false,
+    "note": "与Verified分开；公开集可能有记忆风险，来源已注明。",
+    "sources": []
+  },
+  {
+    "id": "livecodebench-pro",
+    "name": "LiveCodeBench Pro",
+    "label": "LiveCodeBench Pro",
+    "category": "编程与工程",
+    "legacy": true,
+    "featured": false,
+    "note": "原2887 Elo→90%没有合法换算公式；Elo不能除以理想满分或任意人类常数。",
+    "sources": [
+      "https://deepmind.google/models/model-cards/gemini-3-1-pro/"
+    ]
+  },
+  {
+    "id": "hlce",
+    "name": "Humanity’s Last Code Exam",
+    "label": "HLCE",
+    "category": "编程与工程",
+    "legacy": true,
+    "featured": false,
+    "note": "15.9%出自2025论文，不是2026更新成绩；取消原5→15.9人造趋势。",
+    "sources": []
+  },
+  {
+    "id": "browsecomp",
+    "name": "BrowseComp",
+    "label": "BrowseComp",
+    "category": "智能体与任务",
+    "legacy": true,
+    "featured": false,
+    "note": "保留带工具基准原始得分，不称人类平均比例。",
+    "sources": []
+  },
+  {
+    "id": "osworld-verified",
+    "name": "OSWorld-Verified",
+    "label": "OSWorld-Verified",
+    "category": "智能体与任务",
+    "legacy": true,
+    "featured": true,
+    "note": "原115%=83/72.36混用原OSWorld的人类参考与Verified模型成绩；取消该归一化。OSWorld2.1另版不续接。",
+    "sources": []
+  },
+  {
+    "id": "gdpval",
+    "name": "GDPval",
+    "label": "GDPval",
+    "category": "智能体与任务",
+    "legacy": true,
+    "featured": true,
+    "note": "84.9%胜或平不是相对人类能力170%；50%既非该指标满分也非人类性能。GDPval-AA Elo另列不混用。",
+    "sources": []
+  },
+  {
+    "id": "tau2",
+    "name": "τ2-bench Telecom",
+    "label": "τ2-bench Telecom",
+    "category": "智能体与任务",
+    "legacy": true,
+    "featured": false,
+    "note": "提示调整影响结果；本图使用Gemini官方表99.3%，不与原始提示98%合成增长线。",
+    "sources": []
+  },
+  {
+    "id": "apex",
+    "name": "APEX-Agents",
+    "label": "APEX-Agents",
+    "category": "智能体与任务",
+    "legacy": true,
+    "featured": false,
+    "note": "Mean Score与pass@1不同，不能把分项满足率当整项完成率。",
+    "sources": []
+  },
+  {
+    "id": "mcp-atlas",
+    "name": "MCP Atlas",
+    "label": "MCP Atlas",
+    "category": "智能体与任务",
+    "legacy": true,
+    "featured": false,
+    "note": "2026年4月评分/工具调用预算改动；只放更新后同一协议的原始表值。",
+    "sources": []
+  },
+  {
+    "id": "scicode",
+    "name": "SciCode",
+    "label": "SciCode",
+    "category": "编程与工程",
+    "legacy": true,
+    "featured": false,
+    "note": "主问题与288测试子问题难度不同；原10/35无证据，不能与主问题4.6%接续。",
+    "sources": []
+  },
+  {
+    "id": "mmmlu",
+    "name": "MMMLU 多语种问答",
+    "label": "MMMLU",
+    "category": "语言与知识",
+    "legacy": true,
+    "featured": false,
+    "note": "明确为多语言MMMLU，不混原MMLU及Global-MMLU-Lite。",
+    "sources": []
+  },
+  {
+    "id": "mrcr",
+    "name": "MRCR v2 长上下文",
+    "label": "MRCR v2",
+    "category": "语言与知识",
+    "legacy": true,
+    "featured": false,
+    "note": "8针/12针、128k平均/1M点值不可混用；原91.8可核实为指定128k配置。",
+    "sources": []
+  },
+  {
+    "id": "simplebench",
+    "name": "SimpleBench",
+    "label": "SimpleBench",
+    "category": "通用与抽象推理",
+    "legacy": true,
+    "featured": true,
+    "note": "原98%未核实。人类参考来自小样本，不能概括全体人类；当前94.9%为模型五次平均。",
+    "sources": []
+  },
+  {
+    "id": "livebench",
+    "name": "LiveBench",
+    "label": "LiveBench",
+    "category": "通用与抽象推理",
+    "legacy": true,
+    "featured": false,
+    "note": "保留 2.0 版总体量表的榜单快照。此结果单独显示，以保留版本与权重语义。",
+    "sources": [
+      "https://livebench.ai/"
+    ]
+  },
+  {
+    "id": "videomme",
+    "name": "Video-MME",
+    "label": "Video-MME",
+    "category": "视觉与多模态",
+    "legacy": true,
+    "featured": true,
+    "note": "字幕和采帧配置分轨。保留发布方能明确定位的原榜记录。",
+    "sources": []
+  },
+  {
+    "id": "rebench",
+    "name": "RE-Bench",
+    "label": "RE-Bench",
+    "category": "编程与工程",
+    "legacy": true,
+    "featured": false,
+    "note": "1.27是特定研究工程任务归一化得分，不是人类一般智能127%；不把不同任务预算组合成曲线。",
+    "sources": []
+  },
+  {
+    "id": "cais-agi",
+    "name": "CAIS AGI Score",
+    "label": "CAIS AGI Score",
+    "category": "综合量表",
+    "legacy": true,
+    "featured": false,
+    "note": "57分是综合量表分数，既非57%人类能力也非同一固定任务正确率；不与百分比曲线共轴。",
+    "sources": [
+      "https://dashboard.safe.ai/"
+    ]
+  },
+  {
+    "id": "rli",
+    "name": "Remote Labor Index",
+    "label": "Remote Labor Index",
+    "category": "智能体与任务",
+    "legacy": true,
+    "featured": false,
+    "note": "保留项目自动化率定义，不外推整个劳动力市场。41.3%为厂商表四舍五入，官网显示41.25%。",
+    "sources": []
+  },
+  {
+    "id": "webarena",
+    "name": "WebArena",
+    "label": "WebArena",
+    "category": "智能体与任务",
+    "legacy": true,
+    "featured": true,
+    "note": "原版论文有人工抽样对照。WebArena-x、WebArena-Verified 各自维护。",
+    "sources": []
+  },
+  {
+    "id": "arc-agi-3",
+    "name": "ARC-AGI-3 交互推理",
+    "label": "ARC-AGI-3",
+    "category": "通用与抽象推理",
+    "legacy": true,
+    "featured": true,
+    "note": "标准 harness 与提供方适配器分轨。RHAE 的 100 对应动作效率参照，非任务满分。",
+    "sources": [
+      "https://arcprize.org/results/anthropic-claude-fable-5-2"
+    ]
+  },
+  {
+    "id": "terminal-bench21",
+    "name": "Terminal-Bench 2.1",
+    "label": "Terminal-Bench 2.1",
+    "category": "智能体与任务",
+    "legacy": true,
+    "featured": true,
+    "note": "不与2.0、4.0或4.1接续；AA独立运行3次平均，含默认fallback。",
+    "sources": []
+  },
+  {
+    "id": "mirrorcode",
+    "name": "MirrorCode",
+    "label": "MirrorCode",
+    "category": "编程与工程",
+    "legacy": true,
+    "featured": false,
+    "note": "采用ML+Private+2L 30任务、每题3次、7天/10B token；不与论文所有25程序/6语言版本接续。",
+    "sources": []
+  },
+  {
+    "id": "frontiermath-open",
+    "name": "FrontierMath Open Problems",
+    "label": "FrontierMath Open Problems",
+    "category": "数学与科学",
+    "legacy": true,
+    "featured": false,
+    "note": "用分类计数记录官方目录快照。它与固定 68 题的 FrontierMath Erdős 分开。",
+    "sources": []
+  },
+  {
+    "id": "cais-text",
+    "name": "CAIS Text Capabilities",
+    "label": "CAIS Text Capabilities",
+    "category": "综合量表",
+    "legacy": true,
+    "featured": false,
+    "note": "原53.2是量表值，未建立可复算的人类或满分分母，不画百分比曲线。",
+    "sources": []
+  },
+  {
+    "id": "cais-vision",
+    "name": "CAIS Vision Capabilities",
+    "label": "CAIS Vision Capabilities",
+    "category": "综合量表",
+    "legacy": true,
+    "featured": false,
+    "note": "原66.6是量表值，未建立可复算的人类或满分分母，不画百分比曲线。",
+    "sources": []
+  },
+  {
+    "id": "webarena-verified",
+    "name": "WebArena-Verified",
+    "label": "WebArena-Verified",
+    "category": "智能体与任务",
+    "legacy": true,
+    "featured": false,
+    "note": "已确认基准存在，原69的模型和harness未在本次原始来源中完整核实；不以二手榜替代。",
+    "sources": [
+      "https://servicenow.github.io/webarena-verified/"
+    ]
+  },
+  {
+    "id": "frontierswe",
+    "name": "FrontierSWE",
+    "label": "FrontierSWE",
+    "category": "编程与工程",
+    "legacy": true,
+    "featured": false,
+    "note": "V2 成绩单独收录。原图未注明版本的数值暂不接入。",
+    "sources": [
+      "https://www.frontierswe.com/",
+      "https://www.anthropic.com/claude-fable-and-mythos-5-2"
+    ]
+  },
+  {
+    "id": "simpleqa-verified",
+    "name": "SimpleQA Verified",
+    "label": "SimpleQA Verified",
+    "category": "语言与知识",
+    "legacy": true,
+    "featured": false,
+    "note": "不是原SimpleQA；采用Epoch同任务评测，保留运行日志ID。",
+    "sources": []
+  },
+  {
+    "id": "lhtb",
+    "name": "Long-Horizon Terminal-Bench",
+    "label": "Long-Horizon Terminal-Bench",
+    "category": "智能体与任务",
+    "legacy": true,
+    "featured": true,
+    "note": "2.0 稠密奖励与旧版、整题通过率分别解读。",
+    "sources": [
+      "https://github.com/zli12321/LHTB"
+    ]
+  },
+  {
+    "id": "deepswe",
+    "name": "DeepSWE v1.1",
+    "label": "DeepSWE",
+    "category": "编程与工程",
+    "legacy": true,
+    "featured": false,
+    "note": "固定113题v1.1；当前官方更新至9月22日。",
+    "sources": []
+  },
+  {
+    "id": "mlebench",
+    "name": "MLE-Bench",
+    "label": "MLE-Bench",
+    "category": "编程与工程",
+    "legacy": true,
+    "featured": false,
+    "note": "66.9为30竞赛子集Average Position Score，不是66.9%赢奖率或全部75个比赛成功率。",
+    "sources": []
+  },
+  {
+    "id": "charxiv",
+    "name": "CharXiv 图表推理",
+    "label": "CharXiv",
+    "category": "视觉与多模态",
+    "legacy": true,
+    "featured": true,
+    "note": "原论文的人类参照与后续模型卡的任务得分各自保留。后者按工具配置识别。",
+    "sources": []
+  },
+  {
+    "id": "icho",
+    "name": "IChO 国际化学奥林匹克",
+    "label": "IChO",
+    "category": "国际竞赛",
+    "legacy": true,
+    "featured": false,
+    "note": "撤回130%金牌近似；不包含实验卷。2026评测2025题卷，年份按公开评测时间记录。",
+    "sources": []
+  },
+  {
+    "id": "longbench",
+    "name": "LongBench v2 长上下文",
+    "label": "LongBench v2",
+    "category": "语言与知识",
+    "legacy": false,
+    "featured": true,
+    "note": "",
+    "sources": []
+  },
+  {
+    "id": "remote-associates",
+    "name": "Remote Associates Task 联想",
+    "label": "Remote Associates Task",
+    "category": "创造力与社会",
+    "legacy": false,
+    "featured": false,
+    "note": "",
+    "sources": []
+  },
+  {
+    "id": "mira",
+    "name": "MIRA 医学诊断模拟",
+    "label": "MIRA",
+    "category": "医学",
+    "legacy": false,
+    "featured": false,
+    "note": "",
+    "sources": []
+  },
+  {
+    "id": "us-social-norms",
+    "name": "日常社会规范估计",
+    "label": "日常社会规范估计",
+    "category": "创造力与社会",
+    "legacy": false,
+    "featured": false,
+    "note": "",
+    "sources": []
+  },
+  {
+    "id": "hfe",
+    "name": "Humanity’s First Exam 基础任务",
+    "label": "HFE",
+    "category": "通用与抽象推理",
+    "legacy": false,
+    "featured": true,
+    "note": "",
+    "sources": []
+  },
+  {
+    "id": "osworld",
+    "name": "OSWorld 原版",
+    "label": "OSWorld 原版",
+    "category": "智能体与任务",
+    "legacy": false,
+    "featured": false,
+    "note": "原版和 OSWorld-Verified 分开。",
+    "sources": []
+  },
+  {
+    "id": "hss",
+    "name": "Humanity’s Sixth Sense 直觉视觉",
+    "label": "HSS",
+    "category": "视觉与多模态",
+    "legacy": false,
+    "featured": false,
+    "note": "",
+    "sources": []
+  },
+  {
+    "id": "clockbench",
+    "name": "ClockBench 模拟钟表读时",
+    "label": "ClockBench",
+    "category": "视觉与多模态",
+    "legacy": false,
+    "featured": false,
+    "note": "",
+    "sources": []
+  },
+  {
+    "id": "gaia",
+    "name": "GAIA 通用 AI 助手",
+    "label": "GAIA",
+    "category": "智能体与任务",
+    "legacy": false,
+    "featured": false,
+    "note": "",
+    "sources": []
+  },
+  {
+    "id": "mathvista",
+    "name": "MathVista 视觉数学推理",
+    "label": "MathVista",
+    "category": "视觉与多模态",
+    "legacy": false,
+    "featured": true,
+    "note": "",
+    "sources": []
+  },
+  {
+    "id": "egomonth",
+    "name": "EgoMonth 长期第一视角记忆",
+    "label": "EgoMonth",
+    "category": "视觉与多模态",
+    "legacy": false,
+    "featured": false,
+    "note": "",
+    "sources": []
+  },
+  {
+    "id": "egoexo-next",
+    "name": "EgoExo-Next 跨视角理解",
+    "label": "EgoExo-Next",
+    "category": "视觉与多模态",
+    "legacy": false,
+    "featured": false,
+    "note": "",
+    "sources": []
+  },
+  {
+    "id": "aut",
+    "name": "Alternate Uses Task 创意用途",
+    "label": "AUT",
+    "category": "创造力与社会",
+    "legacy": false,
+    "featured": false,
+    "note": "",
+    "sources": []
+  },
+  {
+    "id": "race",
+    "name": "RACE 阅读理解",
+    "label": "RACE",
+    "category": "语言与知识",
+    "legacy": false,
+    "featured": true,
+    "note": "",
+    "sources": []
+  },
+  {
+    "id": "clue",
+    "name": "CLUE 中文语言理解",
+    "label": "CLUE",
+    "category": "语言与知识",
+    "legacy": false,
+    "featured": false,
+    "note": "",
+    "sources": []
+  },
+  {
+    "id": "marcqa",
+    "name": "mARC-QA 医学推理",
+    "label": "mARC-QA",
+    "category": "医学",
+    "legacy": false,
+    "featured": false,
+    "note": "",
+    "sources": []
+  },
+  {
+    "id": "switchboard",
+    "name": "Switchboard 英语语音识别",
+    "label": "Switchboard",
+    "category": "语言与知识",
+    "legacy": false,
+    "featured": false,
+    "note": "",
+    "sources": []
+  },
+  {
+    "id": "putnam",
+    "name": "Putnam 数学竞赛",
+    "label": "Putnam",
+    "category": "国际竞赛",
+    "legacy": false,
+    "featured": false,
+    "note": "",
+    "sources": []
+  },
+  {
+    "id": "iol",
+    "name": "IOL 国际语言学奥林匹克",
+    "label": "IOL",
+    "category": "国际竞赛",
+    "legacy": false,
+    "featured": true,
+    "note": "",
+    "sources": []
+  },
+  {
+    "id": "cmo",
+    "name": "CMO 中国数学奥林匹克",
+    "label": "CMO",
+    "category": "国际竞赛",
+    "legacy": false,
+    "featured": false,
+    "note": "",
+    "sources": []
+  },
+  {
+    "id": "frontiermath-erdos",
+    "name": "FrontierMath Erdős",
+    "label": "FrontierMath Erdős",
+    "category": "数学与科学",
+    "legacy": false,
+    "featured": false,
+    "note": "",
+    "sources": []
+  },
+  {
+    "id": "vsi-bench",
+    "name": "VSI-Bench 视频空间理解",
+    "label": "VSI-Bench",
+    "category": "视觉与多模态",
+    "legacy": false,
+    "featured": false,
+    "note": "",
+    "sources": []
+  }
+]

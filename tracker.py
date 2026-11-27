@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parent
 SIMPLEBENCH_SITE = "https://simple-bench.com/"
 SIMPLEBENCH = "https://epoch.ai/data/external_benchmarks/simplebench.csv"
 SQUAD = "https://rajpurkar.github.io/SQuAD-explorer/"
-BASELINE_KINDS = {"human_mean", "gold_cutoff", "human_reference", "task_maximum"}
+BASELINE_KINDS = {"human_mean", "gold_cutoff", "human_reference", "task_maximum", "raw_metric"}
 EVIDENCE = {
     "organizer": "测评方公开",
     "external_grading": "发布方披露外部评分",
@@ -33,7 +33,7 @@ STATUS = {
     "threshold_not_met": "未跨越门槛",
     "reference_only": "背景观测",
 }
-DATE_KINDS = {"year": "年份", "published": "发布", "leaderboard": "榜单", "retrieved": "首次收录"}
+DATE_KINDS = {"year": "年份", "month": "月份", "published": "发布", "leaderboard": "榜单", "retrieved": "检索", "available": "公开可查"}
 RECORD_FIELDS = ["id", "baseline", "model", "score", "date", "date_kind", "track", "protocol", "evidence", "sources"]
 MONTHS = dict(zip("Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(), range(1, 13)))
 
@@ -49,6 +49,8 @@ def json_text(data):
 def valid_date(value, kind):
     if kind == "year":
         return bool(re.fullmatch(r"[0-9]{4}", value)) and int(value) > 0
+    if kind == "month":
+        return date.fromisoformat(value + "-01").isoformat()[:7] == value
     return date.fromisoformat(value).isoformat() == value
 
 
@@ -86,8 +88,10 @@ def build_results(baselines, observations):
             raise ValueError(f"Invalid baseline kind or direction: {key}")
         if any(not baseline[field].strip() for field in ("benchmark", "edition", "metric", "unit", "reference")):
             raise ValueError(f"Incomplete baseline: {key}")
-        target = score_value(baseline["value"])
-        if baseline["unit"] == "%" and not 0 <= target <= 100:
+        target = None if baseline["kind"] == "raw_metric" else score_value(baseline["value"])
+        if target is None and baseline["value"] is not None:
+            raise ValueError(f"Raw metric must omit the reference value: {key}")
+        if baseline["unit"] == "%" and target is not None and not 0 <= target <= 100:
             raise ValueError(f"Percentage out of range: {key}")
         require_sources(baseline["sources"])
     results = []
@@ -110,14 +114,15 @@ def build_results(baselines, observations):
         score = score_value(entry["score"])
         if baseline["unit"] == "%" and not 0 <= score <= 100:
             raise ValueError(f"Percentage out of range: {key}")
-        target = score_value(baseline["value"])
+        target = None if baseline["kind"] == "raw_metric" else score_value(baseline["value"])
         ratio = None
-        if baseline["direction"] == "higher" and score >= 0 and target > 0:
+        if target is not None and baseline["direction"] == "higher" and score >= 0 and target > 0:
             ratio = f"{100 * score / target:.2f}"
         results.append({
             **entry,
             "status": classify(score, target, baseline["kind"], baseline["direction"]),
             "benchmark": baseline["benchmark"],
+            "project": baseline.get("project", baseline["benchmark"]),
             "edition": baseline["edition"],
             "metric": baseline["metric"],
             "unit": baseline["unit"],
@@ -352,7 +357,7 @@ def markdown(results):
                 f"{row['date']} · {DATE_KINDS[row['date_kind']]}",
                 f"{row['benchmark']} · {row['edition']} · {row['metric']}",
                 row["model"],
-                f"{row['score']} / {row['reference_value']} {row['unit']}",
+                f"{row['score']} {row['unit']}" if row["reference_value"] is None else f"{row['score']} / {row['reference_value']} {row['unit']}",
                 row["reference"],
                 f"{EVIDENCE[row['evidence']]}。{row['protocol']}",
             ]
@@ -384,6 +389,10 @@ def main():
     parser.add_argument("command", choices=["build", "check", "update"])
     args = parser.parse_args()
     baselines = read_json("data/baselines.json")
+    catalog = read_json("data/catalog.json")
+    projects = {item["id"] for item in catalog}
+    if len(projects) != len(catalog) or any(baseline.get("project") not in projects for baseline in baselines.values()):
+        raise ValueError("Catalog IDs must be unique and cover every baseline")
     curated = read_json("data/observations.json")
     auto = read_json("data/leaderboards.json")
     results = build_results(baselines, curated + auto)

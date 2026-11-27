@@ -11,7 +11,8 @@
     "sources": [
       "https://rajpurkar.github.io/SQuAD-explorer/",
       "https://nlp.stanford.edu/pubs/rajpurkar2018squad.pdf"
-    ]
+    ],
+    "project": "squad"
   },
   "simplebench-mcq": {
     "benchmark": "SimpleBench",
@@ -24,7 +25,8 @@
     "reference": "9 位非专业受试者的均值。",
     "sources": [
       "https://simple-bench.com/"
-    ]
+    ],
+    "project": "simplebench"
   },
   "imagenet-top5": {
     "benchmark": "ImageNet",
@@ -37,7 +39,8 @@
     "reference": "受训标注者 A1 的抽样结果（1,500 张图），模型评估使用完整测试集。",
     "sources": [
       "https://arxiv.org/html/1409.0575"
-    ]
+    ],
+    "project": "imagenet"
   },
   "mmlu-estimate": {
     "benchmark": "MMLU",
@@ -50,7 +53,8 @@
     "reference": "原论文估算专家得分。",
     "sources": [
       "https://arxiv.org/html/2009.03300v3"
-    ]
+    ],
+    "project": "mmlu"
   },
   "rebench-card": {
     "benchmark": "RE-Bench",
@@ -64,7 +68,8 @@
     "sources": [
       "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-3-1-Pro-Model-Card.pdf",
       "https://arxiv.org/abs/2411.15114"
-    ]
+    ],
+    "project": "rebench"
   },
   "imo-2024": {
     "benchmark": "IMO",
@@ -77,7 +82,8 @@
     "reference": "2024 年官方金牌线（满分 42）。",
     "sources": [
       "https://www.imo-official.org/editions/2024/"
-    ]
+    ],
+    "project": "imo"
   },
   "imo-2025": {
     "benchmark": "IMO",
@@ -90,7 +96,8 @@
     "reference": "2025 年官方金牌线（满分 42）。",
     "sources": [
       "https://www.imo-official.org/editions/2025/"
-    ]
+    ],
+    "project": "imo"
   },
   "imo-2026": {
     "benchmark": "IMO",
@@ -103,7 +110,8 @@
     "reference": "2026 年官方金牌线（满分 42）。",
     "sources": [
       "https://www.imo-official.org/editions/2026/"
-    ]
+    ],
+    "project": "imo"
   },
   "ioi-2026": {
     "benchmark": "IOI",
@@ -116,7 +124,8 @@
     "reference": "2026 年官方金牌线（满分 600）。",
     "sources": [
       "https://stats.ioinformatics.org/olympiads/2026"
-    ]
+    ],
+    "project": "ioi"
   },
   "arc-agi2-task": {
     "benchmark": "ARC-AGI-2",
@@ -129,7 +138,8 @@
     "reference": "任务满分。",
     "sources": [
       "https://arcprize.org/results"
-    ]
+    ],
+    "project": "arc-agi-2"
   },
   "gpqa-diamond-task": {
     "benchmark": "GPQA Diamond",
@@ -143,7 +153,8 @@
     "sources": [
       "https://arxiv.org/html/2311.12022v1",
       "https://epoch.ai/benchmarks/gpqa-diamond"
-    ]
+    ],
+    "project": "gpqa"
   },
   "ipho-2026-theory": {
     "benchmark": "IPhO",
@@ -156,7 +167,8 @@
     "reference": "理论卷满分。完整赛事另有实验卷。",
     "sources": [
       "https://humanfia.ai/news/2026-10-05-olympiads"
-    ]
+    ],
+    "project": "ipho"
   },
   "longbench-v2": {
     "benchmark": "LongBench",
@@ -169,7 +181,8 @@
     "reference": "同批测评题目上，人工专家审题者在 15 分钟口径下的平均准确率。",
     "sources": [
       "https://aclanthology.org/2025.acl-long.183.pdf"
-    ]
+    ],
+    "project": "longbench"
   },
   "frontiermath-23": {
     "benchmark": "FrontierMath",
@@ -182,7 +195,8 @@
     "reference": "8 支由优秀数学本科生和学科专家组成的队伍均值；题目是 Tier 1–3 的 23 题样本。",
     "sources": [
       "https://epoch.ai/gradient-updates/is-ai-already-superhuman-on-frontiermath"
-    ]
+    ],
+    "project": "frontiermath"
   },
   "remote-associates-2025": {
     "benchmark": "Remote Associates Task",
@@ -195,7 +209,8 @@
     "reference": "50 名英语母语参与者的均值；人工每题 15 秒。",
     "sources": [
       "https://www.nature.com/articles/s41598-025-05745-z"
-    ]
+    ],
+    "project": "remote-associates"
   },
   "mira-diagnosis-2026": {
     "benchmark": "MIRA 医学诊断模拟",
@@ -208,7 +223,8 @@
     "reference": "持专科资格医生组在同一模拟病历环境中的平均准确率。",
     "sources": [
       "https://www.nature.com/articles/s41586-026-10675-5"
-    ]
+    ],
+    "project": "mira"
   },
   "icpc-2025-solved": {
     "benchmark": "ICPC",
@@ -222,7 +238,8 @@
     "sources": [
       "https://deepmind.google/blog/gemini-achieves-gold-medal-level-at-the-international-collegiate-programming-contest-world-finals/",
       "https://worldfinals.icpc.global/2025/about.html"
-    ]
+    ],
+    "project": "icpc"
   },
   "us-social-norms": {
     "benchmark": "日常社会规范估计",
@@ -235,7 +252,8 @@
     "reference": "320 名美国受试者的个体平均绝对误差，按随机抽题难度校正。",
     "sources": [
       "https://www.nature.com/articles/s44488-026-00018-8"
-    ]
+    ],
+    "project": "us-social-norms"
   },
   "hfe-family-reliability": {
     "benchmark": "Humanity’s First Exam",
@@ -248,6 +266,1134 @@
     "reference": "题组稳定性指标的满分。",
     "sources": [
       "https://storage.googleapis.com/deepmind-media/papers/hfe_tech_paper.pdf"
-    ]
+    ],
+    "project": "hfe"
+  },
+  "audit-mmlu-pro-01": {
+    "benchmark": "MMLU-Pro",
+    "edition": "MMLU-Pro",
+    "metric": "MMLU-Pro准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该任务指标的满分。",
+    "sources": [
+      "https://artificialanalysis.ai/evaluations/mmlu-pro"
+    ],
+    "project": "mmlu-pro"
+  },
+  "audit-gsm8k-01": {
+    "benchmark": "GSM8K",
+    "edition": "GSM8K",
+    "metric": "GSM8K准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该任务指标的满分。",
+    "sources": [
+      "https://cdn.openai.com/papers/gpt-4.pdf"
+    ],
+    "project": "gsm8k"
+  },
+  "audit-gpqa-01": {
+    "benchmark": "GPQA Diamond",
+    "edition": "GPQA Diamond 198",
+    "metric": "GPQA Diamond准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该任务指标的满分。",
+    "sources": [
+      "https://arxiv.org/html/2311.12022v1"
+    ],
+    "project": "gpqa"
+  },
+  "audit-gpqa-02": {
+    "benchmark": "GPQA Diamond",
+    "edition": "GPQA diamond / harness 1.0.2",
+    "metric": "GPQA Diamond准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该任务指标的满分。",
+    "sources": [
+      "https://epoch.ai/data/benchmarks.csv"
+    ],
+    "project": "gpqa"
+  },
+  "audit-gpqa-03": {
+    "benchmark": "GPQA Diamond",
+    "edition": "GPQA diamond / harness 1.0.11",
+    "metric": "GPQA Diamond准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该任务指标的满分。",
+    "sources": [
+      "https://epoch.ai/data/benchmarks.csv"
+    ],
+    "project": "gpqa"
+  },
+  "audit-mmmu-01": {
+    "benchmark": "MMMU",
+    "edition": "MMMU",
+    "metric": "MMMU准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该任务指标的满分。",
+    "sources": [
+      "https://openai.com/index/introducing-gpt-5-for-developers/"
+    ],
+    "project": "mmmu"
+  },
+  "audit-humaneval-01": {
+    "benchmark": "HumanEval",
+    "edition": "HumanEval 0-shot",
+    "metric": "HumanEval pass@1",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该任务指标的满分。",
+    "sources": [
+      "https://cdn.openai.com/papers/gpt-4.pdf"
+    ],
+    "project": "humaneval"
+  },
+  "audit-alphageometry-01": {
+    "benchmark": "AlphaGeometry2",
+    "edition": "历史25年IMO几何题",
+    "metric": "历史IMO几何题求解率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该任务指标的满分。",
+    "sources": [
+      "https://arxiv.org/html/2502.03544v3"
+    ],
+    "project": "alphageometry"
+  },
+  "audit-ipho-01": {
+    "benchmark": "IPhO",
+    "edition": "IPhO2025 theory",
+    "metric": "理论卷正确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该任务指标的满分。",
+    "sources": [
+      "https://deepmind.google/models/gemini/deep-think/"
+    ],
+    "project": "ipho"
+  },
+  "audit-ioaa-01": {
+    "benchmark": "IOAA",
+    "edition": "IOAA theory 2022–2025",
+    "metric": "IOAA四套历史理论卷平均分率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该任务指标的满分。",
+    "sources": [
+      "https://arxiv.org/abs/2510.05016"
+    ],
+    "project": "ioaa"
+  },
+  "audit-hle-01": {
+    "benchmark": "HLE",
+    "edition": "HLE original 2500",
+    "metric": "HLE原版准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该任务指标的满分。",
+    "sources": [
+      "https://lastexam.ai/"
+    ],
+    "project": "hle"
+  },
+  "audit-hle-04": {
+    "benchmark": "HLE",
+    "edition": "HLE original",
+    "metric": "HLE原版准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该任务指标的满分。",
+    "sources": [
+      "https://www.anthropic.com/claude-fable-and-mythos-5-2"
+    ],
+    "project": "hle"
+  },
+  "audit-arc-agi-2-01": {
+    "benchmark": "ARC-AGI-2",
+    "edition": "ARC-AGI-2 verified",
+    "metric": "ARC-AGI-2准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该任务指标的满分。",
+    "sources": [
+      "https://openai.com/index/introducing-gpt-5-5/"
+    ],
+    "project": "arc-agi-2"
+  },
+  "audit-arc-agi-2-02": {
+    "benchmark": "ARC-AGI-2",
+    "edition": "ARC-AGI-2 semi-private",
+    "metric": "ARC-AGI-2准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该任务指标的满分。",
+    "sources": [
+      "https://arcprize.org/results"
+    ],
+    "project": "arc-agi-2"
+  },
+  "audit-swe-verified-01": {
+    "benchmark": "SWE-bench Verified",
+    "edition": "SWE-Bench verified / harness 2.0.4",
+    "metric": "SWE-bench Verified任务解决率（Epoch评测）",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该任务指标的满分。",
+    "sources": [
+      "https://epoch.ai/data/benchmarks.csv"
+    ],
+    "project": "swe-verified"
+  },
+  "audit-frontiermath-01": {
+    "benchmark": "FrontierMath",
+    "edition": "FrontierMath-2025-02-28-Private / harness 1.1.2",
+    "metric": "解题率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该任务指标的满分。",
+    "sources": [
+      "https://epoch.ai/data/benchmarks.csv"
+    ],
+    "project": "frontiermath"
+  },
+  "audit-frontiermath-02": {
+    "benchmark": "FrontierMath",
+    "edition": "FrontierMath-2025-02-28-Private / harness",
+    "metric": "解题率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该任务指标的满分。",
+    "sources": [
+      "https://epoch.ai/data/benchmarks.csv"
+    ],
+    "project": "frontiermath"
+  },
+  "audit-frontiermath-03": {
+    "benchmark": "FrontierMath",
+    "edition": "FrontierMath-Tiers-1-3-v2-Private / harness 2.0.0",
+    "metric": "解题率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该任务指标的满分。",
+    "sources": [
+      "https://epoch.ai/data/benchmarks.csv"
+    ],
+    "project": "frontiermath"
+  },
+  "audit-aime-01": {
+    "benchmark": "AIME 2025",
+    "edition": "AIME2025",
+    "metric": "AIME 2025正确率，无工具",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该任务指标的满分。",
+    "sources": [
+      "https://openai.com/index/introducing-gpt-5-2/"
+    ],
+    "project": "aime"
+  },
+  "audit-otis-01": {
+    "benchmark": "OTIS Mock AIME",
+    "edition": "OTIS Mock AIME 2024-2025 / harness 1.0.3",
+    "metric": "OTIS Mock AIME 2024–2025准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该任务指标的满分。",
+    "sources": [
+      "https://epoch.ai/data/benchmarks.csv"
+    ],
+    "project": "otis"
+  },
+  "audit-otis-02": {
+    "benchmark": "OTIS Mock AIME",
+    "edition": "OTIS Mock AIME 2024-2025 / harness 1.1.6",
+    "metric": "OTIS Mock AIME 2024–2025准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该任务指标的满分。",
+    "sources": [
+      "https://epoch.ai/data/benchmarks.csv"
+    ],
+    "project": "otis"
+  },
+  "audit-terminal-bench2-01": {
+    "benchmark": "Terminal-Bench 2.0",
+    "edition": "TB2.0 Codex",
+    "metric": "Terminal-Bench 2.0完成率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该任务指标的满分。",
+    "sources": [
+      "https://openai.com/index/introducing-gpt-5-5/"
+    ],
+    "project": "terminal-bench2"
+  },
+  "audit-swe-pro-01": {
+    "benchmark": "SWE-bench Pro",
+    "edition": "SWE-bench Pro Public",
+    "metric": "SWE-bench Pro Public通过率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该任务指标的满分。",
+    "sources": [
+      "https://openai.com/index/introducing-gpt-5-5/"
+    ],
+    "project": "swe-pro"
+  },
+  "audit-hlce-01": {
+    "benchmark": "HLCE",
+    "edition": "HLCE235 pass@1",
+    "metric": "HLCE pass@1",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该任务指标的满分。",
+    "sources": [
+      "https://aclanthology.org/2025.findings-emnlp.1152/"
+    ],
+    "project": "hlce"
+  },
+  "audit-browsecomp-01": {
+    "benchmark": "BrowseComp",
+    "edition": "BrowseComp tools",
+    "metric": "BrowseComp准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该任务指标的满分。",
+    "sources": [
+      "https://openai.com/index/introducing-gpt-5-5/"
+    ],
+    "project": "browsecomp"
+  },
+  "audit-osworld-verified-01": {
+    "benchmark": "OSWorld-Verified",
+    "edition": "OSWorld-Verified",
+    "metric": "OSWorld-Verified成功率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该任务指标的满分。",
+    "sources": [
+      "https://openai.com/index/introducing-gpt-5-5/",
+      "https://os-world.github.io/"
+    ],
+    "project": "osworld-verified"
+  },
+  "audit-gdpval-01": {
+    "benchmark": "GDPval",
+    "edition": "GDPval wins-or-ties",
+    "metric": "GDPval胜或平的任务比例",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该任务指标的满分。",
+    "sources": [
+      "https://openai.com/index/introducing-gpt-5-2/"
+    ],
+    "project": "gdpval"
+  },
+  "audit-tau2-01": {
+    "benchmark": "τ2-bench Telecom",
+    "edition": "tau2 telecom",
+    "metric": "τ2-bench Telecom成功率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该任务指标的满分。",
+    "sources": [
+      "https://deepmind.google/models/model-cards/gemini-3-1-pro/"
+    ],
+    "project": "tau2"
+  },
+  "audit-apex-01": {
+    "benchmark": "APEX-Agents",
+    "edition": "APEX-Agents pass@1",
+    "metric": "APEX-Agents pass@1",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该任务指标的满分。",
+    "sources": [
+      "https://deepmind.google/models/model-cards/gemini-3-1-pro/"
+    ],
+    "project": "apex"
+  },
+  "audit-mcp-atlas-01": {
+    "benchmark": "MCP Atlas",
+    "edition": "MCP Atlas April2026",
+    "metric": "MCP Atlas任务pass rate",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该任务指标的满分。",
+    "sources": [
+      "https://openai.com/index/introducing-gpt-5-5/",
+      "https://labs.scale.com/leaderboard/mcp_atlas"
+    ],
+    "project": "mcp-atlas"
+  },
+  "audit-scicode-01": {
+    "benchmark": "SciCode",
+    "edition": "SciCode288 subproblems",
+    "metric": "SciCode子问题准确率（AA）",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该任务指标的满分。",
+    "sources": [
+      "https://artificialanalysis.ai/evaluations/scicode"
+    ],
+    "project": "scicode"
+  },
+  "audit-mmmlu-01": {
+    "benchmark": "MMMLU",
+    "edition": "MMMLU",
+    "metric": "MMMLU准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该任务指标的满分。",
+    "sources": [
+      "https://deepmind.google/models/model-cards/gemini-3-1-pro/"
+    ],
+    "project": "mmmlu"
+  },
+  "audit-mrcr-01": {
+    "benchmark": "MRCR v2",
+    "edition": "GDM MRCRv2 8needle128k",
+    "metric": "GDM MRCRv2 8-needle 128k平均",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该任务指标的满分。",
+    "sources": [
+      "https://deepmind.google/models/model-cards/gemini-3-1-pro/"
+    ],
+    "project": "mrcr"
+  },
+  "audit-rli-01": {
+    "benchmark": "Remote Labor Index",
+    "edition": "RLI end-to-end",
+    "metric": "RLI端到端远程项目自动化率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该任务指标的满分。",
+    "sources": [
+      "https://www.remotelabor.ai/",
+      "https://www.anthropic.com/claude-fable-and-mythos-5-2"
+    ],
+    "project": "rli"
+  },
+  "audit-terminal-bench21-01": {
+    "benchmark": "Terminal-Bench 2.1",
+    "edition": "TB2.1 Terminus2",
+    "metric": "Terminal-Bench2.1 pass@1",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该任务指标的满分。",
+    "sources": [
+      "https://artificialanalysis.ai/evaluations/terminalbench-2-1"
+    ],
+    "project": "terminal-bench21"
+  },
+  "audit-mirrorcode-01": {
+    "benchmark": "MirrorCode",
+    "edition": "MirrorCode / harness 0.1.199",
+    "metric": "MirrorCode完整程序100%-solve比例",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该任务指标的满分。",
+    "sources": [
+      "https://epoch.ai/data/benchmarks.csv"
+    ],
+    "project": "mirrorcode"
+  },
+  "audit-simpleqa-verified-01": {
+    "benchmark": "SimpleQA Verified",
+    "edition": "SimpleQA Verified / harness 1.2.0",
+    "metric": "SimpleQA Verified准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该任务指标的满分。",
+    "sources": [
+      "https://epoch.ai/data/benchmarks.csv"
+    ],
+    "project": "simpleqa-verified"
+  },
+  "audit-deepswe-01": {
+    "benchmark": "DeepSWE",
+    "edition": "DeepSWE v1.1",
+    "metric": "DeepSWE v1.1 pass@1",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该任务指标的满分。",
+    "sources": [
+      "https://deepswe.datacurve.ai/",
+      "https://openai.com/index/gpt-6-astra/"
+    ],
+    "project": "deepswe"
+  },
+  "audit-mlebench-01": {
+    "benchmark": "MLE-Bench",
+    "edition": "MLE Partial30 AveragePosition",
+    "metric": "MLE-Bench Partial30平均名次得分",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该任务指标的满分。",
+    "sources": [
+      "https://deepmind.google/models/model-cards/gemini-3-6-flash/"
+    ],
+    "project": "mlebench"
+  },
+  "audit-charxiv-01": {
+    "benchmark": "CharXiv",
+    "edition": "CharXiv Reasoning no-tools",
+    "metric": "CharXiv Reasoning无工具正确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该任务指标的满分。",
+    "sources": [
+      "https://deepmind.google/models/model-cards/gemini-3-6-flash/"
+    ],
+    "project": "charxiv"
+  },
+  "audit-icho-01": {
+    "benchmark": "IChO",
+    "edition": "IChO2025 theory",
+    "metric": "IChO2025理论卷得分率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该任务指标的满分。",
+    "sources": [
+      "https://deepmind.google/models/gemini/deep-think/"
+    ],
+    "project": "icho"
+  },
+  "superglue-macro": {
+    "project": "glue",
+    "benchmark": "GLUE / SuperGLUE",
+    "edition": "SuperGLUE 原版",
+    "metric": "八项任务宏平均",
+    "unit": "分",
+    "kind": "human_reference",
+    "value": "89.8",
+    "reference": "论文汇总的逐任务人类参照，部分子项分别采集或借用。",
+    "sources": [
+      "https://arxiv.org/html/1905.00537"
+    ],
+    "direction": "higher"
+  },
+  "squad20-em": {
+    "project": "squad",
+    "benchmark": "SQuAD",
+    "edition": "2.0 隐藏测试集",
+    "metric": "精确匹配率（EM）",
+    "unit": "%",
+    "kind": "human_reference",
+    "value": "86.831",
+    "reference": "Stanford 榜单公布的人类 EM；SQuAD 2.0 每题收集多名众包回答并以多数决定最终答案。",
+    "sources": [
+      "https://rajpurkar.github.io/SQuAD-explorer/",
+      "https://arxiv.org/html/1806.03822"
+    ],
+    "direction": "higher"
+  },
+  "videomme-no-subs": {
+    "project": "videomme",
+    "benchmark": "Video-MME",
+    "edition": "2024-06 更新 · 无字幕",
+    "metric": "准确率",
+    "unit": "%",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "Video-MME 总体准确率满分。",
+    "sources": [
+      "https://video-mme.github.io/home_page.html"
+    ],
+    "direction": "higher"
+  },
+  "videomme-with-subs": {
+    "project": "videomme",
+    "benchmark": "Video-MME",
+    "edition": "2024-06 更新 · 有字幕",
+    "metric": "准确率",
+    "unit": "%",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "Video-MME 总体准确率满分。",
+    "sources": [
+      "https://video-mme.github.io/home_page.html"
+    ],
+    "direction": "higher"
+  },
+  "webarena-v1-human": {
+    "project": "webarena",
+    "benchmark": "WebArena",
+    "edition": "原版",
+    "metric": "端到端任务成功率",
+    "unit": "%",
+    "kind": "human_reference",
+    "value": "78.24",
+    "reference": "五名计算机专业研究生做 170 道抽样任务，每个模板各一道。",
+    "sources": [
+      "https://arxiv.org/html/2307.13854"
+    ],
+    "direction": "higher"
+  },
+  "osworld-v1-human": {
+    "project": "osworld",
+    "benchmark": "OSWorld 原版",
+    "edition": "原版 · 论文表 5",
+    "metric": "任务成功率",
+    "unit": "%",
+    "kind": "human_mean",
+    "value": "72.36",
+    "reference": "原论文的人类实测任务成功率，参与者对相关软件不熟悉。",
+    "sources": [
+      "https://arxiv.org/html/2404.07972v2"
+    ],
+    "direction": "higher"
+  },
+  "charxiv-v1-human": {
+    "project": "charxiv",
+    "benchmark": "CharXiv",
+    "edition": "原版 Reasoning",
+    "metric": "准确率",
+    "unit": "%",
+    "kind": "human_mean",
+    "value": "80.5",
+    "reference": "原论文的人工图表推理测试平均准确率。",
+    "sources": [
+      "https://arxiv.org/html/2406.18521"
+    ],
+    "direction": "higher"
+  },
+  "gpqa-extended-human": {
+    "project": "gpqa",
+    "benchmark": "GPQA Diamond",
+    "edition": "Extended GPQA · 论文表 4",
+    "metric": "准确率",
+    "unit": "%",
+    "kind": "human_mean",
+    "value": "65.4",
+    "reference": "未经过 Diamond 难度筛选的 Extended 题集，博士专家验证者成绩。",
+    "sources": [
+      "https://arxiv.org/html/2311.12022"
+    ],
+    "direction": "higher"
+  },
+  "hss-human": {
+    "project": "hss",
+    "benchmark": "HSS",
+    "edition": "原版 · 522 道自由作答题",
+    "metric": "准确率",
+    "unit": "%",
+    "kind": "human_mean",
+    "value": "93.1",
+    "reference": "20 位标注者在同样的自由作答条件下参与评测。",
+    "sources": [
+      "https://arxiv.org/html/2610.08966v1"
+    ],
+    "direction": "higher"
+  },
+  "clockbench-human": {
+    "project": "clockbench",
+    "benchmark": "ClockBench",
+    "edition": "2026-11-28 官网快照",
+    "metric": "准确率",
+    "unit": "%",
+    "kind": "human_mean",
+    "value": "90.7",
+    "reference": "官网公布的模拟钟表读时人类样本均值。",
+    "sources": [
+      "https://clockbench.ai/"
+    ],
+    "direction": "higher"
+  },
+  "gaia-human": {
+    "project": "gaia",
+    "benchmark": "GAIA",
+    "edition": "原论文",
+    "metric": "准确率",
+    "unit": "%",
+    "kind": "human_mean",
+    "value": "92",
+    "reference": "原论文摘要披露的人工验证任务平均正确率。",
+    "sources": [
+      "https://arxiv.org/html/2311.12983"
+    ],
+    "direction": "higher"
+  },
+  "mathvista-mini-human": {
+    "project": "mathvista",
+    "benchmark": "MathVista",
+    "edition": "testmini",
+    "metric": "准确率",
+    "unit": "%",
+    "kind": "human_mean",
+    "value": "60.3",
+    "reference": "1,000 题 testmini，由具备高中或以上学历的受训标注者给出平均正确率。",
+    "sources": [
+      "https://arxiv.org/html/2310.02255v3",
+      "https://mathvista.github.io/"
+    ],
+    "direction": "higher"
+  },
+  "egomonth-human": {
+    "project": "egomonth",
+    "benchmark": "EgoMonth",
+    "edition": "原版 · 14 项任务",
+    "metric": "宏平均准确率",
+    "unit": "%",
+    "kind": "human_mean",
+    "value": "94.2",
+    "reference": "3 名独立受训标注者答全部 1,443 题，可不限次数回看。",
+    "sources": [
+      "https://arxiv.org/html/2608.13113"
+    ],
+    "direction": "higher"
+  },
+  "egoexo-next-human": {
+    "project": "egoexo-next",
+    "benchmark": "EgoExo-Next",
+    "edition": "原版 · 2,503 项",
+    "metric": "准确率",
+    "unit": "%",
+    "kind": "human_mean",
+    "value": "98.55",
+    "reference": "三名未参与标注的成年受试者用相同图像答同批题目。",
+    "sources": [
+      "https://arxiv.org/html/2610.04506"
+    ],
+    "direction": "higher"
+  },
+  "aut-human": {
+    "project": "aut",
+    "benchmark": "AUT",
+    "edition": "四种日常物品 · 表 1",
+    "metric": "盲评创意评分均值",
+    "unit": "分",
+    "kind": "human_mean",
+    "value": "2.47",
+    "reference": "256 名参与者对四种物品提出不同用途，盲评创意评分均值。",
+    "sources": [
+      "https://www.nature.com/articles/s41598-023-40858-3.pdf"
+    ],
+    "direction": "higher"
+  },
+  "race-human": {
+    "project": "race",
+    "benchmark": "RACE",
+    "edition": "原版 · RACE test",
+    "metric": "准确率",
+    "unit": "%",
+    "kind": "human_mean",
+    "value": "73.3",
+    "reference": "原论文 Amazon Mechanical Turk 阅读样本得分。题集专家上限另列。",
+    "sources": [
+      "https://arxiv.org/html/1704.04683"
+    ],
+    "direction": "higher"
+  },
+  "clue-csl": {
+    "project": "clue",
+    "benchmark": "CLUE",
+    "edition": "CSL",
+    "metric": "准确率",
+    "unit": "%",
+    "kind": "human_reference",
+    "value": "80.0",
+    "reference": "三名受训标注者对每项 100 个随机样本的实测正确率，模型为整个子项。",
+    "sources": [
+      "https://aclanthology.org/2020.coling-main.419.pdf"
+    ],
+    "direction": "higher"
+  },
+  "clue-iflytek": {
+    "project": "clue",
+    "benchmark": "CLUE",
+    "edition": "IFLYTEK",
+    "metric": "准确率",
+    "unit": "%",
+    "kind": "human_reference",
+    "value": "61.3",
+    "reference": "三名受训标注者对每项 100 个随机样本的实测正确率，模型为整个子项。",
+    "sources": [
+      "https://aclanthology.org/2020.coling-main.419.pdf"
+    ],
+    "direction": "higher"
+  },
+  "clue-tnews": {
+    "project": "clue",
+    "benchmark": "CLUE",
+    "edition": "TNEWS",
+    "metric": "准确率",
+    "unit": "%",
+    "kind": "human_reference",
+    "value": "65.3",
+    "reference": "三名受训标注者对每项 100 个随机样本的实测正确率，模型为整个子项。",
+    "sources": [
+      "https://aclanthology.org/2020.coling-main.419.pdf"
+    ],
+    "direction": "higher"
+  },
+  "clue-cluewsc2020": {
+    "project": "clue",
+    "benchmark": "CLUE",
+    "edition": "CLUEWSC2020",
+    "metric": "准确率",
+    "unit": "%",
+    "kind": "human_reference",
+    "value": "95.3",
+    "reference": "三名受训标注者对每项 100 个随机样本的实测正确率，模型为整个子项。",
+    "sources": [
+      "https://aclanthology.org/2020.coling-main.419.pdf"
+    ],
+    "direction": "higher"
+  },
+  "marcqa-human": {
+    "project": "marcqa",
+    "benchmark": "mARC-QA",
+    "edition": "100 道高难临床推理题",
+    "metric": "准确率",
+    "unit": "%",
+    "kind": "human_mean",
+    "value": "66.0",
+    "reference": "五名医生实测均值，95% CI 55.6–76.4%。",
+    "sources": [
+      "https://www.nature.com/articles/s41598-025-22940-0"
+    ],
+    "direction": "higher"
+  },
+  "switchboard-human": {
+    "project": "switchboard",
+    "benchmark": "Switchboard",
+    "edition": "Hub5’00 · Switchboard",
+    "metric": "字词错误率（WER）",
+    "unit": "%",
+    "kind": "human_reference",
+    "value": "5.9",
+    "reference": "同一测试音频的专业转录结果，人工流程包含多轮检查。",
+    "sources": [
+      "https://arxiv.org/abs/1610.05256"
+    ],
+    "direction": "lower"
+  },
+  "vsi-tiny-human": {
+    "project": "vsi-bench",
+    "benchmark": "VSI-Bench",
+    "edition": "VSI-Bench (tiny)",
+    "metric": "混合题分数",
+    "unit": "%",
+    "kind": "human_reference",
+    "value": "79.2",
+    "reference": "论文报告的人工基线，允许反复回看视频，正文未列参评人数。",
+    "sources": [
+      "https://arxiv.org/html/2412.14171v1"
+    ],
+    "direction": "higher"
+  },
+  "ioi-2024": {
+    "project": "ioi",
+    "benchmark": "IOI",
+    "edition": "2024",
+    "metric": "总分",
+    "unit": "分",
+    "kind": "gold_cutoff",
+    "value": "359.71",
+    "reference": "2024 年正式人类金牌线，满分 600。",
+    "sources": [
+      "https://stats.ioinformatics.org/olympiads/2024"
+    ],
+    "direction": "higher"
+  },
+  "ioi-2025": {
+    "project": "ioi",
+    "benchmark": "IOI",
+    "edition": "2025",
+    "metric": "总分",
+    "unit": "分",
+    "kind": "gold_cutoff",
+    "value": "438.30",
+    "reference": "2025 年正式人类金牌线，满分 600。",
+    "sources": [
+      "https://stats.ioinformatics.org/olympiads/2025"
+    ],
+    "direction": "higher"
+  },
+  "iol-2026-gold": {
+    "project": "iol",
+    "benchmark": "IOL",
+    "edition": "2026 个人赛",
+    "metric": "总分",
+    "unit": "分",
+    "kind": "gold_cutoff",
+    "value": "70",
+    "reference": "2026 年正式个人赛最低金牌分，满分 100。",
+    "sources": [
+      "https://www.ioling.org/results/2026"
+    ],
+    "direction": "higher"
+  },
+  "cmo-2025-gold": {
+    "project": "cmo",
+    "benchmark": "CMO",
+    "edition": "2025",
+    "metric": "总分",
+    "unit": "分",
+    "kind": "gold_cutoff",
+    "value": "78",
+    "reference": "当届人类金牌线 78 分，满分 126；由受邀参测方公布。",
+    "sources": [
+      "https://www.shlab.org.cn/news/5444307",
+      "https://www.shlab.org.cn/news/5444221"
+    ],
+    "direction": "higher"
+  },
+  "putnam-2024-mean": {
+    "project": "putnam",
+    "benchmark": "Putnam",
+    "edition": "2024",
+    "metric": "总分",
+    "unit": "分",
+    "kind": "human_mean",
+    "value": "8",
+    "reference": "MAA 报告当届参赛者均分约 8，满分 120。",
+    "sources": [
+      "https://maa.org/news/results-of-the-85th-william-lowell-putnam-mathematical-competition/"
+    ],
+    "direction": "higher"
+  },
+  "putnam-2025-mean": {
+    "project": "putnam",
+    "benchmark": "Putnam",
+    "edition": "2025",
+    "metric": "总分",
+    "unit": "分",
+    "kind": "human_mean",
+    "value": "10",
+    "reference": "MAA 报告 4,329 名参赛者均分约 10，满分 120。",
+    "sources": [
+      "https://maa.org/news/results-of-the-86th-william-lowell-putnam-mathematical-competition/"
+    ],
+    "direction": "higher"
+  },
+  "frontierswe-v2": {
+    "project": "frontierswe",
+    "benchmark": "FrontierSWE",
+    "edition": "V2",
+    "metric": "最终分（mean@5）",
+    "unit": "%",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该版本评测分数的最高可能值。",
+    "sources": [
+      "https://www.frontierswe.com/"
+    ],
+    "direction": "higher"
+  },
+  "lhtb-2-dense": {
+    "project": "lhtb",
+    "benchmark": "Long-Horizon Terminal-Bench",
+    "edition": "2.0 · 77 题",
+    "metric": "稠密平均奖励",
+    "unit": "分",
+    "kind": "task_maximum",
+    "value": "1",
+    "reference": "奖励指标满分 1。",
+    "sources": [
+      "https://arxiv.org/abs/2610.14146"
+    ],
+    "direction": "higher"
+  },
+  "frontiermath-erdos-68": {
+    "project": "frontiermath-erdos",
+    "benchmark": "FrontierMath Erdős",
+    "edition": "68 题发布版",
+    "metric": "解出题数",
+    "unit": "题",
+    "kind": "task_maximum",
+    "value": "68",
+    "reference": "Epoch AI 从发布时仍开放的 Erdős 问题选取 68 题。",
+    "sources": [
+      "https://epoch.ai/latest/announcing-frontiermath-erdos"
+    ],
+    "direction": "higher"
+  },
+  "glue-2018-test": {
+    "project": "glue",
+    "benchmark": "GLUE / SuperGLUE",
+    "edition": "GLUE 原版 · 官方测试集",
+    "metric": "榜单综合分",
+    "unit": "分",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "GLUE 公开测试榜单满分。",
+    "sources": [
+      "https://arxiv.org/html/1810.04805"
+    ],
+    "direction": "higher"
+  },
+  "vqa20-test-std": {
+    "project": "vqa",
+    "benchmark": "VQA",
+    "edition": "VQA v2.0 · test-standard",
+    "metric": "VQA 一致性准确率",
+    "unit": "%",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "官方 VQA v2.0 一致性评分上限。",
+    "sources": [
+      "https://visualqa.org/challenge.html"
+    ],
+    "direction": "higher"
+  },
+  "arc2-semi-private-human": {
+    "project": "arc-agi-2",
+    "benchmark": "ARC-AGI-2",
+    "edition": "半私有题集",
+    "metric": "解题率（每题两次机会）",
+    "unit": "%",
+    "kind": "human_mean",
+    "value": "60",
+    "reference": "ARC Prize 公布的半私有人类小组平均成绩。人类合解所有题与小组均值属不同统计量。",
+    "sources": [
+      "https://arcprize.org/blog/announcing-arc-agi-2-and-arc-prize-2025"
+    ],
+    "direction": "higher"
+  },
+  "arc3-rhae-standard": {
+    "project": "arc-agi-3",
+    "benchmark": "ARC-AGI-3",
+    "edition": "标准 harness",
+    "metric": "RHAE",
+    "unit": "%",
+    "kind": "human_reference",
+    "value": "100",
+    "reference": "按人工首次成功运行的动作数上中位数建立效率参照。",
+    "sources": [
+      "https://arcprize.org/media/ARC_AGI_3_Technical_Report.pdf"
+    ],
+    "direction": "higher"
+  },
+  "arc3-rhae-adapter": {
+    "project": "arc-agi-3",
+    "benchmark": "ARC-AGI-3",
+    "edition": "提供方适配器",
+    "metric": "RHAE",
+    "unit": "%",
+    "kind": "human_reference",
+    "value": "100",
+    "reference": "按人类动作数上中位数建立的效率参照；该适配器组模型评测条件不同。",
+    "sources": [
+      "https://arcprize.org/media/ARC_AGI_3_Technical_Report.pdf"
+    ],
+    "direction": "higher"
+  },
+  "frontiermath-open-ai-solved": {
+    "project": "frontiermath-open",
+    "benchmark": "FrontierMath Open Problems",
+    "edition": "动态目录",
+    "metric": "被官方标为 AI 已解的题数",
+    "unit": "题",
+    "kind": "raw_metric",
+    "value": null,
+    "reference": "动态目录的 AI 已解标记，另有“人类与 AI 联合解决”标签。",
+    "sources": [
+      "https://epoch.ai/frontiermath/open-problems"
+    ],
+    "direction": "higher"
+  },
+  "livebench-2-overall": {
+    "project": "livebench",
+    "benchmark": "LiveBench",
+    "edition": "2.0 · 2026-11 官网",
+    "metric": "总体加权分",
+    "unit": "分",
+    "kind": "raw_metric",
+    "value": null,
+    "reference": "LiveBench 2.0 对有分数的各组加权平均，滚动版本与组别权重可能随时更新。",
+    "sources": [
+      "https://livebench.ai/?authuser=0"
+    ],
+    "direction": "higher"
   }
 }

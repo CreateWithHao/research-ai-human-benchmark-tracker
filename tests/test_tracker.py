@@ -61,6 +61,17 @@ class TrackerTests(unittest.TestCase):
         with patch("tracker.urlopen", return_value=io.BytesIO(gzip.compress(b"<rss/>"))):
             self.assertEqual(tracker.download("https://example.org/feed"), "<rss/>")
 
+    def test_raw_metric_and_month_precision(self):
+        baselines = tracker.read_json("data/baselines.json")
+        records = tracker.read_json("data/observations.json")
+        selected = [row for row in records if row["id"] in ("frontiermath-open-20261128", "audit-hlce-01")]
+        result = {row["id"]: row for row in tracker.build_results(baselines, selected)}
+        raw = result["frontiermath-open-20261128"]
+        self.assertEqual(raw["status"], "reference_only")
+        self.assertIsNone(raw["reference_value"])
+        self.assertIsNone(raw["ratio_pct"])
+        self.assertEqual(result["audit-hlce-01"]["date_kind"], "month")
+
     def test_duplicate_id_rejected(self):
         rows = tracker.simplebench_rows(SIMPLE, "2026-11-28")
         with self.assertRaisesRegex(ValueError, "duplicate observation ID"):

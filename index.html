@@ -3,82 +3,126 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="按公开证据追踪 AI 超过人类样本均值与达到当届赛事金牌线的情况。">
-  <title>AI 发展水平测评 · Create with Hao</title>
+  <meta name="description" content="查看 AI 相对人类参照、赛事门槛和任务满分的公开测评趋势。">
+  <title>AI vs. 人类表现 · Create with Hao</title>
   <link rel="stylesheet" href="dashboard.css">
+  <script src="trend.js" defer></script>
   <script src="dashboard.js" defer></script>
 </head>
 <body>
-  <header class="masthead">
-    <div class="wrap topbar">
-      <a class="brand" href="./">Create with Hao</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="./"><span aria-hidden="true" class="brand-mark"><i></i><i></i><i></i></span>Create with Hao</a>
       <nav aria-label="页面导航">
-        <a href="#results">测评结果</a>
-        <a href="#method">判定方法</a>
+        <a href="#trend">趋势</a>
+        <a href="#catalog">测评目录</a>
+        <a href="#method">方法</a>
         <a href="https://github.com/CreateWithHao/ai-human-benchmark-tracker">GitHub</a>
       </nav>
-    </div>
-    <div class="wrap intro">
-      <h1>AI 发展水平测评</h1>
-      <p>哪些 AI 已超过人类样本均值，或达到国际赛事金牌线？</p>
-      <dl class="metrics">
-        <div><dt>超过人类样本均值</dt><dd id="mean-count">—</dd></div>
-        <div><dt>达到当届金牌线</dt><dd id="gold-count">—</dd></div>
-        <div><dt>最新收录日期</dt><dd id="last-date" class="metric-date">—</dd></div>
-      </dl>
     </div>
   </header>
 
   <main class="wrap">
-    <section class="panel" aria-labelledby="timeline-heading">
-      <header class="section-heading">
+    <header class="intro">
+      <h1>AI vs. 人类表现</h1>
+      <p>从公开测评和竞赛成绩，追踪 AI 何时超过人类样本均值、达到金牌线，以及它在其他任务上的进展。</p>
+    </header>
+
+    <section class="surface trend" id="trend" aria-labelledby="trend-heading">
+      <div class="section-header">
         <div>
-          <h2 id="timeline-heading">已收录的最早跨线年份</h2>
-          <p>每项参照取一条最早的记录。空心圆表示只掌握收录日期。</p>
+          <h2 id="trend-heading">测评成绩变化</h2>
+          <p id="chart-caption">正在读取数据…</p>
         </div>
-        <div class="key" aria-label="图例">
-          <span><i class="dot mean" aria-hidden="true"></i>超过样本均值</span>
-          <span><i class="dot gold" aria-hidden="true"></i>达到金牌线</span>
+        <div class="segments" role="group" aria-label="图表指标">
+          <button type="button" id="reference-mode" aria-pressed="true">人类与赛事参照</button>
+          <button type="button" id="task-mode" aria-pressed="false">任务成绩</button>
         </div>
-      </header>
-      <div id="timeline" class="timeline" aria-label="按年排列的测评里程碑" aria-busy="true">正在读取测评记录…</div>
+      </div>
+      <div class="chart-toolbar">
+        <div class="plot-key" id="plot-key">
+          <span><i class="key-reference" aria-hidden="true"></i><span id="reference-label">100 = 对应参照</span></span>
+          <span><i class="key-hollow" aria-hidden="true"></i>检索日观测</span>
+        </div>
+        <label class="period">时间
+          <select id="period">
+            <option value="0">全部年份</option>
+            <option value="2020">2020 年起</option>
+            <option value="2024">2024 年起</option>
+            <option id="latest-period" value="2026">2026 年起</option>
+          </select>
+        </label>
+      </div>
+      <div class="legend-tools">
+        <span id="legend-count" role="status"></span>
+        <button type="button" class="text-button" id="featured">精选</button>
+        <button type="button" class="text-button" id="legend-expand" aria-expanded="false" aria-controls="legend">选择项目</button>
+        <button type="button" class="text-button" id="all-series">显示全部</button>
+        <button type="button" class="text-button" id="clear-series">清空</button>
+      </div>
+      <div class="legend" id="legend" aria-label="测评曲线筛选"></div>
+      <div class="plot-wrap" id="plot-wrap">
+        <canvas id="plot" role="img" aria-label="按年份绘制的 AI 公开测评趋势" aria-describedby="chart-caption chart-note">测评成绩和来源可在下方记录中查阅。</canvas>
+        <div id="plot-tip" class="plot-tip" hidden aria-hidden="true"></div>
+      </div>
+      <div id="chart-detail" class="chart-detail" hidden></div>
+      <p class="chart-note" id="chart-note">同项目、同版本、同评测轨仅连接公开观测。密集榜单按年和评测轨显示最高成绩，完整记录可在下方查询。</p>
     </section>
 
-    <section class="panel" id="results" aria-labelledby="results-heading">
-      <header class="section-heading">
-        <h2 id="results-heading">测评记录</h2>
-        <div class="exports"><a href="results.csv" download>CSV</a><a href="results.json" download>JSON</a></div>
-      </header>
-      <div class="filters">
+    <div class="metrics" aria-label="收录概况">
+      <div><strong id="project-count">—</strong><span>测评项目</span></div>
+      <div><strong id="mean-count">—</strong><span>条超过样本均值</span></div>
+      <div><strong id="gold-count">—</strong><span>条达到金牌线</span></div>
+      <div><strong id="last-date">—</strong><span>最近观测日期</span></div>
+    </div>
+
+    <section class="surface" id="catalog" aria-labelledby="catalog-heading">
+      <div class="section-header">
+        <div><h2 id="catalog-heading">测评目录</h2><p id="catalog-caption"></p></div>
+      </div>
+      <div class="fields catalog-fields">
+        <label>领域<select id="category"><option value="">全部领域</option></select></label>
+        <label>搜索项目<input type="search" id="catalog-search" placeholder="名称、领域或测评缩写"></label>
+      </div>
+      <p class="counts" id="catalog-count" role="status"></p>
+      <div class="project-grid" id="catalog-list"></div>
+      <button type="button" class="outline-button" id="more-projects" hidden>显示更多项目</button>
+    </section>
+
+    <section class="surface" id="results" aria-labelledby="results-heading">
+      <div class="section-header">
+        <div><h2 id="results-heading">逐条记录</h2><p>展开记录查看得分、参照与原始来源。</p></div>
+        <div class="exports"><a class="outline-button" href="results.csv" download>CSV</a><a class="outline-button" href="results.json" download>JSON</a></div>
+      </div>
+      <div class="fields record-fields">
+        <label>项目<select id="record-project"><option value="">全部项目</option></select></label>
         <label>判定
           <select id="status">
+            <option value="all">全部观测</option>
             <option value="crossings">全部跨线记录</option>
             <option value="above_human_mean">超过人类样本均值</option>
             <option value="gold_standard">达到金牌线</option>
             <option value="reference_only">背景观测</option>
             <option value="threshold_not_met">未跨越门槛</option>
-            <option value="all">全部观测</option>
           </select>
         </label>
-        <label>搜索
-          <input id="search" type="search" placeholder="例如 IMO、医学诊断、GPT-6">
-        </label>
+        <label>搜索<input id="search" type="search" placeholder="模型、指标、年份"></label>
       </div>
-      <p class="record-count" id="record-count" role="status"></p>
-      <div id="records" class="records"></div>
-      <button type="button" id="more" hidden>显示更多</button>
+      <p class="counts" id="record-count" role="status"></p>
+      <div id="records"></div>
+      <button type="button" class="outline-button" id="more-records" hidden>显示更多记录</button>
     </section>
 
-    <section class="panel method" id="method" aria-labelledby="method-heading">
-      <h2 id="method-heading">判定方法</h2>
+    <section class="surface method" id="method" aria-labelledby="method-heading">
+      <h2 id="method-heading">如何读图</h2>
       <dl class="rules">
-        <div><dt>超过人类样本均值</dt><dd>同一题集与指标下，模型成绩严格优于实测人类样本的均值。人类样本和评测条件随记录展示。</dd></div>
-        <div><dt>达到金牌线</dt><dd>对照同一届赛事的官方门槛。参赛身份、时限和评分方式见每条记录。</dd></div>
-        <div><dt>背景观测</dt><dd>包括单人参照、专家估计、归一化锚点和任务满分，可在记录区查看。</dd></div>
+        <div><dt>人类与赛事参照</dt><dd>100 表示各自的参照。分数越高越好的指标用 AI 成绩 ÷ 参照 × 100；误差等越低越好的指标把相对改善幅度加到 100 上。单人结果、专家估计与精选人类样本等参考在证据中注明。</dd></div>
+        <div><dt>任务成绩</dt><dd>100% 表示该项指标的满分。Elo、开放题解出数和综合量表等原始值可在目录或记录中查看。</dd></div>
+        <div><dt>跨线判定</dt><dd>模型成绩需严格优于同指标的人类样本均值。比赛按每届官方门槛判定，回测、工具限制和评分方式随记录公开。</dd></div>
       </dl>
-      <p class="method-link"><a href="https://github.com/CreateWithHao/ai-human-benchmark-tracker/blob/main/README.md">完整方法与更新方式</a> <a href="https://github.com/CreateWithHao/ai-human-benchmark-tracker/blob/main/candidates.md">待核验线索</a></p>
+      <div class="method-links"><a href="https://github.com/CreateWithHao/ai-human-benchmark-tracker/blob/main/README.md">完整方法与更新说明</a><a href="https://github.com/CreateWithHao/ai-human-benchmark-tracker/blob/main/candidates.md">待核验线索</a><a href="https://m3.material.io/">Material Design 3</a></div>
     </section>
   </main>
-  <footer class="wrap footer">Create with Hao <a href="https://github.com/CreateWithHao/ai-human-benchmark-tracker">查看源代码</a></footer>
+  <footer class="wrap footer"><span>Create with Hao</span><a href="https://github.com/CreateWithHao/ai-human-benchmark-tracker">查看源代码</a></footer>
 </body>
 </html>

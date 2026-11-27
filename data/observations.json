@@ -239,5 +239,1728 @@
     "sources": [
       "https://storage.googleapis.com/deepmind-media/papers/hfe_tech_paper.pdf"
     ]
+  },
+  {
+    "id": "audit-imagenet-01",
+    "baseline": "imagenet-top5",
+    "model": "ILSVRC2010 winner",
+    "score": "71.8",
+    "date": "2010",
+    "date_kind": "year",
+    "track": "ILSVRC 2010",
+    "protocol": "原始来源中的 ILSVRC Top-5 公开成绩。 历届数据与类别有变化，参照来自 2012–2014 测试图像的标注实验。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/1409.0575",
+      "https://arxiv.org/html/1502.01852"
+    ]
+  },
+  {
+    "id": "audit-imagenet-02",
+    "baseline": "imagenet-top5",
+    "model": "ILSVRC2012 winner",
+    "score": "83.6",
+    "date": "2012",
+    "date_kind": "year",
+    "track": "ILSVRC 2012",
+    "protocol": "原始来源中的 ILSVRC Top-5 公开成绩。 历届数据与类别有变化，参照来自 2012–2014 测试图像的标注实验。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/1409.0575",
+      "https://arxiv.org/html/1502.01852"
+    ]
+  },
+  {
+    "id": "audit-imagenet-03",
+    "baseline": "imagenet-top5",
+    "model": "ILSVRC2014 winner",
+    "score": "93.3",
+    "date": "2014",
+    "date_kind": "year",
+    "track": "ILSVRC 2014",
+    "protocol": "原始来源中的 ILSVRC Top-5 公开成绩。 历届数据与类别有变化，参照来自 2012–2014 测试图像的标注实验。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/1409.0575",
+      "https://arxiv.org/html/1502.01852"
+    ]
+  },
+  {
+    "id": "audit-mmlu-01",
+    "baseline": "mmlu-estimate",
+    "model": "GPT-3",
+    "score": "43.9",
+    "date": "2020-09-07",
+    "date_kind": "published",
+    "track": "main",
+    "protocol": "原始来源中的 MMLU 公开成绩。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/2009.03300v3"
+    ]
+  },
+  {
+    "id": "audit-mmlu-02",
+    "baseline": "mmlu-estimate",
+    "model": "GPT-4",
+    "score": "86.4",
+    "date": "2023-03-14",
+    "date_kind": "published",
+    "track": "main",
+    "protocol": "原始来源中的 MMLU 公开成绩。",
+    "evidence": "provider",
+    "sources": [
+      "https://cdn.openai.com/papers/gpt-4.pdf",
+      "https://arxiv.org/html/2009.03300v3"
+    ]
+  },
+  {
+    "id": "audit-mmlu-pro-01",
+    "baseline": "audit-mmlu-pro-01",
+    "model": "Gemini 3 Pro Preview (High)",
+    "score": "89.8",
+    "date": "2026-11-13",
+    "date_kind": "retrieved",
+    "track": "main",
+    "protocol": "模型2025发布；本点为2026-11-13看到的榜单记录，不代表2026新取得。",
+    "evidence": "organizer",
+    "sources": [
+      "https://artificialanalysis.ai/evaluations/mmlu-pro"
+    ]
+  },
+  {
+    "id": "audit-gsm8k-01",
+    "baseline": "audit-gsm8k-01",
+    "model": "GPT-4",
+    "score": "92",
+    "date": "2023-03-14",
+    "date_kind": "published",
+    "track": "main",
+    "protocol": "GPT-4报告带注释的结果；不延长至2026。",
+    "evidence": "provider",
+    "sources": [
+      "https://cdn.openai.com/papers/gpt-4.pdf"
+    ]
+  },
+  {
+    "id": "audit-gpqa-01",
+    "baseline": "audit-gpqa-01",
+    "model": "GPT-4 few-shot CoT",
+    "score": "38.8",
+    "date": "2023-11-20",
+    "date_kind": "published",
+    "track": "main",
+    "protocol": "原始来源中的 GPQA Diamond 198 公开成绩。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/2311.12022v1"
+    ]
+  },
+  {
+    "id": "audit-gpqa-02",
+    "baseline": "audit-gpqa-02",
+    "model": "Gemini 3 Pro Preview",
+    "score": "92.613636",
+    "date": "2025-11-19",
+    "date_kind": "available",
+    "track": "main",
+    "protocol": "Epoch AI 运行 ID Cg54udQGcTCnfDGX2qePLZ，采用 mean_score。",
+    "evidence": "organizer",
+    "sources": [
+      "https://epoch.ai/data/benchmarks.csv"
+    ]
+  },
+  {
+    "id": "audit-gpqa-03",
+    "baseline": "audit-gpqa-03",
+    "model": "Gemini 4 Carbon (high)",
+    "score": "96.527778",
+    "date": "2026-11-02",
+    "date_kind": "available",
+    "track": "main",
+    "protocol": "Epoch AI 运行 ID WENgYzpWRPdrFHwWWiYAhZ，采用 mean_score。",
+    "evidence": "organizer",
+    "sources": [
+      "https://epoch.ai/data/benchmarks.csv"
+    ]
+  },
+  {
+    "id": "audit-mmmu-01",
+    "baseline": "audit-mmmu-01",
+    "model": "GPT-5 high",
+    "score": "84.2",
+    "date": "2025-08-07",
+    "date_kind": "published",
+    "track": "main",
+    "protocol": "原始来源中的 MMMU 公开成绩。",
+    "evidence": "provider",
+    "sources": [
+      "https://openai.com/index/introducing-gpt-5-for-developers/"
+    ]
+  },
+  {
+    "id": "audit-humaneval-01",
+    "baseline": "audit-humaneval-01",
+    "model": "GPT-4",
+    "score": "67",
+    "date": "2023-03-14",
+    "date_kind": "published",
+    "track": "main",
+    "protocol": "原始来源中的 HumanEval 0-shot 公开成绩。",
+    "evidence": "provider",
+    "sources": [
+      "https://cdn.openai.com/papers/gpt-4.pdf"
+    ]
+  },
+  {
+    "id": "audit-alphageometry-01",
+    "baseline": "audit-alphageometry-01",
+    "model": "AlphaGeometry2",
+    "score": "84",
+    "date": "2025-02-05",
+    "date_kind": "published",
+    "track": "main",
+    "protocol": "原始来源中的 历史25年IMO几何题 公开成绩。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/2502.03544v3"
+    ]
+  },
+  {
+    "id": "audit-ipho-01",
+    "baseline": "audit-ipho-01",
+    "model": "Gemini 3.1 Deep Think",
+    "score": "87.7",
+    "date": "2026-02-12",
+    "date_kind": "published",
+    "track": "2025paper",
+    "protocol": "2026模型在2025理论卷上的评测；不是2026现场竞赛。",
+    "evidence": "provider",
+    "sources": [
+      "https://deepmind.google/models/gemini/deep-think/"
+    ]
+  },
+  {
+    "id": "audit-ioaa-01",
+    "baseline": "audit-ioaa-01",
+    "model": "Gemini 2.5 Pro",
+    "score": "85.6",
+    "date": "2025-10-06",
+    "date_kind": "published",
+    "track": "main",
+    "protocol": "原始来源中的 IOAA theory 2022–2025 公开成绩。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/abs/2510.05016"
+    ]
+  },
+  {
+    "id": "audit-hle-01",
+    "baseline": "audit-hle-01",
+    "model": "GPT-5",
+    "score": "25.3",
+    "date": "2025-08-07",
+    "date_kind": "published",
+    "track": "no_tools",
+    "protocol": "无工具。",
+    "evidence": "organizer",
+    "sources": [
+      "https://lastexam.ai/"
+    ]
+  },
+  {
+    "id": "audit-hle-02",
+    "baseline": "audit-hle-01",
+    "model": "Claude Opus 4.6",
+    "score": "53.1",
+    "date": "2026-02-19",
+    "date_kind": "published",
+    "track": "tools",
+    "protocol": "搜索+代码；厂商比较表。",
+    "evidence": "provider",
+    "sources": [
+      "https://deepmind.google/models/model-cards/gemini-3-1-pro/"
+    ]
+  },
+  {
+    "id": "audit-hle-03",
+    "baseline": "audit-hle-01",
+    "model": "Claude Opus 4.7",
+    "score": "46.9",
+    "date": "2026-04-23",
+    "date_kind": "published",
+    "track": "no_tools",
+    "protocol": "无工具；厂商比较表。",
+    "evidence": "provider",
+    "sources": [
+      "https://openai.com/index/introducing-gpt-5-5/"
+    ]
+  },
+  {
+    "id": "audit-hle-04",
+    "baseline": "audit-hle-04",
+    "model": "Claude Fable 5.2",
+    "score": "74.2",
+    "date": "2026-11-09",
+    "date_kind": "published",
+    "track": "tools",
+    "protocol": "带工具；非HLE-Diamond。",
+    "evidence": "provider",
+    "sources": [
+      "https://www.anthropic.com/claude-fable-and-mythos-5-2"
+    ]
+  },
+  {
+    "id": "audit-arc-agi-2-01",
+    "baseline": "audit-arc-agi-2-01",
+    "model": "GPT-5.5",
+    "score": "85",
+    "date": "2026-04-23",
+    "date_kind": "published",
+    "track": "main",
+    "protocol": "原始来源中的 ARC-AGI-2 verified 公开成绩。",
+    "evidence": "provider",
+    "sources": [
+      "https://openai.com/index/introducing-gpt-5-5/"
+    ]
+  },
+  {
+    "id": "audit-arc-agi-2-02",
+    "baseline": "audit-arc-agi-2-02",
+    "model": "GPT-6.1 Sol",
+    "score": "94.2",
+    "date": "2026-09-29",
+    "date_kind": "published",
+    "track": "main",
+    "protocol": "原始来源中的 ARC-AGI-2 semi-private 公开成绩。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results"
+    ]
+  },
+  {
+    "id": "audit-arc-agi-2-03",
+    "baseline": "audit-arc-agi-2-02",
+    "model": "Gemini 4 Carbon",
+    "score": "94.2",
+    "date": "2026-11-10",
+    "date_kind": "published",
+    "track": "main",
+    "protocol": "原始来源中的 ARC-AGI-2 semi-private 公开成绩。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results"
+    ]
+  },
+  {
+    "id": "audit-swe-verified-01",
+    "baseline": "audit-swe-verified-01",
+    "model": "Claude Opus 4.7 (max)",
+    "score": "83.471074",
+    "date": "2026-04-20",
+    "date_kind": "available",
+    "track": "main",
+    "protocol": "Epoch AI 运行 ID nCmGWWMBip2s9AVEZNYXDX，采用 mean_score。",
+    "evidence": "organizer",
+    "sources": [
+      "https://epoch.ai/data/benchmarks.csv"
+    ]
+  },
+  {
+    "id": "audit-frontiermath-01",
+    "baseline": "audit-frontiermath-01",
+    "model": "GPT-5.2 (xhigh)",
+    "score": "40.7",
+    "date": "2025-12-13",
+    "date_kind": "available",
+    "track": "v1",
+    "protocol": "Epoch AI 运行 ID hYCViU82i8tejydKA4Pcuu，采用 mean_score。",
+    "evidence": "organizer",
+    "sources": [
+      "https://epoch.ai/data/benchmarks.csv"
+    ]
+  },
+  {
+    "id": "audit-frontiermath-02",
+    "baseline": "audit-frontiermath-02",
+    "model": "GPT-5.5 Pro (high)",
+    "score": "52.4",
+    "date": "2026-04-23",
+    "date_kind": "available",
+    "track": "v1",
+    "protocol": "Epoch AI 运行 ID gpt-5-5-pro-pre-release-high-t13，采用 mean_score。",
+    "evidence": "organizer",
+    "sources": [
+      "https://epoch.ai/data/benchmarks.csv"
+    ]
+  },
+  {
+    "id": "audit-frontiermath-03",
+    "baseline": "audit-frontiermath-03",
+    "model": "Claude Fable 5.2 (max)",
+    "score": "95.087719",
+    "date": "2026-11-09",
+    "date_kind": "available",
+    "track": "v2",
+    "protocol": "Epoch AI 运行 ID fSKwqmAMreznsrmsgBiYRQ，采用 mean_score。",
+    "evidence": "organizer",
+    "sources": [
+      "https://epoch.ai/data/benchmarks.csv"
+    ]
+  },
+  {
+    "id": "audit-aime-01",
+    "baseline": "audit-aime-01",
+    "model": "GPT-5.2 Thinking",
+    "score": "100",
+    "date": "2025-12-11",
+    "date_kind": "published",
+    "track": "main",
+    "protocol": "无工具；公开试卷回测。",
+    "evidence": "provider",
+    "sources": [
+      "https://openai.com/index/introducing-gpt-5-2/"
+    ]
+  },
+  {
+    "id": "audit-otis-01",
+    "baseline": "audit-otis-01",
+    "model": "GPT-5.2 (high)",
+    "score": "96.111111",
+    "date": "2025-12-11",
+    "date_kind": "available",
+    "track": "main",
+    "protocol": "Epoch AI 运行 ID LiUMZyNSM8q93KDubWgYCh，采用 mean_score。",
+    "evidence": "organizer",
+    "sources": [
+      "https://epoch.ai/data/benchmarks.csv"
+    ]
+  },
+  {
+    "id": "audit-otis-02",
+    "baseline": "audit-otis-02",
+    "model": "Kimi K3.1 Pro (Together, max)",
+    "score": "100",
+    "date": "2026-11-06",
+    "date_kind": "available",
+    "track": "main",
+    "protocol": "Epoch AI 运行 ID 8Qe2qf4Eg77PMfp2Eh7V6K，采用 mean_score。",
+    "evidence": "organizer",
+    "sources": [
+      "https://epoch.ai/data/benchmarks.csv"
+    ]
+  },
+  {
+    "id": "audit-terminal-bench2-01",
+    "baseline": "audit-terminal-bench2-01",
+    "model": "GPT-5.5",
+    "score": "82.7",
+    "date": "2026-04-23",
+    "date_kind": "published",
+    "track": "main",
+    "protocol": "厂商harness结果，非所有harness全局最高。",
+    "evidence": "provider",
+    "sources": [
+      "https://openai.com/index/introducing-gpt-5-5/"
+    ]
+  },
+  {
+    "id": "audit-swe-pro-01",
+    "baseline": "audit-swe-pro-01",
+    "model": "Claude Opus 4.7",
+    "score": "64.3",
+    "date": "2026-04-23",
+    "date_kind": "published",
+    "track": "main",
+    "protocol": "原始来源中的 SWE-bench Pro Public 公开成绩。",
+    "evidence": "provider",
+    "sources": [
+      "https://openai.com/index/introducing-gpt-5-5/"
+    ]
+  },
+  {
+    "id": "audit-hlce-01",
+    "baseline": "audit-hlce-01",
+    "model": "o4-mini high",
+    "score": "15.9",
+    "date": "2025-11",
+    "date_kind": "month",
+    "track": "main",
+    "protocol": "原始来源中的 HLCE235 pass@1 公开成绩。",
+    "evidence": "study",
+    "sources": [
+      "https://aclanthology.org/2025.findings-emnlp.1152/"
+    ]
+  },
+  {
+    "id": "audit-browsecomp-01",
+    "baseline": "audit-browsecomp-01",
+    "model": "GPT-5.5 Pro",
+    "score": "90.1",
+    "date": "2026-04-23",
+    "date_kind": "published",
+    "track": "main",
+    "protocol": "原始来源中的 BrowseComp tools 公开成绩。",
+    "evidence": "provider",
+    "sources": [
+      "https://openai.com/index/introducing-gpt-5-5/"
+    ]
+  },
+  {
+    "id": "audit-osworld-verified-01",
+    "baseline": "audit-osworld-verified-01",
+    "model": "GPT-5.5",
+    "score": "78.7",
+    "date": "2026-04-23",
+    "date_kind": "published",
+    "track": "main",
+    "protocol": "原始来源中的 OSWorld-Verified 公开成绩。",
+    "evidence": "provider",
+    "sources": [
+      "https://openai.com/index/introducing-gpt-5-5/",
+      "https://os-world.github.io/"
+    ]
+  },
+  {
+    "id": "audit-osworld-verified-02",
+    "baseline": "audit-osworld-verified-01",
+    "model": "Gemini3.6Flash",
+    "score": "83",
+    "date": "2026-07-21",
+    "date_kind": "published",
+    "track": "main",
+    "protocol": "原始来源中的 OSWorld-Verified 公开成绩。",
+    "evidence": "provider",
+    "sources": [
+      "https://deepmind.google/models/model-cards/gemini-3-6-flash/"
+    ]
+  },
+  {
+    "id": "audit-gdpval-01",
+    "baseline": "audit-gdpval-01",
+    "model": "GPT-5.2 Thinking",
+    "score": "70.9",
+    "date": "2025-12-11",
+    "date_kind": "published",
+    "track": "main",
+    "protocol": "原始来源中的 GDPval wins-or-ties 公开成绩。",
+    "evidence": "provider",
+    "sources": [
+      "https://openai.com/index/introducing-gpt-5-2/"
+    ]
+  },
+  {
+    "id": "audit-gdpval-02",
+    "baseline": "audit-gdpval-01",
+    "model": "GPT-5.5",
+    "score": "84.9",
+    "date": "2026-04-23",
+    "date_kind": "published",
+    "track": "main",
+    "protocol": "原始来源中的 GDPval wins-or-ties 公开成绩。",
+    "evidence": "provider",
+    "sources": [
+      "https://openai.com/index/introducing-gpt-5-5/"
+    ]
+  },
+  {
+    "id": "audit-tau2-01",
+    "baseline": "audit-tau2-01",
+    "model": "Gemini3.1Pro / Opus4.6",
+    "score": "99.3",
+    "date": "2026-02-19",
+    "date_kind": "published",
+    "track": "main",
+    "protocol": "各厂商提示配置不同，见模型卡。",
+    "evidence": "provider",
+    "sources": [
+      "https://deepmind.google/models/model-cards/gemini-3-1-pro/"
+    ]
+  },
+  {
+    "id": "audit-apex-01",
+    "baseline": "audit-apex-01",
+    "model": "Gemini3.1Pro",
+    "score": "33.5",
+    "date": "2026-02-19",
+    "date_kind": "published",
+    "track": "main",
+    "protocol": "原始来源中的 APEX-Agents pass@1 公开成绩。",
+    "evidence": "provider",
+    "sources": [
+      "https://deepmind.google/models/model-cards/gemini-3-1-pro/"
+    ]
+  },
+  {
+    "id": "audit-mcp-atlas-01",
+    "baseline": "audit-mcp-atlas-01",
+    "model": "Claude Opus4.7",
+    "score": "79.1",
+    "date": "2026-04-23",
+    "date_kind": "published",
+    "track": "main",
+    "protocol": "原始来源中的 MCP Atlas April2026 公开成绩。",
+    "evidence": "provider",
+    "sources": [
+      "https://openai.com/index/introducing-gpt-5-5/",
+      "https://labs.scale.com/leaderboard/mcp_atlas"
+    ]
+  },
+  {
+    "id": "audit-mcp-atlas-02",
+    "baseline": "audit-mcp-atlas-01",
+    "model": "Muse Spark",
+    "score": "82.2",
+    "date": "2026-11-13",
+    "date_kind": "retrieved",
+    "track": "main",
+    "protocol": "采用详细表可识别模型的一行；页眉83.6%未列对应模型，未使用。",
+    "evidence": "organizer",
+    "sources": [
+      "https://labs.scale.com/leaderboard/mcp_atlas"
+    ]
+  },
+  {
+    "id": "audit-scicode-01",
+    "baseline": "audit-scicode-01",
+    "model": "Fable5.2 Max Default Fallback",
+    "score": "67.708333",
+    "date": "2026-11-09",
+    "date_kind": "published",
+    "track": "main",
+    "protocol": "含提供方fallback，不是单一裸模型。",
+    "evidence": "organizer",
+    "sources": [
+      "https://artificialanalysis.ai/evaluations/scicode"
+    ]
+  },
+  {
+    "id": "audit-mmmlu-01",
+    "baseline": "audit-mmmlu-01",
+    "model": "Gemini3.1Pro",
+    "score": "92.6",
+    "date": "2026-02-19",
+    "date_kind": "published",
+    "track": "main",
+    "protocol": "原始来源中的 MMMLU 公开成绩。",
+    "evidence": "provider",
+    "sources": [
+      "https://deepmind.google/models/model-cards/gemini-3-1-pro/"
+    ]
+  },
+  {
+    "id": "audit-mrcr-01",
+    "baseline": "audit-mrcr-01",
+    "model": "Gemini3.1Pro",
+    "score": "84.9",
+    "date": "2026-02-19",
+    "date_kind": "published",
+    "track": "main",
+    "protocol": "原始来源中的 GDM MRCRv2 8needle128k 公开成绩。",
+    "evidence": "provider",
+    "sources": [
+      "https://deepmind.google/models/model-cards/gemini-3-1-pro/"
+    ]
+  },
+  {
+    "id": "audit-mrcr-02",
+    "baseline": "audit-mrcr-01",
+    "model": "Gemini3.6Flash",
+    "score": "91.8",
+    "date": "2026-07-21",
+    "date_kind": "published",
+    "track": "main",
+    "protocol": "原始来源中的 GDM MRCRv2 8needle128k 公开成绩。",
+    "evidence": "provider",
+    "sources": [
+      "https://deepmind.google/models/model-cards/gemini-3-6-flash/"
+    ]
+  },
+  {
+    "id": "audit-rli-01",
+    "baseline": "audit-rli-01",
+    "model": "Claude Fable5.2",
+    "score": "41.25",
+    "date": "2026-11-09",
+    "date_kind": "published",
+    "track": "main",
+    "protocol": "原始来源中的 RLI end-to-end 公开成绩。",
+    "evidence": "organizer",
+    "sources": [
+      "https://www.remotelabor.ai/",
+      "https://www.anthropic.com/claude-fable-and-mythos-5-2"
+    ]
+  },
+  {
+    "id": "audit-arc-agi-3-01",
+    "baseline": "arc3-rhae-standard",
+    "model": "Claude Fable5.2 xhigh",
+    "score": "81.2",
+    "date": "2026-11-09",
+    "date_kind": "published",
+    "track": "标准 harness",
+    "protocol": "原始来源中的 ARC-AGI-3 Standard 公开成绩。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/anthropic-claude-fable-5-2"
+    ]
+  },
+  {
+    "id": "audit-terminal-bench21-01",
+    "baseline": "audit-terminal-bench21-01",
+    "model": "Fable5.1 Max Default Fallback",
+    "score": "91.4",
+    "date": "2026-11-13",
+    "date_kind": "retrieved",
+    "track": "main",
+    "protocol": "原始来源中的 TB2.1 Terminus2 公开成绩。",
+    "evidence": "organizer",
+    "sources": [
+      "https://artificialanalysis.ai/evaluations/terminalbench-2-1"
+    ]
+  },
+  {
+    "id": "audit-mirrorcode-01",
+    "baseline": "audit-mirrorcode-01",
+    "model": "Claude Sonnet 5.5 (max)",
+    "score": "97.777778",
+    "date": "2026-10-05",
+    "date_kind": "available",
+    "track": "main",
+    "protocol": "Epoch AI 运行 ID UTD5SC5v2BgiwNauF9YrFo，采用 mean_score。",
+    "evidence": "organizer",
+    "sources": [
+      "https://epoch.ai/data/benchmarks.csv"
+    ]
+  },
+  {
+    "id": "audit-simpleqa-verified-01",
+    "baseline": "audit-simpleqa-verified-01",
+    "model": "Claude Fable 5.2 (max)",
+    "score": "94",
+    "date": "2026-11-09",
+    "date_kind": "available",
+    "track": "main",
+    "protocol": "Epoch AI 运行 ID nD5Vaw2G6nRyLNsjfrpaYc，采用 mean_score。",
+    "evidence": "organizer",
+    "sources": [
+      "https://epoch.ai/data/benchmarks.csv"
+    ]
+  },
+  {
+    "id": "audit-deepswe-01",
+    "baseline": "audit-deepswe-01",
+    "model": "GPT-6 Astra xhigh",
+    "score": "74.115044",
+    "date": "2026-09-03",
+    "date_kind": "published",
+    "track": "main",
+    "protocol": "原始来源中的 DeepSWE v1.1 公开成绩。",
+    "evidence": "organizer",
+    "sources": [
+      "https://deepswe.datacurve.ai/",
+      "https://openai.com/index/gpt-6-astra/"
+    ]
+  },
+  {
+    "id": "audit-mlebench-01",
+    "baseline": "audit-mlebench-01",
+    "model": "Claude Sonnet5",
+    "score": "66.9",
+    "date": "2026-07-21",
+    "date_kind": "published",
+    "track": "main",
+    "protocol": "不同于原MLE-bench获得奖牌比例。",
+    "evidence": "provider",
+    "sources": [
+      "https://deepmind.google/models/model-cards/gemini-3-6-flash/"
+    ]
+  },
+  {
+    "id": "audit-charxiv-01",
+    "baseline": "audit-charxiv-01",
+    "model": "Gemini3.6Flash",
+    "score": "85.2",
+    "date": "2026-07-21",
+    "date_kind": "published",
+    "track": "main",
+    "protocol": "原始来源中的 CharXiv Reasoning no-tools 公开成绩。",
+    "evidence": "provider",
+    "sources": [
+      "https://deepmind.google/models/model-cards/gemini-3-6-flash/"
+    ]
+  },
+  {
+    "id": "audit-icho-01",
+    "baseline": "audit-icho-01",
+    "model": "Gemini3.1DeepThink",
+    "score": "82.8",
+    "date": "2026-02-12",
+    "date_kind": "published",
+    "track": "main",
+    "protocol": "原始来源中的 IChO2025 theory 公开成绩。",
+    "evidence": "provider",
+    "sources": [
+      "https://deepmind.google/models/gemini/deep-think/"
+    ]
+  },
+  {
+    "id": "superglue-bert-plus",
+    "baseline": "superglue-macro",
+    "model": "BERT++",
+    "score": "71.5",
+    "date": "2019-08-01",
+    "date_kind": "published",
+    "track": "single model",
+    "protocol": "SuperGLUE 原论文 BERT++ 基线，使用各任务官方汇总指标。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/1905.00537"
+    ]
+  },
+  {
+    "id": "superglue-deberta-single",
+    "baseline": "superglue-macro",
+    "model": "DeBERTa 单模型",
+    "score": "89.9",
+    "date": "2021-01-06",
+    "date_kind": "published",
+    "track": "single model",
+    "protocol": "微软公布的测试集宏平均分。",
+    "evidence": "provider",
+    "sources": [
+      "https://www.microsoft.com/en-us/research/blog/microsoft-deberta-surpasses-human-performance-on-the-superglue-benchmark/"
+    ]
+  },
+  {
+    "id": "superglue-deberta-ensemble",
+    "baseline": "superglue-macro",
+    "model": "DeBERTa 集成",
+    "score": "90.3",
+    "date": "2021-01-06",
+    "date_kind": "published",
+    "track": "ensemble",
+    "protocol": "微软公布的测试集宏平均分。",
+    "evidence": "provider",
+    "sources": [
+      "https://www.microsoft.com/en-us/research/blog/microsoft-deberta-surpasses-human-performance-on-the-superglue-benchmark/"
+    ]
+  },
+  {
+    "id": "squad20-ie-net",
+    "baseline": "squad20-em",
+    "model": "IE-Net（ensemble）",
+    "score": "90.939",
+    "date": "2021-06-04",
+    "date_kind": "leaderboard",
+    "track": "SQuAD 2.0 test EM",
+    "protocol": "Stanford 官方 SQuAD 2.0 测试榜单。",
+    "evidence": "organizer",
+    "sources": [
+      "https://rajpurkar.github.io/SQuAD-explorer/"
+    ]
+  },
+  {
+    "id": "videomme-no-subs-gpt4o",
+    "baseline": "videomme-no-subs",
+    "model": "GPT-4o",
+    "score": "71.9",
+    "date": "2024-06-15",
+    "date_kind": "leaderboard",
+    "track": "无字幕 · 384 帧",
+    "protocol": "原榜 2024-06-15 更新，GPT-4o 采样 384 帧。",
+    "evidence": "organizer",
+    "sources": [
+      "https://video-mme.github.io/home_page.html"
+    ]
+  },
+  {
+    "id": "videomme-no-subs-gemini",
+    "baseline": "videomme-no-subs",
+    "model": "Gemini 1.5 Pro",
+    "score": "75.0",
+    "date": "2024-06-15",
+    "date_kind": "leaderboard",
+    "track": "无字幕 · 1/0.5 fps",
+    "protocol": "原榜 2024-06-15 更新，标明 1/0.5 fps。",
+    "evidence": "organizer",
+    "sources": [
+      "https://video-mme.github.io/home_page.html"
+    ]
+  },
+  {
+    "id": "videomme-with-subs-gpt4o",
+    "baseline": "videomme-with-subs",
+    "model": "GPT-4o",
+    "score": "77.2",
+    "date": "2024-06-15",
+    "date_kind": "leaderboard",
+    "track": "有字幕 · 384 帧",
+    "protocol": "原榜 2024-06-15 更新，GPT-4o 采样 384 帧。",
+    "evidence": "organizer",
+    "sources": [
+      "https://video-mme.github.io/home_page.html"
+    ]
+  },
+  {
+    "id": "videomme-with-subs-gemini",
+    "baseline": "videomme-with-subs",
+    "model": "Gemini 1.5 Pro",
+    "score": "81.3",
+    "date": "2024-06-15",
+    "date_kind": "leaderboard",
+    "track": "有字幕 · 1/0.5 fps",
+    "protocol": "原榜 2024-06-15 更新，标明 1/0.5 fps。",
+    "evidence": "organizer",
+    "sources": [
+      "https://video-mme.github.io/home_page.html"
+    ]
+  },
+  {
+    "id": "webarena-gpt4-cot",
+    "baseline": "webarena-v1-human",
+    "model": "GPT-4 CoT",
+    "score": "11.70",
+    "date": "2023-07-25",
+    "date_kind": "published",
+    "track": "原版 · 不可完成任务提示开启",
+    "protocol": "论文表 2。模型执行完整测试集，人工为模板抽样。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/2307.13854"
+    ]
+  },
+  {
+    "id": "webarena-gpt4-no-ua",
+    "baseline": "webarena-v1-human",
+    "model": "GPT-4 CoT",
+    "score": "14.41",
+    "date": "2023-07-25",
+    "date_kind": "published",
+    "track": "原版 · 不可完成任务提示关闭",
+    "protocol": "论文表 2 消融结果。人工使用含不可完成任务提示的抽样流程。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/2307.13854"
+    ]
+  },
+  {
+    "id": "osworld-gpt4-a11y",
+    "baseline": "osworld-v1-human",
+    "model": "GPT-4",
+    "score": "12.24",
+    "date": "2024-05-30",
+    "date_kind": "published",
+    "track": "可访问性树",
+    "protocol": "原论文表 5。模型使用可访问性树。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/2404.07972v2"
+    ]
+  },
+  {
+    "id": "charxiv-gpt4o-human",
+    "baseline": "charxiv-v1-human",
+    "model": "GPT-4o",
+    "score": "47.1",
+    "date": "2024-06-26",
+    "date_kind": "published",
+    "track": "论文原始评测",
+    "protocol": "原始论文的 Reasoning 结果。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/2406.18521"
+    ]
+  },
+  {
+    "id": "charxiv-internvl-human",
+    "baseline": "charxiv-v1-human",
+    "model": "InternVL Chat V1.5",
+    "score": "29.2",
+    "date": "2024-06-26",
+    "date_kind": "published",
+    "track": "论文原始评测",
+    "protocol": "原始论文的 Reasoning 结果。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/2406.18521"
+    ]
+  },
+  {
+    "id": "gpqa-extended-gpt4",
+    "baseline": "gpqa-extended-human",
+    "model": "GPT-4（检索与回退）",
+    "score": "39.4",
+    "date": "2023-11-20",
+    "date_kind": "published",
+    "track": "Extended · 带检索",
+    "protocol": "论文表 4。Extended 与 Diamond 是不同题集。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/2311.12022"
+    ]
+  },
+  {
+    "id": "hss-1",
+    "baseline": "hss-human",
+    "model": "GPT-6 Astra (max)",
+    "score": "53.6",
+    "date": "2026-10-06",
+    "date_kind": "published",
+    "track": "直接推理 · 表 1",
+    "protocol": "论文表 1 的总体通过率。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/2610.08966v1"
+    ]
+  },
+  {
+    "id": "hss-2",
+    "baseline": "hss-human",
+    "model": "GPT-6.1 Sol (max)",
+    "score": "46.6",
+    "date": "2026-10-06",
+    "date_kind": "published",
+    "track": "直接推理 · 表 1",
+    "protocol": "论文表 1 的总体通过率。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/2610.08966v1"
+    ]
+  },
+  {
+    "id": "hss-3",
+    "baseline": "hss-human",
+    "model": "Claude Opus 5.5 (xhigh)",
+    "score": "44.6",
+    "date": "2026-10-06",
+    "date_kind": "published",
+    "track": "直接推理 · 表 1",
+    "protocol": "论文表 1 的总体通过率。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/2610.08966v1"
+    ]
+  },
+  {
+    "id": "clockbench-1",
+    "baseline": "clockbench-human",
+    "model": "Claude Fable 5.2 Max",
+    "score": "87.8",
+    "date": "2026-11-28",
+    "date_kind": "retrieved",
+    "track": "官方总体榜",
+    "protocol": "官网读取的模拟钟表正确率日期为检索日。",
+    "evidence": "organizer",
+    "sources": [
+      "https://clockbench.ai/"
+    ]
+  },
+  {
+    "id": "clockbench-2",
+    "baseline": "clockbench-human",
+    "model": "Gemini 4 Carbon High",
+    "score": "85.0",
+    "date": "2026-11-28",
+    "date_kind": "retrieved",
+    "track": "官方总体榜",
+    "protocol": "官网读取的模拟钟表正确率日期为检索日。",
+    "evidence": "organizer",
+    "sources": [
+      "https://clockbench.ai/"
+    ]
+  },
+  {
+    "id": "clockbench-3",
+    "baseline": "clockbench-human",
+    "model": "GPT-6 Astra Max",
+    "score": "75.0",
+    "date": "2026-11-28",
+    "date_kind": "retrieved",
+    "track": "官方总体榜",
+    "protocol": "官网读取的模拟钟表正确率日期为检索日。",
+    "evidence": "organizer",
+    "sources": [
+      "https://clockbench.ai/"
+    ]
+  },
+  {
+    "id": "gaia-gpt4-plugins",
+    "baseline": "gaia-human",
+    "model": "GPT-4 + 插件",
+    "score": "15",
+    "date": "2023-11-21",
+    "date_kind": "published",
+    "track": "原论文 · 插件",
+    "protocol": "论文摘要配对给出约 15% 与 92%。不同工具使用条件见原文。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/2311.12983"
+    ]
+  },
+  {
+    "id": "mathvista-gpt4v",
+    "baseline": "mathvista-mini-human",
+    "model": "GPT-4V (Playground)",
+    "score": "49.9",
+    "date": "2024-01-21",
+    "date_kind": "published",
+    "track": "原论文 · testmini",
+    "protocol": "论文总体成绩。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/2310.02255v3"
+    ]
+  },
+  {
+    "id": "mathvista-qwen36",
+    "baseline": "mathvista-mini-human",
+    "model": "Qwen3.6-27B",
+    "score": "87.4",
+    "date": "2026-04-22",
+    "date_kind": "published",
+    "track": "模型卡 · testmini",
+    "protocol": "模型卡同名测试子集的报告成绩，提示与推理配置与原论文不同。",
+    "evidence": "provider",
+    "sources": [
+      "https://huggingface.co/Qwen/Qwen3.6-27B"
+    ]
+  },
+  {
+    "id": "egomonth-gemini",
+    "baseline": "egomonth-human",
+    "model": "Gemini 2.5 Pro",
+    "score": "71.8",
+    "date": "2026-08-13",
+    "date_kind": "published",
+    "track": "论文表 3",
+    "protocol": "全题集按 14 项任务宏平均。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/2608.13113"
+    ]
+  },
+  {
+    "id": "egomonth-qwen",
+    "baseline": "egomonth-human",
+    "model": "Qwen2.5-VL 32B",
+    "score": "58.0",
+    "date": "2026-08-13",
+    "date_kind": "published",
+    "track": "论文表 3",
+    "protocol": "全题集按 14 项任务宏平均。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/2608.13113"
+    ]
+  },
+  {
+    "id": "egoexo-next-gemini",
+    "baseline": "egoexo-next-human",
+    "model": "Gemini 3.1 Pro",
+    "score": "43.81",
+    "date": "2026-10-03",
+    "date_kind": "published",
+    "track": "论文表 1",
+    "protocol": "论文报告的八种设置平均成绩。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/2610.04506"
+    ]
+  },
+  {
+    "id": "egoexo-next-gpt",
+    "baseline": "egoexo-next-human",
+    "model": "GPT-5.2",
+    "score": "43.16",
+    "date": "2026-10-03",
+    "date_kind": "published",
+    "track": "论文表 1",
+    "protocol": "论文报告的八种设置平均成绩。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/2610.04506"
+    ]
+  },
+  {
+    "id": "aut-three-chatbots",
+    "baseline": "aut-human",
+    "model": "ChatGPT3 / ChatGPT4 / Copy.Ai",
+    "score": "2.91",
+    "date": "2023-09-14",
+    "date_kind": "published",
+    "track": "模型组 · 33 次会话",
+    "protocol": "同一组物品，合并三个聊天机器人的会话评分。两组答题条件和响应数不同。",
+    "evidence": "study",
+    "sources": [
+      "https://www.nature.com/articles/s41598-023-40858-3.pdf"
+    ]
+  },
+  {
+    "id": "race-ga",
+    "baseline": "race-human",
+    "model": "GA Reader",
+    "score": "44.1",
+    "date": "2017-04-16",
+    "date_kind": "published",
+    "track": "RACE 原版 test",
+    "protocol": "原论文表 5。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/1704.04683"
+    ]
+  },
+  {
+    "id": "race-roberta",
+    "baseline": "race-human",
+    "model": "RoBERTa",
+    "score": "83.2",
+    "date": "2019-07-26",
+    "date_kind": "published",
+    "track": "RACE 原版 test",
+    "protocol": "RoBERTa 原论文整体测试成绩。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/1907.11692"
+    ]
+  },
+  {
+    "id": "race-albert",
+    "baseline": "race-human",
+    "model": "ALBERT 单模型",
+    "score": "86.5",
+    "date": "2020-02-09",
+    "date_kind": "published",
+    "track": "RACE 原版 test",
+    "protocol": "ALBERT 论文表 10 单模型成绩。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/1909.11942"
+    ]
+  },
+  {
+    "id": "clue-csl-roberta",
+    "baseline": "clue-csl",
+    "model": "RoBERTa-wwm-ext-large",
+    "score": "82.13",
+    "date": "2020-11-05",
+    "date_kind": "published",
+    "track": "CSL 原版",
+    "protocol": "模型成绩和人工样本成绩分别出自同篇论文表 2 和表 3。",
+    "evidence": "study",
+    "sources": [
+      "https://aclanthology.org/2020.coling-main.419.pdf",
+      "https://arxiv.org/abs/2004.05986"
+    ]
+  },
+  {
+    "id": "clue-iflytek-roberta",
+    "baseline": "clue-iflytek",
+    "model": "RoBERTa-wwm-ext-large",
+    "score": "62.98",
+    "date": "2020-11-05",
+    "date_kind": "published",
+    "track": "IFLYTEK 原版",
+    "protocol": "模型成绩和人工样本成绩分别出自同篇论文表 2 和表 3。",
+    "evidence": "study",
+    "sources": [
+      "https://aclanthology.org/2020.coling-main.419.pdf",
+      "https://arxiv.org/abs/2004.05986"
+    ]
+  },
+  {
+    "id": "clue-tnews-roberta",
+    "baseline": "clue-tnews",
+    "model": "RoBERTa-wwm-ext-large",
+    "score": "58.61",
+    "date": "2020-11-05",
+    "date_kind": "published",
+    "track": "TNEWS 原版",
+    "protocol": "模型成绩和人工样本成绩分别出自同篇论文表 2 和表 3。",
+    "evidence": "study",
+    "sources": [
+      "https://aclanthology.org/2020.coling-main.419.pdf",
+      "https://arxiv.org/abs/2004.05986"
+    ]
+  },
+  {
+    "id": "clue-cluewsc2020-roberta",
+    "baseline": "clue-cluewsc2020",
+    "model": "RoBERTa-wwm-ext-large",
+    "score": "81.38",
+    "date": "2020-11-05",
+    "date_kind": "published",
+    "track": "CLUEWSC2020 原版",
+    "protocol": "模型成绩和人工样本成绩分别出自同篇论文表 2 和表 3。",
+    "evidence": "study",
+    "sources": [
+      "https://aclanthology.org/2020.coling-main.419.pdf",
+      "https://arxiv.org/abs/2004.05986"
+    ]
+  },
+  {
+    "id": "marcqa-deepseek",
+    "baseline": "marcqa-human",
+    "model": "DeepSeek-R1",
+    "score": "52.0",
+    "date": "2025-11-11",
+    "date_kind": "published",
+    "track": "原始研究",
+    "protocol": "原始研究图 2。此处是题集得分。",
+    "evidence": "study",
+    "sources": [
+      "https://www.nature.com/articles/s41598-025-22940-0"
+    ]
+  },
+  {
+    "id": "marcqa-claude",
+    "baseline": "marcqa-human",
+    "model": "Claude 4.1 Opus",
+    "score": "75.1",
+    "date": "2026-01-17",
+    "date_kind": "published",
+    "track": "后续研究 · 最高推理 · 15 次",
+    "protocol": "同一题集，论文的配对统计比较未达显著；该数值反映测试题得分。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/2601.11866"
+    ]
+  },
+  {
+    "id": "switchboard-ms",
+    "baseline": "switchboard-human",
+    "model": "Microsoft 组合语音识别",
+    "score": "5.8",
+    "date": "2016-10-17",
+    "date_kind": "published",
+    "track": "Hub5’00 Switchboard",
+    "protocol": "微软论文同测试子集结果，错误率越低越好。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/abs/1610.05256"
+    ]
+  },
+  {
+    "id": "vsi-tiny-gemini",
+    "baseline": "vsi-tiny-human",
+    "model": "Gemini 1.5 Pro",
+    "score": "48.8",
+    "date": "2024-12-18",
+    "date_kind": "published",
+    "track": "tiny · 图 6",
+    "protocol": "混合数值题与选择题的论文得分。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/2412.14171v1"
+    ]
+  },
+  {
+    "id": "ioi-2024-o1-live",
+    "baseline": "ioi-2024",
+    "model": "OpenAI o1-ioi",
+    "score": "213",
+    "date": "2024-09-12",
+    "date_kind": "published",
+    "track": "正式题目 · 同期直播评测",
+    "protocol": "同期采用比赛提交上限的研究跑分。",
+    "evidence": "provider",
+    "sources": [
+      "https://openai.com/index/learning-to-reason-with-llms/"
+    ]
+  },
+  {
+    "id": "ioi-2024-o3-replay",
+    "baseline": "ioi-2024",
+    "model": "OpenAI 早期 o3",
+    "score": "395.64",
+    "date": "2025-02-03",
+    "date_kind": "published",
+    "track": "赛后复测 · 每题 50 次提交",
+    "protocol": "论文报告的赛后复测，采用每题 50 次提交限制。",
+    "evidence": "provider",
+    "sources": [
+      "https://arxiv.org/html/2502.06807v1"
+    ]
+  },
+  {
+    "id": "ioi-2025-nvidia",
+    "baseline": "ioi-2025",
+    "model": "gpt-oss-120b + GenCluster",
+    "score": "446.75",
+    "date": "2025-10-20",
+    "date_kind": "published",
+    "track": "赛后复测 · 5,000 次生成",
+    "protocol": "NVIDIA 使用赛题和更高采样预算的复测。",
+    "evidence": "provider",
+    "sources": [
+      "https://huggingface.co/blog/nvidia/ioi-gold-medal-with-open-weight"
+    ]
+  },
+  {
+    "id": "ioi-2025-deepseek",
+    "baseline": "ioi-2025",
+    "model": "DeepSeek-V3.2-Speciale",
+    "score": "492",
+    "date": "2025-12-01",
+    "date_kind": "published",
+    "track": "厂商复测 · 技术报告表 4",
+    "protocol": "DeepSeek 使用当届赛题，复测条件见技术报告附录 D。",
+    "evidence": "provider",
+    "sources": [
+      "https://arxiv.org/html/2512.02556v1#S3.T4"
+    ]
+  },
+  {
+    "id": "imo-2025-openai",
+    "baseline": "imo-2025",
+    "model": "OpenAI 实验推理模型",
+    "score": "35",
+    "date": "2025-07-19",
+    "date_kind": "published",
+    "track": "同期场外作答 · 独立评阅",
+    "protocol": "同期场外作答，按两场各 4.5 小时，不使用外部工具。",
+    "evidence": "external_grading",
+    "sources": [
+      "https://openai.com/index/first-proof-submissions/",
+      "https://github.com/aw31/openai-imo-2025-proofs"
+    ]
+  },
+  {
+    "id": "imo-2025-deepseek",
+    "baseline": "imo-2025",
+    "model": "DeepSeek-V3.2-Speciale",
+    "score": "35",
+    "date": "2025-12-01",
+    "date_kind": "published",
+    "track": "厂商复测 · 技术报告表 4",
+    "protocol": "DeepSeek 使用当届赛题的厂商复测。",
+    "evidence": "provider",
+    "sources": [
+      "https://arxiv.org/html/2512.02556v1#S3.T4"
+    ]
+  },
+  {
+    "id": "imo-2026-nvidia",
+    "baseline": "imo-2026",
+    "model": "NVIDIA Nemotron 3 Ultra（集成）",
+    "score": "30",
+    "date": "2026-09-09",
+    "date_kind": "published",
+    "track": "每天 4.5 小时 · 官方阅卷",
+    "protocol": "研究称在每天 4.5 小时内完成，由官方 IMO 阅卷人评分。",
+    "evidence": "external_grading",
+    "sources": [
+      "https://arxiv.org/html/2609.10712v1#S5.SS3"
+    ]
+  },
+  {
+    "id": "iol-2026-opus",
+    "baseline": "iol-2026-gold",
+    "model": "Claude Opus 4.8",
+    "score": "79.5",
+    "date": "2026-08-18",
+    "date_kind": "published",
+    "track": "平行评测 · 算力不设上限",
+    "protocol": "IOL 评委按同样的评分规则对五道题打分；模型属于独立平行评测。",
+    "evidence": "external_grading",
+    "sources": [
+      "https://arxiv.org/html/2608.18011v1#S4.T5"
+    ]
+  },
+  {
+    "id": "iol-2026-gemini",
+    "baseline": "iol-2026-gold",
+    "model": "Gemini 3.6 Flash",
+    "score": "60.5",
+    "date": "2026-08-18",
+    "date_kind": "published",
+    "track": "平行评测 · 算力不设上限",
+    "protocol": "IOL 评委按同样的评分规则对五道题打分。",
+    "evidence": "external_grading",
+    "sources": [
+      "https://arxiv.org/html/2608.18011v1#S4.T5"
+    ]
+  },
+  {
+    "id": "cmo-2025-interns1",
+    "baseline": "cmo-2025-gold",
+    "model": "上海 AI 实验室 Intern-S1",
+    "score": "102",
+    "date": "2026-01-04",
+    "date_kind": "published",
+    "track": "受邀评测 · 官方评分",
+    "protocol": "主办方邀请的 AI 场次，同样时长、使用官方评阅标准。",
+    "evidence": "external_grading",
+    "sources": [
+      "https://www.shlab.org.cn/news/5444307",
+      "https://www.shlab.org.cn/news/5444221"
+    ]
+  },
+  {
+    "id": "cmo-2025-deepseek",
+    "baseline": "cmo-2025-gold",
+    "model": "DeepSeek-V3.2-Speciale",
+    "score": "102",
+    "date": "2025-12-01",
+    "date_kind": "published",
+    "track": "厂商复测 · 英文题本",
+    "protocol": "技术报告表 4，独立复测。",
+    "evidence": "provider",
+    "sources": [
+      "https://arxiv.org/html/2512.02556v1#S3.T4"
+    ]
+  },
+  {
+    "id": "putnam-2024-deepseek",
+    "baseline": "putnam-2024-mean",
+    "model": "DeepSeekMath-V2",
+    "score": "118",
+    "date": "2025-11-27",
+    "date_kind": "published",
+    "track": "厂商赛后复测 · 扩展推理",
+    "protocol": "用公开的 2024 赛题进行研究复测，使用测试时扩展计算。",
+    "evidence": "provider",
+    "sources": [
+      "https://arxiv.org/html/2511.22570v1"
+    ]
+  },
+  {
+    "id": "putnam-2025-agent",
+    "baseline": "putnam-2025-mean",
+    "model": "DeepSeek-V3.2-Speciale Agent",
+    "score": "103",
+    "date": "2026-02-26",
+    "date_kind": "published",
+    "track": "按官方标准匿名评阅",
+    "protocol": "MathArena 组织的场外 AI 评测，匿名答卷按人类评分标准评阅。",
+    "evidence": "external_grading",
+    "sources": [
+      "https://matharena.ai/putnam/"
+    ]
+  },
+  {
+    "id": "putnam-2025-gemini",
+    "baseline": "putnam-2025-mean",
+    "model": "Gemini 3 Pro Preview",
+    "score": "91",
+    "date": "2026-02-26",
+    "date_kind": "published",
+    "track": "按官方标准匿名评阅",
+    "protocol": "MathArena 组织的场外 AI 评测，匿名答卷按人类评分标准评阅。",
+    "evidence": "external_grading",
+    "sources": [
+      "https://matharena.ai/putnam/"
+    ]
+  },
+  {
+    "id": "frontierswe-v2-fable",
+    "baseline": "frontierswe-v2",
+    "model": "Claude Fable 5.2",
+    "score": "69.9",
+    "date": "2026-11-28",
+    "date_kind": "retrieved",
+    "track": "V2 官网榜单",
+    "protocol": "发布方榜单显示 69.9%，误差条 ±8.6。",
+    "evidence": "organizer",
+    "sources": [
+      "https://www.frontierswe.com/"
+    ]
+  },
+  {
+    "id": "lhtb-2-1",
+    "baseline": "lhtb-2-dense",
+    "model": "GPT-6 Astra",
+    "score": "0.69",
+    "date": "2026-10-16",
+    "date_kind": "published",
+    "track": "2.0 · 每题 3 小时",
+    "protocol": "77 题、每题 3 小时，另有 37 项奖励达到 0.95。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/abs/2610.14146"
+    ]
+  },
+  {
+    "id": "lhtb-2-2",
+    "baseline": "lhtb-2-dense",
+    "model": "GPT-5.6 Sol",
+    "score": "0.67",
+    "date": "2026-10-16",
+    "date_kind": "published",
+    "track": "2.0 · 每题 3 小时",
+    "protocol": "77 题、每题 3 小时，另有 32 项奖励达到 0.95。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/abs/2610.14146"
+    ]
+  },
+  {
+    "id": "frontiermath-erdos-astra",
+    "baseline": "frontiermath-erdos-68",
+    "model": "GPT-6 Astra",
+    "score": "2",
+    "date": "2026-11-28",
+    "date_kind": "retrieved",
+    "track": "68 题 · 官方榜单",
+    "protocol": "Epoch AI 记录的官方运行。观测日为检索日。",
+    "evidence": "organizer",
+    "sources": [
+      "https://epoch.ai/benchmarks/frontiermath-erdos",
+      "https://epoch.ai/latest/announcing-frontiermath-erdos"
+    ]
+  },
+  {
+    "id": "glue-gpt",
+    "baseline": "glue-2018-test",
+    "model": "OpenAI GPT",
+    "score": "72.8",
+    "date": "2018-10-11",
+    "date_kind": "published",
+    "track": "原版官方榜单",
+    "protocol": "BERT 论文发布时的 GLUE 官方榜单对照。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/1810.04805"
+    ]
+  },
+  {
+    "id": "glue-bert",
+    "baseline": "glue-2018-test",
+    "model": "BERT Large",
+    "score": "80.5",
+    "date": "2018-10-11",
+    "date_kind": "published",
+    "track": "原版官方榜单",
+    "protocol": "BERT 论文发布时的 GLUE 官方榜单成绩。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/1810.04805"
+    ]
+  },
+  {
+    "id": "vqa20-beit3",
+    "baseline": "vqa20-test-std",
+    "model": "BEiT-3",
+    "score": "84.03",
+    "date": "2022-08-22",
+    "date_kind": "published",
+    "track": "test-standard",
+    "protocol": "BEiT-3 论文表 4 单模型成绩。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/2208.10442"
+    ]
+  },
+  {
+    "id": "vqa20-coca",
+    "baseline": "vqa20-test-std",
+    "model": "CoCa",
+    "score": "82.30",
+    "date": "2022-08-22",
+    "date_kind": "published",
+    "track": "test-standard",
+    "protocol": "BEiT-3 论文表 4 汇总的同子集对照。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/2208.10442"
+    ]
+  },
+  {
+    "id": "arc2-o3-low-human",
+    "baseline": "arc2-semi-private-human",
+    "model": "o3-preview-low",
+    "score": "4",
+    "date": "2025-03-24",
+    "date_kind": "published",
+    "track": "半私有 · 搜索与合成",
+    "protocol": "首发公告小表，取得 4% 的特殊运行条件见星号说明。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/blog/announcing-arc-agi-2-and-arc-prize-2025"
+    ]
+  },
+  {
+    "id": "arc2-o3-medium-human",
+    "baseline": "arc2-semi-private-human",
+    "model": "o3 Medium",
+    "score": "3.0",
+    "date": "2025-05-14",
+    "date_kind": "published",
+    "track": "半私有 · 官方标准",
+    "protocol": "同一半私有评测，论文主表。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/2505.11831"
+    ]
+  },
+  {
+    "id": "arc2-astra-human",
+    "baseline": "arc2-semi-private-human",
+    "model": "GPT-6.2 Astra (max)",
+    "score": "95.8",
+    "date": "2026-11-17",
+    "date_kind": "published",
+    "track": "半私有 · 官方标准",
+    "protocol": "ARC Prize 的标准榜模型结果，max 推理强度。当前模型与早期模型的推理预算不同。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/openai-gpt-6-2"
+    ]
+  },
+  {
+    "id": "arc3-astra-standard",
+    "baseline": "arc3-rhae-standard",
+    "model": "GPT-6.2 Astra (max)",
+    "score": "70.3",
+    "date": "2026-11-17",
+    "date_kind": "published",
+    "track": "标准 harness",
+    "protocol": "同一官方结果表的标准运行，本记录为 max。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/openai-gpt-6-2"
+    ]
+  },
+  {
+    "id": "arc3-astra-adapter",
+    "baseline": "arc3-rhae-adapter",
+    "model": "GPT-6.2 Astra (xhigh)",
+    "score": "100.0",
+    "date": "2026-11-17",
+    "date_kind": "published",
+    "track": "提供方适配器",
+    "protocol": "同一官方结果表的适配器运行，本记录为 xhigh。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/openai-gpt-6-2"
+    ]
+  },
+  {
+    "id": "frontiermath-open-20261128",
+    "baseline": "frontiermath-open-ai-solved",
+    "model": "Epoch AI 题库统计",
+    "score": "5",
+    "date": "2026-11-28",
+    "date_kind": "retrieved",
+    "track": "主页未筛选 · AI 已解",
+    "protocol": "动态目录当日公开标签的计数，随题库和归类规则更新。",
+    "evidence": "organizer",
+    "sources": [
+      "https://epoch.ai/frontiermath/open-problems"
+    ]
+  },
+  {
+    "id": "livebench2-neon-20261128",
+    "baseline": "livebench-2-overall",
+    "model": "Gemini 4 Neon",
+    "score": "87.4",
+    "date": "2026-11-28",
+    "date_kind": "retrieved",
+    "track": "官网 2.0 总体榜",
+    "protocol": "官网索引快照中的总体加权分。",
+    "evidence": "organizer",
+    "sources": [
+      "https://livebench.ai/?authuser=0"
+    ]
   }
 ]
