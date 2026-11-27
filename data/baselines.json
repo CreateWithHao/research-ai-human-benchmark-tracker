@@ -1,0 +1,253 @@
+{
+  "squad11-em": {
+    "benchmark": "SQuAD",
+    "edition": "1.1 隐藏测试集",
+    "metric": "精确匹配率（EM）",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "human_reference",
+    "value": "82.304",
+    "reference": "Stanford 公布的测试集人类参考。原作者将其描述为单人作答的评测口径。",
+    "sources": [
+      "https://rajpurkar.github.io/SQuAD-explorer/",
+      "https://nlp.stanford.edu/pubs/rajpurkar2018squad.pdf"
+    ]
+  },
+  "simplebench-mcq": {
+    "benchmark": "SimpleBench",
+    "edition": "选择题",
+    "metric": "AVG@5",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "human_mean",
+    "value": "83.7",
+    "reference": "9 位非专业受试者的均值。",
+    "sources": [
+      "https://simple-bench.com/"
+    ]
+  },
+  "imagenet-top5": {
+    "benchmark": "ImageNet",
+    "edition": "ILSVRC 图像分类",
+    "metric": "Top-5 正确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "human_reference",
+    "value": "94.9",
+    "reference": "受训标注者 A1 的抽样结果（1,500 张图），模型评估使用完整测试集。",
+    "sources": [
+      "https://arxiv.org/html/1409.0575"
+    ]
+  },
+  "mmlu-estimate": {
+    "benchmark": "MMLU",
+    "edition": "原版",
+    "metric": "准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "human_reference",
+    "value": "89.8",
+    "reference": "原论文估算专家得分。",
+    "sources": [
+      "https://arxiv.org/html/2009.03300v3"
+    ]
+  },
+  "rebench-card": {
+    "benchmark": "RE-Bench",
+    "edition": "DeepMind 模型卡口径",
+    "metric": "人类参照归一化平均分",
+    "unit": "归一化分",
+    "direction": "higher",
+    "kind": "human_reference",
+    "value": "1",
+    "reference": "模型卡的归一化参考。原论文的人类样本统计与归一化锚点是不同的量。",
+    "sources": [
+      "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-3-1-Pro-Model-Card.pdf",
+      "https://arxiv.org/abs/2411.15114"
+    ]
+  },
+  "imo-2024": {
+    "benchmark": "IMO",
+    "edition": "2024",
+    "metric": "总分",
+    "unit": "分",
+    "direction": "higher",
+    "kind": "gold_cutoff",
+    "value": "29",
+    "reference": "2024 年官方金牌线（满分 42）。",
+    "sources": [
+      "https://www.imo-official.org/editions/2024/"
+    ]
+  },
+  "imo-2025": {
+    "benchmark": "IMO",
+    "edition": "2025",
+    "metric": "总分",
+    "unit": "分",
+    "direction": "higher",
+    "kind": "gold_cutoff",
+    "value": "35",
+    "reference": "2025 年官方金牌线（满分 42）。",
+    "sources": [
+      "https://www.imo-official.org/editions/2025/"
+    ]
+  },
+  "imo-2026": {
+    "benchmark": "IMO",
+    "edition": "2026",
+    "metric": "总分",
+    "unit": "分",
+    "direction": "higher",
+    "kind": "gold_cutoff",
+    "value": "29",
+    "reference": "2026 年官方金牌线（满分 42）。",
+    "sources": [
+      "https://www.imo-official.org/editions/2026/"
+    ]
+  },
+  "ioi-2026": {
+    "benchmark": "IOI",
+    "edition": "2026",
+    "metric": "总分",
+    "unit": "分",
+    "direction": "higher",
+    "kind": "gold_cutoff",
+    "value": "361.12",
+    "reference": "2026 年官方金牌线（满分 600）。",
+    "sources": [
+      "https://stats.ioinformatics.org/olympiads/2026"
+    ]
+  },
+  "arc-agi2-task": {
+    "benchmark": "ARC-AGI-2",
+    "edition": "半私有题集",
+    "metric": "正确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "任务满分。",
+    "sources": [
+      "https://arcprize.org/results"
+    ]
+  },
+  "gpqa-diamond-task": {
+    "benchmark": "GPQA Diamond",
+    "edition": "Epoch AI 独立评测",
+    "metric": "准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "任务满分。原论文的专家样本存在选择偏差，独立模型评测与其条件有差异。",
+    "sources": [
+      "https://arxiv.org/html/2311.12022v1",
+      "https://epoch.ai/benchmarks/gpqa-diamond"
+    ]
+  },
+  "ipho-2026-theory": {
+    "benchmark": "IPhO",
+    "edition": "2026 理论卷",
+    "metric": "理论卷得分",
+    "unit": "分",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "30",
+    "reference": "理论卷满分。完整赛事另有实验卷。",
+    "sources": [
+      "https://humanfia.ai/news/2026-10-05-olympiads"
+    ]
+  },
+  "longbench-v2": {
+    "benchmark": "LongBench",
+    "edition": "v2 · 表 2",
+    "metric": "总体准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "human_mean",
+    "value": "53.7",
+    "reference": "同批测评题目上，人工专家审题者在 15 分钟口径下的平均准确率。",
+    "sources": [
+      "https://aclanthology.org/2025.acl-long.183.pdf"
+    ]
+  },
+  "frontiermath-23": {
+    "benchmark": "FrontierMath",
+    "edition": "人类对照竞赛 · 23 题",
+    "metric": "解题率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "human_mean",
+    "value": "19",
+    "reference": "8 支由优秀数学本科生和学科专家组成的队伍均值；题目是 Tier 1–3 的 23 题样本。",
+    "sources": [
+      "https://epoch.ai/gradient-updates/is-ai-already-superhuman-on-frontiermath"
+    ]
+  },
+  "remote-associates-2025": {
+    "benchmark": "Remote Associates Task",
+    "edition": "Carolus 等 · 研究 2",
+    "metric": "平均答对题数",
+    "unit": "题（满分 30）",
+    "direction": "higher",
+    "kind": "human_mean",
+    "value": "13.24",
+    "reference": "50 名英语母语参与者的均值；人工每题 15 秒。",
+    "sources": [
+      "https://www.nature.com/articles/s41598-025-05745-z"
+    ]
+  },
+  "mira-diagnosis-2026": {
+    "benchmark": "MIRA 医学诊断模拟",
+    "edition": "Ferber 等 · 图 3a",
+    "metric": "诊断准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "human_mean",
+    "value": "78.1",
+    "reference": "持专科资格医生组在同一模拟病历环境中的平均准确率。",
+    "sources": [
+      "https://www.nature.com/articles/s41586-026-10675-5"
+    ]
+  },
+  "icpc-2025-solved": {
+    "benchmark": "ICPC",
+    "edition": "2025 总决赛",
+    "metric": "通过题数",
+    "unit": "题",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "12",
+    "reference": "该届总决赛 12 题，名次还取决于罚时。",
+    "sources": [
+      "https://deepmind.google/blog/gemini-achieves-gold-medal-level-at-the-international-collegiate-programming-contest-world-finals/",
+      "https://worldfinals.icpc.global/2025/about.html"
+    ]
+  },
+  "us-social-norms": {
+    "benchmark": "日常社会规范估计",
+    "edition": "Eriksson 等 · 图 2",
+    "metric": "平均绝对误差（MAE）",
+    "unit": "分",
+    "direction": "lower",
+    "kind": "human_mean",
+    "value": "1.77",
+    "reference": "320 名美国受试者的个体平均绝对误差，按随机抽题难度校正。",
+    "sources": [
+      "https://www.nature.com/articles/s44488-026-00018-8"
+    ]
+  },
+  "hfe-family-reliability": {
+    "benchmark": "Humanity’s First Exam",
+    "edition": "HFE · 原版",
+    "metric": "题组稳定性 family pass⁴",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "题组稳定性指标的满分。",
+    "sources": [
+      "https://storage.googleapis.com/deepmind-media/papers/hfe_tech_paper.pdf"
+    ]
+  }
+}

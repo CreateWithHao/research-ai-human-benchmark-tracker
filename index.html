@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="按公开证据追踪 AI 超过人类样本均值与达到当届赛事金牌线的情况。">
+  <title>AI 发展水平测评 · Create with Hao</title>
+  <link rel="stylesheet" href="dashboard.css">
+  <script src="dashboard.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap topbar">
+      <a class="brand" href="./">Create with Hao</a>
+      <nav aria-label="页面导航">
+        <a href="#results">测评结果</a>
+        <a href="#method">判定方法</a>
+        <a href="https://github.com/CreateWithHao/ai-human-benchmark-tracker">GitHub</a>
+      </nav>
+    </div>
+    <div class="wrap intro">
+      <h1>AI 发展水平测评</h1>
+      <p>哪些 AI 已超过人类样本均值，或达到国际赛事金牌线？</p>
+      <dl class="metrics">
+        <div><dt>超过人类样本均值</dt><dd id="mean-count">—</dd></div>
+        <div><dt>达到当届金牌线</dt><dd id="gold-count">—</dd></div>
+        <div><dt>最新收录日期</dt><dd id="last-date" class="metric-date">—</dd></div>
+      </dl>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="panel" aria-labelledby="timeline-heading">
+      <header class="section-heading">
+        <div>
+          <h2 id="timeline-heading">已收录的最早跨线年份</h2>
+          <p>每项参照取一条最早的记录。空心圆表示只掌握收录日期。</p>
+        </div>
+        <div class="key" aria-label="图例">
+          <span><i class="dot mean" aria-hidden="true"></i>超过样本均值</span>
+          <span><i class="dot gold" aria-hidden="true"></i>达到金牌线</span>
+        </div>
+      </header>
+      <div id="timeline" class="timeline" aria-label="按年排列的测评里程碑" aria-busy="true">正在读取测评记录…</div>
+    </section>
+
+    <section class="panel" id="results" aria-labelledby="results-heading">
+      <header class="section-heading">
+        <h2 id="results-heading">测评记录</h2>
+        <div class="exports"><a href="results.csv" download>CSV</a><a href="results.json" download>JSON</a></div>
+      </header>
+      <div class="filters">
+        <label>判定
+          <select id="status">
+            <option value="crossings">全部跨线记录</option>
+            <option value="above_human_mean">超过人类样本均值</option>
+            <option value="gold_standard">达到金牌线</option>
+            <option value="reference_only">背景观测</option>
+            <option value="threshold_not_met">未跨越门槛</option>
+            <option value="all">全部观测</option>
+          </select>
+        </label>
+        <label>搜索
+          <input id="search" type="search" placeholder="例如 IMO、医学诊断、GPT-6">
+        </label>
+      </div>
+      <p class="record-count" id="record-count" role="status"></p>
+      <div id="records" class="records"></div>
+      <button type="button" id="more" hidden>显示更多</button>
+    </section>
+
+    <section class="panel method" id="method" aria-labelledby="method-heading">
+      <h2 id="method-heading">判定方法</h2>
+      <dl class="rules">
+        <div><dt>超过人类样本均值</dt><dd>同一题集与指标下，模型成绩严格优于实测人类样本的均值。人类样本和评测条件随记录展示。</dd></div>
+        <div><dt>达到金牌线</dt><dd>对照同一届赛事的官方门槛。参赛身份、时限和评分方式见每条记录。</dd></div>
+        <div><dt>背景观测</dt><dd>包括单人参照、专家估计、归一化锚点和任务满分，可在记录区查看。</dd></div>
+      </dl>
+      <p class="method-link"><a href="https://github.com/CreateWithHao/ai-human-benchmark-tracker/blob/main/README.md">完整方法与更新方式</a> <a href="https://github.com/CreateWithHao/ai-human-benchmark-tracker/blob/main/candidates.md">待核验线索</a></p>
+    </section>
+  </main>
+  <footer class="wrap footer">Create with Hao <a href="https://github.com/CreateWithHao/ai-human-benchmark-tracker">查看源代码</a></footer>
+</body>
+</html>

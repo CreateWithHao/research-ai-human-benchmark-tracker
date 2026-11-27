@@ -1,0 +1,243 @@
+[
+  {
+    "id": "imagenet-prelu",
+    "baseline": "imagenet-top5",
+    "model": "PReLU ensemble",
+    "score": "95.06",
+    "date": "2015-02-06",
+    "date_kind": "published",
+    "track": "ensemble",
+    "protocol": "完整测试集 Top-5 错误率 4.94%，按 100 减错误率换算。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/1502.01852"
+    ]
+  },
+  {
+    "id": "mmlu-gemini-ultra",
+    "baseline": "mmlu-estimate",
+    "model": "Gemini Ultra",
+    "score": "90",
+    "date": "2023-12-06",
+    "date_kind": "published",
+    "track": "uncertainty-routed CoT",
+    "protocol": "模型采用不确定性路由的思维链方法。",
+    "evidence": "provider",
+    "sources": [
+      "https://deepmind.google/gemini/gemini_1_report.pdf"
+    ]
+  },
+  {
+    "id": "rebench-gemini31",
+    "baseline": "rebench-card",
+    "model": "Gemini 3.1 Pro Deep Think",
+    "score": "1.27",
+    "date": "2026-02-19",
+    "date_kind": "published",
+    "track": "Deep Think",
+    "protocol": "依据该模型卡的人类参照归一化口径。",
+    "evidence": "provider",
+    "sources": [
+      "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-3-1-Pro-Model-Card.pdf"
+    ]
+  },
+  {
+    "id": "imo-2024-deepmind",
+    "baseline": "imo-2024",
+    "model": "AlphaProof + AlphaGeometry 2",
+    "score": "28",
+    "date": "2024-07-25",
+    "date_kind": "published",
+    "track": "formal",
+    "protocol": "部分题目由人翻译为形式语言，最长用时约三天。",
+    "evidence": "provider",
+    "sources": [
+      "https://deepmind.google/blog/ai-solves-imo-problems-at-silver-medal-level/"
+    ]
+  },
+  {
+    "id": "imo-2025-deepmind",
+    "baseline": "imo-2025",
+    "model": "Gemini Deep Think",
+    "score": "35",
+    "date": "2025-07-21",
+    "date_kind": "published",
+    "track": "natural language, timed",
+    "protocol": "自然语言作答，按每场 4.5 小时限时。DeepMind 公布 IMO 协调者评分与认证。",
+    "evidence": "external_grading",
+    "sources": [
+      "https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/"
+    ]
+  },
+  {
+    "id": "imo-2026-dots",
+    "baseline": "imo-2026",
+    "model": "dots-note-3.0 internal",
+    "score": "42",
+    "date": "2026-07-21",
+    "date_kind": "published",
+    "track": "natural language",
+    "protocol": "dots 团队发布解答并称由组委会组织评分。这里比较当届分数门槛。",
+    "evidence": "external_grading",
+    "sources": [
+      "https://huggingface.co/datasets/dots-studio/dots-imo2026"
+    ]
+  },
+  {
+    "id": "ioi-2026-nemotron",
+    "baseline": "ioi-2026",
+    "model": "NVIDIA Nemotron + GenCorrect",
+    "score": "535.4",
+    "date": "2026-09-03",
+    "date_kind": "published",
+    "track": "specialized system, unofficial",
+    "protocol": "模型方报告的非正式运行，采用专用模型与 GenCorrect。",
+    "evidence": "provider",
+    "sources": [
+      "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-3-Competitive-Coding-550B-A55B-NVFP4/blob/main/README.md"
+    ]
+  },
+  {
+    "id": "arc-agi2-astra62",
+    "baseline": "arc-agi2-task",
+    "model": "GPT-6.2 Astra",
+    "score": "95.8",
+    "date": "2026-11-17",
+    "date_kind": "published",
+    "track": "max",
+    "protocol": "ARC Prize 半私有题集，推理强度 max。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/openai-gpt-6-2-astra"
+    ]
+  },
+  {
+    "id": "gpqa-astra62",
+    "baseline": "gpqa-diamond-task",
+    "model": "GPT-6.2 Astra",
+    "score": "96.8",
+    "date": "2026-11-25",
+    "date_kind": "retrieved",
+    "track": "Epoch AI max",
+    "protocol": "Epoch AI 公布 96.8% ±1.2 个百分点，日期为原网页核验补充记录。",
+    "evidence": "organizer",
+    "sources": [
+      "https://epoch.ai/benchmarks/gpqa-diamond"
+    ]
+  },
+  {
+    "id": "ipho-2026-humanfia",
+    "baseline": "ipho-2026-theory",
+    "model": "Humanfia + GPT-5.6 Sol / Kimi K3",
+    "score": "30",
+    "date": "2026-10-05",
+    "date_kind": "published",
+    "track": "theory only",
+    "protocol": "团队自行评分，范围为理论卷。",
+    "evidence": "provider",
+    "sources": [
+      "https://humanfia.ai/news/2026-10-05-olympiads"
+    ]
+  },
+  {
+    "id": "longbench-v2-o1-preview",
+    "baseline": "longbench-v2",
+    "model": "o1-preview-2024-09-12",
+    "score": "57.7",
+    "date": "2024-12-19",
+    "date_kind": "published",
+    "track": "paper Table 2",
+    "protocol": "同一题集与整体准确率。模型使用推理，未套用人工限时；弃答依表 2 原始计分。",
+    "evidence": "study",
+    "sources": [
+      "https://aclanthology.org/2025.acl-long.183.pdf",
+      "https://arxiv.org/abs/2412.15204"
+    ]
+  },
+  {
+    "id": "frontiermath-23-sample",
+    "baseline": "frontiermath-23",
+    "model": "OpenAI o4-mini (medium)",
+    "score": "22",
+    "date": "2025-05-23",
+    "date_kind": "published",
+    "track": "human baseline contest pass@1",
+    "protocol": "同一批题目，人工可联网作答 4.5 小时，模型按 pass@1 评估。人类各队合并解出 35%。",
+    "evidence": "organizer",
+    "sources": [
+      "https://epoch.ai/gradient-updates/is-ai-already-superhuman-on-frontiermath"
+    ]
+  },
+  {
+    "id": "remote-associates-2025-sample",
+    "baseline": "remote-associates-2025",
+    "model": "Bard / CopyAI / ChatGPT 3.5 / ChatGPT 4",
+    "score": "18.03",
+    "date": "2025-06-20",
+    "date_kind": "published",
+    "track": "pooled 40 chatbot sessions",
+    "protocol": "同一组 30 道远距离联想题。四种聊天机器人各运行 10 次，18.03 为合并均值。",
+    "evidence": "study",
+    "sources": [
+      "https://www.nature.com/articles/s41598-025-05745-z"
+    ]
+  },
+  {
+    "id": "mira-diagnosis-2026-sample",
+    "baseline": "mira-diagnosis-2026",
+    "model": "MIRA",
+    "score": "87.8",
+    "date": "2026-06-17",
+    "date_kind": "published",
+    "track": "sandbox EHR simulation",
+    "protocol": "论文图 3a，真实病例的病历系统模拟。成绩仅适用于该模拟与选定病例。",
+    "evidence": "study",
+    "sources": [
+      "https://www.nature.com/articles/s41586-026-10675-5"
+    ]
+  },
+  {
+    "id": "icpc-2025-solved-sample",
+    "baseline": "icpc-2025-solved",
+    "model": "Gemini 2.5 Deep Think",
+    "score": "10",
+    "date": "2025-09-17",
+    "date_kind": "published",
+    "track": "remote parallel run",
+    "protocol": "DeepMind 报告的远程运行；裁判按赛题接受 10 道解答。此处只记录通过数。",
+    "evidence": "provider",
+    "sources": [
+      "https://deepmind.google/blog/gemini-achieves-gold-medal-level-at-the-international-collegiate-programming-contest-world-finals/",
+      "https://worldfinals.icpc.global/2025/about.html"
+    ]
+  },
+  {
+    "id": "us-social-norms-gemini3flash",
+    "baseline": "us-social-norms",
+    "model": "Gemini 3 Flash",
+    "score": "0.78",
+    "date": "2026-09-01",
+    "date_kind": "published",
+    "track": "Fig. 2, single-run MAE",
+    "protocol": "555 个美国日常情境。模型成绩为 15 次单独运行的误差均值；各受试者估计随机分配的 50 个情境。",
+    "evidence": "study",
+    "sources": [
+      "https://www.nature.com/articles/s44488-026-00018-8",
+      "https://assets-eu.researchsquare.com/files/rs-9161239/v1/879ef5dc-6e2d-4cbb-a264-9df2538b0d75.pdf"
+    ]
+  },
+  {
+    "id": "hfe-family-reliability-astra62",
+    "baseline": "hfe-family-reliability",
+    "model": "GPT-6.2 Astra (xhigh)",
+    "score": "92.4",
+    "date": "2026-11-24",
+    "date_kind": "published",
+    "track": "HFE family pass⁴",
+    "protocol": "每组四个提示变体，每个提示四次生成，统计全部通过的联合稳定性；论文表 4。",
+    "evidence": "study",
+    "sources": [
+      "https://storage.googleapis.com/deepmind-media/papers/hfe_tech_paper.pdf"
+    ]
+  }
+]
