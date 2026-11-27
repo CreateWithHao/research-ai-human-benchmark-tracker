@@ -33,7 +33,7 @@ STATUS = {
     "threshold_not_met": "未跨越门槛",
     "reference_only": "背景观测",
 }
-DATE_KINDS = {"year": "年份", "month": "月份", "published": "发布", "leaderboard": "榜单", "retrieved": "检索", "available": "公开可查"}
+DATE_KINDS = {"year": "年份", "month": "月份", "published": "发布", "leaderboard": "榜单", "retrieved": "检索", "available": "公开可查", "model_release": "模型日期"}
 RECORD_FIELDS = ["id", "baseline", "model", "score", "date", "date_kind", "track", "protocol", "evidence", "sources"]
 MONTHS = dict(zip("Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(), range(1, 13)))
 

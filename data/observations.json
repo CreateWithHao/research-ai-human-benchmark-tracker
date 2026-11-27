@@ -1962,5 +1962,748 @@
     "sources": [
       "https://livebench.ai/?authuser=0"
     ]
+  },
+  {
+    "id": "osworld-cua-2025",
+    "baseline": "osworld-v1-human",
+    "model": "OpenAI CUA",
+    "score": "38.1",
+    "date": "2025-01-23",
+    "date_kind": "published",
+    "track": "Screenshot + GUI",
+    "protocol": "原版 OSWorld 任务。使用原作者提供的 Ubuntu 虚拟机并调整 Dock，系统通过截图及鼠标键盘操作。",
+    "evidence": "provider",
+    "sources": [
+      "https://openai.com/index/computer-using-agent/",
+      "https://cdn.openai.com/cua/CUA_eval_extra_information.pdf"
+    ]
+  },
+  {
+    "id": "webarena-cua-2025",
+    "baseline": "webarena-v1-human",
+    "model": "OpenAI CUA",
+    "score": "58.1",
+    "date": "2025-01-23",
+    "date_kind": "published",
+    "track": "Screenshot + GUI",
+    "protocol": "原版 WebArena。截图输入与鼠标键盘操作，使用针对不同网站的提示。",
+    "evidence": "provider",
+    "sources": [
+      "https://openai.com/index/computer-using-agent/",
+      "https://cdn.openai.com/cua/CUA_eval_extra_information.pdf"
+    ]
+  },
+  {
+    "id": "webarena-magentic-one",
+    "baseline": "webarena-v1-human",
+    "model": "Magentic-One (GPT-4o)",
+    "score": "32.8",
+    "date": "2024-11-07",
+    "date_kind": "published",
+    "track": "Magentic-One",
+    "protocol": "原论文表 1，在 WebArena 全部 812 项任务上评测。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/2411.04468#S5.T1"
+    ]
+  },
+  {
+    "id": "gaia-magentic-one",
+    "baseline": "gaia-human",
+    "model": "Magentic-One (GPT-4o, o1)",
+    "score": "38.0",
+    "date": "2024-11-07",
+    "date_kind": "published",
+    "track": "Magentic-One",
+    "protocol": "论文表 1 的 GAIA 隐藏测试集，多智能体设置。原版论文的早期 GPT-4 成绩和人类参照覆盖更广的题集。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/2411.04468#S5.T1"
+    ]
+  },
+  {
+    "id": "switchboard-2016-sep",
+    "baseline": "switchboard-human",
+    "model": "Microsoft combined ASR (2016)",
+    "score": "6.3",
+    "date": "2016-09-12",
+    "date_kind": "published",
+    "track": "Hub5’00 Switchboard",
+    "protocol": "语音识别组合系统。采用 NIST 2000 Switchboard 子集词错误率，保留论文首版公布的分数。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/abs/1609.03528v1"
+    ]
+  },
+  {
+    "id": "switchboard-2017-aug",
+    "baseline": "switchboard-human",
+    "model": "Microsoft combined ASR (2017)",
+    "score": "5.1",
+    "date": "2017-08-21",
+    "date_kind": "published",
+    "track": "Hub5’00 Switchboard",
+    "protocol": "语音识别组合系统。采用 NIST 2000 Switchboard 子集词错误率，保留论文首版公布的分数。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/abs/1708.06073v1"
+    ]
+  },
+  {
+    "id": "longbench-deepseek-r1",
+    "baseline": "longbench-v2",
+    "model": "DeepSeek-R1",
+    "score": "58.3",
+    "date": "2025-01-20",
+    "date_kind": "model_release",
+    "track": "LongBench v2 CoT",
+    "protocol": "作者榜单的完整题集 Overall w/CoT 成绩。日期为榜单列出的模型日期。",
+    "evidence": "organizer",
+    "sources": [
+      "https://longbench2.github.io/#leaderboard"
+    ]
+  },
+  {
+    "id": "longbench-gemini25-pro",
+    "baseline": "longbench-v2",
+    "model": "Gemini 2.5 Pro",
+    "score": "63.3",
+    "date": "2025-03-25",
+    "date_kind": "model_release",
+    "track": "LongBench v2 CoT",
+    "protocol": "作者榜单的完整题集 Overall w/CoT 成绩。日期为榜单列出的模型日期。",
+    "evidence": "organizer",
+    "sources": [
+      "https://longbench2.github.io/#leaderboard"
+    ]
+  },
+  {
+    "id": "squad20-docqa",
+    "baseline": "squad20-em",
+    "model": "DocQA + ELMo",
+    "score": "63.4",
+    "date": "2018-06-11",
+    "date_kind": "published",
+    "track": "SQuAD 2.0 test EM",
+    "protocol": "论文表 3，SQuAD 2.0 隐藏测试集精确匹配率。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/1806.03822#S4.T3"
+    ]
+  },
+  {
+    "id": "squad20-roberta",
+    "baseline": "squad20-em",
+    "model": "RoBERTa",
+    "score": "86.8",
+    "date": "2019-07-26",
+    "date_kind": "published",
+    "track": "SQuAD 2.0 test EM",
+    "protocol": "论文表 6，SQuAD 2.0 隐藏测试集精确匹配率。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/1907.11692#S5.T6"
+    ]
+  },
+  {
+    "id": "clue-csl-mengzi",
+    "baseline": "clue-csl",
+    "model": "Mengzi (~1B)",
+    "score": "89.87",
+    "date": "2021-10-13",
+    "date_kind": "published",
+    "track": "CSL leaderboard",
+    "protocol": "论文表 1，CSL 官方榜单测试集。人类参照沿用原版论文样本。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/2110.06696"
+    ]
+  },
+  {
+    "id": "clue-cluewsc2020-mengzi",
+    "baseline": "clue-cluewsc2020",
+    "model": "Mengzi (~1B)",
+    "score": "96.55",
+    "date": "2021-10-13",
+    "date_kind": "published",
+    "track": "CLUEWSC2020 leaderboard",
+    "protocol": "论文表 1，CLUEWSC2020 官方榜单测试集。人类参照沿用原版论文样本。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/2110.06696"
+    ]
+  },
+  {
+    "id": "charxiv-opus46-original",
+    "baseline": "charxiv-v1-human",
+    "model": "Claude Opus 4.6",
+    "score": "68.5",
+    "date": "2026-02-05",
+    "date_kind": "published",
+    "track": "Anthropic no tools (Feb 2026)",
+    "protocol": "CharXiv-v1 Reasoning 1000 道验证题。无工具、最高推理强度，报告五次评测结果。",
+    "evidence": "provider",
+    "sources": [
+      "https://www-cdn.anthropic.com/0816a4f29610cb87da10f40c6f78b499a7bf722f.pdf#page=36",
+      "https://www.anthropic.com/news/claude-opus-4-6"
+    ]
+  },
+  {
+    "id": "charxiv-opus47-original",
+    "baseline": "charxiv-v1-human",
+    "model": "Claude Opus 4.7",
+    "score": "82.1",
+    "date": "2026-04-16",
+    "date_kind": "published",
+    "track": "Anthropic no tools (Apr 2026)",
+    "protocol": "同一批 1000 道验证题，无工具。与早期报告相比，评判设置有更新。",
+    "evidence": "provider",
+    "sources": [
+      "https://www-cdn.anthropic.com/files/4zrzovbb/website/037f06850df7fbe871e206dad004c3db5fd50340.pdf#page=204",
+      "https://www.anthropic.com/news/claude-opus-4-7"
+    ]
+  },
+  {
+    "id": "ag30-alphageometry",
+    "baseline": "alphageometry-ag30",
+    "model": "AlphaGeometry",
+    "score": "25",
+    "date": "2024-01-17",
+    "date_kind": "published",
+    "track": "Original search",
+    "protocol": "原版论文，同一套 30 道 IMO-AG-30 题，依赖几何题的形式化表达。",
+    "evidence": "study",
+    "sources": [
+      "https://www.nature.com/articles/s41586-023-06747-5"
+    ]
+  },
+  {
+    "id": "ag30-wu",
+    "baseline": "alphageometry-ag30",
+    "model": "Wu et al. + AlphaGeometry",
+    "score": "27",
+    "date": "2024-04-09",
+    "date_kind": "published",
+    "track": "Wu et al. + AlphaGeometry",
+    "protocol": "同一套题，利用改进的形式化与 AlphaGeometry 结合。AlphaGeometry2 论文表 4 汇总。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/abs/2404.06405",
+      "https://arxiv.org/html/2502.03544v1"
+    ]
+  },
+  {
+    "id": "ag30-alphageometry2",
+    "baseline": "alphageometry-ag30",
+    "model": "AlphaGeometry2",
+    "score": "30",
+    "date": "2025-02-05",
+    "date_kind": "published",
+    "track": "Full setting",
+    "protocol": "论文表 4，同一套 30 道题，采用完整系统和多搜索树。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/2502.03544v1"
+    ]
+  },
+  {
+    "id": "vqa20-lxmert",
+    "baseline": "vqa20-test-std",
+    "model": "LXMERT",
+    "score": "72.5",
+    "date": "2019-12-03",
+    "date_kind": "published",
+    "track": "test-standard",
+    "protocol": "公开论文表 2 的 VQA v2.0 test-standard 成绩。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/1908.07490#S3.T2"
+    ]
+  },
+  {
+    "id": "vqa20-vinvl",
+    "baseline": "vqa20-test-std",
+    "model": "VinVL-L",
+    "score": "76.60",
+    "date": "2021-03-10",
+    "date_kind": "published",
+    "track": "test-standard",
+    "protocol": "公开论文表 5 的 VQA v2.0 test-standard 成绩。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/2101.00529#S4.T5"
+    ]
+  },
+  {
+    "id": "vqa20-florence",
+    "baseline": "vqa20-test-std",
+    "model": "Florence",
+    "score": "80.36",
+    "date": "2021-11-22",
+    "date_kind": "published",
+    "track": "test-standard",
+    "protocol": "公开论文表 8 的 VQA v2.0 test-standard 成绩。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/2111.11432#S3.T8"
+    ]
+  },
+  {
+    "id": "gsm8k-llama3",
+    "baseline": "audit-gsm8k-01",
+    "model": "Llama 3 70B Instruct",
+    "score": "93.0",
+    "date": "2024-04-18",
+    "date_kind": "published",
+    "track": "Meta 8-shot CoT",
+    "protocol": "GSM8K 全测试集，8 示例思维链，em_maj1@1。",
+    "evidence": "provider",
+    "sources": [
+      "https://huggingface.co/meta-llama/Meta-Llama-3-70B-Instruct",
+      "https://ai.meta.com/blog/meta-llama-3/"
+    ]
+  },
+  {
+    "id": "gsm8k-llama31",
+    "baseline": "audit-gsm8k-01",
+    "model": "Llama 3.1 405B Instruct",
+    "score": "96.8",
+    "date": "2024-07-23",
+    "date_kind": "published",
+    "track": "Meta 8-shot CoT",
+    "protocol": "GSM8K 全测试集，8 示例思维链，em_maj1@1。",
+    "evidence": "provider",
+    "sources": [
+      "https://huggingface.co/meta-llama/Llama-3.1-405B-Instruct",
+      "https://ai.meta.com/blog/meta-llama-3-1/"
+    ]
+  },
+  {
+    "id": "humaneval-llama3",
+    "baseline": "audit-humaneval-01",
+    "model": "Llama 3 70B Instruct",
+    "score": "81.7",
+    "date": "2024-04-18",
+    "date_kind": "published",
+    "track": "Meta 0-shot pass@1",
+    "protocol": "HumanEval 原版题，零样本 pass@1。",
+    "evidence": "provider",
+    "sources": [
+      "https://huggingface.co/meta-llama/Meta-Llama-3-70B-Instruct",
+      "https://ai.meta.com/blog/meta-llama-3/"
+    ]
+  },
+  {
+    "id": "humaneval-llama31",
+    "baseline": "audit-humaneval-01",
+    "model": "Llama 3.1 405B Instruct",
+    "score": "89.0",
+    "date": "2024-07-23",
+    "date_kind": "published",
+    "track": "Meta 0-shot pass@1",
+    "protocol": "HumanEval 原版题，零样本 pass@1。",
+    "evidence": "provider",
+    "sources": [
+      "https://huggingface.co/meta-llama/Llama-3.1-405B-Instruct",
+      "https://ai.meta.com/blog/meta-llama-3-1/"
+    ]
+  },
+  {
+    "id": "gsm8k-instructgpt",
+    "baseline": "audit-gsm8k-01",
+    "model": "InstructGPT (text-davinci-002)",
+    "score": "40.7",
+    "date": "2022-05-24",
+    "date_kind": "published",
+    "track": "Zero-shot CoT",
+    "protocol": "论文摘要和表 2，GSM8K 测试集零样本思维链。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/abs/2205.11916"
+    ]
+  },
+  {
+    "id": "humaneval-codex12b",
+    "baseline": "audit-humaneval-01",
+    "model": "Codex 12B",
+    "score": "28.81",
+    "date": "2021-07-07",
+    "date_kind": "published",
+    "track": "Original 0-shot pass@1",
+    "protocol": "原始论文表 2，164 道 HumanEval 题，pass@1。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/abs/2107.03374v1"
+    ]
+  },
+  {
+    "id": "mmmu-gpt51",
+    "baseline": "audit-mmmu-01",
+    "model": "GPT-5.1 (high)",
+    "score": "85.4",
+    "date": "2025-11-13",
+    "date_kind": "published",
+    "track": "OpenAI high",
+    "protocol": "OpenAI 发布表，原版 MMMU。表中也列出 GPT-5 的 84.2%。",
+    "evidence": "provider",
+    "sources": [
+      "https://openai.com/index/gpt-5-1-for-developers/"
+    ]
+  },
+  {
+    "id": "aime25-gpt5",
+    "baseline": "audit-aime-01",
+    "model": "GPT-5 (high)",
+    "score": "94.6",
+    "date": "2025-08-07",
+    "date_kind": "published",
+    "track": "main",
+    "protocol": "AIME 2025，无工具。",
+    "evidence": "provider",
+    "sources": [
+      "https://openai.com/index/introducing-gpt-5/"
+    ]
+  },
+  {
+    "id": "aime25-gpt51",
+    "baseline": "audit-aime-01",
+    "model": "GPT-5.1 (high)",
+    "score": "94.0",
+    "date": "2025-11-13",
+    "date_kind": "published",
+    "track": "main",
+    "protocol": "AIME 2025，无工具。",
+    "evidence": "provider",
+    "sources": [
+      "https://openai.com/index/gpt-5-1-for-developers/"
+    ]
+  },
+  {
+    "id": "mmlu-pro-gpt4o",
+    "baseline": "audit-mmlu-pro-01",
+    "model": "GPT-4o",
+    "score": "72.6",
+    "date": "2024-06-03",
+    "date_kind": "published",
+    "track": "Authors 5-shot CoT",
+    "protocol": "原论文表 2，5 示例思维链，总准确率。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/2406.01574v1"
+    ]
+  },
+  {
+    "id": "mmlu-pro-llama31",
+    "baseline": "audit-mmlu-pro-01",
+    "model": "Llama 3.1 405B Instruct",
+    "score": "73.3",
+    "date": "2024-07-23",
+    "date_kind": "published",
+    "track": "Meta 5-shot CoT",
+    "protocol": "Meta 模型卡，5 示例思维链，微平均准确率。",
+    "evidence": "provider",
+    "sources": [
+      "https://huggingface.co/meta-llama/Llama-3.1-405B-Instruct",
+      "https://ai.meta.com/blog/meta-llama-3-1/"
+    ]
+  },
+  {
+    "id": "mmlu-pro-qwen3-2507",
+    "baseline": "audit-mmlu-pro-01",
+    "model": "Qwen3-235B-A22B-Thinking-2507",
+    "score": "84.4",
+    "date": "2025-07-25",
+    "date_kind": "published",
+    "track": "Qwen Thinking",
+    "protocol": "原版 MMLU-Pro，Qwen 官方模型卡与发布提交记录。",
+    "evidence": "provider",
+    "sources": [
+      "https://huggingface.co/Qwen/Qwen3-235B-A22B-Thinking-2507",
+      "https://huggingface.co/Qwen/Qwen3-235B-A22B-Thinking-2507/commits/main"
+    ]
+  },
+  {
+    "id": "swe-pro-gpt52",
+    "baseline": "audit-swe-pro-01",
+    "model": "GPT-5.2 Thinking",
+    "score": "55.6",
+    "date": "2025-12-11",
+    "date_kind": "published",
+    "track": "OpenAI release setup",
+    "protocol": "OpenAI 模型发布表，SWE-bench Pro 公共题集。",
+    "evidence": "provider",
+    "sources": [
+      "https://openai.com/index/introducing-gpt-5-2/"
+    ]
+  },
+  {
+    "id": "swe-pro-gpt54",
+    "baseline": "audit-swe-pro-01",
+    "model": "GPT-5.4",
+    "score": "57.7",
+    "date": "2026-03-05",
+    "date_kind": "published",
+    "track": "OpenAI release setup",
+    "protocol": "OpenAI 模型发布表，SWE-bench Pro 公共题集。",
+    "evidence": "provider",
+    "sources": [
+      "https://openai.com/index/introducing-gpt-5-4/"
+    ]
+  },
+  {
+    "id": "browsecomp-gpt52-pro",
+    "baseline": "audit-browsecomp-01",
+    "model": "GPT-5.2 Pro",
+    "score": "77.9",
+    "date": "2025-12-11",
+    "date_kind": "published",
+    "track": "OpenAI Pro + search",
+    "protocol": "使用搜索的 BrowseComp 公开发布成绩。",
+    "evidence": "provider",
+    "sources": [
+      "https://openai.com/index/introducing-gpt-5-2/"
+    ]
+  },
+  {
+    "id": "browsecomp-gpt54-pro",
+    "baseline": "audit-browsecomp-01",
+    "model": "GPT-5.4 Pro",
+    "score": "89.3",
+    "date": "2026-03-05",
+    "date_kind": "published",
+    "track": "OpenAI Pro + search",
+    "protocol": "使用搜索的 BrowseComp 公开发布成绩。",
+    "evidence": "provider",
+    "sources": [
+      "https://openai.com/index/introducing-gpt-5-4/"
+    ]
+  },
+  {
+    "id": "tb20-gpt53-codex",
+    "baseline": "audit-terminal-bench2-01",
+    "model": "GPT-5.3-Codex (xhigh)",
+    "score": "77.3",
+    "date": "2026-02-05",
+    "date_kind": "published",
+    "track": "main",
+    "protocol": "OpenAI 使用 Codex 评测框架的 Terminal-Bench 2.0。",
+    "evidence": "provider",
+    "sources": [
+      "https://openai.com/index/introducing-gpt-5-3-codex/"
+    ]
+  },
+  {
+    "id": "tb20-gpt54",
+    "baseline": "audit-terminal-bench2-01",
+    "model": "GPT-5.4",
+    "score": "75.1",
+    "date": "2026-03-05",
+    "date_kind": "published",
+    "track": "main",
+    "protocol": "OpenAI 使用 Codex 评测框架的 Terminal-Bench 2.0。",
+    "evidence": "provider",
+    "sources": [
+      "https://openai.com/index/introducing-gpt-5-4/"
+    ]
+  },
+  {
+    "id": "swe-full-agentless",
+    "baseline": "swe-verified-full-500",
+    "model": "GPT-4o + Agentless",
+    "score": "33.2",
+    "date": "2024-08-13",
+    "date_kind": "published",
+    "track": "Agentless",
+    "protocol": "基准发布时的 Agentless 实验，共 500 道 Verified 题。",
+    "evidence": "provider",
+    "sources": [
+      "https://openai.com/index/introducing-swe-bench-verified/"
+    ]
+  },
+  {
+    "id": "swe-full-gpt51",
+    "baseline": "swe-verified-full-500",
+    "model": "GPT-5.1 (high)",
+    "score": "76.3",
+    "date": "2025-11-13",
+    "date_kind": "published",
+    "track": "OpenAI high",
+    "protocol": "发布附录注明完整 500 题，使用发布方的评测设置。",
+    "evidence": "provider",
+    "sources": [
+      "https://openai.com/index/gpt-5-1-for-developers/"
+    ]
+  },
+  {
+    "id": "swe-full-opus45",
+    "baseline": "swe-verified-full-500",
+    "model": "Claude Opus 4.5",
+    "score": "80.9",
+    "date": "2025-11-24",
+    "date_kind": "published",
+    "track": "Anthropic scaffolding",
+    "protocol": "Anthropic 系统卡 §2.4，无扩展思考。原版 Verified 题集。",
+    "evidence": "provider",
+    "sources": [
+      "https://www-cdn.anthropic.com/bf10f64990cfda0ba858290be7b8cc6317685f47.pdf",
+      "https://www.anthropic.com/news/claude-opus-4-5"
+    ]
+  },
+  {
+    "id": "swe-full-opus47",
+    "baseline": "swe-verified-full-500",
+    "model": "Claude Opus 4.7",
+    "score": "87.6",
+    "date": "2026-04-16",
+    "date_kind": "published",
+    "track": "Anthropic scaffolding (Apr 2026)",
+    "protocol": "Anthropic 系统卡 §8.2，原版 Verified 题集，五次试验。",
+    "evidence": "provider",
+    "sources": [
+      "https://www-cdn.anthropic.com/files/4zrzovbb/website/037f06850df7fbe871e206dad004c3db5fd50340.pdf",
+      "https://www.anthropic.com/news/claude-opus-4-7"
+    ]
+  },
+  {
+    "id": "tau2-telecom-gpt5",
+    "baseline": "audit-tau2-01",
+    "model": "GPT-5 (high)",
+    "score": "96.7",
+    "date": "2025-08-07",
+    "date_kind": "published",
+    "track": "OpenAI release setup",
+    "protocol": "τ²-bench Telecom 场景的发布成绩。提示词和推理设置随模型发布而变。",
+    "evidence": "provider",
+    "sources": [
+      "https://openai.com/index/introducing-gpt-5-for-developers/"
+    ]
+  },
+  {
+    "id": "tau2-telecom-gpt52",
+    "baseline": "audit-tau2-01",
+    "model": "GPT-5.2 Thinking",
+    "score": "98.7",
+    "date": "2025-12-11",
+    "date_kind": "published",
+    "track": "OpenAI release setup",
+    "protocol": "τ²-bench Telecom 场景的发布成绩。提示词和推理设置随模型发布而变。",
+    "evidence": "provider",
+    "sources": [
+      "https://openai.com/index/introducing-gpt-5-2/"
+    ]
+  },
+  {
+    "id": "apex-gemini3flash",
+    "baseline": "audit-apex-01",
+    "model": "Gemini 3 Flash (high)",
+    "score": "24.0",
+    "date": "2026-01-20",
+    "date_kind": "published",
+    "track": "Benchmark authors",
+    "protocol": "原版 APEX-Agents 的 480 项任务，pass@1。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/abs/2601.14242v1"
+    ]
+  },
+  {
+    "id": "scicode-gemini31",
+    "baseline": "audit-scicode-01",
+    "model": "Gemini 3.1 Pro (high)",
+    "score": "59",
+    "date": "2026-02-19",
+    "date_kind": "published",
+    "track": "Artificial Analysis",
+    "protocol": "模型卡引用 Artificial Analysis 的 288 道 SciCode 子问题。SciCode-Verified 属另一题集。",
+    "evidence": "provider",
+    "sources": [
+      "https://deepmind.google/models/model-cards/gemini-3-1-pro/",
+      "https://deepmind.google/models/evals-methodology/gemini-3-1-pro"
+    ]
+  },
+  {
+    "id": "mmmlu-gpt52",
+    "baseline": "audit-mmmlu-01",
+    "model": "GPT-5.2 Thinking",
+    "score": "89.6",
+    "date": "2025-12-11",
+    "date_kind": "published",
+    "track": "OpenAI xhigh",
+    "protocol": "OpenAI 模型报告 MMMLU，最高推理强度。",
+    "evidence": "provider",
+    "sources": [
+      "https://openai.com/index/introducing-gpt-5-2/"
+    ]
+  },
+  {
+    "id": "simpleqa-verified-gemini25",
+    "baseline": "audit-simpleqa-verified-01",
+    "model": "Gemini 2.5 Pro",
+    "score": "55.3",
+    "date": "2025-09-09",
+    "date_kind": "published",
+    "track": "Original author evaluation",
+    "protocol": "原论文表 7，1000 道题的准确率。后续 Epoch 评测采用不同提示以减少弃答。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/2509.07968v1",
+      "https://epoch.ai/benchmarks/simple-qa-verified"
+    ]
+  },
+  {
+    "id": "rli-manus-2025",
+    "baseline": "audit-rli-01",
+    "model": "Manus",
+    "score": "2.5",
+    "date": "2025-10-30",
+    "date_kind": "published",
+    "track": "Authors’ initial test",
+    "protocol": "RLI 论文表 1，完成质量达到人类参考交付物的远程工作项目比例。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/2510.26787v1"
+    ]
+  },
+  {
+    "id": "longbench-kimi25",
+    "baseline": "longbench-v2",
+    "model": "Kimi K2.5",
+    "score": "61.0",
+    "date": "2026-02-02",
+    "date_kind": "published",
+    "track": "Moonshot 128k",
+    "protocol": "Kimi K2.5 论文表 4 和附录 E.3，使用原版 503 题和约 128k 上下文截断。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/2602.02276v1"
+    ]
+  },
+  {
+    "id": "osworld-claude35",
+    "baseline": "osworld-v1-human",
+    "model": "Claude 3.5 Sonnet (Oct 2024)",
+    "score": "22.0",
+    "date": "2024-10-22",
+    "date_kind": "published",
+    "track": "Screenshot, extended step budget",
+    "protocol": "原版 OSWorld 的截图模式。延长可用的操作步数，标准步数设置为 14.9%。",
+    "evidence": "provider",
+    "sources": [
+      "https://www.anthropic.com/news/3-5-models-and-computer-use"
+    ]
+  },
+  {
+    "id": "videomme-gemini25-pro",
+    "baseline": "videomme-with-subs",
+    "model": "Gemini 2.5 Pro",
+    "score": "86.9",
+    "date": "2025-06-27",
+    "date_kind": "published",
+    "track": "Google audio + visual + subtitles",
+    "protocol": "Gemini 模型卡，原版 Video-MME，含音频、画面和字幕。",
+    "evidence": "provider",
+    "sources": [
+      "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-2-5-Pro-Model-Card.pdf"
+    ]
   }
 ]

@@ -1,0 +1,399 @@
+{
+  "imagenet": {
+    "name": "ImageNet image classification",
+    "category": "Vision and multimodality",
+    "note": "The original 50–115 estimates were withdrawn. The 2010, 2012, and 2014 results come from official competition records, and the early classes varied. The 2015 result is from a PReLU ensemble and stands at its original date."
+  },
+  "squad": {
+    "name": "SQuAD reading comprehension",
+    "category": "Language and knowledge",
+    "note": "SQuAD 1.1 and 2.0, and EM and F1, are plotted separately. The two versions assessed human performance differently."
+  },
+  "glue": {
+    "name": "GLUE / SuperGLUE",
+    "category": "Language and knowledge",
+    "note": "GLUE and SuperGLUE are separate benchmarks and are displayed independently."
+  },
+  "vqa": {
+    "name": "VQA visual question answering",
+    "category": "Vision and multimodality",
+    "note": "Uses the official metric on the VQA v2.0 test-standard split."
+  },
+  "mmlu": {
+    "name": "MMLU multidisciplinary knowledge",
+    "category": "Language and knowledge",
+    "note": "The earlier 130% ratio mixed scores of 67.6% and about 88% under different expert references. The source paper's 89.8% estimate comes from an expert reference. Connected public results may use different sampling or prompting."
+  },
+  "mmlu-pro": {
+    "name": "MMLU-Pro",
+    "category": "Language and knowledge",
+    "note": "The benchmark launched after 2023. The earlier 2023 point and unsourced estimates were removed. The highest historical score on the original evaluation page reflects the models listed there."
+  },
+  "gsm8k": {
+    "name": "GSM8K mathematical reasoning",
+    "category": "Mathematics and science",
+    "note": "The earlier 105% and 115% values lacked a task-accuracy interpretation. The GPT-4 report gives a measured result of 92%."
+  },
+  "gpqa": {
+    "name": "GPQA Diamond",
+    "category": "Mathematics and science",
+    "note": "Extended retains the same-set mean for PhD experts. GPQA Diamond uses a screened expert sample and has a separate task score series."
+  },
+  "mmmu": {
+    "name": "MMMU multimodal understanding",
+    "category": "Vision and multimodality",
+    "note": "The series uses the original MMMU benchmark. MMMU-Pro has a separate question set."
+  },
+  "humaneval": {
+    "name": "HumanEval code generation",
+    "category": "Coding and engineering",
+    "note": "The earlier 47%, 93%, and 98% estimates were removed. HumanEval+ is a separate version."
+  },
+  "alphageometry": {
+    "name": "Geometry Olympiad (AlphaGeometry2)",
+    "category": "International competitions",
+    "note": "The 84% score in the 2025 paper covers 25 years of problems. The earlier 125% gold-threshold estimate was withdrawn."
+  },
+  "imo": {
+    "name": "International Mathematical Olympiad (IMO)",
+    "category": "International competitions",
+    "note": "Corrected scores and gold thresholds are 28/29 (2024), 35/35 (2025), and 42/29 (2026). Problems and thresholds change each year. The 2024 result uses different formalization and time conditions. The 2026 result comes from the team report."
+  },
+  "ioi": {
+    "name": "International Olympiad in Informatics (IOI)",
+    "category": "International competitions",
+    "note": "Earlier unsourced 2023–2026 values were removed. The chart compares a scored result with that year's medal threshold. The ratio applies to competition scores."
+  },
+  "ipho": {
+    "name": "International Physics Olympiad (IPhO)",
+    "category": "International competitions",
+    "note": "Earlier medal ratios of 130% and 145% were removed. The theory paper covers one part of the competition. The 2026 result is a team-reported unofficial run."
+  },
+  "ioaa": {
+    "name": "International Olympiad on Astronomy and Astrophysics (IOAA)",
+    "category": "International competitions",
+    "note": "The original 130% had no reproducible denominator. The 2025 study reported an average of 85.6% on the 2022–2025 papers."
+  },
+  "icpc": {
+    "name": "ICPC World Finals",
+    "category": "International competitions",
+    "note": "DeepMind documented 10 solved problems out of 12. The contest ranking also depends on time penalties."
+  },
+  "hle": {
+    "name": "Humanity’s Last Exam (HLE)",
+    "category": "General and abstract reasoning",
+    "note": "The earlier 9–59 range mixed subsets and settings. HLE-Diamond uses a separate dataset. Runs with and without tools are plotted separately."
+  },
+  "arc-agi-2": {
+    "name": "ARC-AGI-2 abstract reasoning",
+    "category": "General and abstract reasoning",
+    "note": "Includes the raw task score and the official human sample for the semi-private set. Differences in evaluation settings are tracked."
+  },
+  "swe-verified": {
+    "name": "SWE-Bench Verified code repair",
+    "category": "Coding and engineering",
+    "note": "Verified launched in 2024. Epoch AI run records preserve the harness and task version. The result measures benchmark performance."
+  },
+  "frontiermath": {
+    "name": "FrontierMath advanced mathematics",
+    "category": "Mathematics and science",
+    "note": "The earlier 89% value mixed tiers and versions. The 2025 private set and 2026 v2 use separate tracks. Tier 4 is tracked separately."
+  },
+  "aime": {
+    "name": "AIME 2025",
+    "category": "Mathematics and science",
+    "note": "The earlier 2024 point was removed because it predates the exam. The earlier 130% ratio had no defined human reference."
+  },
+  "otis": {
+    "name": "OTIS Mock AIME",
+    "category": "Mathematics and science",
+    "note": "Uses the original Epoch AI run records. Earlier unsourced values were removed."
+  },
+  "matharena": {
+    "name": "MathArena",
+    "category": "Mathematics and science",
+    "note": "The 80.6% value combines observations with IRT-imputed values over changing exams. The directory retains this project while a comparable observed series is being verified."
+  },
+  "terminal-bench2": {
+    "name": "Terminal-Bench 2.0",
+    "category": "Agents and tasks",
+    "note": "Uses version 2.0. Versions 2.1, 4.0, and 4.1 are separate."
+  },
+  "swe-pro": {
+    "name": "SWE-Bench Pro",
+    "category": "Coding and engineering",
+    "note": "Tracked independently of Verified. Sources identify the risk of memorization on the public split."
+  },
+  "livecodebench-pro": {
+    "name": "LiveCodeBench Pro",
+    "category": "Coding and engineering",
+    "note": "The conversion of 2,887 Elo to 90% lacked a defined denominator. Elo is a relative rating."
+  },
+  "hlce": {
+    "name": "Humanity’s Last Code Exam",
+    "category": "Coding and engineering",
+    "note": "The 15.9% score comes from the 2025 paper. The earlier 5–15.9 trend was withdrawn."
+  },
+  "browsecomp": {
+    "name": "BrowseComp",
+    "category": "Agents and tasks",
+    "note": "Reports the benchmark score with tools."
+  },
+  "osworld-verified": {
+    "name": "OSWorld-Verified",
+    "category": "Agents and tasks",
+    "note": "The earlier 115% ratio combined a human reference from OSWorld with a model score from Verified. OSWorld 2.1 is a separate version."
+  },
+  "gdpval": {
+    "name": "GDPval",
+    "category": "Agents and tasks",
+    "note": "The 84.9% figure is the task win-or-tie rate. GDPval-AA Elo is tracked separately."
+  },
+  "tau2": {
+    "name": "τ2-bench Telecom",
+    "category": "Agents and tasks",
+    "note": "Prompt changes affect results. The Gemini official table reports 99.3%. The original prompt's 98% applies to its own setting."
+  },
+  "apex": {
+    "name": "APEX-Agents",
+    "category": "Agents and tasks",
+    "note": "Mean Score, pass@1, and criterion satisfaction rate measure different outcomes."
+  },
+  "mcp-atlas": {
+    "name": "MCP Atlas",
+    "category": "Agents and tasks",
+    "note": "Scoring and the tool-call budget changed in April 2026. The selected results use the revised protocol."
+  },
+  "scicode": {
+    "name": "SciCode",
+    "category": "Coding and engineering",
+    "note": "Main problems and the 288 tested subproblems differ in difficulty. The 4.6% score applies to main problems."
+  },
+  "mmmlu": {
+    "name": "MMMLU multilingual question answering",
+    "category": "Language and knowledge",
+    "note": "Uses multilingual MMMLU. Original MMLU and Global-MMLU-Lite are separate benchmarks."
+  },
+  "mrcr": {
+    "name": "MRCR v2 long-context retrieval",
+    "category": "Language and knowledge",
+    "note": "The 91.8% result applies to the specified 128K setup. Needle counts and the 128K average and 1M point result are tracked independently."
+  },
+  "simplebench": {
+    "name": "SimpleBench",
+    "category": "General and abstract reasoning",
+    "note": "The earlier 98% estimate is unverified. The human reference is based on a small sample. The 94.9% result is averaged over five model runs."
+  },
+  "livebench": {
+    "name": "LiveBench",
+    "category": "General and abstract reasoning",
+    "note": "A snapshot of the version 2.0 leaderboard's overall score. The snapshot preserves the version and weighting."
+  },
+  "videomme": {
+    "name": "Video-MME",
+    "category": "Vision and multimodality",
+    "note": "Subtitle and frame-sampling settings are tracked separately. Records come from the original leaderboard."
+  },
+  "rebench": {
+    "name": "RE-Bench",
+    "category": "Coding and engineering",
+    "note": "The 1.27 normalized score applies to specific research engineering tasks. Results with different task budgets are tracked separately."
+  },
+  "cais-agi": {
+    "name": "CAIS AGI Score",
+    "category": "Composite indices",
+    "note": "The 57 score is a composite index. Its points have no common axis with a task accuracy percentage or a ratio to a human reference."
+  },
+  "rli": {
+    "name": "Remote Labor Index",
+    "category": "Agents and tasks",
+    "note": "Uses the benchmark's definition of project automation. The source table rounds the official value of 41.25% to 41.3%."
+  },
+  "webarena": {
+    "name": "WebArena",
+    "category": "Agents and tasks",
+    "note": "The original paper reports a sampled human reference. WebArena-x and WebArena-Verified are maintained separately."
+  },
+  "arc-agi-3": {
+    "name": "ARC-AGI-3 interactive reasoning",
+    "category": "General and abstract reasoning",
+    "note": "Standard harness and provider-specific adapters are tracked separately. An RHAE of 100 denotes the action-efficiency reference."
+  },
+  "terminal-bench21": {
+    "name": "Terminal-Bench 2.1",
+    "category": "Agents and tasks",
+    "note": "Versions 2.0, 4.0, and 4.1 are separate. Artificial Analysis averages three independent runs with its default fallback."
+  },
+  "mirrorcode": {
+    "name": "MirrorCode",
+    "category": "Coding and engineering",
+    "note": "Uses 30 tasks from the ML + Private + 2L subset, three attempts per task, and a seven-day or 10 billion-token limit. The paper's 25-program, six-language evaluation is separate."
+  },
+  "frontiermath-open": {
+    "name": "FrontierMath Open Problems",
+    "category": "Mathematics and science",
+    "note": "Tracks counts under the categories in the official directory. FrontierMath Erdős is a separate fixed set of 68 problems."
+  },
+  "cais-text": {
+    "name": "CAIS Text Capabilities",
+    "category": "Composite indices",
+    "note": "The original 53.2 is an index score. The chart requires a reproducible human reference or task maximum to express a percentage."
+  },
+  "cais-vision": {
+    "name": "CAIS Vision Capabilities",
+    "category": "Composite indices",
+    "note": "The original 66.6 is an index score. The chart requires a reproducible human reference or task maximum to express a percentage."
+  },
+  "webarena-verified": {
+    "name": "WebArena-Verified",
+    "category": "Agents and tasks",
+    "note": "The benchmark is confirmed. The model and harness behind the earlier score of 69 remain unverified in the primary sources."
+  },
+  "frontierswe": {
+    "name": "FrontierSWE",
+    "category": "Coding and engineering",
+    "note": "Version 2 has separate records. Earlier values with no identified version remain outside this series."
+  },
+  "simpleqa-verified": {
+    "name": "SimpleQA Verified",
+    "category": "Language and knowledge",
+    "note": "A separate benchmark from SimpleQA. Uses Epoch AI evaluations with retained run IDs."
+  },
+  "lhtb": {
+    "name": "Long-Horizon Terminal-Bench",
+    "category": "Agents and tasks",
+    "note": "Version 2.0 dense rewards, earlier versions, and whole-task pass rates have separate interpretations."
+  },
+  "deepswe": {
+    "name": "DeepSWE v1.1",
+    "category": "Coding and engineering",
+    "note": "Uses the fixed set of 113 v1.1 tasks. The source snapshot was updated through September 22."
+  },
+  "mlebench": {
+    "name": "MLE-Bench",
+    "category": "Coding and engineering",
+    "note": "The 66.9 value is the Average Position Score across a 30-competition subset, a separate measure from medal rate or success across all 75 competitions."
+  },
+  "charxiv": {
+    "name": "CharXiv chart reasoning",
+    "category": "Vision and multimodality",
+    "note": "The original paper's human reference and a later model card's task scores are retained separately. Tool settings identify the later results."
+  },
+  "icho": {
+    "name": "International Chemistry Olympiad (IChO)",
+    "category": "International competitions",
+    "note": "The 130% gold estimate was withdrawn. The 2026 result uses the 2025 theory paper and is dated by public reporting."
+  },
+  "longbench": {
+    "name": "LongBench v2 long-context understanding",
+    "category": "Language and knowledge",
+    "note": ""
+  },
+  "remote-associates": {
+    "name": "Remote Associates Task",
+    "category": "Creativity and society",
+    "note": ""
+  },
+  "mira": {
+    "name": "MIRA diagnostic simulation",
+    "category": "Medicine",
+    "note": ""
+  },
+  "us-social-norms": {
+    "name": "Everyday social norm estimates",
+    "category": "Creativity and society",
+    "note": "",
+    "label": "Social norms"
+  },
+  "hfe": {
+    "name": "Humanity’s First Exam foundational tasks",
+    "category": "General and abstract reasoning",
+    "note": ""
+  },
+  "osworld": {
+    "name": "OSWorld original",
+    "category": "Agents and tasks",
+    "note": "The original benchmark and OSWorld-Verified are tracked separately.",
+    "label": "OSWorld original"
+  },
+  "hss": {
+    "name": "Humanity’s Sixth Sense intuitive vision",
+    "category": "Vision and multimodality",
+    "note": ""
+  },
+  "clockbench": {
+    "name": "ClockBench analog clock reading",
+    "category": "Vision and multimodality",
+    "note": ""
+  },
+  "gaia": {
+    "name": "GAIA general AI assistant",
+    "category": "Agents and tasks",
+    "note": ""
+  },
+  "mathvista": {
+    "name": "MathVista visual mathematical reasoning",
+    "category": "Vision and multimodality",
+    "note": ""
+  },
+  "egomonth": {
+    "name": "EgoMonth long-term egocentric memory",
+    "category": "Vision and multimodality",
+    "note": ""
+  },
+  "egoexo-next": {
+    "name": "EgoExo-Next cross-view understanding",
+    "category": "Vision and multimodality",
+    "note": ""
+  },
+  "aut": {
+    "name": "Alternate Uses Task",
+    "category": "Creativity and society",
+    "note": ""
+  },
+  "race": {
+    "name": "RACE reading comprehension",
+    "category": "Language and knowledge",
+    "note": ""
+  },
+  "clue": {
+    "name": "CLUE Chinese language understanding",
+    "category": "Language and knowledge",
+    "note": ""
+  },
+  "marcqa": {
+    "name": "mARC-QA medical reasoning",
+    "category": "Medicine",
+    "note": ""
+  },
+  "switchboard": {
+    "name": "Switchboard English speech recognition",
+    "category": "Language and knowledge",
+    "note": ""
+  },
+  "putnam": {
+    "name": "Putnam Mathematical Competition",
+    "category": "International competitions",
+    "note": ""
+  },
+  "iol": {
+    "name": "International Linguistics Olympiad (IOL)",
+    "category": "International competitions",
+    "note": ""
+  },
+  "cmo": {
+    "name": "Chinese Mathematical Olympiad (CMO)",
+    "category": "International competitions",
+    "note": ""
+  },
+  "frontiermath-erdos": {
+    "name": "FrontierMath Erdős",
+    "category": "Mathematics and science",
+    "note": ""
+  },
+  "vsi-bench": {
+    "name": "VSI-Bench video spatial understanding",
+    "category": "Vision and multimodality",
+    "note": ""
+  }
+}

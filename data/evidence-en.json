@@ -1,0 +1,829 @@
+{
+  "baselines": {
+    "squad11-em": {
+      "edition": "1.1 hidden test set",
+      "metric": "Exact match (EM)",
+      "reference": "Human reference for the test set published by Stanford. The authors describe it as a single-person answering protocol."
+    },
+    "simplebench-mcq": {
+      "edition": "Multiple choice",
+      "reference": "Mean score of nine non-expert participants."
+    },
+    "imagenet-top5": {
+      "edition": "ILSVRC image classification",
+      "metric": "Top-5 accuracy",
+      "reference": "Trained labeler A1 was tested on 1,500 sampled images. The model evaluation used the full test set."
+    },
+    "mmlu-estimate": {
+      "edition": "Original",
+      "metric": "Accuracy",
+      "reference": "Estimated expert score from the original paper."
+    },
+    "rebench-card": {
+      "edition": "DeepMind model card protocol",
+      "metric": "Mean score normalized to the human reference",
+      "unit": "Normalized score",
+      "reference": "Normalization reference from the model card. The original study reports human sample statistics separately from this normalization anchor."
+    },
+    "imo-2024": {
+      "metric": "Total score",
+      "unit": "points",
+      "reference": "Official 2024 gold threshold, out of 42 points."
+    },
+    "imo-2025": {
+      "metric": "Total score",
+      "unit": "points",
+      "reference": "Official 2025 gold threshold, out of 42 points."
+    },
+    "imo-2026": {
+      "metric": "Total score",
+      "unit": "points",
+      "reference": "Official 2026 gold threshold, out of 42 points."
+    },
+    "ioi-2026": {
+      "metric": "Total score",
+      "unit": "points",
+      "reference": "Official 2026 gold threshold, out of 600 points."
+    },
+    "arc-agi2-task": {
+      "edition": "Semi-private test set",
+      "metric": "Accuracy",
+      "reference": "Maximum task score."
+    },
+    "gpqa-diamond-task": {
+      "edition": "Independent Epoch AI evaluation",
+      "metric": "Accuracy",
+      "reference": "Maximum task score. The expert sample in the original paper is subject to selection bias, and the independent model evaluation uses different conditions."
+    },
+    "ipho-2026-theory": {
+      "edition": "2026 theory paper",
+      "metric": "Theory score",
+      "unit": "points",
+      "reference": "Maximum score on the theory paper. The full competition also includes an experimental paper."
+    },
+    "longbench-v2": {
+      "edition": "v2 · Table 2",
+      "metric": "Overall accuracy",
+      "reference": "Mean accuracy of expert reviewers on the same questions under the 15-minute protocol."
+    },
+    "frontiermath-23": {
+      "edition": "Human comparison competition · 23 problems",
+      "metric": "Solve rate",
+      "reference": "Mean of eight teams of strong mathematics undergraduates and subject experts, on 23 sampled Tier 1–3 problems."
+    },
+    "remote-associates-2025": {
+      "edition": "Carolus et al. · Study 2",
+      "metric": "Mean correct answers",
+      "unit": "questions (out of 30)",
+      "reference": "Mean of 50 native English speakers who had 15 seconds per question."
+    },
+    "mira-diagnosis-2026": {
+      "benchmark": "MIRA diagnostic simulation",
+      "edition": "Ferber et al. · Figure 3a",
+      "metric": "Diagnostic accuracy",
+      "reference": "Mean accuracy of board-certified specialists in the same simulated medical record environment."
+    },
+    "icpc-2025-solved": {
+      "edition": "2025 World Finals",
+      "metric": "Accepted solutions",
+      "unit": "problems",
+      "reference": "The World Finals featured 12 problems. Rankings also depend on time penalties."
+    },
+    "us-social-norms": {
+      "benchmark": "Everyday social norm estimates",
+      "edition": "Eriksson et al. · Figure 2",
+      "metric": "Mean absolute error (MAE)",
+      "unit": "points",
+      "reference": "Mean absolute error across 320 U.S. participants, adjusted for the difficulty of randomly assigned items."
+    },
+    "hfe-family-reliability": {
+      "edition": "HFE · Original",
+      "metric": "Family reliability (family pass⁴)",
+      "reference": "Maximum score for the family reliability metric."
+    },
+    "audit-mmlu-pro-01": {
+      "metric": "MMLU-Pro accuracy",
+      "reference": "Maximum score for this task metric."
+    },
+    "audit-gsm8k-01": {
+      "metric": "GSM8K accuracy",
+      "reference": "Maximum score for this task metric."
+    },
+    "audit-gpqa-01": {
+      "metric": "GPQA Diamond accuracy",
+      "reference": "Maximum score for this task metric."
+    },
+    "audit-gpqa-02": {
+      "metric": "GPQA Diamond accuracy",
+      "reference": "Maximum score for this task metric."
+    },
+    "audit-gpqa-03": {
+      "metric": "GPQA Diamond accuracy",
+      "reference": "Maximum score for this task metric."
+    },
+    "audit-mmmu-01": {
+      "metric": "MMMU accuracy",
+      "reference": "Maximum score for this task metric."
+    },
+    "audit-humaneval-01": {
+      "reference": "Maximum score for this task metric."
+    },
+    "audit-alphageometry-01": {
+      "edition": "Geometry problems from 25 years of IMO",
+      "metric": "Historical IMO geometry solve rate",
+      "reference": "Maximum score for this task metric."
+    },
+    "audit-ipho-01": {
+      "metric": "Theory paper accuracy",
+      "reference": "Maximum score for this task metric."
+    },
+    "audit-ioaa-01": {
+      "metric": "Mean score across four past IOAA theory papers",
+      "reference": "Maximum score for this task metric."
+    },
+    "audit-hle-01": {
+      "metric": "Original HLE accuracy",
+      "reference": "Maximum score for this task metric."
+    },
+    "audit-hle-04": {
+      "metric": "Original HLE accuracy",
+      "reference": "Maximum score for this task metric."
+    },
+    "audit-arc-agi-2-01": {
+      "metric": "ARC-AGI-2 accuracy",
+      "reference": "Maximum score for this task metric."
+    },
+    "audit-arc-agi-2-02": {
+      "metric": "ARC-AGI-2 accuracy",
+      "reference": "Maximum score for this task metric."
+    },
+    "audit-swe-verified-01": {
+      "metric": "SWE-bench Verified task resolution rate (Epoch AI)",
+      "reference": "Maximum score for this task metric."
+    },
+    "audit-frontiermath-01": {
+      "metric": "Solve rate",
+      "reference": "Maximum score for this task metric."
+    },
+    "audit-frontiermath-02": {
+      "metric": "Solve rate",
+      "reference": "Maximum score for this task metric."
+    },
+    "audit-frontiermath-03": {
+      "metric": "Solve rate",
+      "reference": "Maximum score for this task metric."
+    },
+    "audit-aime-01": {
+      "metric": "AIME 2025 accuracy without tools",
+      "reference": "Maximum score for this task metric."
+    },
+    "audit-otis-01": {
+      "metric": "OTIS Mock AIME 2024–2025 accuracy",
+      "reference": "Maximum score for this task metric."
+    },
+    "audit-otis-02": {
+      "metric": "OTIS Mock AIME 2024–2025 accuracy",
+      "reference": "Maximum score for this task metric."
+    },
+    "audit-terminal-bench2-01": {
+      "metric": "Terminal-Bench 2.0 completion rate",
+      "reference": "Maximum score for this task metric."
+    },
+    "audit-swe-pro-01": {
+      "metric": "SWE-bench Pro Public pass rate",
+      "reference": "Maximum score for this task metric."
+    },
+    "audit-hlce-01": {
+      "reference": "Maximum score for this task metric."
+    },
+    "audit-browsecomp-01": {
+      "metric": "BrowseComp accuracy",
+      "reference": "Maximum score for this task metric."
+    },
+    "audit-osworld-verified-01": {
+      "metric": "OSWorld-Verified success rate",
+      "reference": "Maximum score for this task metric."
+    },
+    "audit-gdpval-01": {
+      "metric": "GDPval task win-or-tie rate",
+      "reference": "Maximum score for this task metric."
+    },
+    "audit-tau2-01": {
+      "metric": "τ2-bench Telecom success rate",
+      "reference": "Maximum score for this task metric."
+    },
+    "audit-apex-01": {
+      "reference": "Maximum score for this task metric."
+    },
+    "audit-mcp-atlas-01": {
+      "metric": "MCP Atlas task pass rate",
+      "reference": "Maximum score for this task metric."
+    },
+    "audit-scicode-01": {
+      "metric": "SciCode subproblem accuracy (Artificial Analysis)",
+      "reference": "Maximum score for this task metric."
+    },
+    "audit-mmmlu-01": {
+      "metric": "MMMLU accuracy",
+      "reference": "Maximum score for this task metric."
+    },
+    "audit-mrcr-01": {
+      "metric": "DeepMind MRCR v2 8-needle 128K mean",
+      "reference": "Maximum score for this task metric."
+    },
+    "audit-rli-01": {
+      "metric": "RLI end-to-end remote project automation rate",
+      "reference": "Maximum score for this task metric."
+    },
+    "audit-terminal-bench21-01": {
+      "reference": "Maximum score for this task metric."
+    },
+    "audit-mirrorcode-01": {
+      "metric": "MirrorCode share of fully solved programs",
+      "reference": "Maximum score for this task metric."
+    },
+    "audit-simpleqa-verified-01": {
+      "metric": "SimpleQA Verified accuracy",
+      "reference": "Maximum score for this task metric."
+    },
+    "audit-deepswe-01": {
+      "reference": "Maximum score for this task metric."
+    },
+    "audit-mlebench-01": {
+      "metric": "MLE-Bench Partial30 Average Position Score",
+      "reference": "Maximum score for this task metric."
+    },
+    "audit-charxiv-01": {
+      "metric": "CharXiv Reasoning accuracy without tools",
+      "reference": "Maximum score for this task metric."
+    },
+    "audit-icho-01": {
+      "metric": "IChO 2025 theory score percentage",
+      "reference": "Maximum score for this task metric."
+    },
+    "superglue-macro": {
+      "edition": "Original SuperGLUE",
+      "metric": "Macro-average across eight tasks",
+      "unit": "points",
+      "reference": "Human reference scores compiled for each task in the paper. Some were collected separately or taken from earlier studies."
+    },
+    "squad20-em": {
+      "edition": "2.0 hidden test set",
+      "metric": "Exact match (EM)",
+      "reference": "Human EM reported on Stanford's leaderboard. SQuAD 2.0 used majority voting across crowdsourced answers per question."
+    },
+    "videomme-no-subs": {
+      "edition": "June 2024 update · Without subtitles",
+      "metric": "Accuracy",
+      "reference": "Maximum overall Video-MME accuracy."
+    },
+    "videomme-with-subs": {
+      "edition": "June 2024 update · With subtitles",
+      "metric": "Accuracy",
+      "reference": "Maximum overall Video-MME accuracy."
+    },
+    "webarena-v1-human": {
+      "edition": "Original",
+      "metric": "End-to-end task success rate",
+      "reference": "Five computer science graduate students completed 170 sampled tasks, one from each template."
+    },
+    "osworld-v1-human": {
+      "benchmark": "Original OSWorld",
+      "edition": "Original · Table 5 of the paper",
+      "metric": "Task success rate",
+      "reference": "Human task success measured in the original paper. The participants were unfamiliar with the software."
+    },
+    "charxiv-v1-human": {
+      "edition": "Original Reasoning subset",
+      "metric": "Accuracy",
+      "reference": "Mean human chart reasoning accuracy in the original paper."
+    },
+    "gpqa-extended-human": {
+      "edition": "Extended GPQA · Table 4 of the paper",
+      "metric": "Accuracy",
+      "reference": "Scores of PhD expert validators on the Extended question set, before the Diamond difficulty screening."
+    },
+    "hss-human": {
+      "edition": "Original · 522 free-response questions",
+      "metric": "Accuracy",
+      "reference": "Twenty annotators completed the evaluation under the same free-response conditions."
+    },
+    "clockbench-human": {
+      "edition": "November 28, 2026 official website snapshot",
+      "metric": "Accuracy",
+      "reference": "Human sample mean for analog clock reading published on the official website."
+    },
+    "gaia-human": {
+      "edition": "Original paper",
+      "metric": "Accuracy",
+      "reference": "Mean human accuracy on validation tasks reported in the original paper's abstract."
+    },
+    "mathvista-mini-human": {
+      "metric": "Accuracy",
+      "reference": "Mean accuracy of trained annotators with at least a high school education on the 1,000 testmini problems."
+    },
+    "egomonth-human": {
+      "edition": "Original · 14 tasks",
+      "metric": "Macro-average accuracy",
+      "reference": "Three independent trained annotators answered all 1,443 questions with unlimited video replays."
+    },
+    "egoexo-next-human": {
+      "edition": "Original · 2,503 items",
+      "metric": "Accuracy",
+      "reference": "Three adult participants who had not annotated the data answered the same questions from the same images."
+    },
+    "aut-human": {
+      "edition": "Four everyday objects · Table 1",
+      "metric": "Mean blinded creativity rating",
+      "unit": "points",
+      "reference": "Mean blinded creativity rating of alternative uses for four objects proposed by 256 participants."
+    },
+    "race-human": {
+      "edition": "Original · RACE test split",
+      "metric": "Accuracy",
+      "reference": "Score from the original paper's reading sample recruited on Amazon Mechanical Turk. The paper reports the expert ceiling separately."
+    },
+    "clue-csl": {
+      "metric": "Accuracy",
+      "reference": "Accuracy of three trained annotators on 100 random examples per task. The model results cover the full subtask."
+    },
+    "clue-iflytek": {
+      "metric": "Accuracy",
+      "reference": "Accuracy of three trained annotators on 100 random examples per task. The model results cover the full subtask."
+    },
+    "clue-tnews": {
+      "metric": "Accuracy",
+      "reference": "Accuracy of three trained annotators on 100 random examples per task. The model results cover the full subtask."
+    },
+    "clue-cluewsc2020": {
+      "metric": "Accuracy",
+      "reference": "Accuracy of three trained annotators on 100 random examples per task. The model results cover the full subtask."
+    },
+    "marcqa-human": {
+      "edition": "100 difficult clinical reasoning questions",
+      "metric": "Accuracy",
+      "reference": "Mean of five physicians, with a 95% confidence interval of 55.6–76.4%."
+    },
+    "switchboard-human": {
+      "metric": "Word error rate (WER)",
+      "reference": "Professional transcription on the same test audio, with multiple rounds of human review."
+    },
+    "vsi-tiny-human": {
+      "metric": "Mixed-question score",
+      "reference": "Human baseline reported in the paper. Participants could replay the videos. The paper does not specify how many participated."
+    },
+    "ioi-2024": {
+      "metric": "Total score",
+      "unit": "points",
+      "reference": "Official 2024 gold threshold, out of 600 points."
+    },
+    "ioi-2025": {
+      "metric": "Total score",
+      "unit": "points",
+      "reference": "Official 2025 gold threshold, out of 600 points."
+    },
+    "iol-2026-gold": {
+      "edition": "2026 individual contest",
+      "metric": "Total score",
+      "unit": "points",
+      "reference": "Minimum gold medal score in the official 2026 individual contest, out of 100 points."
+    },
+    "cmo-2025-gold": {
+      "metric": "Total score",
+      "unit": "points",
+      "reference": "Gold threshold of 78 out of 126 points for that year, reported by the invited participant."
+    },
+    "putnam-2024-mean": {
+      "metric": "Total score",
+      "unit": "points",
+      "reference": "The MAA reported a contestant mean of about 8 out of 120 points."
+    },
+    "putnam-2025-mean": {
+      "metric": "Total score",
+      "unit": "points",
+      "reference": "The MAA reported a mean of about 10 out of 120 points among 4,329 contestants."
+    },
+    "frontierswe-v2": {
+      "metric": "Final score (mean@5)",
+      "reference": "Highest attainable score for this version."
+    },
+    "lhtb-2-dense": {
+      "edition": "2.0 · 77 tasks",
+      "metric": "Mean dense reward",
+      "unit": "points",
+      "reference": "Maximum reward of 1."
+    },
+    "frontiermath-erdos-68": {
+      "edition": "68-problem release",
+      "metric": "Problems solved",
+      "unit": "problems",
+      "reference": "Epoch AI selected 68 Erdős problems that remained open at release."
+    },
+    "glue-2018-test": {
+      "edition": "Original GLUE · Official test set",
+      "metric": "Composite leaderboard score",
+      "unit": "points",
+      "reference": "Maximum score on the public GLUE test leaderboard."
+    },
+    "vqa20-test-std": {
+      "metric": "VQA consensus accuracy",
+      "reference": "Official VQA v2.0 consensus scoring maximum."
+    },
+    "arc2-semi-private-human": {
+      "edition": "Semi-private test set",
+      "metric": "Solve rate (two attempts per problem)",
+      "reference": "Mean performance of the human group on the semi-private set, published by ARC Prize. The set of problems they solved collectively is a separate statistic."
+    },
+    "arc3-rhae-standard": {
+      "edition": "Standard harness",
+      "reference": "Action-efficiency reference based on the upper median number of actions in initial successful human runs."
+    },
+    "arc3-rhae-adapter": {
+      "edition": "Provider adapter",
+      "reference": "Action-efficiency reference based on the upper median number of human actions. Models in this adapter group were evaluated under different conditions."
+    },
+    "frontiermath-open-ai-solved": {
+      "edition": "Live problem directory",
+      "metric": "Problems officially labeled as solved by AI",
+      "unit": "problems",
+      "reference": "Problems marked as solved by AI in the live directory. A separate tag identifies problems solved jointly by humans and AI."
+    },
+    "livebench-2-overall": {
+      "edition": "2.0 · November 2026 official website snapshot",
+      "metric": "Overall weighted score",
+      "unit": "points",
+      "reference": "LiveBench 2.0 takes a weighted mean of the scored groups. The version and group weights update over time."
+    },
+    "alphageometry-ag30": {
+      "metric": "Problems solved",
+      "unit": "problems",
+      "reference": "Estimated mean number of problems solved by historical gold medalists on the same 30 IMO geometry questions."
+    },
+    "swe-verified-full-500": {
+      "edition": "Original 500 tasks",
+      "metric": "Task completion rate",
+      "reference": "Full score on the original 500 Verified tasks. Filtered subsets have separate records."
+    }
+  },
+  "observations": {
+    "superglue-deberta-single": {
+      "model": "DeBERTa (single model)"
+    },
+    "superglue-deberta-ensemble": {
+      "model": "DeBERTa (ensemble)"
+    },
+    "gpqa-extended-gpt4": {
+      "model": "GPT-4 (retrieval and fallback)"
+    },
+    "gaia-gpt4-plugins": {
+      "model": "GPT-4 + plugins"
+    },
+    "race-albert": {
+      "model": "ALBERT (single model)"
+    },
+    "switchboard-ms": {
+      "model": "Microsoft speech recognition ensemble"
+    },
+    "ioi-2024-o3-replay": {
+      "model": "Early OpenAI o3"
+    },
+    "imo-2025-openai": {
+      "model": "OpenAI experimental reasoning model"
+    },
+    "imo-2026-nvidia": {
+      "model": "NVIDIA Nemotron 3 Ultra (ensemble)"
+    },
+    "cmo-2025-interns1": {
+      "model": "Shanghai AI Lab Intern-S1"
+    },
+    "frontiermath-open-20261128": {
+      "model": "Epoch AI problem directory count"
+    },
+    "osworld-cua-2025": {
+      "protocol": "Original OSWorld tasks. The authors’ Ubuntu virtual machine was used with a relocated dock. The agent used screenshots and mouse/keyboard actions."
+    },
+    "webarena-cua-2025": {
+      "protocol": "Original WebArena. Pixel input and mouse/keyboard actions, with website-specific prompts."
+    },
+    "webarena-magentic-one": {
+      "protocol": "Paper Table 1, all 812 WebArena tasks."
+    },
+    "gaia-magentic-one": {
+      "protocol": "Paper Table 1, the GAIA hidden test set with a multi-agent system. The original GPT-4 result and human reference covered a broader set."
+    },
+    "switchboard-2016-sep": {
+      "protocol": "Combined ASR system. Word error rate on the NIST 2000 Switchboard subset, as first reported in the cited paper."
+    },
+    "switchboard-2017-aug": {
+      "protocol": "Combined ASR system. Word error rate on the NIST 2000 Switchboard subset, as first reported in the cited paper."
+    },
+    "longbench-deepseek-r1": {
+      "protocol": "Overall w/CoT score on the full set in the authors’ leaderboard. The date is the model date displayed on that leaderboard."
+    },
+    "longbench-gemini25-pro": {
+      "protocol": "Overall w/CoT score on the full set in the authors’ leaderboard. The date is the model date displayed on that leaderboard."
+    },
+    "squad20-docqa": {
+      "protocol": "Paper Table 3, exact match on the SQuAD 2.0 hidden test set."
+    },
+    "squad20-roberta": {
+      "protocol": "Paper Table 6, exact match on the SQuAD 2.0 hidden test set."
+    },
+    "clue-csl-mengzi": {
+      "protocol": "Paper Table 1, official CSL leaderboard test set. The human reference uses the original study’s sample."
+    },
+    "clue-cluewsc2020-mengzi": {
+      "protocol": "Paper Table 1, official CLUEWSC2020 leaderboard test set. The human reference uses the original study’s sample."
+    },
+    "charxiv-opus46-original": {
+      "protocol": "The 1,000 CharXiv v1 Reasoning validation questions, no tools, maximum reasoning effort and five evaluation runs."
+    },
+    "charxiv-opus47-original": {
+      "protocol": "Same 1,000 validation questions, no tools. The judging setup changed from the earlier report."
+    },
+    "ag30-alphageometry": {
+      "protocol": "Original paper, same 30 IMO-AG-30 questions with formalized geometry inputs."
+    },
+    "ag30-wu": {
+      "protocol": "Same problem set. Enhanced formalization combined with AlphaGeometry. Summarized in AlphaGeometry2 Table 4."
+    },
+    "ag30-alphageometry2": {
+      "protocol": "Paper Table 4, same 30 questions using the full system and multiple search trees."
+    },
+    "vqa20-lxmert": {
+      "protocol": "VQA v2.0 test-standard result, Table 2 of the cited paper."
+    },
+    "vqa20-vinvl": {
+      "protocol": "VQA v2.0 test-standard result, Table 5 of the cited paper."
+    },
+    "vqa20-florence": {
+      "protocol": "VQA v2.0 test-standard result, Table 8 of the cited paper."
+    },
+    "gsm8k-llama3": {
+      "protocol": "GSM8K test set, 8-shot chain-of-thought, em_maj1@1."
+    },
+    "gsm8k-llama31": {
+      "protocol": "GSM8K test set, 8-shot chain-of-thought, em_maj1@1."
+    },
+    "humaneval-llama3": {
+      "protocol": "Original HumanEval problems, zero-shot pass@1."
+    },
+    "humaneval-llama31": {
+      "protocol": "Original HumanEval problems, zero-shot pass@1."
+    },
+    "gsm8k-instructgpt": {
+      "protocol": "Paper abstract and Table 2, GSM8K test set, zero-shot chain-of-thought."
+    },
+    "humaneval-codex12b": {
+      "protocol": "Original paper Table 2, pass@1 on 164 HumanEval problems."
+    },
+    "mmmu-gpt51": {
+      "protocol": "Original MMMU score in the OpenAI release table, which also reports the earlier GPT-5 result of 84.2%."
+    },
+    "aime25-gpt5": {
+      "protocol": "AIME 2025 without tools."
+    },
+    "aime25-gpt51": {
+      "protocol": "AIME 2025 without tools."
+    },
+    "mmlu-pro-gpt4o": {
+      "protocol": "Authors’ Table 2, five-shot chain-of-thought, overall accuracy."
+    },
+    "mmlu-pro-llama31": {
+      "protocol": "Meta model card, five-shot chain-of-thought, micro accuracy."
+    },
+    "mmlu-pro-qwen3-2507": {
+      "protocol": "Original MMLU-Pro, Qwen model card and release commit."
+    },
+    "swe-pro-gpt52": {
+      "protocol": "OpenAI release table, SWE-bench Pro public set."
+    },
+    "swe-pro-gpt54": {
+      "protocol": "OpenAI release table, SWE-bench Pro public set."
+    },
+    "browsecomp-gpt52-pro": {
+      "protocol": "BrowseComp release result with web search."
+    },
+    "browsecomp-gpt54-pro": {
+      "protocol": "BrowseComp release result with web search."
+    },
+    "tb20-gpt53-codex": {
+      "protocol": "Terminal-Bench 2.0 run by OpenAI with the Codex harness."
+    },
+    "tb20-gpt54": {
+      "protocol": "Terminal-Bench 2.0 run by OpenAI with the Codex harness."
+    },
+    "swe-full-agentless": {
+      "protocol": "Agentless experiment at benchmark release on the 500 Verified tasks."
+    },
+    "swe-full-gpt51": {
+      "protocol": "The release appendix specifies the full 500 tasks under OpenAI’s evaluation setup."
+    },
+    "swe-full-opus45": {
+      "protocol": "Anthropic system card §2.4, original Verified set without extended thinking."
+    },
+    "swe-full-opus47": {
+      "protocol": "Anthropic system card §8.2, original Verified set, five trials."
+    },
+    "tau2-telecom-gpt5": {
+      "protocol": "Published τ²-bench Telecom result. Prompt and reasoning settings vary by release."
+    },
+    "tau2-telecom-gpt52": {
+      "protocol": "Published τ²-bench Telecom result. Prompt and reasoning settings vary by release."
+    },
+    "apex-gemini3flash": {
+      "protocol": "Original APEX-Agents, pass@1 across 480 tasks."
+    },
+    "scicode-gemini31": {
+      "protocol": "The model card cites the Artificial Analysis evaluation on 288 SciCode subproblems. SciCode-Verified is a different set."
+    },
+    "mmmlu-gpt52": {
+      "protocol": "OpenAI’s MMMLU result for GPT-5.2 Thinking at xhigh reasoning effort."
+    },
+    "simpleqa-verified-gemini25": {
+      "protocol": "Original paper Table 7, accuracy on the 1,000-question set. Later Epoch runs use a different prompt to discourage abstention."
+    },
+    "rli-manus-2025": {
+      "protocol": "RLI paper Table 1, percentage of end-to-end freelance tasks completed at the quality of the human reference deliverable."
+    },
+    "longbench-kimi25": {
+      "protocol": "Kimi K2.5 paper Table 4 and Appendix E.3, the original 503 questions with approximately 128k context truncation."
+    },
+    "osworld-claude35": {
+      "protocol": "Original OSWorld in screenshot mode with an extended step budget. The standard step setting scored 14.9%."
+    },
+    "videomme-gemini25-pro": {
+      "protocol": "Gemini model card, original Video-MME with audio, visuals and subtitles."
+    }
+  },
+  "protocols": {
+    "完整测试集 Top-5 错误率 4.94%，按 100 减错误率换算。": "Top-5 error was 4.94% on the full test set. Accuracy is 100 minus the error rate.",
+    "模型采用不确定性路由的思维链方法。": "The model used uncertainty-routed chain-of-thought prompting.",
+    "依据该模型卡的人类参照归一化口径。": "Uses the human-reference normalization in the corresponding model card.",
+    "部分题目由人翻译为形式语言，最长用时约三天。": "Humans translated some problems into formal language. The longest solution took about three days.",
+    "自然语言作答，按每场 4.5 小时限时。DeepMind 公布 IMO 协调者评分与认证。": "Natural language solutions under a 4.5-hour limit per session. DeepMind reported grading and certification by IMO coordinators.",
+    "dots 团队发布解答并称由组委会组织评分。这里比较当届分数门槛。": "The dots team published its solutions and reported that the organizers coordinated grading. This value is compared with the threshold for that year.",
+    "模型方报告的非正式运行，采用专用模型与 GenCorrect。": "Unofficial run reported by the provider, using a specialized model and GenCorrect.",
+    "ARC Prize 半私有题集，推理强度 max。": "ARC Prize semi-private test set at max reasoning effort.",
+    "Epoch AI 公布 96.8% ±1.2 个百分点，日期为原网页核验补充记录。": "Epoch AI reported 96.8% ± 1.2 percentage points. The date is when the original page was checked.",
+    "团队自行评分，范围为理论卷。": "The team graded its own solutions to the theory paper.",
+    "同一题集与整体准确率。模型使用推理，未套用人工限时；弃答依表 2 原始计分。": "Same items and overall accuracy metric. The model used reasoning and was evaluated without the human time limit. Abstentions follow the scoring in Table 2.",
+    "同一批题目，人工可联网作答 4.5 小时，模型按 pass@1 评估。人类各队合并解出 35%。": "Same questions. Human teams had 4.5 hours and internet access. Models were evaluated at pass@1. Human teams solved 35% collectively.",
+    "同一组 30 道远距离联想题。四种聊天机器人各运行 10 次，18.03 为合并均值。": "The same 30 remote association questions, with ten runs for each of four chatbots. The combined mean was 18.03.",
+    "论文图 3a，真实病例的病历系统模拟。成绩仅适用于该模拟与选定病例。": "Figure 3a, a simulated medical record system based on real patient cases. Results apply to this simulation and the selected cases.",
+    "DeepMind 报告的远程运行；裁判按赛题接受 10 道解答。此处只记录通过数。": "DeepMind reported a remote run with ten accepted solutions. This record counts accepted solutions only.",
+    "555 个美国日常情境。模型成绩为 15 次单独运行的误差均值；各受试者估计随机分配的 50 个情境。": "The study used 555 everyday U.S. situations. The model score is the mean error over 15 separate runs. Each human participant estimated 50 randomly assigned situations.",
+    "每组四个提示变体，每个提示四次生成，统计全部通过的联合稳定性；论文表 4。": "Four prompt variants per family and four generations per prompt. The joint reliability requires every result to pass, as reported in Table 4.",
+    "原始来源中的 ILSVRC Top-5 公开成绩。 历届数据与类别有变化，参照来自 2012–2014 测试图像的标注实验。": "Public ILSVRC Top-5 result from the original source. Datasets and classes varied across years. The human reference comes from a labeling experiment on 2012–2014 test images.",
+    "原始来源中的 MMLU 公开成绩。": "Public result for MMLU, as reported in the original source.",
+    "模型2025发布；本点为2026-11-13看到的榜单记录，不代表2026新取得。": "The model was released in 2025. The leaderboard result was observed on November 13, 2026.",
+    "GPT-4报告带注释的结果；不延长至2026。": "Result with annotations reported in the GPT-4 technical report.",
+    "原始来源中的 GPQA Diamond 198 公开成绩。": "Public result for GPQA Diamond 198, as reported in the original source.",
+    "Epoch AI 运行 ID Cg54udQGcTCnfDGX2qePLZ，采用 mean_score。": "Epoch AI run Cg54udQGcTCnfDGX2qePLZ, using mean_score.",
+    "Epoch AI 运行 ID WENgYzpWRPdrFHwWWiYAhZ，采用 mean_score。": "Epoch AI run WENgYzpWRPdrFHwWWiYAhZ, using mean_score.",
+    "原始来源中的 MMMU 公开成绩。": "Public result for MMMU, as reported in the original source.",
+    "原始来源中的 HumanEval 0-shot 公开成绩。": "Public result for HumanEval 0-shot, as reported in the original source.",
+    "原始来源中的 历史25年IMO几何题 公开成绩。": "Public result from the original source, on 25 years of IMO geometry problems.",
+    "2026模型在2025理论卷上的评测；不是2026现场竞赛。": "A 2026 model ran on the 2025 theory paper in a retrospective evaluation.",
+    "原始来源中的 IOAA theory 2022–2025 公开成绩。": "Public result for IOAA theory 2022–2025, as reported in the original source.",
+    "无工具。": "No tools.",
+    "搜索+代码；厂商比较表。": "Search and code execution, as reported in the provider's comparison table.",
+    "无工具；厂商比较表。": "No tools, as reported in the provider's comparison table.",
+    "带工具；非HLE-Diamond。": "Uses tools on the original HLE benchmark.",
+    "原始来源中的 ARC-AGI-2 verified 公开成绩。": "Public result for ARC-AGI-2 verified, as reported in the original source.",
+    "原始来源中的 ARC-AGI-2 semi-private 公开成绩。": "Public result for ARC-AGI-2 semi-private, as reported in the original source.",
+    "Epoch AI 运行 ID nCmGWWMBip2s9AVEZNYXDX，采用 mean_score。": "Epoch AI run nCmGWWMBip2s9AVEZNYXDX, using mean_score.",
+    "Epoch AI 运行 ID hYCViU82i8tejydKA4Pcuu，采用 mean_score。": "Epoch AI run hYCViU82i8tejydKA4Pcuu, using mean_score.",
+    "Epoch AI 运行 ID gpt-5-5-pro-pre-release-high-t13，采用 mean_score。": "Epoch AI run gpt-5-5-pro-pre-release-high-t13, using mean_score.",
+    "Epoch AI 运行 ID fSKwqmAMreznsrmsgBiYRQ，采用 mean_score。": "Epoch AI run fSKwqmAMreznsrmsgBiYRQ, using mean_score.",
+    "无工具；公开试卷回测。": "Retrospective evaluation on published exam questions, without tools.",
+    "Epoch AI 运行 ID LiUMZyNSM8q93KDubWgYCh，采用 mean_score。": "Epoch AI run LiUMZyNSM8q93KDubWgYCh, using mean_score.",
+    "Epoch AI 运行 ID 8Qe2qf4Eg77PMfp2Eh7V6K，采用 mean_score。": "Epoch AI run 8Qe2qf4Eg77PMfp2Eh7V6K, using mean_score.",
+    "厂商harness结果，非所有harness全局最高。": "Result from the provider's harness.",
+    "原始来源中的 SWE-bench Pro Public 公开成绩。": "Public result for SWE-bench Pro Public, as reported in the original source.",
+    "原始来源中的 HLCE235 pass@1 公开成绩。": "Public result for HLCE235 pass@1, as reported in the original source.",
+    "原始来源中的 BrowseComp tools 公开成绩。": "Public result for BrowseComp tools, as reported in the original source.",
+    "原始来源中的 OSWorld-Verified 公开成绩。": "Public result for OSWorld-Verified, as reported in the original source.",
+    "原始来源中的 GDPval wins-or-ties 公开成绩。": "Public result for GDPval wins-or-ties, as reported in the original source.",
+    "各厂商提示配置不同，见模型卡。": "Prompt settings vary by provider. See the model card.",
+    "原始来源中的 APEX-Agents pass@1 公开成绩。": "Public result for APEX-Agents pass@1, as reported in the original source.",
+    "原始来源中的 MCP Atlas April2026 公开成绩。": "Public result for MCP Atlas April2026, as reported in the original source.",
+    "采用详细表可识别模型的一行；页眉83.6%未列对应模型，未使用。": "Uses the row identifying the model in the detailed table. The 83.6% in the header has no model attribution.",
+    "含提供方fallback，不是单一裸模型。": "Includes the provider's fallback configuration.",
+    "原始来源中的 MMMLU 公开成绩。": "Public result for MMMLU, as reported in the original source.",
+    "原始来源中的 GDM MRCRv2 8needle128k 公开成绩。": "Public result for GDM MRCRv2 8needle128k, as reported in the original source.",
+    "原始来源中的 RLI end-to-end 公开成绩。": "Public result for RLI end-to-end, as reported in the original source.",
+    "原始来源中的 ARC-AGI-3 Standard 公开成绩。": "Public result for ARC-AGI-3 Standard, as reported in the original source.",
+    "原始来源中的 TB2.1 Terminus2 公开成绩。": "Public result for TB2.1 Terminus2, as reported in the original source.",
+    "Epoch AI 运行 ID UTD5SC5v2BgiwNauF9YrFo，采用 mean_score。": "Epoch AI run UTD5SC5v2BgiwNauF9YrFo, using mean_score.",
+    "Epoch AI 运行 ID nD5Vaw2G6nRyLNsjfrpaYc，采用 mean_score。": "Epoch AI run nD5Vaw2G6nRyLNsjfrpaYc, using mean_score.",
+    "原始来源中的 DeepSWE v1.1 公开成绩。": "Public result for DeepSWE v1.1, as reported in the original source.",
+    "不同于原MLE-bench获得奖牌比例。": "Measures Average Position Score, with medal rates reported separately in the original benchmark.",
+    "原始来源中的 CharXiv Reasoning no-tools 公开成绩。": "Public result for CharXiv Reasoning no-tools, as reported in the original source.",
+    "原始来源中的 IChO2025 theory 公开成绩。": "Public result for IChO2025 theory, as reported in the original source.",
+    "SuperGLUE 原论文 BERT++ 基线，使用各任务官方汇总指标。": "BERT++ baseline from the original SuperGLUE paper, using the official aggregate metric for each task.",
+    "微软公布的测试集宏平均分。": "Test-set macro-average published by Microsoft.",
+    "Stanford 官方 SQuAD 2.0 测试榜单。": "Stanford's official SQuAD 2.0 test leaderboard.",
+    "原榜 2024-06-15 更新，GPT-4o 采样 384 帧。": "The original leaderboard was updated on June 15, 2024. GPT-4o sampled 384 frames.",
+    "原榜 2024-06-15 更新，标明 1/0.5 fps。": "The original leaderboard was updated on June 15, 2024 and lists 1/0.5 fps.",
+    "论文表 2。模型执行完整测试集，人工为模板抽样。": "Table 2. The model attempted the entire test set. Human attempts were sampled by template.",
+    "论文表 2 消融结果。人工使用含不可完成任务提示的抽样流程。": "Ablation in Table 2. The sampled human protocol included indications of impossible tasks.",
+    "原论文表 5。模型使用可访问性树。": "Table 5 of the original paper. The model used the accessibility tree.",
+    "原始论文的 Reasoning 结果。": "Reasoning result in the original paper.",
+    "论文表 4。Extended 与 Diamond 是不同题集。": "Table 4 of the paper. Extended and Diamond are different question sets.",
+    "论文表 1 的总体通过率。": "Overall success rate in Table 1.",
+    "官网读取的模拟钟表正确率日期为检索日。": "Analog clock reading accuracy from the official website, dated by retrieval.",
+    "论文摘要配对给出约 15% 与 92%。不同工具使用条件见原文。": "The abstract reports paired values of about 15% and 92%. See the paper for tool access conditions.",
+    "论文总体成绩。": "Overall result in the paper.",
+    "模型卡同名测试子集的报告成绩，提示与推理配置与原论文不同。": "Model card result on the same named subset. Prompting and reasoning differ from the original paper.",
+    "全题集按 14 项任务宏平均。": "Macro-average across all 14 tasks.",
+    "论文报告的八种设置平均成绩。": "Mean across the eight configurations reported in the paper.",
+    "同一组物品，合并三个聊天机器人的会话评分。两组答题条件和响应数不同。": "Pooled conversation scores from three chatbots on the same objects. The two groups had different conditions and numbers of responses.",
+    "原论文表 5。": "Table 5 of the original paper.",
+    "RoBERTa 原论文整体测试成绩。": "Overall test result in the original RoBERTa paper.",
+    "ALBERT 论文表 10 单模型成绩。": "Single-model result from Table 10 of the ALBERT paper.",
+    "模型成绩和人工样本成绩分别出自同篇论文表 2 和表 3。": "Model and human sample scores appear in Tables 2 and 3 of the same paper, respectively.",
+    "原始研究图 2。此处是题集得分。": "Figure 2 of the original study. This score describes performance on the benchmark questions.",
+    "同一题集，论文的配对统计比较未达显著；该数值反映测试题得分。": "Same question set. The paired comparison in the paper did not reach statistical significance. This value is the benchmark score.",
+    "微软论文同测试子集结果，错误率越低越好。": "Result on the same test subset in Microsoft's paper. Lower word error is better.",
+    "混合数值题与选择题的论文得分。": "Paper score combining numeric and multiple-choice questions.",
+    "同期采用比赛提交上限的研究跑分。": "Research run at the time of the competition, under its submission cap.",
+    "论文报告的赛后复测，采用每题 50 次提交限制。": "Retrospective run reported in the paper, with a limit of 50 submissions per problem.",
+    "NVIDIA 使用赛题和更高采样预算的复测。": "NVIDIA's retrospective evaluation on competition problems with a higher sampling budget.",
+    "DeepSeek 使用当届赛题，复测条件见技术报告附录 D。": "DeepSeek used that year's competition problems. Appendix D of the technical report describes the retrospective conditions.",
+    "同期场外作答，按两场各 4.5 小时，不使用外部工具。": "Parallel unofficial run during the competition, with two 4.5-hour sessions and no external tools.",
+    "DeepSeek 使用当届赛题的厂商复测。": "DeepSeek's retrospective evaluation on that year's competition problems.",
+    "研究称在每天 4.5 小时内完成，由官方 IMO 阅卷人评分。": "The study reported 4.5 hours per day and scores assigned by official IMO graders.",
+    "IOL 评委按同样的评分规则对五道题打分；模型属于独立平行评测。": "IOL judges scored five problems under the same rules in an independent parallel model evaluation.",
+    "IOL 评委按同样的评分规则对五道题打分。": "IOL judges scored all five problems under the same rules.",
+    "主办方邀请的 AI 场次，同样时长、使用官方评阅标准。": "Organizer-invited AI session under the same time limit, graded using the official rules.",
+    "技术报告表 4，独立复测。": "Independent retrospective run, Table 4 of the technical report.",
+    "用公开的 2024 赛题进行研究复测，使用测试时扩展计算。": "Retrospective research evaluation on the public 2024 competition problems, with additional test-time computation.",
+    "MathArena 组织的场外 AI 评测，匿名答卷按人类评分标准评阅。": "Parallel model evaluation organized by MathArena. Anonymized submissions were graded by human competition standards.",
+    "发布方榜单显示 69.9%，误差条 ±8.6。": "The publisher's leaderboard reports 69.9% with a ±8.6 percentage point error bar.",
+    "77 题、每题 3 小时，另有 37 项奖励达到 0.95。": "77 tasks, with three hours per task. The reward reached 0.95 on 37 tasks.",
+    "77 题、每题 3 小时，另有 32 项奖励达到 0.95。": "77 tasks, with three hours per task. The reward reached 0.95 on 32 tasks.",
+    "Epoch AI 记录的官方运行。观测日为检索日。": "Official run recorded by Epoch AI. The observation date reflects retrieval.",
+    "BERT 论文发布时的 GLUE 官方榜单对照。": "Official GLUE leaderboard comparison at the time of the BERT paper.",
+    "BERT 论文发布时的 GLUE 官方榜单成绩。": "Official GLUE leaderboard result at the time of the BERT paper.",
+    "BEiT-3 论文表 4 单模型成绩。": "Single-model result from Table 4 of the BEiT-3 paper.",
+    "BEiT-3 论文表 4 汇总的同子集对照。": "Comparison on the same split in Table 4 of the BEiT-3 paper.",
+    "首发公告小表，取得 4% 的特殊运行条件见星号说明。": "The small table in the launch announcement reports 4%. See its footnote for the special run conditions.",
+    "同一半私有评测，论文主表。": "Same semi-private evaluation, as reported in the main table of the paper.",
+    "ARC Prize 的标准榜模型结果，max 推理强度。当前模型与早期模型的推理预算不同。": "Standard ARC Prize leaderboard, with max reasoning effort. Reasoning budgets differ across models.",
+    "同一官方结果表的标准运行，本记录为 max。": "Same official results table, using the standard run at max reasoning effort.",
+    "同一官方结果表的适配器运行，本记录为 xhigh。": "Same official results table, using the provider adapter at xhigh reasoning effort.",
+    "动态目录当日公开标签的计数，随题库和归类规则更新。": "Public tag counts in the live directory on the observation date. The corpus and categorization can change.",
+    "官网索引快照中的总体加权分。": "Overall weighted score in the official directory snapshot.",
+    "模型五次平均。配置随榜单条目而异，unknown 表示存档未说明。": "Average of five model runs. Settings vary by leaderboard entry. Unknown means the archive does not specify them.",
+    "官方隐藏测试集 EM；单模型和集成配置见榜单。": "Exact match on the official hidden test set. The leaderboard identifies single-model and ensemble settings."
+  },
+  "tracks": {
+    "标准 harness": "Standard harness",
+    "无字幕 · 384 帧": "Without subtitles · 384 frames",
+    "无字幕 · 1/0.5 fps": "Without subtitles · 1/0.5 fps",
+    "有字幕 · 384 帧": "With subtitles · 384 frames",
+    "有字幕 · 1/0.5 fps": "With subtitles · 1/0.5 fps",
+    "原版 · 不可完成任务提示开启": "Original · Impossible-task hint enabled",
+    "原版 · 不可完成任务提示关闭": "Original · Impossible-task hint disabled",
+    "可访问性树": "Accessibility tree",
+    "论文原始评测": "Original paper evaluation",
+    "Extended · 带检索": "Extended · With retrieval",
+    "直接推理 · 表 1": "Direct inference · Table 1",
+    "官方总体榜": "Official overall leaderboard",
+    "原论文 · 插件": "Original paper · Plugins",
+    "原论文 · testmini": "Original paper · testmini",
+    "模型卡 · testmini": "Model card · testmini",
+    "论文表 3": "Paper Table 3",
+    "论文表 1": "Paper Table 1",
+    "模型组 · 33 次会话": "Model group · 33 conversations",
+    "RACE 原版 test": "Original RACE test split",
+    "CSL 原版": "Original CSL",
+    "IFLYTEK 原版": "Original IFLYTEK",
+    "TNEWS 原版": "Original TNEWS",
+    "CLUEWSC2020 原版": "Original CLUEWSC2020",
+    "原始研究": "Original study",
+    "后续研究 · 最高推理 · 15 次": "Follow-up study · Highest reasoning effort · 15 runs",
+    "tiny · 图 6": "tiny · Figure 6",
+    "正式题目 · 同期直播评测": "Official problems · Live evaluation",
+    "赛后复测 · 每题 50 次提交": "Retrospective run · 50 submissions per problem",
+    "赛后复测 · 5,000 次生成": "Retrospective run · 5,000 generations",
+    "厂商复测 · 技术报告表 4": "Provider retrospective run · Technical report Table 4",
+    "同期场外作答 · 独立评阅": "Concurrent unofficial run · Independent grading",
+    "每天 4.5 小时 · 官方阅卷": "4.5 hours per day · Official grading",
+    "平行评测 · 算力不设上限": "Parallel evaluation · No compute cap",
+    "受邀评测 · 官方评分": "Invited evaluation · Official grading",
+    "厂商复测 · 英文题本": "Provider retrospective run · English problem set",
+    "厂商赛后复测 · 扩展推理": "Provider retrospective run · Extended reasoning",
+    "按官方标准匿名评阅": "Anonymous grading with official criteria",
+    "V2 官网榜单": "Official v2 leaderboard",
+    "2.0 · 每题 3 小时": "2.0 · Three hours per task",
+    "68 题 · 官方榜单": "68 problems · Official leaderboard",
+    "原版官方榜单": "Original official leaderboard",
+    "半私有 · 搜索与合成": "Semi-private · Search and synthesis",
+    "半私有 · 官方标准": "Semi-private · Official standard",
+    "提供方适配器": "Provider adapter",
+    "主页未筛选 · AI 已解": "Unfiltered directory · Solved by AI",
+    "官网 2.0 总体榜": "Official 2.0 overall leaderboard"
+  }
+}

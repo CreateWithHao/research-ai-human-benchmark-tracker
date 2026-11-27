@@ -22,6 +22,7 @@
 | 2025 · 发布 | CMO · 2025 | 达到金牌线 | DeepSeek-V3.2-Speciale | 102 / 78 分 [成绩](https://arxiv.org/html/2512.02556v1#S3.T4) |
 | 2026 · 发布 | mARC-QA · 100 道高难临床推理题 | 超过人类样本均值 | Claude 4.1 Opus | 75.1 / 66.0 % [成绩](https://arxiv.org/html/2601.11866) |
 | 2026 · 发布 | Putnam · 2025 | 超过人类样本均值 | DeepSeek-V3.2-Speciale Agent | 103 / 10 分 [成绩](https://matharena.ai/putnam/) |
+| 2026 · 发布 | CharXiv · 原版 Reasoning | 超过人类样本均值 | Claude Opus 4.7 | 82.1 / 80.5 % [成绩](https://www-cdn.anthropic.com/files/4zrzovbb/website/037f06850df7fbe871e206dad004c3db5fd50340.pdf#page=204) |
 | 2026 · 发布 | MathVista · testmini | 超过人类样本均值 | Qwen3.6-27B | 87.4 / 60.3 % [成绩](https://huggingface.co/Qwen/Qwen3.6-27B) |
 | 2026 · 发布 | MIRA 医学诊断模拟 · Ferber 等 · 图 3a | 超过人类样本均值 | MIRA | 87.8 / 78.1 % [成绩](https://www.nature.com/articles/s41586-026-10675-5) |
 | 2026 · 发布 | IMO · 2026 | 达到金牌线 | dots-note-3.0 internal | 42 / 29 分 [成绩](https://huggingface.co/datasets/dots-studio/dots-imo2026) |
@@ -31,7 +32,7 @@
 | 2026 · 发布 | ARC-AGI-2 · 半私有题集 | 超过人类样本均值 | GPT-6.2 Astra (max) | 95.8 / 60 % [成绩](https://arcprize.org/results/openai-gpt-6-2) |
 | 2026 · 检索 | SimpleBench · 选择题 | 超过人类样本均值 | Gemini 4 Argon (unknown) | 91.7 / 83.7 % [成绩](https://simple-bench.com/) |
 
-## 超过人类样本均值（22 条）
+## 超过人类样本均值（26 条）
 
 | 日期 | 测评与版本 | 模型 | AI / 参照 | 参照对象 | 评测条件与证据 |
 | --- | --- | --- | --- | --- | --- |
@@ -47,12 +48,16 @@
 | 2026-09-01 · 发布 | 日常社会规范估计 · Eriksson 等 · 图 2 · 平均绝对误差（MAE） | Gemini 3 Flash | 0.78 / 1.77 分 | 320 名美国受试者的个体平均绝对误差，按随机抽题难度校正。 | 论文。555 个美国日常情境。模型成绩为 15 次单独运行的误差均值；各受试者估计随机分配的 50 个情境。 [1](https://www.nature.com/articles/s44488-026-00018-8) [2](https://assets-eu.researchsquare.com/files/rs-9161239/v1/879ef5dc-6e2d-4cbb-a264-9df2538b0d75.pdf) |
 | 2026-06-17 · 发布 | MIRA 医学诊断模拟 · Ferber 等 · 图 3a · 诊断准确率 | MIRA | 87.8 / 78.1 % | 持专科资格医生组在同一模拟病历环境中的平均准确率。 | 论文。论文图 3a，真实病例的病历系统模拟。成绩仅适用于该模拟与选定病例。 [1](https://www.nature.com/articles/s41586-026-10675-5) |
 | 2026-04-22 · 发布 | MathVista · testmini · 准确率 | Qwen3.6-27B | 87.4 / 60.3 % | 1,000 题 testmini，由具备高中或以上学历的受训标注者给出平均正确率。 | 模型方报告。模型卡同名测试子集的报告成绩，提示与推理配置与原论文不同。 [1](https://huggingface.co/Qwen/Qwen3.6-27B) [2](https://arxiv.org/html/2310.02255v3) [3](https://mathvista.github.io/) |
+| 2026-04-16 · 发布 | CharXiv · 原版 Reasoning · 准确率 | Claude Opus 4.7 | 82.1 / 80.5 % | 原论文的人工图表推理测试平均准确率。 | 模型方报告。同一批 1000 道验证题，无工具。与早期报告相比，评判设置有更新。 [1](https://www-cdn.anthropic.com/files/4zrzovbb/website/037f06850df7fbe871e206dad004c3db5fd50340.pdf#page=204) [2](https://www.anthropic.com/news/claude-opus-4-7) [3](https://arxiv.org/html/2406.18521) |
 | 2026-02-26 · 发布 | Putnam · 2025 · 总分 | Gemini 3 Pro Preview | 91 / 10 分 | MAA 报告 4,329 名参赛者均分约 10，满分 120。 | 发布方披露外部评分。MathArena 组织的场外 AI 评测，匿名答卷按人类评分标准评阅。 [1](https://matharena.ai/putnam/) [2](https://maa.org/news/results-of-the-86th-william-lowell-putnam-mathematical-competition/) |
 | 2026-02-26 · 发布 | Putnam · 2025 · 总分 | DeepSeek-V3.2-Speciale Agent | 103 / 10 分 | MAA 报告 4,329 名参赛者均分约 10，满分 120。 | 发布方披露外部评分。MathArena 组织的场外 AI 评测，匿名答卷按人类评分标准评阅。 [1](https://matharena.ai/putnam/) [2](https://maa.org/news/results-of-the-86th-william-lowell-putnam-mathematical-competition/) |
+| 2026-02-02 · 发布 | LongBench · v2 · 表 2 · 总体准确率 | Kimi K2.5 | 61.0 / 53.7 % | 同批测评题目上，人工专家审题者在 15 分钟口径下的平均准确率。 | 论文。Kimi K2.5 论文表 4 和附录 E.3，使用原版 503 题和约 128k 上下文截断。 [1](https://arxiv.org/html/2602.02276v1) [2](https://aclanthology.org/2025.acl-long.183.pdf) |
 | 2026-01-17 · 发布 | mARC-QA · 100 道高难临床推理题 · 准确率 | Claude 4.1 Opus | 75.1 / 66.0 % | 五名医生实测均值，95% CI 55.6–76.4%。 | 论文。同一题集，论文的配对统计比较未达显著；该数值反映测试题得分。 [1](https://arxiv.org/html/2601.11866) [2](https://www.nature.com/articles/s41598-025-22940-0) |
 | 2025-11-27 · 发布 | Putnam · 2024 · 总分 | DeepSeekMath-V2 | 118 / 8 分 | MAA 报告当届参赛者均分约 8，满分 120。 | 模型方报告。用公开的 2024 赛题进行研究复测，使用测试时扩展计算。 [1](https://arxiv.org/html/2511.22570v1) [2](https://maa.org/news/results-of-the-85th-william-lowell-putnam-mathematical-competition/) |
 | 2025-06-20 · 发布 | Remote Associates Task · Carolus 等 · 研究 2 · 平均答对题数 | Bard / CopyAI / ChatGPT 3.5 / ChatGPT 4 | 18.03 / 13.24 题（满分 30） | 50 名英语母语参与者的均值；人工每题 15 秒。 | 论文。同一组 30 道远距离联想题。四种聊天机器人各运行 10 次，18.03 为合并均值。 [1](https://www.nature.com/articles/s41598-025-05745-z) |
 | 2025-05-23 · 发布 | FrontierMath · 人类对照竞赛 · 23 题 · 解题率 | OpenAI o4-mini (medium) | 22 / 19 % | 8 支由优秀数学本科生和学科专家组成的队伍均值；题目是 Tier 1–3 的 23 题样本。 | 测评方公开。同一批题目，人工可联网作答 4.5 小时，模型按 pass@1 评估。人类各队合并解出 35%。 [1](https://epoch.ai/gradient-updates/is-ai-already-superhuman-on-frontiermath) |
+| 2025-03-25 · 模型日期 | LongBench · v2 · 表 2 · 总体准确率 | Gemini 2.5 Pro | 63.3 / 53.7 % | 同批测评题目上，人工专家审题者在 15 分钟口径下的平均准确率。 | 测评方公开。作者榜单的完整题集 Overall w/CoT 成绩。日期为榜单列出的模型日期。 [1](https://longbench2.github.io/#leaderboard) [2](https://aclanthology.org/2025.acl-long.183.pdf) |
+| 2025-01-20 · 模型日期 | LongBench · v2 · 表 2 · 总体准确率 | DeepSeek-R1 | 58.3 / 53.7 % | 同批测评题目上，人工专家审题者在 15 分钟口径下的平均准确率。 | 测评方公开。作者榜单的完整题集 Overall w/CoT 成绩。日期为榜单列出的模型日期。 [1](https://longbench2.github.io/#leaderboard) [2](https://aclanthology.org/2025.acl-long.183.pdf) |
 | 2024-12-19 · 发布 | LongBench · v2 · 表 2 · 总体准确率 | o1-preview-2024-09-12 | 57.7 / 53.7 % | 同批测评题目上，人工专家审题者在 15 分钟口径下的平均准确率。 | 论文。同一题集与整体准确率。模型使用推理，未套用人工限时；弃答依表 2 原始计分。 [1](https://aclanthology.org/2025.acl-long.183.pdf) [2](https://arxiv.org/abs/2412.15204) |
 | 2023-09-14 · 发布 | AUT · 四种日常物品 · 表 1 · 盲评创意评分均值 | ChatGPT3 / ChatGPT4 / Copy.Ai | 2.91 / 2.47 分 | 256 名参与者对四种物品提出不同用途，盲评创意评分均值。 | 论文。同一组物品，合并三个聊天机器人的会话评分。两组答题条件和响应数不同。 [1](https://www.nature.com/articles/s41598-023-40858-3.pdf) |
 | 2020-02-09 · 发布 | RACE · 原版 · RACE test · 准确率 | ALBERT 单模型 | 86.5 / 73.3 % | 原论文 Amazon Mechanical Turk 阅读样本得分。题集专家上限另列。 | 论文。ALBERT 论文表 10 单模型成绩。 [1](https://arxiv.org/html/1909.11942) [2](https://arxiv.org/html/1704.04683) |
@@ -75,7 +80,7 @@
 | 2025-07-19 · 发布 | IMO · 2025 · 总分 | OpenAI 实验推理模型 | 35 / 35 分 | 2025 年官方金牌线（满分 42）。 | 发布方披露外部评分。同期场外作答，按两场各 4.5 小时，不使用外部工具。 [1](https://openai.com/index/first-proof-submissions/) [2](https://github.com/aw31/openai-imo-2025-proofs) [3](https://www.imo-official.org/editions/2025/) |
 | 2025-02-03 · 发布 | IOI · 2024 · 总分 | OpenAI 早期 o3 | 395.64 / 359.71 分 | 2024 年正式人类金牌线，满分 600。 | 模型方报告。论文报告的赛后复测，采用每题 50 次提交限制。 [1](https://arxiv.org/html/2502.06807v1) [2](https://stats.ioinformatics.org/olympiads/2024) |
 
-## 背景观测（70 条）
+## 背景观测（72 条）
 
 | 日期 | 测评与版本 | 模型 | AI / 参照 | 参照对象 | 评测条件与证据 |
 | --- | --- | --- | --- | --- | --- |
@@ -114,6 +119,7 @@
 | 2026-04-23 · 发布 | BrowseComp · BrowseComp tools · BrowseComp准确率 | GPT-5.5 Pro | 90.1 / 100 % | 该任务指标的满分。 | 模型方报告。原始来源中的 BrowseComp tools 公开成绩。 [1](https://openai.com/index/introducing-gpt-5-5/) |
 | 2026-04-23 · 发布 | ARC-AGI-2 · ARC-AGI-2 verified · ARC-AGI-2准确率 | GPT-5.5 | 85 / 100 % | 该任务指标的满分。 | 模型方报告。原始来源中的 ARC-AGI-2 verified 公开成绩。 [1](https://openai.com/index/introducing-gpt-5-5/) |
 | 2026-04-20 · 公开可查 | SWE-bench Verified · SWE-Bench verified / harness 2.0.4 · SWE-bench Verified任务解决率（Epoch评测） | Claude Opus 4.7 (max) | 83.471074 / 100 % | 该任务指标的满分。 | 测评方公开。Epoch AI 运行 ID nCmGWWMBip2s9AVEZNYXDX，采用 mean_score。 [1](https://epoch.ai/data/benchmarks.csv) |
+| 2026-04-16 · 发布 | SWE-bench Verified · 原版 500 题 · 任务完成率 | Claude Opus 4.7 | 87.6 / 100 % | 原版 500 道 Verified 题的满分，独立于后续筛选子集。 | 模型方报告。Anthropic 系统卡 §8.2，原版 Verified 题集，五次试验。 [1](https://www-cdn.anthropic.com/files/4zrzovbb/website/037f06850df7fbe871e206dad004c3db5fd50340.pdf) [2](https://www.anthropic.com/news/claude-opus-4-7) [3](https://openai.com/index/introducing-swe-bench-verified/) |
 | 2026-02-19 · 发布 | HLE · HLE original 2500 · HLE原版准确率 | Claude Opus 4.6 | 53.1 / 100 % | 该任务指标的满分。 | 模型方报告。搜索+代码；厂商比较表。 [1](https://deepmind.google/models/model-cards/gemini-3-1-pro/) [2](https://lastexam.ai/) |
 | 2026-02-19 · 发布 | RE-Bench · DeepMind 模型卡口径 · 人类参照归一化平均分 | Gemini 3.1 Pro Deep Think | 1.27 / 1 归一化分 | 模型卡的归一化参考。原论文的人类样本统计与归一化锚点是不同的量。 | 模型方报告。依据该模型卡的人类参照归一化口径。 [1](https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-3-1-Pro-Model-Card.pdf) [2](https://arxiv.org/abs/2411.15114) |
 | 2026-02-19 · 发布 | τ2-bench Telecom · tau2 telecom · τ2-bench Telecom成功率 | Gemini3.1Pro / Opus4.6 | 99.3 / 100 % | 该任务指标的满分。 | 模型方报告。各厂商提示配置不同，见模型卡。 [1](https://deepmind.google/models/model-cards/gemini-3-1-pro/) |
@@ -125,27 +131,28 @@
 | 2025-12-11 · 公开可查 | OTIS Mock AIME · OTIS Mock AIME 2024-2025 / harness 1.0.3 · OTIS Mock AIME 2024–2025准确率 | GPT-5.2 (high) | 96.111111 / 100 % | 该任务指标的满分。 | 测评方公开。Epoch AI 运行 ID LiUMZyNSM8q93KDubWgYCh，采用 mean_score。 [1](https://epoch.ai/data/benchmarks.csv) |
 | 2025-12-11 · 发布 | AIME 2025 · AIME2025 · AIME 2025正确率，无工具 | GPT-5.2 Thinking | 100 / 100 % | 该任务指标的满分。 | 模型方报告。无工具；公开试卷回测。 [1](https://openai.com/index/introducing-gpt-5-2/) |
 | 2025-11-19 · 公开可查 | GPQA Diamond · GPQA diamond / harness 1.0.2 · GPQA Diamond准确率 | Gemini 3 Pro Preview | 92.613636 / 100 % | 该任务指标的满分。 | 测评方公开。Epoch AI 运行 ID Cg54udQGcTCnfDGX2qePLZ，采用 mean_score。 [1](https://epoch.ai/data/benchmarks.csv) |
+| 2025-11-13 · 发布 | MMMU · MMMU · MMMU准确率 | GPT-5.1 (high) | 85.4 / 100 % | 该任务指标的满分。 | 模型方报告。OpenAI 发布表，原版 MMMU。表中也列出 GPT-5 的 84.2%。 [1](https://openai.com/index/gpt-5-1-for-developers/) [2](https://openai.com/index/introducing-gpt-5-for-developers/) |
 | 2025-11 · 月份 | HLCE · HLCE235 pass@1 · HLCE pass@1 | o4-mini high | 15.9 / 100 % | 该任务指标的满分。 | 论文。原始来源中的 HLCE235 pass@1 公开成绩。 [1](https://aclanthology.org/2025.findings-emnlp.1152/) |
 | 2025-10-06 · 发布 | IOAA · IOAA theory 2022–2025 · IOAA四套历史理论卷平均分率 | Gemini 2.5 Pro | 85.6 / 100 % | 该任务指标的满分。 | 论文。原始来源中的 IOAA theory 2022–2025 公开成绩。 [1](https://arxiv.org/abs/2510.05016) |
 | 2025-09-17 · 发布 | ICPC · 2025 总决赛 · 通过题数 | Gemini 2.5 Deep Think | 10 / 12 题 | 该届总决赛 12 题，名次还取决于罚时。 | 模型方报告。DeepMind 报告的远程运行；裁判按赛题接受 10 道解答。此处只记录通过数。 [1](https://deepmind.google/blog/gemini-achieves-gold-medal-level-at-the-international-collegiate-programming-contest-world-finals/) [2](https://worldfinals.icpc.global/2025/about.html) |
-| 2025-08-07 · 发布 | MMMU · MMMU · MMMU准确率 | GPT-5 high | 84.2 / 100 % | 该任务指标的满分。 | 模型方报告。原始来源中的 MMMU 公开成绩。 [1](https://openai.com/index/introducing-gpt-5-for-developers/) |
+| 2025-06-27 · 发布 | Video-MME · 2024-06 更新 · 有字幕 · 准确率 | Gemini 2.5 Pro | 86.9 / 100 % | Video-MME 总体准确率满分。 | 模型方报告。Gemini 模型卡，原版 Video-MME，含音频、画面和字幕。 [1](https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-2-5-Pro-Model-Card.pdf) [2](https://video-mme.github.io/home_page.html) |
 | 2025-02-05 · 发布 | AlphaGeometry2 · 历史25年IMO几何题 · 历史IMO几何题求解率 | AlphaGeometry2 | 84 / 100 % | 该任务指标的满分。 | 论文。原始来源中的 历史25年IMO几何题 公开成绩。 [1](https://arxiv.org/html/2502.03544v3) |
+| 2025-02-05 · 发布 | AlphaGeometry · IMO-AG-30 · 解出题数 | AlphaGeometry2 | 30 / 25.9 题 | 同一套 30 道 IMO 几何题上，历史金牌选手的估算平均解题数。 | 论文。论文表 4，同一套 30 道题，采用完整系统和多搜索树。 [1](https://arxiv.org/html/2502.03544v1) |
+| 2025-01-23 · 发布 | WebArena · 原版 · 端到端任务成功率 | OpenAI CUA | 58.1 / 78.24 % | 五名计算机专业研究生做 170 道抽样任务，每个模板各一道。 | 模型方报告。原版 WebArena。截图输入与鼠标键盘操作，使用针对不同网站的提示。 [1](https://openai.com/index/computer-using-agent/) [2](https://cdn.openai.com/cua/CUA_eval_extra_information.pdf) [3](https://arxiv.org/html/2307.13854) |
 | 2024-12-18 · 发布 | VSI-Bench · VSI-Bench (tiny) · 混合题分数 | Gemini 1.5 Pro | 48.8 / 79.2 % | 论文报告的人工基线，允许反复回看视频，正文未列参评人数。 | 论文。混合数值题与选择题的论文得分。 [1](https://arxiv.org/html/2412.14171v1) |
-| 2024-06-15 · 榜单 | Video-MME · 2024-06 更新 · 有字幕 · 准确率 | Gemini 1.5 Pro | 81.3 / 100 % | Video-MME 总体准确率满分。 | 测评方公开。原榜 2024-06-15 更新，标明 1/0.5 fps。 [1](https://video-mme.github.io/home_page.html) |
+| 2024-07-23 · 发布 | HumanEval · HumanEval 0-shot · HumanEval pass@1 | Llama 3.1 405B Instruct | 89.0 / 100 % | 该任务指标的满分。 | 模型方报告。HumanEval 原版题，零样本 pass@1。 [1](https://huggingface.co/meta-llama/Llama-3.1-405B-Instruct) [2](https://ai.meta.com/blog/meta-llama-3-1/) [3](https://cdn.openai.com/papers/gpt-4.pdf) |
+| 2024-07-23 · 发布 | GSM8K · GSM8K · GSM8K准确率 | Llama 3.1 405B Instruct | 96.8 / 100 % | 该任务指标的满分。 | 模型方报告。GSM8K 全测试集，8 示例思维链，em_maj1@1。 [1](https://huggingface.co/meta-llama/Llama-3.1-405B-Instruct) [2](https://ai.meta.com/blog/meta-llama-3-1/) [3](https://cdn.openai.com/papers/gpt-4.pdf) |
 | 2024-06-15 · 榜单 | Video-MME · 2024-06 更新 · 无字幕 · 准确率 | Gemini 1.5 Pro | 75.0 / 100 % | Video-MME 总体准确率满分。 | 测评方公开。原榜 2024-06-15 更新，标明 1/0.5 fps。 [1](https://video-mme.github.io/home_page.html) |
 | 2023-12-06 · 发布 | MMLU · 原版 · 准确率 | Gemini Ultra | 90 / 89.8 % | 原论文估算专家得分。 | 模型方报告。模型采用不确定性路由的思维链方法。 [1](https://deepmind.google/gemini/gemini_1_report.pdf) [2](https://arxiv.org/html/2009.03300v3) |
 | 2023-11-20 · 发布 | GPQA Diamond · GPQA Diamond 198 · GPQA Diamond准确率 | GPT-4 few-shot CoT | 38.8 / 100 % | 该任务指标的满分。 | 论文。原始来源中的 GPQA Diamond 198 公开成绩。 [1](https://arxiv.org/html/2311.12022v1) |
-| 2023-07-25 · 发布 | WebArena · 原版 · 端到端任务成功率 | GPT-4 CoT | 14.41 / 78.24 % | 五名计算机专业研究生做 170 道抽样任务，每个模板各一道。 | 论文。论文表 2 消融结果。人工使用含不可完成任务提示的抽样流程。 [1](https://arxiv.org/html/2307.13854) |
-| 2023-03-14 · 发布 | HumanEval · HumanEval 0-shot · HumanEval pass@1 | GPT-4 | 67 / 100 % | 该任务指标的满分。 | 模型方报告。原始来源中的 HumanEval 0-shot 公开成绩。 [1](https://cdn.openai.com/papers/gpt-4.pdf) |
-| 2023-03-14 · 发布 | GSM8K · GSM8K · GSM8K准确率 | GPT-4 | 92 / 100 % | 该任务指标的满分。 | 模型方报告。GPT-4报告带注释的结果；不延长至2026。 [1](https://cdn.openai.com/papers/gpt-4.pdf) |
 | 2022-08-22 · 发布 | VQA · VQA v2.0 · test-standard · VQA 一致性准确率 | BEiT-3 | 84.03 / 100 % | 官方 VQA v2.0 一致性评分上限。 | 论文。BEiT-3 论文表 4 单模型成绩。 [1](https://arxiv.org/html/2208.10442) [2](https://visualqa.org/challenge.html) |
+| 2021-10-13 · 发布 | CLUE · CSL · 准确率 | Mengzi (~1B) | 89.87 / 80.0 % | 三名受训标注者对每项 100 个随机样本的实测正确率，模型为整个子项。 | 论文。论文表 1，CSL 官方榜单测试集。人类参照沿用原版论文样本。 [1](https://arxiv.org/html/2110.06696) [2](https://aclanthology.org/2020.coling-main.419.pdf) |
+| 2021-10-13 · 发布 | CLUE · CLUEWSC2020 · 准确率 | Mengzi (~1B) | 96.55 / 95.3 % | 三名受训标注者对每项 100 个随机样本的实测正确率，模型为整个子项。 | 论文。论文表 1，CLUEWSC2020 官方榜单测试集。人类参照沿用原版论文样本。 [1](https://arxiv.org/html/2110.06696) [2](https://aclanthology.org/2020.coling-main.419.pdf) |
 | 2021-07-24 · 榜单 | SQuAD · 1.1 隐藏测试集 · 精确匹配率（EM） | {ANNA} (single model) | 90.622 / 82.304 % | Stanford 公布的测试集人类参考。原作者将其描述为单人作答的评测口径。 | 测评方公开。官方隐藏测试集 EM；单模型和集成配置见榜单。 [1](https://rajpurkar.github.io/SQuAD-explorer/) [2](https://worksheets.codalab.org/bundles/0x601dd798b19c4f808d121f3c6990ada0) [3](https://nlp.stanford.edu/pubs/rajpurkar2018squad.pdf) |
 | 2021-06-04 · 榜单 | SQuAD · 2.0 隐藏测试集 · 精确匹配率（EM） | IE-Net（ensemble） | 90.939 / 86.831 % | Stanford 榜单公布的人类 EM；SQuAD 2.0 每题收集多名众包回答并以多数决定最终答案。 | 测评方公开。Stanford 官方 SQuAD 2.0 测试榜单。 [1](https://rajpurkar.github.io/SQuAD-explorer/) [2](https://arxiv.org/html/1806.03822) |
 | 2021-01-06 · 发布 | GLUE / SuperGLUE · SuperGLUE 原版 · 八项任务宏平均 | DeBERTa 集成 | 90.3 / 89.8 分 | 论文汇总的逐任务人类参照，部分子项分别采集或借用。 | 模型方报告。微软公布的测试集宏平均分。 [1](https://www.microsoft.com/en-us/research/blog/microsoft-deberta-surpasses-human-performance-on-the-superglue-benchmark/) [2](https://arxiv.org/html/1905.00537) |
 | 2020-11-05 · 发布 | CLUE · TNEWS · 准确率 | RoBERTa-wwm-ext-large | 58.61 / 65.3 % | 三名受训标注者对每项 100 个随机样本的实测正确率，模型为整个子项。 | 论文。模型成绩和人工样本成绩分别出自同篇论文表 2 和表 3。 [1](https://aclanthology.org/2020.coling-main.419.pdf) [2](https://arxiv.org/abs/2004.05986) |
 | 2020-11-05 · 发布 | CLUE · IFLYTEK · 准确率 | RoBERTa-wwm-ext-large | 62.98 / 61.3 % | 三名受训标注者对每项 100 个随机样本的实测正确率，模型为整个子项。 | 论文。模型成绩和人工样本成绩分别出自同篇论文表 2 和表 3。 [1](https://aclanthology.org/2020.coling-main.419.pdf) [2](https://arxiv.org/abs/2004.05986) |
-| 2020-11-05 · 发布 | CLUE · CSL · 准确率 | RoBERTa-wwm-ext-large | 82.13 / 80.0 % | 三名受训标注者对每项 100 个随机样本的实测正确率，模型为整个子项。 | 论文。模型成绩和人工样本成绩分别出自同篇论文表 2 和表 3。 [1](https://aclanthology.org/2020.coling-main.419.pdf) [2](https://arxiv.org/abs/2004.05986) |
-| 2020-11-05 · 发布 | CLUE · CLUEWSC2020 · 准确率 | RoBERTa-wwm-ext-large | 81.38 / 95.3 % | 三名受训标注者对每项 100 个随机样本的实测正确率，模型为整个子项。 | 论文。模型成绩和人工样本成绩分别出自同篇论文表 2 和表 3。 [1](https://aclanthology.org/2020.coling-main.419.pdf) [2](https://arxiv.org/abs/2004.05986) |
 | 2018-10-11 · 发布 | GLUE / SuperGLUE · GLUE 原版 · 官方测试集 · 榜单综合分 | BERT Large | 80.5 / 100 分 | GLUE 公开测试榜单满分。 | 论文。BERT 论文发布时的 GLUE 官方榜单成绩。 [1](https://arxiv.org/html/1810.04805) |
-| 2016-10-17 · 发布 | Switchboard · Hub5’00 · Switchboard · 字词错误率（WER） | Microsoft 组合语音识别 | 5.8 / 5.9 % | 同一测试音频的专业转录结果，人工流程包含多轮检查。 | 论文。微软论文同测试子集结果，错误率越低越好。 [1](https://arxiv.org/abs/1610.05256) |
+| 2017-08-21 · 发布 | Switchboard · Hub5’00 · Switchboard · 字词错误率（WER） | Microsoft combined ASR (2017) | 5.1 / 5.9 % | 同一测试音频的专业转录结果，人工流程包含多轮检查。 | 论文。语音识别组合系统。采用 NIST 2000 Switchboard 子集词错误率，保留论文首版公布的分数。 [1](https://arxiv.org/abs/1708.06073v1) [2](https://arxiv.org/abs/1610.05256) |
 | 2015-02-06 · 发布 | ImageNet · ILSVRC 图像分类 · Top-5 正确率 | PReLU ensemble | 95.06 / 94.9 % | 受训标注者 A1 的抽样结果（1,500 张图），模型评估使用完整测试集。 | 论文。完整测试集 Top-5 错误率 4.94%，按 100 减错误率换算。 [1](https://arxiv.org/html/1502.01852) [2](https://arxiv.org/html/1409.0575) |

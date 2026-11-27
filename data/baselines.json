@@ -1395,5 +1395,33 @@
       "https://livebench.ai/?authuser=0"
     ],
     "direction": "higher"
+  },
+  "alphageometry-ag30": {
+    "benchmark": "AlphaGeometry",
+    "edition": "IMO-AG-30",
+    "metric": "解出题数",
+    "unit": "题",
+    "direction": "higher",
+    "kind": "human_reference",
+    "value": "25.9",
+    "reference": "同一套 30 道 IMO 几何题上，历史金牌选手的估算平均解题数。",
+    "sources": [
+      "https://arxiv.org/html/2502.03544v1"
+    ],
+    "project": "alphageometry"
+  },
+  "swe-verified-full-500": {
+    "benchmark": "SWE-bench Verified",
+    "edition": "原版 500 题",
+    "metric": "任务完成率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "原版 500 道 Verified 题的满分，独立于后续筛选子集。",
+    "sources": [
+      "https://openai.com/index/introducing-swe-bench-verified/"
+    ],
+    "project": "swe-verified"
   }
 }

@@ -1,24 +1,27 @@
 "use strict";
 
-const statuses = {
-  above_human_mean: "超过人类样本均值",
-  gold_standard: "达到金牌线",
-  reference_only: "背景观测",
-  threshold_not_met: "未跨越门槛",
-};
-const dateNames = { published: "发布", leaderboard: "榜单", retrieved: "检索", available: "公开可查", year: "年份", month: "月份" };
-const evidenceNames = { organizer: "测评方公开", external_grading: "发布方披露外部评分", provider: "模型方报告", study: "论文", archived_leaderboard: "测评榜单存档" };
 const byId = id => document.getElementById(id);
 const crossed = row => row.status === "above_human_mean" || row.status === "gold_standard";
 const rowTitle = row => [row.benchmark, row.edition].join(" · ");
 const scoreText = row => row.reference_value === null ? row.score : row.score + " / " + row.reference_value;
-const relativeNumber = new Intl.NumberFormat("zh-CN", {maximumFractionDigits: 1});
-const chart = new TrendChart(byId("plot"), byId("plot-tip"), chartPointText, showPoint);
+const relativeNumber = new Intl.NumberFormat("en", {maximumFractionDigits: 1});
+const chart = new TrendChart(byId("plot"), byId("plot-tip"), chartPointText, showPoint, t);
 
-let records = [], catalog = [];
+let records = [], catalog = [], catalogEn = {}, evidenceEn = {}, loadFailed = false, activePoint = null;
 const projects = new Map(), recordsByProject = new Map(), colors = new Map();
 const graphs = {}, selections = {}, eligible = {};
 let mode = "reference", legendExpanded = false, recordLimit = 20, projectLimit = 12;
+
+function projectText(item) {
+  return language === "en" ? {...item, ...catalogEn[item.id]} : item;
+}
+
+function recordText(row) {
+  if (language === "zh") return row;
+  const baseline = evidenceEn.baselines?.[row.baseline];
+  const observation = evidenceEn.observations?.[row.id];
+  return {...row, ...baseline, ...observation, protocol: observation?.protocol ?? evidenceEn.protocols?.[row.protocol] ?? row.protocol};
+}
 
 function element(tag, text, className) {
   const node = document.createElement(tag);
@@ -40,28 +43,29 @@ function addSources(container, label, urls) {
   line.append(element("strong", label + " "));
   for (const [index, url] of urls.entries()) {
     if (!url.startsWith("https://")) continue;
-    const link = element("a", "来源 " + (index + 1));
+    const link = element("a", t("source", index + 1));
     link.href = url;
     link.target = "_blank";
     link.rel = "noopener noreferrer";
-    line.append(link, "　");
+    line.append(link, " ");
   }
   container.append(line);
 }
 
 function chartPointText(point, chartMode) {
-  const {row, value} = point;
-  const label = chartMode === "task" ? "任务得分 " + relativeNumber.format(value) + "%" : "参照指数 " + relativeNumber.format(value);
-  const reference = {human_mean: "人类样本均值", gold_cutoff: "当届金牌线", human_reference: "人类参照", task_maximum: "任务满分"};
-  const date = (point.contest ? point.row.baseline.slice(-4) + " 届 · " : "") + row.date + "（" + dateNames[row.date_kind] + "）";
-  return rowTitle(row) + "\n" + row.model + " · " + date + "\n" + label
-    + " · " + scoreText(row) + " " + row.unit + " · " + reference[row.reference_kind];
+  const row = recordText(point.row);
+  const label = t(chartMode === "task" ? "taskScore" : "referenceIndex", relativeNumber.format(point.value));
+  const date = (point.contest ? t("editionDate", row.baseline.slice(-4)) + " · " : "") + row.date + " (" + t(row.date_kind) + ")";
+  const proximity = point.fromCurve ? t("nearestScore") + " · " : "";
+  return projectText(projects.get(row.project)).name + "\n" + row.edition + " · " + proximity + row.model + " · " + date
+    + "\n" + label + " · " + scoreText(row) + " " + row.unit + " · " + t(row.reference_kind);
 }
 
 function showPoint(point, chartMode) {
+  activePoint = point;
   const detail = byId("chart-detail");
   const text = chartPointText(point, chartMode).replaceAll("\n", " · ");
-  detail.replaceChildren(element("span", text), button("查看证据", "text-button", () => openRecord(point.row.project, point.row.id)));
+  detail.replaceChildren(element("span", text), button(t("viewEvidence"), "text-button", () => openRecord(point.row.project, point.row.id)));
   detail.hidden = false;
 }
 
@@ -77,7 +81,8 @@ function plot() {
   const selection = selections[mode];
   if (!selection) return;
   chart.update({groups: graphs[mode], selected: selection, mode, from: Number(byId("period").value), colors});
-  byId("legend-count").textContent = "显示 " + selection.size + " / " + eligible[mode].length + " 个可绘项目";
+  byId("legend-count").textContent = t("selectedCount", selection.size, eligible[mode].length);
+  activePoint = null;
   byId("chart-detail").hidden = true;
 }
 
@@ -87,8 +92,9 @@ function renderLegend() {
   const items = expanded ? eligible[mode] : eligible[mode].filter(item => selected.has(item.id));
   byId("legend").classList.toggle("expanded", expanded);
   byId("legend-expand").setAttribute("aria-expanded", expanded);
-  byId("legend-expand").textContent = expanded ? "收起项目" : "选择项目";
+  byId("legend-expand").textContent = t(expanded ? "hideProjects" : "chooseProjects");
   const chips = items.map((item) => {
+    const localized = projectText(item);
     const chip = button(undefined, "chip", () => {
       const selection = selections[mode];
       if (!selection.delete(item.id)) selection.add(item.id);
@@ -97,11 +103,12 @@ function renderLegend() {
       plot();
     });
     chip.setAttribute("aria-pressed", selections[mode].has(item.id));
-    chip.title = item.name;
+    chip.title = localized.name;
     const dot = element("i", undefined, "series-dot");
-    dot.style.color = colors.get(item.id);
+    const below = mode === "reference" && !graphs.reference.some(points => points[0].row.project === item.id && crossedReference(points));
+    dot.style.color = below ? "var(--below)" : colors.get(item.id);
     dot.setAttribute("aria-hidden", "true");
-    chip.append(dot, item.label);
+    chip.append(dot, localized.label);
     return chip;
   });
   byId("legend").replaceChildren(...chips);
@@ -113,65 +120,69 @@ function switchMode(next) {
   if (!selections[mode]) useFeatured();
   byId("reference-mode").setAttribute("aria-pressed", mode === "reference");
   byId("task-mode").setAttribute("aria-pressed", mode === "task");
-  byId("chart-caption").textContent = mode === "reference"
-    ? "相对参照指数 · 100 为各项测评的人类参照或当届金牌线"
-    : "任务得分 · 以各项指标的满分计算百分比";
-  byId("reference-label").textContent = mode === "reference" ? "100 = 对应参照" : "100% = 该任务满分";
+  byId("chart-caption").textContent = t(mode === "reference" ? "referenceCaption" : "taskCaption");
+  byId("reference-label").textContent = t(mode === "reference" ? "refLine" : "taskLine");
+  byId("below-key").hidden = mode !== "reference";
   renderLegend();
   plot();
 }
 
-function projectCard(item) {
+function projectCard(project) {
+  const item = projectText(project);
   const card = element("article", undefined, "project");
   const rows = recordsByProject.get(item.id) ?? [];
-  card.append(element("h3", item.name), element("p", item.category + " · " + (rows.length ? rows.length + " 条记录" : "待核验")));
+  card.append(element("h3", item.name), element("p", item.category + " · " + (rows.length ? t("recordQuantity", rows.length) : t("awaiting"))));
   if (rows.length) {
-    card.append(element("p", "最近观测 " + rows[0].date));
+    card.append(element("p", t("recentDate", rows[0].date)));
   }
   if (item.note && !rows.length) card.append(element("p", item.note));
-  if (rows.length) card.append(button("查看记录", "text-button", () => openRecord(item.id)));
-  else addSources(card, "核验线索", item.sources);
+  if (rows.length) card.append(button(t("openRecords"), "text-button", () => openRecord(item.id)));
+  else addSources(card, t("leads"), item.sources);
   return card;
 }
 
 function renderCatalog() {
   const query = byId("catalog-search").value.trim().toLowerCase();
   const category = byId("category").value;
-  const shown = catalog.filter(item => (!category || item.category === category)
-    && [item.name, item.label, item.category].join(" ").toLowerCase().includes(query));
+  const shown = catalog.filter(item => {
+    const english = catalogEn[item.id] ?? {};
+    return (!category || item.category === category)
+      && [item.name, item.label, item.category, english.name, english.category].join(" ").toLowerCase().includes(query);
+  });
   const visible = shown.slice(0, projectLimit);
-  byId("catalog-count").textContent = shown.length ? "显示 " + visible.length + " / " + shown.length + " 项" : "没有符合条件的项目。";
+  byId("catalog-count").textContent = shown.length ? t("projectsShown", visible.length, shown.length) : t("noProjects");
   byId("catalog-list").replaceChildren(...visible.map(projectCard));
   byId("more-projects").hidden = visible.length >= shown.length;
 }
 
-function renderRecord(row) {
+function renderRecord(observation) {
+  const row = recordText(observation);
   const details = element("details", undefined, "record");
   details.id = "entry-" + row.id;
   const summary = element("summary");
   const title = element("span");
-  title.append(element("span", rowTitle(row), "item-title"), element("span", [row.model, row.date, dateNames[row.date_kind]].join(" · "), "item-meta"));
+  title.append(element("span", rowTitle(row), "item-title"), element("span", [row.model, row.date, t(row.date_kind)].join(" · "), "item-meta"));
   const color = row.status === "gold_standard" ? "gold" : row.status === "above_human_mean" ? "mean" : "";
   const score = element("span", scoreText(row), "datum");
-  score.append(element("small", row.unit + (row.reference_value === null ? " · 原始指标" : " · AI / 参照")));
-  summary.append(title, element("span", statuses[row.status], "status-pill " + color), score);
+  score.append(element("small", row.unit + " · " + t(row.reference_value === null ? "rawMetric" : "scoreVsRef")));
+  summary.append(title, element("span", t(row.status), "status-pill " + color), score);
   const body = element("div", undefined, "record-body");
   for (const [label, content] of [
-    ["指标", row.metric + (row.direction === "lower" ? "（越低越好）" : "")],
-    ["参照", row.reference], ["评测条件", row.protocol], ["证据", evidenceNames[row.evidence]],
+    ["metric", row.metric + (row.direction === "lower" ? t("lower") : "")],
+    ["reference", row.reference], ["protocol", row.protocol], ["evidence", t(row.evidence)],
   ]) {
     const line = element("p");
-    line.append(element("strong", label + " "), content);
+    line.append(element("strong", t(label) + " "), content);
     body.append(line);
   }
-  const note = projects.get(row.project)?.note;
+  const note = projectText(projects.get(row.project)).note;
   if (note) {
     const line = element("p");
-    line.append(element("strong", "口径说明 "), note);
+    line.append(element("strong", t("benchmarkNote") + " "), note);
     body.append(line);
   }
-  addSources(body, "AI 成绩", row.sources);
-  addSources(body, "参照", row.reference_sources);
+  addSources(body, t("aiScore"), row.sources);
+  addSources(body, t("reference"), row.reference_sources);
   details.append(summary, body);
   return details;
 }
@@ -183,12 +194,17 @@ function renderRecords() {
   const subset = project ? recordsByProject.get(project) ?? [] : records;
   const shown = subset.filter((row) => {
     const matches = status === "all" || status === row.status || (status === "crossings" && crossed(row));
-    const content = [row.benchmark, row.edition, row.metric, row.model, row.date, row.protocol].join(" ").toLowerCase();
+    const localized = recordText(row);
+    const content = [row.benchmark, row.edition, row.metric, row.model, row.date, row.protocol,
+      rowTitle(localized), localized.metric, localized.model, localized.protocol].join(" ").toLowerCase();
     return matches && query.every(term => content.includes(term));
   });
   const visible = shown.slice(0, recordLimit);
-  byId("record-count").textContent = shown.length ? "显示 " + visible.length + " / " + shown.length + " 条" : "没有符合条件的记录。";
-  byId("records").replaceChildren(...visible.map(renderRecord));
+  byId("record-count").textContent = shown.length ? t("recordsShown", visible.length, shown.length) : t("noRecords");
+  const open = new Set([...byId("records").querySelectorAll("details[open]")].map(node => node.id));
+  const entries = visible.map(renderRecord);
+  for (const entry of entries) entry.open = open.has(entry.id);
+  byId("records").replaceChildren(...entries);
   byId("more-records").hidden = visible.length >= shown.length;
 }
 
@@ -217,16 +233,22 @@ async function getData(url) {
 
 async function load() {
   try {
-    [records, catalog] = await Promise.all([getData("./results.json"), getData("./data/catalog.json")]);
+    [records, catalog, catalogEn, evidenceEn] = await Promise.all([
+      getData("./results.json"), getData("./data/catalog.json"), getData("./data/catalog-en.json"), getData("./data/evidence-en.json"),
+    ]);
     for (const item of catalog) {
       projects.set(item.id, item);
       recordsByProject.set(item.id, []);
-      const option = element("option", item.name);
+      const option = element("option");
       option.value = item.id;
       byId("record-project").append(option);
     }
     for (const row of records) recordsByProject.get(row.project).push(row);
-    for (const category of new Set(catalog.map(item => item.category))) byId("category").append(element("option", category));
+    for (const category of new Set(catalog.map(item => item.category))) {
+      const option = element("option");
+      option.value = category;
+      byId("category").append(option);
+    }
     for (const kind of ["reference", "task"]) {
       graphs[kind] = plotGroups(records, kind);
       const present = new Set(graphs[kind].map(points => points[0].row.project));
@@ -247,20 +269,41 @@ async function load() {
     const year = records[0]?.date.slice(0, 4);
     if (year) {
       byId("latest-period").value = year;
-      byId("latest-period").textContent = year + " 年起";
     }
-    const inherited = catalog.filter(item => item.legacy).length;
-    const verified = catalog.filter(item => recordsByProject.get(item.id).length).length;
-    byId("catalog-caption").textContent = "完整保留原 HTML 的 " + inherited + " 项测评。目前 " + verified + " 项已有可追溯的观测。";
-    switchMode("reference");
-    renderCatalog();
-    renderRecords();
+    renderLanguage();
   } catch (error) {
-    byId("chart-caption").textContent = "当前无法载入测评数据。可刷新页面或在 GitHub 查看数据。";
+    loadFailed = true;
+    byId("chart-caption").textContent = t("loadError");
     console.error(error);
   }
 }
 
+function renderLanguage() {
+  applyLanguage();
+  if (loadFailed) byId("chart-caption").textContent = t("loadError");
+  if (!eligible.reference) return;
+  const categoryNames = new Map(catalog.map(item => [item.category, projectText(item).category]));
+  for (const option of byId("category").options) {
+    if (option.value) option.textContent = categoryNames.get(option.value);
+  }
+  for (const option of byId("record-project").options) {
+    if (option.value) option.textContent = projectText(projects.get(option.value)).name;
+  }
+  const inherited = catalog.filter(item => item.legacy).length;
+  const verified = catalog.filter(item => recordsByProject.get(item.id).length).length;
+  byId("catalog-caption").textContent = t("coverage", inherited, verified);
+  const point = activePoint;
+  switchMode(mode);
+  if (point) showPoint(point, mode);
+  renderCatalog();
+  renderRecords();
+}
+
+byId("language").addEventListener("click", () => {
+  language = language === "en" ? "zh" : "en";
+  try { localStorage.setItem("benchmark-language", language); } catch (_) {}
+  renderLanguage();
+});
 byId("reference-mode").addEventListener("click", () => switchMode("reference"));
 byId("task-mode").addEventListener("click", () => switchMode("task"));
 byId("period").addEventListener("change", plot);
@@ -290,4 +333,5 @@ for (const [id, event] of [["record-project", "change"], ["status", "change"], [
 }
 byId("more-projects").addEventListener("click", () => { projectLimit += 12; renderCatalog(); });
 byId("more-records").addEventListener("click", () => { recordLimit += 20; renderRecords(); });
+applyLanguage();
 load();

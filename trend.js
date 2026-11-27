@@ -21,6 +21,14 @@ const taskSeries = {
   "audit-hle-04": "hle-original",
 };
 
+// These task baselines preserve the test set and metric even when protocols differ.
+const taskProtocols = new Set([
+  "audit-gsm8k-01", "audit-humaneval-01", "audit-mmmu-01", "audit-mmlu-pro-01",
+  "audit-swe-pro-01", "audit-browsecomp-01", "swe-verified-full-500", "audit-tau2-01",
+  "audit-apex-01", "audit-scicode-01", "audit-mmmlu-01", "audit-simpleqa-verified-01",
+  "audit-rli-01", "videomme-with-subs",
+]);
+
 function valueOnChart(row, mode) {
   if (row.reference_value === null) return null;
   const reference = Number(row.reference_value);
@@ -47,7 +55,8 @@ function plotGroups(rows, mode) {
     const time = yearValue(contest ? row.baseline.slice(-4) : row.date);
     const key = JSON.stringify(contest ? [row.project, row.metric, row.reference_kind]
       : series ? [series, row.project, row.project === "hle" ? row.track : ""]
-        : [row.project, row.baseline, row.metric, row.direction, mode === "task" ? row.track : ""]);
+        : [row.project, row.baseline, row.metric, row.direction,
+          mode === "task" && !taskProtocols.has(row.baseline) ? row.track : ""]);
     if (!tracks.has(key)) tracks.set(key, []);
     tracks.get(key).push({row, value, time, contest});
   }
@@ -69,16 +78,40 @@ function datedPoints(points) {
   return points.filter(point => point.row.date_kind !== "retrieved");
 }
 
+function crossedReference(points) {
+  return points.some(({row, value}) => row.reference_kind === "gold_cutoff" ? value >= 100 : value > 100);
+}
+
+function curveDistance(first, second, x, y) {
+  if (x < first.x - 9 || x > second.x + 9) return Infinity;
+  const width = second.x - first.x;
+  const target = Math.min(1, Math.max(0, (x - first.x) / width));
+  let low = 0, high = 1;
+  // Find the position on the drawn Bézier with the same screen x.
+  for (let index = 0; index < 10; index++) {
+    const t = (low + high) / 2, u = 1 - t;
+    const fraction = 3 * u * u * t * .35 + 3 * u * t * t * .65 + t ** 3;
+    if (fraction < target) low = t;
+    else high = t;
+  }
+  const t = (low + high) / 2;
+  const fittedY = first.y + (second.y - first.y) * t * t * (3 - 2 * t);
+  return Math.hypot(first.x + target * width - x, fittedY - y);
+}
+
 class TrendChart {
-  constructor(canvas, tooltip, format, onSelect) {
+  constructor(canvas, tooltip, format, onSelect, labels) {
     this.canvas = canvas;
     this.tooltip = tooltip;
     this.format = format;
     this.onSelect = onSelect;
+    this.labels = labels;
     const style = getComputedStyle(canvas);
-    this.ink = Object.fromEntries(["muted", "outline-soft", "surface-white", "plot", "plot-above", "gold"]
+    this.ink = Object.fromEntries(["muted", "outline-soft", "surface-white", "plot", "plot-above", "gold", "below"]
       .map(name => [name, style.getPropertyValue("--" + name).trim()]));
     this.points = [];
+    this.curves = [];
+    this.highlight = null;
     this.data = {groups: [], selected: new Set(), mode: "reference", from: 0, colors: new Map()};
     new ResizeObserver(() => this.draw()).observe(canvas);
     canvas.addEventListener("pointermove", (event) => {
@@ -103,40 +136,62 @@ class TrendChart {
   hideTip() {
     this.tooltip.hidden = true;
     this.canvas.style.cursor = "default";
+    if (this.highlight) {
+      this.highlight = null;
+      this.draw();
+    }
   }
 
   nearest(event) {
     const rect = this.canvas.getBoundingClientRect();
+    const x = event.clientX - rect.left, y = event.clientY - rect.top;
     let closest = null;
-    let limit = event.pointerType === "touch" ? 20 : 13;
+    let limit = event.pointerType === "touch" ? 17 : 8;
     for (const point of this.points) {
-      const distance = Math.hypot(point.x - (event.clientX - rect.left), point.y - (event.clientY - rect.top));
+      const distance = Math.hypot(point.x - x, point.y - y);
       if (distance <= limit) {
         closest = point;
         limit = distance;
       }
     }
-    return closest;
+    if (closest) return closest;
+    limit = event.pointerType === "touch" ? 14 : 10;
+    for (const [first, second] of this.curves) {
+      const distance = curveDistance(first, second, x, y);
+      if (distance < limit) {
+        limit = distance;
+        closest = Math.abs(first.x - x) <= Math.abs(second.x - x) ? first : second;
+      }
+    }
+    return closest ? {...closest, fromCurve: true, cursorX: x, cursorY: y} : null;
   }
 
   hover(event) {
     const point = this.nearest(event);
     if (!point) return this.hideTip();
+    if (this.highlight !== point.row.project) {
+      this.highlight = point.row.project;
+      this.draw();
+    }
     const box = this.canvas.getBoundingClientRect();
     this.tooltip.textContent = this.format(point, this.data.mode);
     this.tooltip.hidden = false;
-    const left = point.x + this.tooltip.offsetWidth + 14 < box.width
-      ? point.x + 12 : Math.max(0, point.x - this.tooltip.offsetWidth - 10);
+    const x = point.cursorX ?? point.x, y = point.cursorY ?? point.y;
+    const left = x + this.tooltip.offsetWidth + 14 < box.width
+      ? x + 12 : Math.max(0, x - this.tooltip.offsetWidth - 10);
     this.tooltip.style.left = left + "px";
-    this.tooltip.style.top = Math.max(0, point.y - this.tooltip.offsetHeight - 10) + "px";
+    this.tooltip.style.top = Math.max(0, y - this.tooltip.offsetHeight - 10) + "px";
     this.canvas.style.cursor = "pointer";
   }
 
   draw() {
     const {groups, selected, mode, from, colors} = this.data;
     const lines = groups.filter(points => selected.has(points[0].row.project))
-      .map(points => points.filter(point => point.time >= from)).filter(points => points.length);
-    const visible = lines.flat();
+      .map(points => ({points: points.filter(point => point.time >= from), project: points[0].row.project,
+        below: mode === "reference" && !crossedReference(points)})).filter(line => line.points.length);
+    lines.sort((a, b) => Number(a.project === this.highlight) - Number(b.project === this.highlight)
+      || Number(b.below) - Number(a.below));
+    const visible = lines.flatMap(line => line.points);
     const canvas = this.canvas;
     const width = canvas.clientWidth, height = canvas.clientHeight;
     if (!width || !height) return;
@@ -146,18 +201,19 @@ class TrendChart {
     const context = canvas.getContext("2d");
     context.setTransform(resolution, 0, 0, resolution, 0, 0);
     this.points = [];
+    this.curves = [];
 
     if (!visible.length) {
-      canvas.setAttribute("aria-label", "当前没有可显示的测评数据。");
+      canvas.setAttribute("aria-label", this.labels("noPlot"));
       context.fillStyle = this.ink.muted;
       context.font = "14px system-ui, sans-serif";
       context.textAlign = "center";
-      context.fillText(groups.length ? "此范围暂无所选测评数据，请选择项目或更改时间。" : "正在读取测评数据…", width / 2, height / 2, width - 10);
+      context.fillText(this.labels(groups.length ? "noPlot" : "loading"), width / 2, height / 2, width - 10);
       return;
     }
 
     const small = width < 560;
-    const left = small ? 48 : 60, top = 14, right = width - (small ? 10 : 20), bottom = height - 36;
+    const left = small ? 42 : 60, top = 14, right = width - (small ? 13 : 20), bottom = height - (small ? 27 : 36);
     const minTime = Math.min(...visible.map(point => point.time));
     const maxTime = Math.max(...visible.map(point => point.time));
     const start = Math.max(from, Math.floor(minTime));
@@ -220,14 +276,17 @@ class TrendChart {
     }
 
     for (const line of lines) {
-      const color = colors.get(line[0].row.project);
-      const dated = datedPoints(line);
+      const active = line.project === this.highlight;
+      const color = line.below && !active ? this.ink.below : colors.get(line.project);
+      line.pixels = line.points.map(point => ({...point, x: x(point.time), y: y(point.value)}));
+      const dated = datedPoints(line.pixels);
+      context.globalAlpha = this.highlight && !active ? .21 : 1;
       context.strokeStyle = color;
-      context.lineWidth = small ? 2.1 : 2.6;
+      context.lineWidth = active ? 3.6 : line.below ? 1.25 : small ? 2.25 : 2.8;
       context.lineCap = "round";
       for (let index = 1; index < dated.length; index++) {
         const a = dated[index - 1], b = dated[index];
-        const ax = x(a.time), bx = x(b.time), ay = y(a.value), by = y(b.value);
+        const {x: ax, y: ay} = a, {x: bx, y: by} = b;
         const bend = (bx - ax) * .35;
         const changed = a.row.track !== b.row.track || a.row.baseline !== b.row.baseline || a.row.edition !== b.row.edition;
         context.setLineDash(changed ? [5, 4] : []);
@@ -235,25 +294,28 @@ class TrendChart {
         context.moveTo(ax, ay);
         context.bezierCurveTo(ax + bend, ay, bx - bend, by, bx, by);
         context.stroke();
+        this.curves.push([a, b]);
       }
       context.setLineDash([]);
     }
     for (const line of lines) {
-      const color = colors.get(line[0].row.project);
-      for (const point of line) {
-        const col = x(point.time), row = y(point.value);
+      const active = this.highlight === line.project;
+      const color = line.below && !active ? this.ink.below : colors.get(line.project);
+      context.globalAlpha = this.highlight && !active ? .21 : 1;
+      for (const point of line.pixels) {
+        const {x: col, y: row} = point;
         context.beginPath();
-        context.arc(col, row, small ? 3.6 : 4.5, 0, 2 * Math.PI);
+        context.arc(col, row, active ? 4.6 : line.below ? 2.7 : small ? 3.5 : 4.1, 0, 2 * Math.PI);
         context.fillStyle = point.row.date_kind === "retrieved" ? this.ink["surface-white"] : color;
         context.fill();
         context.strokeStyle = point.row.date_kind === "retrieved" ? color : this.ink["surface-white"];
         context.lineWidth = point.row.date_kind === "retrieved" ? 2 : 1.1;
         context.stroke();
-        this.points.push({...point, x: col, y: row});
+        this.points.push(point);
       }
     }
 
-    const connections = lines.filter(line => datedPoints(line).length > 1).length;
-    canvas.setAttribute("aria-label", "测评趋势图，" + connections + " 条曲线，" + this.points.length + " 个观测点。可在下方查看逐条证据。");
+    const connections = lines.filter(line => datedPoints(line.points).length > 1).length;
+    canvas.setAttribute("aria-label", this.labels("plotSummary", connections, this.points.length));
   }
 }

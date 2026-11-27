@@ -18,6 +18,7 @@
   --mean-bg: #c9f3df;
   --plot: #fbfefc;
   --plot-above: #ecf9f1;
+  --below: #98b5ab;
   font-family: Roboto, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
   background: var(--surface);
   color: var(--text);
@@ -43,8 +44,9 @@ button { cursor: pointer; color: inherit; }
 .brand-mark i:nth-child(2) { height: .64rem; }
 .brand-mark i:nth-child(3) { height: .86rem; }
 nav { gap: .3rem; }
-nav a { padding: .46rem .72rem; border-radius: 100px; text-decoration: none; font-size: .89rem; color: var(--muted); font-weight: 600; white-space: nowrap; }
-nav a:hover, .text-button:hover { background: var(--surface-high); }
+nav a, .language { padding: .46rem .72rem; border-radius: 100px; text-decoration: none; font-size: .89rem; color: var(--muted); font-weight: 600; white-space: nowrap; }
+.language { border: 1px solid var(--outline); background: var(--surface-white); color: var(--primary); min-inline-size: 3.25rem; }
+nav a:hover, .text-button:hover, .language:hover { background: var(--surface-high); }
 main.wrap { display: grid; gap: 1.3rem; padding-block: 1.15rem 2rem; }
 .intro { padding: .25rem .25rem .1rem; }
 h1 { font-size: clamp(2.45rem, 5vw, 4rem); line-height: 1.12; font-weight: 650; letter-spacing: -.044em; }
@@ -64,13 +66,14 @@ h2 { font-size: 1.45rem; font-weight: 650; letter-spacing: -.018em; line-height:
 .chart-toolbar { display: flex; justify-content: space-between; align-items: center; gap: .6rem; flex-wrap: wrap; margin: .8rem 0 .25rem; font-size: .875rem; }
 .plot-key, .plot-key span, .period, .legend-tools, .exports, .method-links { display: flex; align-items: center; gap: .6rem; }
 .plot-key { gap: 1rem; flex-wrap: wrap; }
-.key-reference, .key-changed { width: 1.2rem; border-top: 2px dashed var(--gold); }
+.key-reference, .key-changed, .key-below { width: 1.2rem; border-top: 2px dashed var(--gold); }
 .key-changed { border-color: var(--primary); }
+.key-below { border-top: 1px solid var(--below); }
 .key-hollow, .series-dot { border: 2px solid currentColor; border-radius: 100%; width: .68rem; height: .68rem; flex: none; }
 .series-dot { background: currentColor; }
 .period select { min-height: 37px; min-width: 8rem; }
 .plot-wrap { position: relative; width: 100%; }
-#plot { display: block; width: 100%; height: clamp(20rem, 36vw, 26rem); touch-action: pan-y; }
+#plot { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; touch-action: pan-y; }
 .plot-tip { pointer-events: none; position: absolute; z-index: 2; max-width: min(16rem, 86%); padding: .56rem .75rem; font-size: .87rem; background: #173c33; color: #fff; white-space: pre-line; border-radius: .77rem; box-shadow: 0 5px 14px #15362828; }
 .chart-detail { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .45rem; border-radius: 1rem; padding: .55rem .8rem; margin-top: .4rem; background: var(--primary-container); color: var(--on-primary-container); font-size: .91rem; }
 .legend-tools { flex-wrap: wrap; margin: .46rem 0 .36rem; font-size: .89rem; }
@@ -104,7 +107,7 @@ select, input[type="search"] { border: 1px solid var(--outline); border-radius: 
 .fields select, .fields input { width: 100%; min-height: 42px; font-size: .94rem; }
 .counts { margin: .6rem 0 .4rem; font-size: .875rem; }
 .project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .55rem; }
-.project { padding: .75rem .85rem; background: var(--surface-low); border-radius: 1rem; min-width: 0; }
+.project { padding: .75rem .85rem; border-top: 1px solid var(--outline-soft); min-width: 0; }
 .project h3 { margin: 0; font-size: .99rem; line-height: 1.4; overflow-wrap: anywhere; }
 .project p { color: var(--muted); font-size: .875rem; line-height: 1.48; margin: .26rem 0 .35rem; overflow-wrap: anywhere; }
 .project button { padding-inline: .45rem; min-height: 34px; margin-left: -.35rem; }
@@ -142,10 +145,10 @@ select, input[type="search"] { border: 1px solid var(--outline); border-radius: 
   .wrap { width: calc(100% - 1.25rem); }
   main.wrap { gap: .8rem; padding-top: .75rem; }
   .surface { padding: 1.02rem .83rem; border-radius: 1.23rem; }
-  nav { gap: 0; }
-  nav a { font-size: .79rem; padding-inline: .39rem; }
+  .topbar-inner { flex-wrap: wrap; gap: .35rem .75rem; padding-block: .42rem; }
+  nav { gap: 0; flex: 1; justify-content: flex-end; }
+  nav a, .language { font-size: .79rem; padding-inline: .39rem; }
   nav a[href="#method"] { display: none; }
-  #plot { height: 19rem; }
   .metrics, .catalog-fields, .project-grid, .rules { grid-template-columns: 1fr 1fr; }
   .record summary { grid-template-columns: minmax(0, 1fr) auto 1rem; gap: .27rem .45rem; }
   .record summary::after { grid-column: 3; grid-row: 1; }
