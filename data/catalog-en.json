@@ -112,7 +112,7 @@
   "matharena": {
     "name": "MathArena",
     "category": "Mathematics and science",
-    "note": "The 80.6% value combines observations with IRT-imputed values over changing exams. The directory retains this project while a comparable observed series is being verified."
+    "note": "Expected performance across models in a fixed leaderboard snapshot, plotted by the listed model dates."
   },
   "terminal-bench2": {
     "name": "Terminal-Bench 2.0",
@@ -202,7 +202,7 @@
   "cais-agi": {
     "name": "CAIS AGI Score",
     "category": "Composite indices",
-    "note": "The 57 score is a composite index. Its points have no common axis with a task accuracy percentage or a ratio to a human reference."
+    "note": "The chart uses the ten-domain totals from paper v3."
   },
   "rli": {
     "name": "Remote Labor Index",
@@ -232,17 +232,17 @@
   "frontiermath-open": {
     "name": "FrontierMath Open Problems",
     "category": "Mathematics and science",
-    "note": "Tracks counts under the categories in the official directory. FrontierMath Erdős is a separate fixed set of 68 problems."
+    "note": "The separate chart tracks Epoch AI’s AI-only counts from archive dates and later catalogue snapshots."
   },
   "cais-text": {
     "name": "CAIS Text Capabilities",
     "category": "Composite indices",
-    "note": "The original 53.2 is an index score. The chart requires a reproducible human reference or task maximum to express a percentage."
+    "note": "The data come from one official snapshot. The component tests may change across releases."
   },
   "cais-vision": {
     "name": "CAIS Vision Capabilities",
     "category": "Composite indices",
-    "note": "The original 66.6 is an index score. The chart requires a reproducible human reference or task maximum to express a percentage."
+    "note": "The data come from one official snapshot. The component tests may change across releases."
   },
   "webarena-verified": {
     "name": "WebArena-Verified",

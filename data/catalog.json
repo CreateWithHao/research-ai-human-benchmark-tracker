@@ -229,9 +229,10 @@
     "category": "数学与科学",
     "legacy": true,
     "featured": false,
-    "note": "不是固定试卷的历史正确率。当前80.6%混合观测与IRT填补值；本图禁止用估计填补长期曲线，故保留附件不共轴绘制。",
+    "note": "按同一次榜单快照比较各模型的预期表现，横轴使用榜单模型日期。",
     "sources": [
-      "https://matharena.ai/"
+      "https://matharena.ai/?comp=overall",
+      "https://matharena.ai/models"
     ]
   },
   {
@@ -417,9 +418,10 @@
     "category": "综合量表",
     "legacy": true,
     "featured": false,
-    "note": "57分是综合量表分数，既非57%人类能力也非同一固定任务正确率；不与百分比曲线共轴。",
+    "note": "只使用论文第 3 版的十域总分。",
     "sources": [
-      "https://dashboard.safe.ai/"
+      "https://arxiv.org/html/2510.18212v3",
+      "https://www.agidefinition.ai/"
     ]
   },
   {
@@ -481,8 +483,11 @@
     "category": "数学与科学",
     "legacy": true,
     "featured": false,
-    "note": "用分类计数记录官方目录快照。它与固定 68 题的 FrontierMath Erdős 分开。",
-    "sources": []
+    "note": "独立图绘制 Epoch AI 的独立解题数，使用档案日期和后来目录快照。",
+    "sources": [
+      "https://epoch.ai/frontiermath/open-problems",
+      "https://epoch.ai/data/open_problems_data.zip"
+    ]
   },
   {
     "id": "cais-text",
@@ -491,8 +496,10 @@
     "category": "综合量表",
     "legacy": true,
     "featured": false,
-    "note": "原53.2是量表值，未建立可复算的人类或满分分母，不画百分比曲线。",
-    "sources": []
+    "note": "采用同一次官方榜单快照；分项随版本变更。",
+    "sources": [
+      "https://dashboard.safe.ai/"
+    ]
   },
   {
     "id": "cais-vision",
@@ -501,8 +508,10 @@
     "category": "综合量表",
     "legacy": true,
     "featured": false,
-    "note": "原66.6是量表值，未建立可复算的人类或满分分母，不画百分比曲线。",
-    "sources": []
+    "note": "采用同一次官方榜单快照；分项随版本变更。",
+    "sources": [
+      "https://dashboard.safe.ai/"
+    ]
   },
   {
     "id": "webarena-verified",

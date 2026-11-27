@@ -1,6 +1,7 @@
 "use strict";
 
 const byId = id => document.getElementById(id);
+const chartModes = ["reference", "task", "open"];
 const crossed = row => row.status === "above_human_mean" || row.status === "gold_standard";
 const rowTitle = row => [row.benchmark, row.edition].join(" · ");
 const scoreText = row => row.reference_value === null ? row.score : row.score + " / " + row.reference_value;
@@ -57,6 +58,7 @@ function chartPointText(point, chartMode) {
   const label = t(chartMode === "task" ? "taskScore" : "referenceIndex", relativeNumber.format(point.value));
   const date = (point.contest ? t("editionDate", point.contest) + " · " : "") + row.date + " (" + t(row.date_kind) + ")";
   const proximity = point.fromCurve ? t("nearestScore") + " · " : "";
+  if (chartMode === "open") return projectText(projects.get(row.project)).name + "\n" + date + "\n" + t("problemsSolved", relativeNumber.format(point.value));
   return projectText(projects.get(row.project)).name + "\n" + row.edition + " · " + proximity + row.model + " · " + date
     + "\n" + label + " · " + scoreText(row) + " " + row.unit + " · " + t(row.reference_kind);
 }
@@ -71,7 +73,7 @@ function showPoint(point, chartMode) {
 
 function useFeatured() {
   const items = eligible[mode];
-  const connected = new Set(graphs[mode].filter(points => datedPoints(points).length > 1)
+  const connected = new Set(graphs[mode].filter(points => datedPoints(points, mode).length > 1)
     .map(points => points[0].row.project));
   const featured = items.filter(item => item.featured);
   selections[mode] = connected.size ? connected : new Set((featured.length ? featured : items).map(item => item.id));
@@ -123,12 +125,13 @@ function switchMode(next) {
   if (!eligible[next]) return;
   mode = next;
   if (!selections[mode]) selections[mode] = new Set(eligible[mode].map(item => item.id));
-  byId("reference-mode").setAttribute("aria-pressed", mode === "reference");
-  byId("task-mode").setAttribute("aria-pressed", mode === "task");
-  byId("chart-caption").textContent = t(mode === "reference" ? "referenceCaption" : "taskCaption");
+  for (const kind of chartModes) byId(kind + "-mode").setAttribute("aria-pressed", mode === kind);
+  byId("chart-caption").textContent = t(mode + "Caption");
   byId("reference-label").textContent = t(mode === "reference" ? "refLine" : "taskLine");
   byId("below-key").hidden = mode !== "reference";
+  byId("reference-key").hidden = mode === "open";
   byId("scale-control").hidden = mode !== "reference";
+  byId("chart-note").textContent = t(mode === "open" ? "openNote" : "chartNote");
   renderLegend();
   plot();
 }
@@ -255,15 +258,15 @@ async function load() {
       option.value = category;
       byId("category").append(option);
     }
-    for (const kind of ["reference", "task"]) {
+    for (const kind of chartModes) {
       graphs[kind] = plotGroups(records, kind);
       const present = new Set(graphs[kind].map(points => points[0].row.project));
       eligible[kind] = catalog.filter(item => present.has(item.id));
     }
     const ordered = new Set();
-    for (const kind of ["reference", "task"]) {
+    for (const kind of chartModes) {
       for (const points of graphs[kind]) {
-        if (datedPoints(points).length > 1) ordered.add(points[0].row.project);
+        if (datedPoints(points, kind).length > 1) ordered.add(points[0].row.project);
       }
     }
     for (const item of catalog) ordered.add(item.id);
@@ -297,8 +300,9 @@ function renderLanguage() {
   }
   const inherited = catalog.filter(item => item.legacy).length;
   const verified = catalog.filter(item => recordsByProject.get(item.id).length).length;
-  const charted = new Set([...eligible.reference, ...eligible.task].map(item => item.id)).size;
-  byId("plot-coverage").textContent = t("plotCoverage", charted, catalog.length, verified - charted, catalog.length - verified);
+  const charted = new Set(chartModes.flatMap(kind => eligible[kind].map(item => item.id))).size;
+  const pending = catalog.length - verified;
+  byId("plot-coverage").textContent = t("plotCoverage", charted, catalog.length) + (pending ? " " + t("awaitingCoverage", pending) : "");
   byId("catalog-caption").textContent = t("coverage", inherited, verified);
   const point = activePoint;
   switchMode(mode);
@@ -312,8 +316,7 @@ byId("language").addEventListener("click", () => {
   try { localStorage.setItem("benchmark-language", language); } catch (_) {}
   renderLanguage();
 });
-byId("reference-mode").addEventListener("click", () => switchMode("reference"));
-byId("task-mode").addEventListener("click", () => switchMode("task"));
+for (const kind of chartModes) byId(kind + "-mode").addEventListener("click", () => switchMode(kind));
 byId("period").addEventListener("change", plot);
 byId("scale").addEventListener("change", plot);
 byId("legend-expand").addEventListener("click", () => {

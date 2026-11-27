@@ -27,11 +27,14 @@ const taskProtocols = new Set([
   "audit-swe-pro-01", "audit-browsecomp-01", "swe-verified-full-500", "audit-tau2-01",
   "audit-apex-01", "audit-scicode-01", "audit-mmmlu-01", "audit-simpleqa-verified-01",
   "audit-rli-01", "videomme-with-subs",
+  "glue-2018-test", "webarena-verified-812", "audit-deepswe-01",
+  "audit-mlebench-01", "vsi-full-score",
 ]);
 
 const pairedReferences = new Map([["aut-human", "aut-replication"], ["aut-2025-replication", "aut-replication"]]);
 
 function valueOnChart(row, mode) {
+  if (mode === "open") return row.baseline === "frontiermath-open-ai-solved" ? Number(row.score) : null;
   if (row.reference_value === null) return null;
   const reference = Number(row.reference_value);
   if (reference <= 0) return null;
@@ -64,7 +67,7 @@ function plotGroups(rows, mode) {
     tracks.get(key).push({row, value, time, contest});
   }
   return [...tracks.values()].map((points) => {
-    const dense = points.length > 15;
+    const dense = mode !== "open" && points.length > 15;
     const best = new Map();
     for (const point of points) {
       const observed = point.row.date_kind === "retrieved";
@@ -77,8 +80,8 @@ function plotGroups(rows, mode) {
   });
 }
 
-function datedPoints(points) {
-  return points.filter(point => point.row.date_kind !== "retrieved");
+function datedPoints(points, mode) {
+  return mode === "open" ? points : points.filter(point => point.row.date_kind !== "retrieved");
 }
 
 function crossedReference(points) {
@@ -208,7 +211,7 @@ class TrendChart {
     lines.sort((a, b) => Number(a.project === this.highlight) - Number(b.project === this.highlight)
       || Number(b.below) - Number(a.below));
     const visible = lines.flatMap(line => line.points);
-    const connections = lines.filter(line => datedPoints(line.points).length > 1).length;
+    const connections = lines.filter(line => datedPoints(line.points, mode).length > 1).length;
     this.summary = {projects: new Set(lines.map(line => line.project)).size, connections, timeDivider: null, scoreFocus: false};
     const canvas = this.canvas;
     const width = canvas.clientWidth, height = canvas.clientHeight;
@@ -238,12 +241,13 @@ class TrendChart {
     let end = maxTime + (maxTime - start > 3 ? .22 : .07);
     if (end - start < .75) end = start + 1;
     const minValue = Math.min(0, ...visible.map(point => point.value));
-    const maxValue = Math.max(100, ...visible.map(point => point.value));
-    const targetStep = (maxValue - minValue) / (small ? 4 : 6);
+    const counts = mode === "open";
+    const maxValue = Math.max(counts ? 1 : 100, ...visible.map(point => point.value));
+    const targetStep = Math.max(counts ? 1 : 0, (maxValue - minValue) / (small ? 4 : 6));
     const power = 10 ** Math.floor(Math.log10(targetStep));
-    const step = [1, 2, 2.5, 5, 10].find(value => value * power >= targetStep) * power;
+    const step = (counts ? [1, 2, 5, 10] : [1, 2, 2.5, 5, 10]).find(value => value * power >= targetStep) * power;
     const lo = Math.floor(minValue / step) * step;
-    const hi = mode === "task" && maxValue <= 100 ? 100 : Math.ceil((maxValue + 2) / step) * step;
+    const hi = mode === "task" && maxValue <= 100 ? 100 : Math.ceil((maxValue + (counts ? .5 : 2)) / step) * step;
     const recent = Math.floor(maxTime) - 3;
     const timeDivider = focus && end - start >= 9 && recent - start >= 4 ? recent : null;
     const scoreFocus = focus && maxValue >= 260;
@@ -260,26 +264,28 @@ class TrendChart {
     }
     context.font = (small ? 11 : 12) + "px system-ui, sans-serif";
     context.lineWidth = 1;
-    const horizontal = new Set([lo, hi, 100]);
+    const horizontal = new Set(counts ? [lo, hi] : [lo, hi, 100]);
     if (scoreFocus) {
       for (const value of [25, 50, 75, 125, 150, 160, 200, 300, 600, 1000]) {
         if (value < hi) horizontal.add(value);
       }
     } else for (let tick = lo; tick <= hi; tick += step) horizontal.add(tick);
-    const requiredTicks = new Set([lo, hi, 100, ...(scoreFocus ? [50, 160] : [])]);
+    const requiredTicks = new Set([...horizontal].filter(tick => tick === lo || tick === hi
+      || (!counts && tick === 100) || (scoreFocus && (tick === 50 || tick === 160))));
     const usedLabels = [...requiredTicks];
     for (const value of [...horizontal].sort((a, b) => a - b)) {
       const divider = scoreFocus && (value === 50 || value === 160);
       if (!requiredTicks.has(value) && usedLabels.some(label => Math.abs(y(label) - y(value)) < 20)) continue;
       if (!requiredTicks.has(value)) usedLabels.push(value);
       const row = y(value);
-      context.strokeStyle = value === 100 ? this.ink.gold : divider ? this.ink.outline : this.ink["outline-soft"];
-      context.setLineDash(value === 100 ? [6, 4] : divider ? [2, 4] : []);
+      const referenceLine = !counts && value === 100;
+      context.strokeStyle = referenceLine ? this.ink.gold : divider ? this.ink.outline : this.ink["outline-soft"];
+      context.setLineDash(referenceLine ? [6, 4] : divider ? [2, 4] : []);
       context.beginPath();
       context.moveTo(left, row);
       context.lineTo(right, row);
       context.stroke();
-      context.fillStyle = value === 100 ? this.ink.gold : this.ink.muted;
+      context.fillStyle = referenceLine ? this.ink.gold : this.ink.muted;
       context.textAlign = "right";
       context.textBaseline = "middle";
       context.fillText(String(value) + (mode === "task" ? "%" : ""), left - 8, row);
@@ -296,7 +302,17 @@ class TrendChart {
       if ((!timeDivider || year < timeDivider) && (year - start) % yearStep) continue;
       if ([...priority, ...years].every(mark => Math.abs(x(year) - x(mark)) >= (small ? 39 : 44))) years.push(year);
     }
-    for (const year of years) {
+    let timeLabels = years.map(year => [year, String(year)]);
+    if (counts && maxTime - start < 1.6) {
+      timeLabels = [];
+      for (let month = 0; month < 24; month++) {
+        const date = new Date(Date.UTC(start, month, 1)).toISOString().slice(0, 10);
+        const time = yearValue(date);
+        if (time > maxTime) break;
+        if (!timeLabels.length || x(time) - x(timeLabels.at(-1)[0]) > 62) timeLabels.push([time, date.slice(0, 7)]);
+      }
+    }
+    for (const [year, label] of timeLabels) {
       const col = x(year);
       context.strokeStyle = year === timeDivider ? this.ink.outline : this.ink["outline-soft"];
       context.setLineDash(year === timeDivider ? [2, 4] : []);
@@ -305,7 +321,7 @@ class TrendChart {
       context.lineTo(col, bottom);
       context.stroke();
       context.fillStyle = this.ink.muted;
-      context.fillText(String(year), col, bottom + 9);
+      context.fillText(label, col, bottom + 9);
     }
     context.setLineDash([]);
 
@@ -313,7 +329,7 @@ class TrendChart {
       const active = line.project === this.highlight;
       const color = line.below && !active ? this.ink.below : colors.get(line.project);
       line.pixels = line.points.map(point => ({...point, x: x(point.time), y: y(point.value)}));
-      const dated = datedPoints(line.pixels);
+      const dated = datedPoints(line.pixels, mode);
       context.globalAlpha = this.highlight && !active ? .21 : 1;
       context.strokeStyle = color;
       context.lineWidth = active ? 3.6 : line.below ? 1.25 : small ? 2.25 : 2.8;

@@ -37,7 +37,8 @@ class TrackerTests(unittest.TestCase):
 
     def test_feed_parsing_and_date_merge(self):
         bases = tracker.read_json("data/baselines.json")
-        feeds = {tracker.SIMPLEBENCH: SIMPLE, tracker.SIMPLEBENCH_SITE: SIMPLE_SITE, tracker.SQUAD: SQUAD}
+        feeds = {tracker.SIMPLEBENCH: SIMPLE, tracker.SIMPLEBENCH_SITE: SIMPLE_SITE, tracker.SQUAD: SQUAD,
+                 tracker.FRONTIER_OPEN: "<span>Solved (AI)<!-- --> (5)</span><span>Solved (human + AI) (3)</span>"}
         with patch("tracker.download", side_effect=feeds.__getitem__):
             data = tracker.refresh(bases, [], "2026-11-28")
             again = tracker.refresh(bases, data, "2026-11-29")
@@ -48,6 +49,15 @@ class TrackerTests(unittest.TestCase):
         self.assertEqual(by_id["squad11:0xabc"]["status"], "reference_only")
         self.assertEqual(by_id["squad11:0xabc"]["date"], "2021-07-24")
         self.assertEqual(by_id["squad11:0xabc"]["score"], "90.622")
+        self.assertEqual(by_id["frontiermath-open-20261128"]["score"], "5")
+
+    def test_frontiermath_records_changes_without_counting_collaborations(self):
+        first = tracker.frontier_open_snapshot("<span>Solved (AI) (5)</span>", "2026-11-28", [])
+        changed = tracker.frontier_open_snapshot("<span>Solved (AI) (4)</span><span>Solved (human + AI) (9)</span>",
+                                                "2026-11-29", [first])
+        self.assertEqual((changed["score"], changed["date"]), ("4", "2026-11-29"))
+        with self.assertRaisesRegex(ValueError, "missing or ambiguous"):
+            tracker.frontier_open_snapshot("<span>Solved (human + AI) (9)</span>", "2026-11-29", [first])
 
     def test_changed_schema_or_baseline_rejected(self):
         with self.assertRaisesRegex(ValueError, "columns changed"):
@@ -70,7 +80,7 @@ class TrackerTests(unittest.TestCase):
 
     def test_raw_metric_and_month_precision(self):
         baselines = tracker.read_json("data/baselines.json")
-        records = tracker.read_json("data/observations.json")
+        records = tracker.read_json("data/observations.json") + tracker.read_json("data/leaderboards.json")
         selected = [row for row in records if row["id"] in ("frontiermath-open-20261128", "audit-hlce-01")]
         result = {row["id"]: row for row in tracker.build_results(baselines, selected)}
         raw = result["frontiermath-open-20261128"]

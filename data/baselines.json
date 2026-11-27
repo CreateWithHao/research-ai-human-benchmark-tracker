@@ -2043,5 +2043,90 @@
     "sources": [
       "https://servicenow.github.io/webarena-verified/"
     ]
+  },
+  "matharena-irt-20261128": {
+    "project": "matharena",
+    "benchmark": "MathArena",
+    "edition": "综合榜 · 2026-11-28 快照",
+    "metric": "预期表现",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "跨未弃用赛题等权平均的 0–100 预期表现。缺失成绩按官方 IRT 模型估计。",
+    "sources": [
+      "https://matharena.ai/?comp=overall"
+    ]
+  },
+  "cais-agi-v3": {
+    "project": "cais-agi",
+    "benchmark": "CAIS AGI Score",
+    "edition": "论文第 3 版",
+    "metric": "十域综合得分",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "论文的 100% 表示达到其十域定义的全部基准。",
+    "sources": [
+      "https://arxiv.org/html/2510.18212v3"
+    ]
+  },
+  "cais-text-20261128": {
+    "project": "cais-text",
+    "benchmark": "CAIS Text Capabilities",
+    "edition": "官方榜单 · 2026-11-28 快照",
+    "metric": "显示的平均分",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "官方榜单在该日显示的分项 HLE 与 TextQuests 的平均分，满分 100。",
+    "sources": [
+      "https://dashboard.safe.ai/"
+    ]
+  },
+  "cais-vision-20261128": {
+    "project": "cais-vision",
+    "benchmark": "CAIS Vision Capabilities",
+    "edition": "官方榜单 · 2026-11-28 快照",
+    "metric": "显示的平均分",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "官方榜单在该日显示的分项 ERQA、MindCube、SpatialViz、IntPhys 2、EnigmaEval 的平均分，满分 100。",
+    "sources": [
+      "https://dashboard.safe.ai/"
+    ]
+  },
+  "vsi-full-score": {
+    "project": "vsi-bench",
+    "benchmark": "VSI-Bench",
+    "edition": "全量题集",
+    "metric": "八项平均得分",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "全量八项任务各自计分后取平均，满分 100。",
+    "sources": [
+      "https://arxiv.org/html/2412.14171v1"
+    ]
+  },
+  "mirrorcode-0-1-200": {
+    "project": "mirrorcode",
+    "benchmark": "MirrorCode",
+    "edition": "框架 v0.1.200",
+    "metric": "完整任务通过率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "同一框架版本与固定 30 项题；每项重复三次，取完整通过均值。",
+    "sources": [
+      "https://epoch.ai/benchmarks/mirrorcode",
+      "https://epoch.ai/data/benchmarks.csv"
+    ]
   }
 }

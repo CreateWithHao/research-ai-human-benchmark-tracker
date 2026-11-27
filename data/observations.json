@@ -215,15 +215,17 @@
     "id": "us-social-norms-gemini3flash",
     "baseline": "us-social-norms",
     "model": "Gemini 3 Flash",
-    "score": "0.78",
-    "date": "2026-09-01",
-    "date_kind": "published",
+    "score": "0.781",
+    "date": "2025-12-17",
+    "date_kind": "model_release",
     "track": "Fig. 2, single-run MAE",
-    "protocol": "555 个美国日常情境。模型成绩为 15 次单独运行的误差均值；各受试者估计随机分配的 50 个情境。",
+    "protocol": "补充表 1 的平均绝对误差。研究于 2026 年 1 月统一测试 555 条提示，横轴为模型日期。 研究于 2026-09-01 发布，横轴为模型日期。",
     "evidence": "study",
     "sources": [
       "https://www.nature.com/articles/s44488-026-00018-8",
-      "https://assets-eu.researchsquare.com/files/rs-9161239/v1/879ef5dc-6e2d-4cbb-a264-9df2538b0d75.pdf"
+      "https://assets-eu.researchsquare.com/files/rs-9161239/v1/879ef5dc-6e2d-4cbb-a264-9df2538b0d75.pdf",
+      "https://blog.google/products-and-platforms/products/gemini/gemini-3-flash/",
+      "https://static-content.springer.com/esm/art%3A10.1038%2Fs44488-026-00018-8/MediaObjects/44488_2026_18_MOESM1_ESM.pdf"
     ]
   },
   {
@@ -1331,13 +1333,14 @@
     "baseline": "egomonth-human",
     "model": "Gemini 2.5 Pro",
     "score": "71.8",
-    "date": "2026-08-13",
-    "date_kind": "published",
+    "date": "2025-06-17",
+    "date_kind": "model_release",
     "track": "论文表 3",
-    "protocol": "全题集按 14 项任务宏平均。",
+    "protocol": "同一篇论文表 3，1,443 道题的 14 类任务宏平均。 模型日期采用 2.5 Pro 正式发布日。 研究于 2026-08-13 发布，横轴为模型日期。",
     "evidence": "study",
     "sources": [
-      "https://arxiv.org/html/2608.13113"
+      "https://arxiv.org/html/2608.13113",
+      "https://developers.googleblog.com/en/gemini-2-5-thinking-model-updates/"
     ]
   },
   {
@@ -1345,13 +1348,14 @@
     "baseline": "egomonth-human",
     "model": "Qwen2.5-VL 32B",
     "score": "58.0",
-    "date": "2026-08-13",
-    "date_kind": "published",
+    "date": "2025-03-24",
+    "date_kind": "model_release",
     "track": "论文表 3",
-    "protocol": "全题集按 14 项任务宏平均。",
+    "protocol": "同一篇论文表 3，1,443 道题的 14 类任务宏平均。 研究于 2026-08-13 发布，横轴为模型日期。",
     "evidence": "study",
     "sources": [
-      "https://arxiv.org/html/2608.13113"
+      "https://arxiv.org/html/2608.13113",
+      "https://qwenlm.github.io/blog/qwen2.5-vl-32b/"
     ]
   },
   {
@@ -1359,13 +1363,14 @@
     "baseline": "egoexo-next-human",
     "model": "Gemini 3.1 Pro",
     "score": "43.81",
-    "date": "2026-10-03",
-    "date_kind": "published",
+    "date": "2026-02-19",
+    "date_kind": "model_release",
     "track": "论文表 1",
-    "protocol": "论文报告的八种设置平均成绩。",
+    "protocol": "同一篇论文表 1，覆盖 2,503 题和八种情境的平均成绩。 研究于 2026-10-03 发布，横轴为模型日期。",
     "evidence": "study",
     "sources": [
-      "https://arxiv.org/html/2610.04506"
+      "https://arxiv.org/html/2610.04506",
+      "https://deepmind.google/models/model-cards/gemini-3-1-pro/"
     ]
   },
   {
@@ -1373,13 +1378,14 @@
     "baseline": "egoexo-next-human",
     "model": "GPT-5.2",
     "score": "43.16",
-    "date": "2026-10-03",
-    "date_kind": "published",
+    "date": "2025-12-11",
+    "date_kind": "model_release",
     "track": "论文表 1",
-    "protocol": "论文报告的八种设置平均成绩。",
+    "protocol": "同一篇论文表 1，覆盖 2,503 题和八种情境的平均成绩。 研究于 2026-10-03 发布，横轴为模型日期。",
     "evidence": "study",
     "sources": [
-      "https://arxiv.org/html/2610.04506"
+      "https://arxiv.org/html/2610.04506",
+      "https://openai.com/index/introducing-gpt-5-2/"
     ]
   },
   {
@@ -1658,13 +1664,14 @@
     "baseline": "iol-2026-gold",
     "model": "Claude Opus 4.8",
     "score": "79.5",
-    "date": "2026-08-18",
-    "date_kind": "published",
+    "date": "2026-05-28",
+    "date_kind": "model_release",
     "track": "平行评测 · 算力不设上限",
-    "protocol": "IOL 评委按同样的评分规则对五道题打分；模型属于独立平行评测。",
+    "protocol": "同一篇论文表 5，2026 年比赛 5 道题，由裁判评分。平行运行的计算预算无上限。 研究于 2026-08-18 发布，横轴为模型日期。",
     "evidence": "external_grading",
     "sources": [
-      "https://arxiv.org/html/2608.18011v1#S4.T5"
+      "https://arxiv.org/html/2608.18011v1#S4.T5",
+      "https://www.anthropic.com/news/claude-opus-4-8"
     ]
   },
   {
@@ -1672,13 +1679,14 @@
     "baseline": "iol-2026-gold",
     "model": "Gemini 3.6 Flash",
     "score": "60.5",
-    "date": "2026-08-18",
-    "date_kind": "published",
+    "date": "2026-07-21",
+    "date_kind": "model_release",
     "track": "平行评测 · 算力不设上限",
-    "protocol": "IOL 评委按同样的评分规则对五道题打分。",
+    "protocol": "同一篇论文表 5，2026 年比赛 5 道题，由裁判评分。平行运行的计算预算无上限。 研究于 2026-08-18 发布，横轴为模型日期。",
     "evidence": "external_grading",
     "sources": [
-      "https://arxiv.org/html/2608.18011v1#S4.T5"
+      "https://arxiv.org/html/2608.18011v1#S4.T5",
+      "https://deepmind.google/models/model-cards/gemini-3-6-flash/"
     ]
   },
   {
@@ -1757,13 +1765,14 @@
     "baseline": "frontierswe-v2",
     "model": "Claude Fable 5.2",
     "score": "69.9",
-    "date": "2026-11-28",
-    "date_kind": "retrieved",
+    "date": "2026-11-09",
+    "date_kind": "leaderboard",
     "track": "V2 官网榜单",
-    "protocol": "发布方榜单显示 69.9%，误差条 ±8.6。",
+    "protocol": "FrontierSWE v2 官方榜单，Proximus 框架，34 题，每题五次。日期为官方更新日志公布的榜单上线日。",
     "evidence": "organizer",
     "sources": [
-      "https://www.frontierswe.com/"
+      "https://www.frontierswe.com/",
+      "https://www.frontierswe.com/changelog"
     ]
   },
   {
@@ -1797,15 +1806,16 @@
   {
     "id": "frontiermath-erdos-astra",
     "baseline": "frontiermath-erdos-68",
-    "model": "GPT-6 Astra",
+    "model": "GPT-6 Astra (max)",
     "score": "2",
-    "date": "2026-11-28",
-    "date_kind": "retrieved",
-    "track": "68 题 · 官方榜单",
-    "protocol": "Epoch AI 记录的官方运行。观测日为检索日。",
+    "date": "2026-08-28",
+    "date_kind": "evaluated",
+    "track": "68 tasks · official Epoch runs",
+    "protocol": "Epoch 运行 bloom68-ultima-e1dhs43ykrmakree。固定 68 题，每题一次机会，限时 72 小时。横轴为公开数据中的运行开始日期。",
     "evidence": "organizer",
     "sources": [
       "https://epoch.ai/benchmarks/frontiermath-erdos",
+      "https://epoch.ai/data/benchmarks.csv",
       "https://epoch.ai/latest/announcing-frontiermath-erdos"
     ]
   },
@@ -1933,20 +1943,6 @@
     "evidence": "organizer",
     "sources": [
       "https://arcprize.org/results/openai-gpt-6-2"
-    ]
-  },
-  {
-    "id": "frontiermath-open-20261128",
-    "baseline": "frontiermath-open-ai-solved",
-    "model": "Epoch AI 题库统计",
-    "score": "5",
-    "date": "2026-11-28",
-    "date_kind": "retrieved",
-    "track": "主页未筛选 · AI 已解",
-    "protocol": "动态目录当日公开标签的计数，随题库和归类规则更新。",
-    "evidence": "organizer",
-    "sources": [
-      "https://epoch.ai/frontiermath/open-problems"
     ]
   },
   {
@@ -3591,6 +3587,848 @@
     "evidence": "provider",
     "sources": [
       "https://arxiv.org/html/2611.02102v3"
+    ]
+  },
+  {
+    "id": "matharena-irt-gpt4o",
+    "baseline": "matharena-irt-20261128",
+    "model": "GPT-4o",
+    "score": "4.1",
+    "date": "2024-08-06",
+    "date_kind": "model_release",
+    "track": "MathArena · IRT snapshot",
+    "protocol": "同一次综合榜快照内的模型比较，横轴为榜单列出的模型日期。官方给出的误差范围为 ±1.6 个百分点。",
+    "evidence": "organizer",
+    "sources": [
+      "https://matharena.ai/models",
+      "https://matharena.ai/?comp=overall"
+    ]
+  },
+  {
+    "id": "matharena-irt-gpt5",
+    "baseline": "matharena-irt-20261128",
+    "model": "GPT-5 (high)",
+    "score": "16.0",
+    "date": "2025-08-07",
+    "date_kind": "model_release",
+    "track": "MathArena · IRT snapshot",
+    "protocol": "同一次综合榜快照内的模型比较，横轴为榜单列出的模型日期。官方给出的误差范围为 ±2.7 个百分点。",
+    "evidence": "organizer",
+    "sources": [
+      "https://matharena.ai/models",
+      "https://matharena.ai/?comp=overall"
+    ]
+  },
+  {
+    "id": "matharena-irt-gpt52",
+    "baseline": "matharena-irt-20261128",
+    "model": "GPT-5.2 (xhigh)",
+    "score": "30.8",
+    "date": "2025-12-11",
+    "date_kind": "model_release",
+    "track": "MathArena · IRT snapshot",
+    "protocol": "同一次综合榜快照内的模型比较，横轴为榜单列出的模型日期。官方给出的误差范围为 ±4.8 个百分点。",
+    "evidence": "organizer",
+    "sources": [
+      "https://matharena.ai/models",
+      "https://matharena.ai/?comp=overall"
+    ]
+  },
+  {
+    "id": "matharena-irt-gpt54",
+    "baseline": "matharena-irt-20261128",
+    "model": "GPT-5.4 Pro (xhigh)",
+    "score": "48.4",
+    "date": "2026-03-05",
+    "date_kind": "model_release",
+    "track": "MathArena · IRT snapshot",
+    "protocol": "同一次综合榜快照内的模型比较，横轴为榜单列出的模型日期。官方给出的误差范围为 ±6.6 个百分点。",
+    "evidence": "organizer",
+    "sources": [
+      "https://matharena.ai/models",
+      "https://matharena.ai/?comp=overall"
+    ]
+  },
+  {
+    "id": "matharena-irt-gpt55",
+    "baseline": "matharena-irt-20261128",
+    "model": "GPT-5.5 (xhigh)",
+    "score": "54.9",
+    "date": "2026-04-24",
+    "date_kind": "model_release",
+    "track": "MathArena · IRT snapshot",
+    "protocol": "同一次综合榜快照内的模型比较，横轴为榜单列出的模型日期。官方给出的误差范围为 ±4.7 个百分点。",
+    "evidence": "organizer",
+    "sources": [
+      "https://matharena.ai/models",
+      "https://matharena.ai/?comp=overall"
+    ]
+  },
+  {
+    "id": "matharena-irt-gpt6astra",
+    "baseline": "matharena-irt-20261128",
+    "model": "GPT-6 Astra (max)",
+    "score": "78.4",
+    "date": "2026-09-04",
+    "date_kind": "model_release",
+    "track": "MathArena · IRT snapshot",
+    "protocol": "同一次综合榜快照内的模型比较，横轴为榜单列出的模型日期。官方给出的误差范围为 ±4.3 个百分点。",
+    "evidence": "organizer",
+    "sources": [
+      "https://matharena.ai/models",
+      "https://matharena.ai/?comp=overall"
+    ]
+  },
+  {
+    "id": "matharena-irt-gpt61sol",
+    "baseline": "matharena-irt-20261128",
+    "model": "GPT-6.1 Sol (max)",
+    "score": "80.6",
+    "date": "2026-09-29",
+    "date_kind": "model_release",
+    "track": "MathArena · IRT snapshot",
+    "protocol": "同一次综合榜快照内的模型比较，横轴为榜单列出的模型日期。官方给出的误差范围为 ±2.5 个百分点。",
+    "evidence": "organizer",
+    "sources": [
+      "https://matharena.ai/models",
+      "https://matharena.ai/?comp=overall"
+    ]
+  },
+  {
+    "id": "matharena-irt-carbon",
+    "baseline": "matharena-irt-20261128",
+    "model": "Gemini 4 Carbon (high)",
+    "score": "85.4",
+    "date": "2026-11-10",
+    "date_kind": "model_release",
+    "track": "MathArena · IRT snapshot",
+    "protocol": "同一次综合榜快照内的模型比较，横轴为榜单列出的模型日期。官方给出的误差范围为 ±3.0 个百分点。",
+    "evidence": "organizer",
+    "sources": [
+      "https://matharena.ai/models",
+      "https://matharena.ai/?comp=overall"
+    ]
+  },
+  {
+    "id": "matharena-irt-gpt62astra",
+    "baseline": "matharena-irt-20261128",
+    "model": "GPT-6.2 Astra (max)",
+    "score": "92.9",
+    "date": "2026-11-17",
+    "date_kind": "model_release",
+    "track": "MathArena · IRT snapshot",
+    "protocol": "同一次综合榜快照内的模型比较，横轴为榜单列出的模型日期。官方给出的误差范围为 ±2.2 个百分点。",
+    "evidence": "organizer",
+    "sources": [
+      "https://matharena.ai/models",
+      "https://matharena.ai/?comp=overall"
+    ]
+  },
+  {
+    "id": "cais-agi-gpt4",
+    "baseline": "cais-agi-v3",
+    "model": "GPT-4",
+    "score": "27",
+    "date": "2023-03-14",
+    "date_kind": "model_release",
+    "track": "CAIS paper Table 1",
+    "protocol": "同一篇论文表 1 的回溯比较。横轴为模型发布日。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/2510.18212v3",
+      "https://openai.com/index/gpt-4-research/"
+    ]
+  },
+  {
+    "id": "cais-agi-gpt5",
+    "baseline": "cais-agi-v3",
+    "model": "GPT-5 Auto",
+    "score": "57",
+    "date": "2025-08-07",
+    "date_kind": "model_release",
+    "track": "CAIS paper Table 1",
+    "protocol": "同一篇论文表 1 的回溯比较。横轴为模型发布日。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/2510.18212v3",
+      "https://openai.com/index/introducing-gpt-5/"
+    ]
+  },
+  {
+    "id": "cais-text-20261128-gemini31",
+    "baseline": "cais-text-20261128",
+    "model": "Gemini 3.1 Pro",
+    "score": "45.8",
+    "date": "2026-02-19",
+    "date_kind": "model_release",
+    "track": "CAIS · fixed dashboard snapshot",
+    "protocol": "以 2026-11-28 同一次榜单快照统一比较。横轴为模型发布日，单项评测日期未公布。",
+    "evidence": "organizer",
+    "sources": [
+      "https://dashboard.safe.ai/",
+      "https://deepmind.google/models/model-cards/gemini-3-1-pro/"
+    ]
+  },
+  {
+    "id": "cais-text-20261128-fable52",
+    "baseline": "cais-text-20261128",
+    "model": "Claude Fable 5.2",
+    "score": "72.0",
+    "date": "2026-11-09",
+    "date_kind": "model_release",
+    "track": "CAIS · fixed dashboard snapshot",
+    "protocol": "以 2026-11-28 同一次榜单快照统一比较。横轴为模型发布日，单项评测日期未公布。",
+    "evidence": "organizer",
+    "sources": [
+      "https://dashboard.safe.ai/",
+      "https://www.anthropic.com/claude-fable-and-mythos-5-2"
+    ]
+  },
+  {
+    "id": "cais-text-20261128-carbon",
+    "baseline": "cais-text-20261128",
+    "model": "Gemini 4 Carbon",
+    "score": "67.6",
+    "date": "2026-11-10",
+    "date_kind": "model_release",
+    "track": "CAIS · fixed dashboard snapshot",
+    "protocol": "以 2026-11-28 同一次榜单快照统一比较。横轴为模型发布日，单项评测日期未公布。",
+    "evidence": "organizer",
+    "sources": [
+      "https://dashboard.safe.ai/",
+      "https://deepmind.google/models/model-cards/gemini-4-carbon/"
+    ]
+  },
+  {
+    "id": "cais-text-20261128-gpt62astra",
+    "baseline": "cais-text-20261128",
+    "model": "GPT-6.2 Astra",
+    "score": "68.3",
+    "date": "2026-11-17",
+    "date_kind": "model_release",
+    "track": "CAIS · fixed dashboard snapshot",
+    "protocol": "以 2026-11-28 同一次榜单快照统一比较。横轴为模型发布日，单项评测日期未公布。",
+    "evidence": "organizer",
+    "sources": [
+      "https://dashboard.safe.ai/",
+      "https://help.openai.com/en/articles/9624314-model-release-notes"
+    ]
+  },
+  {
+    "id": "cais-vision-20261128-gemini31",
+    "baseline": "cais-vision-20261128",
+    "model": "Gemini 3.1 Pro",
+    "score": "62.1",
+    "date": "2026-02-19",
+    "date_kind": "model_release",
+    "track": "CAIS · fixed dashboard snapshot",
+    "protocol": "以 2026-11-28 同一次榜单快照统一比较。横轴为模型发布日，单项评测日期未公布。",
+    "evidence": "organizer",
+    "sources": [
+      "https://dashboard.safe.ai/",
+      "https://deepmind.google/models/model-cards/gemini-3-1-pro/"
+    ]
+  },
+  {
+    "id": "cais-vision-20261128-fable52",
+    "baseline": "cais-vision-20261128",
+    "model": "Claude Fable 5.2",
+    "score": "84.0",
+    "date": "2026-11-09",
+    "date_kind": "model_release",
+    "track": "CAIS · fixed dashboard snapshot",
+    "protocol": "以 2026-11-28 同一次榜单快照统一比较。横轴为模型发布日，单项评测日期未公布。",
+    "evidence": "organizer",
+    "sources": [
+      "https://dashboard.safe.ai/",
+      "https://www.anthropic.com/claude-fable-and-mythos-5-2"
+    ]
+  },
+  {
+    "id": "cais-vision-20261128-carbon",
+    "baseline": "cais-vision-20261128",
+    "model": "Gemini 4 Carbon",
+    "score": "80.9",
+    "date": "2026-11-10",
+    "date_kind": "model_release",
+    "track": "CAIS · fixed dashboard snapshot",
+    "protocol": "以 2026-11-28 同一次榜单快照统一比较。横轴为模型发布日，单项评测日期未公布。",
+    "evidence": "organizer",
+    "sources": [
+      "https://dashboard.safe.ai/",
+      "https://deepmind.google/models/model-cards/gemini-4-carbon/"
+    ]
+  },
+  {
+    "id": "cais-vision-20261128-gpt62astra",
+    "baseline": "cais-vision-20261128",
+    "model": "GPT-6.2 Astra",
+    "score": "86.9",
+    "date": "2026-11-17",
+    "date_kind": "model_release",
+    "track": "CAIS · fixed dashboard snapshot",
+    "protocol": "以 2026-11-28 同一次榜单快照统一比较。横轴为模型发布日，单项评测日期未公布。",
+    "evidence": "organizer",
+    "sources": [
+      "https://dashboard.safe.ai/",
+      "https://help.openai.com/en/articles/9624314-model-release-notes"
+    ]
+  },
+  {
+    "id": "frontiermath-open-pilot",
+    "baseline": "frontiermath-open-ai-solved",
+    "model": "Epoch AI pilot",
+    "score": "0",
+    "date": "2026-01-27",
+    "date_kind": "published",
+    "track": "Pilot · 14 problems",
+    "protocol": "试点发布时，Epoch AI 报告当时 14 道题均无已知 AI 解答。",
+    "evidence": "organizer",
+    "sources": [
+      "https://epoch.ai/latest/benchmarking-ai-on-unsolved-math-problems"
+    ]
+  },
+  {
+    "id": "frontiermath-open-archive-2026-06-09",
+    "baseline": "frontiermath-open-ai-solved",
+    "model": "Epoch AI archive count",
+    "score": "1",
+    "date": "2026-06-09",
+    "date_kind": "solution_date",
+    "track": "Archive · 2026-10-07",
+    "protocol": "按 2026-10-07 公开档案的解题日期累加，仅纳入已解且未标为人类独立或人机合作的题目。",
+    "evidence": "organizer",
+    "sources": [
+      "https://epoch.ai/data/open_problems_data.zip",
+      "https://epoch.ai/frontiermath/open-problems/q2-absolute-galois",
+      "https://epoch.ai/frontiermath/open-problems"
+    ]
+  },
+  {
+    "id": "frontiermath-open-archive-2026-07-27",
+    "baseline": "frontiermath-open-ai-solved",
+    "model": "Epoch AI archive count",
+    "score": "2",
+    "date": "2026-07-27",
+    "date_kind": "solution_date",
+    "track": "Archive · 2026-10-07",
+    "protocol": "按 2026-10-07 公开档案的解题日期累加，仅纳入已解且未标为人类独立或人机合作的题目。",
+    "evidence": "organizer",
+    "sources": [
+      "https://epoch.ai/data/open_problems_data.zip",
+      "https://epoch.ai/frontiermath/open-problems/superpermutations",
+      "https://epoch.ai/frontiermath/open-problems"
+    ]
+  },
+  {
+    "id": "frontiermath-open-archive-2026-07-30",
+    "baseline": "frontiermath-open-ai-solved",
+    "model": "Epoch AI archive count",
+    "score": "3",
+    "date": "2026-07-30",
+    "date_kind": "solution_date",
+    "track": "Archive · 2026-10-07",
+    "protocol": "按 2026-10-07 公开档案的解题日期累加，仅纳入已解且未标为人类独立或人机合作的题目。",
+    "evidence": "organizer",
+    "sources": [
+      "https://epoch.ai/data/open_problems_data.zip",
+      "https://epoch.ai/frontiermath/open-problems/genus-2-jacobian-torsion",
+      "https://epoch.ai/frontiermath/open-problems"
+    ]
+  },
+  {
+    "id": "frontiermath-open-archive-2026-09-03",
+    "baseline": "frontiermath-open-ai-solved",
+    "model": "Epoch AI archive count",
+    "score": "4",
+    "date": "2026-09-03",
+    "date_kind": "solution_date",
+    "track": "Archive · 2026-10-07",
+    "protocol": "按 2026-10-07 公开档案的解题日期累加，仅纳入已解且未标为人类独立或人机合作的题目。",
+    "evidence": "organizer",
+    "sources": [
+      "https://epoch.ai/data/open_problems_data.zip",
+      "https://epoch.ai/frontiermath/open-problems/genus-2-rational-points",
+      "https://epoch.ai/frontiermath/open-problems"
+    ]
+  },
+  {
+    "id": "frontiermath-open-archive-2026-10-06",
+    "baseline": "frontiermath-open-ai-solved",
+    "model": "Epoch AI archive count",
+    "score": "5",
+    "date": "2026-10-06",
+    "date_kind": "solution_date",
+    "track": "Archive · 2026-10-07",
+    "protocol": "按 2026-10-07 公开档案的解题日期累加，仅纳入已解且未标为人类独立或人机合作的题目。",
+    "evidence": "organizer",
+    "sources": [
+      "https://epoch.ai/data/open_problems_data.zip",
+      "https://epoch.ai/frontiermath/open-problems/large-mahler-measure",
+      "https://epoch.ai/frontiermath/open-problems"
+    ]
+  },
+  {
+    "id": "egoexo-next-opus",
+    "baseline": "egoexo-next-human",
+    "model": "Claude Opus 4.6",
+    "score": "33.59",
+    "date": "2026-02-05",
+    "date_kind": "model_release",
+    "track": "论文表 1",
+    "protocol": "同一篇论文表 1，覆盖 2,503 题和八种情境的平均成绩。 研究于 2026-10-03 发布，横轴为模型日期。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/2610.04506",
+      "https://www.anthropic.com/news/claude-opus-4-6"
+    ]
+  },
+  {
+    "id": "us-social-norms-llama31-70b",
+    "baseline": "us-social-norms",
+    "model": "Llama 3.1 70B",
+    "score": "1.223",
+    "date": "2024-07-23",
+    "date_kind": "model_release",
+    "track": "Fig. 2, single-run MAE",
+    "protocol": "补充表 1 的平均绝对误差。研究于 2026 年 1 月统一测试 555 条提示，横轴为模型日期。",
+    "evidence": "study",
+    "sources": [
+      "https://www.nature.com/articles/s44488-026-00018-8",
+      "https://static-content.springer.com/esm/art%3A10.1038%2Fs44488-026-00018-8/MediaObjects/44488_2026_18_MOESM1_ESM.pdf",
+      "https://ai.meta.com/blog/meta-llama-3-1/"
+    ]
+  },
+  {
+    "id": "us-social-norms-deepseek-v3",
+    "baseline": "us-social-norms",
+    "model": "DeepSeek V3",
+    "score": "1.245",
+    "date": "2024-12-26",
+    "date_kind": "model_release",
+    "track": "Fig. 2, single-run MAE",
+    "protocol": "补充表 1 的平均绝对误差。研究于 2026 年 1 月统一测试 555 条提示，横轴为模型日期。",
+    "evidence": "study",
+    "sources": [
+      "https://www.nature.com/articles/s44488-026-00018-8",
+      "https://static-content.springer.com/esm/art%3A10.1038%2Fs44488-026-00018-8/MediaObjects/44488_2026_18_MOESM1_ESM.pdf",
+      "https://deepseek.com/en/news/deepseek-v3/"
+    ]
+  },
+  {
+    "id": "us-social-norms-sonnet45",
+    "baseline": "us-social-norms",
+    "model": "Claude Sonnet 4.5",
+    "score": "0.853",
+    "date": "2025-09-29",
+    "date_kind": "model_release",
+    "track": "Fig. 2, single-run MAE",
+    "protocol": "补充表 1 的平均绝对误差。研究于 2026 年 1 月统一测试 555 条提示，横轴为模型日期。",
+    "evidence": "study",
+    "sources": [
+      "https://www.nature.com/articles/s44488-026-00018-8",
+      "https://static-content.springer.com/esm/art%3A10.1038%2Fs44488-026-00018-8/MediaObjects/44488_2026_18_MOESM1_ESM.pdf",
+      "https://www.anthropic.com/news/claude-sonnet-4-5"
+    ]
+  },
+  {
+    "id": "us-social-norms-gpt52",
+    "baseline": "us-social-norms",
+    "model": "GPT-5.2",
+    "score": "0.995",
+    "date": "2025-12-11",
+    "date_kind": "model_release",
+    "track": "Fig. 2, single-run MAE",
+    "protocol": "补充表 1 的平均绝对误差。研究于 2026 年 1 月统一测试 555 条提示，横轴为模型日期。",
+    "evidence": "study",
+    "sources": [
+      "https://www.nature.com/articles/s44488-026-00018-8",
+      "https://static-content.springer.com/esm/art%3A10.1038%2Fs44488-026-00018-8/MediaObjects/44488_2026_18_MOESM1_ESM.pdf",
+      "https://openai.com/index/introducing-gpt-5-2/"
+    ]
+  },
+  {
+    "id": "frontierswe-v2-astra",
+    "baseline": "frontierswe-v2",
+    "model": "GPT-6 Astra",
+    "score": "65.5",
+    "date": "2026-09-11",
+    "date_kind": "leaderboard",
+    "track": "V2 官网榜单",
+    "protocol": "FrontierSWE v2 官方榜单，Proximus 框架，34 题，每题五次。日期为官方更新日志公布的榜单上线日。",
+    "evidence": "organizer",
+    "sources": [
+      "https://www.frontierswe.com/",
+      "https://www.frontierswe.com/changelog"
+    ]
+  },
+  {
+    "id": "frontierswe-v2-neon",
+    "baseline": "frontierswe-v2",
+    "model": "Gemini 4 Neon",
+    "score": "62.4",
+    "date": "2026-11-20",
+    "date_kind": "leaderboard",
+    "track": "V2 官网榜单",
+    "protocol": "FrontierSWE v2 官方榜单，Proximus 框架，34 题，每题五次。日期为官方更新日志公布的榜单上线日。",
+    "evidence": "organizer",
+    "sources": [
+      "https://www.frontierswe.com/",
+      "https://www.frontierswe.com/changelog"
+    ]
+  },
+  {
+    "id": "frontierswe-v2-muse",
+    "baseline": "frontierswe-v2",
+    "model": "Muse Wonder",
+    "score": "40.2",
+    "date": "2026-11-25",
+    "date_kind": "leaderboard",
+    "track": "V2 官网榜单",
+    "protocol": "FrontierSWE v2 官方榜单，Proximus 框架，34 题，每题五次。日期为官方更新日志公布的榜单上线日。",
+    "evidence": "organizer",
+    "sources": [
+      "https://www.frontierswe.com/",
+      "https://www.frontierswe.com/changelog"
+    ]
+  },
+  {
+    "id": "deepswe-v11-opus5",
+    "baseline": "audit-deepswe-01",
+    "model": "Claude Opus 5 (max)",
+    "score": "73.7",
+    "date": "2026-07-25",
+    "date_kind": "leaderboard",
+    "track": "Official v1.1 leaderboard",
+    "protocol": "DeepSWE v1.1 主榜，日期取官方更新日志。精确分数由公开评测表交叉核对。",
+    "evidence": "organizer",
+    "sources": [
+      "https://deepswe.datacurve.ai/",
+      "https://deepswe.datacurve.ai/changelog",
+      "https://openai.com/index/gpt-6-astra/"
+    ]
+  },
+  {
+    "id": "deepswe-v11-gemini38",
+    "baseline": "audit-deepswe-01",
+    "model": "Gemini 3.8 Flash (high)",
+    "score": "73.8",
+    "date": "2026-09-01",
+    "date_kind": "leaderboard",
+    "track": "Official v1.1 leaderboard",
+    "protocol": "DeepSWE v1.1 主榜，日期取官方更新日志。精确分数由公开评测表交叉核对。",
+    "evidence": "organizer",
+    "sources": [
+      "https://deepswe.datacurve.ai/",
+      "https://deepswe.datacurve.ai/changelog",
+      "https://openai.com/index/gpt-6-astra/"
+    ]
+  },
+  {
+    "id": "tb21-gemini35",
+    "baseline": "audit-terminal-bench21-01",
+    "model": "Gemini 3.5 Flash",
+    "score": "76.2",
+    "date": "2026-05-19",
+    "date_kind": "published",
+    "track": "Google · Terminus-2",
+    "protocol": "两份模型卡采用相同的 89 道题和 Terminus-2 测试框架。",
+    "evidence": "provider",
+    "sources": [
+      "https://deepmind.google/models/model-cards/gemini-3-5-flash/",
+      "https://storage.googleapis.com/deepmind-media/gemini/gemini_3-6_flash_model_evaluation.pdf"
+    ]
+  },
+  {
+    "id": "tb21-gemini36",
+    "baseline": "audit-terminal-bench21-01",
+    "model": "Gemini 3.6 Flash",
+    "score": "78.0",
+    "date": "2026-07-21",
+    "date_kind": "published",
+    "track": "Google · Terminus-2",
+    "protocol": "两份模型卡采用相同的 89 道题和 Terminus-2 测试框架。",
+    "evidence": "provider",
+    "sources": [
+      "https://deepmind.google/models/model-cards/gemini-3-6-flash/",
+      "https://storage.googleapis.com/deepmind-media/gemini/gemini_3-6_flash_model_evaluation.pdf"
+    ]
+  },
+  {
+    "id": "charxiv-gemini35-task",
+    "baseline": "audit-charxiv-01",
+    "model": "Gemini 3.5 Flash",
+    "score": "84.2",
+    "date": "2026-05-19",
+    "date_kind": "published",
+    "track": "main",
+    "protocol": "Google 模型卡 CharXiv Reasoning，无工具。",
+    "evidence": "provider",
+    "sources": [
+      "https://deepmind.google/models/model-cards/gemini-3-5-flash/"
+    ]
+  },
+  {
+    "id": "charxiv-gemini37-task",
+    "baseline": "audit-charxiv-01",
+    "model": "Gemini 3.7 Flash",
+    "score": "84.5",
+    "date": "2026-08-13",
+    "date_kind": "published",
+    "track": "main",
+    "protocol": "Google 模型卡 CharXiv Reasoning，无工具。",
+    "evidence": "provider",
+    "sources": [
+      "https://deepmind.google/models/model-cards/gemini-3-7-flash/"
+    ]
+  },
+  {
+    "id": "charxiv-gemini38-task",
+    "baseline": "audit-charxiv-01",
+    "model": "Gemini 3.8 Flash",
+    "score": "86.2",
+    "date": "2026-09-02",
+    "date_kind": "published",
+    "track": "main",
+    "protocol": "Google 模型卡 CharXiv Reasoning，无工具。",
+    "evidence": "provider",
+    "sources": [
+      "https://deepmind.google/models/model-cards/gemini-3-8-flash/"
+    ]
+  },
+  {
+    "id": "web-verified-sonnet46",
+    "baseline": "webarena-verified-812",
+    "model": "Claude Sonnet 4.6",
+    "score": "66.4",
+    "date": "2026-02-17",
+    "date_kind": "published",
+    "track": "Anthropic · five runs",
+    "protocol": "系统卡图 2.18.2.A，完整 812 项，按官方评分程序取五次运行均值。",
+    "evidence": "provider",
+    "sources": [
+      "https://assets.claude.com/78073f739564e986ff3e28522761a7a0b4484f84.pdf",
+      "https://www.anthropic.com/news/claude-sonnet-4-6"
+    ]
+  },
+  {
+    "id": "glue-2019-roberta",
+    "baseline": "glue-2018-test",
+    "model": "RoBERTa ensemble",
+    "score": "88.5",
+    "date": "2019-07-26",
+    "date_kind": "published",
+    "track": "Official GLUE test · ensemble",
+    "protocol": "原版 GLUE 官网测试集的综合分，采用集成。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/1907.11692v1#S5.T5"
+    ]
+  },
+  {
+    "id": "glue-2019-albert",
+    "baseline": "glue-2018-test",
+    "model": "ALBERT ensemble",
+    "score": "89.4",
+    "date": "2019-09-26",
+    "date_kind": "published",
+    "track": "Official GLUE test · ensemble",
+    "protocol": "原版 GLUE 官网测试集的综合分，采用集成。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/1909.11942v1"
+    ]
+  },
+  {
+    "id": "vsi-full-gemini15",
+    "baseline": "vsi-full-score",
+    "model": "Gemini 1.5 Pro",
+    "score": "45.4",
+    "date": "2024-12-18",
+    "date_kind": "published",
+    "track": "Original full-set result",
+    "protocol": "原版论文表 1 全量均值。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/2412.14171v1"
+    ]
+  },
+  {
+    "id": "vsi-full-qwen235",
+    "baseline": "vsi-full-score",
+    "model": "Qwen3-VL-235B-A22B",
+    "score": "60.0",
+    "date": "2025-11-26",
+    "date_kind": "published",
+    "track": "Qwen technical report",
+    "protocol": "技术报告 §5.8 的 VSI-Bench 全量成绩。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/2511.21631v1"
+    ]
+  },
+  {
+    "id": "vsi-full-cross",
+    "baseline": "vsi-full-score",
+    "model": "Qwen3-VL-32B Thinking + CROSS",
+    "score": "61.4",
+    "date": "2026-10-01",
+    "date_kind": "published",
+    "track": "CROSS · 64 frames",
+    "protocol": "论文表 4，输入 64 帧，报告八项平均。",
+    "evidence": "study",
+    "sources": [
+      "https://arxiv.org/html/2610.01999v1"
+    ]
+  },
+  {
+    "id": "mlebench-naive-n05",
+    "baseline": "audit-mlebench-01",
+    "model": "Naive-N0.5-Flash",
+    "score": "73.7",
+    "date": "2026-09-27",
+    "date_kind": "published",
+    "track": "NaiveAI · Claude Code",
+    "protocol": "厂商使用相同的 30 项基准和平均排名指标，执行框架不同。",
+    "evidence": "provider",
+    "sources": [
+      "https://naive.ai/en/research/",
+      "https://github.com/NaiveAI-Labs/Naive-N0.5-Flash"
+    ]
+  },
+  {
+    "id": "mirrorcode-0200-gpt61sol",
+    "baseline": "mirrorcode-0-1-200",
+    "model": "GPT-6.1 Sol (max)",
+    "score": "61.111111",
+    "date": "2026-10-05",
+    "date_kind": "evaluated",
+    "track": "Epoch · v0.1.200",
+    "protocol": "Epoch 的运行 jGPEpcBgJ4gakLdxgAqbR8。横轴取公开 CSV 的运行开始日期。",
+    "evidence": "organizer",
+    "sources": [
+      "https://epoch.ai/data/benchmarks.csv",
+      "https://epoch.ai/benchmarks/mirrorcode"
+    ]
+  },
+  {
+    "id": "mirrorcode-0200-opus5",
+    "baseline": "mirrorcode-0-1-200",
+    "model": "Claude Opus 5 (max)",
+    "score": "87.777778",
+    "date": "2026-10-20",
+    "date_kind": "evaluated",
+    "track": "Epoch · v0.1.200",
+    "protocol": "Epoch 的运行 mNbPPJ3qiGSKnpqRsbxeKv。横轴取公开 CSV 的运行开始日期。",
+    "evidence": "organizer",
+    "sources": [
+      "https://epoch.ai/data/benchmarks.csv",
+      "https://epoch.ai/benchmarks/mirrorcode"
+    ]
+  },
+  {
+    "id": "mirrorcode-0200-opus55",
+    "baseline": "mirrorcode-0-1-200",
+    "model": "Claude Opus 5.5 (max)",
+    "score": "95.555556",
+    "date": "2026-10-30",
+    "date_kind": "evaluated",
+    "track": "Epoch · v0.1.200",
+    "protocol": "Epoch 的运行 M2dkPVSr5EVDErXzKnSecn。横轴取公开 CSV 的运行开始日期。",
+    "evidence": "organizer",
+    "sources": [
+      "https://epoch.ai/data/benchmarks.csv",
+      "https://epoch.ai/benchmarks/mirrorcode"
+    ]
+  },
+  {
+    "id": "frontiermath-erdos-sol61",
+    "baseline": "frontiermath-erdos-68",
+    "model": "GPT-6.1 Sol (max)",
+    "score": "3",
+    "date": "2026-10-01",
+    "date_kind": "evaluated",
+    "track": "68 tasks · official Epoch runs",
+    "protocol": "Epoch 运行 bloom68-alv3junt54xqrybd。固定 68 题，每题一次机会，限时 72 小时。横轴为公开数据中的运行开始日期。",
+    "evidence": "organizer",
+    "sources": [
+      "https://epoch.ai/benchmarks/frontiermath-erdos",
+      "https://epoch.ai/data/benchmarks.csv",
+      "https://epoch.ai/latest/announcing-frontiermath-erdos"
+    ]
+  },
+  {
+    "id": "frontiermath-erdos-astra62",
+    "baseline": "frontiermath-erdos-68",
+    "model": "GPT-6.2 Astra (max)",
+    "score": "7",
+    "date": "2026-10-28",
+    "date_kind": "evaluated",
+    "track": "68 tasks · official Epoch runs",
+    "protocol": "Epoch 运行 b68p-ep-01-hownocyynwpj07cl。固定 68 题，每题一次机会，限时 72 小时。横轴为公开数据中的运行开始日期。",
+    "evidence": "organizer",
+    "sources": [
+      "https://epoch.ai/benchmarks/frontiermath-erdos",
+      "https://epoch.ai/data/benchmarks.csv",
+      "https://epoch.ai/latest/announcing-frontiermath-erdos"
+    ]
+  },
+  {
+    "id": "frontiermath-erdos-neon",
+    "baseline": "frontiermath-erdos-68",
+    "model": "Gemini 4 Neon (xhigh)",
+    "score": "5",
+    "date": "2026-11-20",
+    "date_kind": "evaluated",
+    "track": "68 tasks · official Epoch runs",
+    "protocol": "Epoch 运行 gem4neon-xh-bloom68-72owyabc3jtrx646。固定 68 题，每题一次机会，限时 72 小时。横轴为公开数据中的运行开始日期。",
+    "evidence": "organizer",
+    "sources": [
+      "https://epoch.ai/benchmarks/frontiermath-erdos",
+      "https://epoch.ai/data/benchmarks.csv",
+      "https://epoch.ai/latest/announcing-frontiermath-erdos"
+    ]
+  },
+  {
+    "id": "lhtb-archive-gpt-6-astra",
+    "baseline": "lhtb-2-dense",
+    "model": "GPT-6 Astra (high)",
+    "score": "0.6871",
+    "date": "2026-09-18",
+    "date_kind": "evaluated",
+    "track": "Official archive · Terminus-2 · 3h",
+    "protocol": "主办方归档的 candidate-77 平均稠密奖励。Terminus-2、Daytona、3 小时、每题一次。横轴取各组运行结束日期，三组运行时间有重叠。",
+    "evidence": "organizer",
+    "sources": [
+      "https://huggingface.co/datasets/IntelligenceLab/LHTB-leaderboard/raw/main/submissions/longer-horizon-terminal-bench-2.0/candidate-77/terminus-2__gpt-6-astra-3h/README.md"
+    ]
+  },
+  {
+    "id": "lhtb-archive-gpt-5.6-sol",
+    "baseline": "lhtb-2-dense",
+    "model": "GPT-5.6 Sol (high)",
+    "score": "0.6808",
+    "date": "2026-09-19",
+    "date_kind": "evaluated",
+    "track": "Official archive · Terminus-2 · 3h",
+    "protocol": "主办方归档的 candidate-77 平均稠密奖励。Terminus-2、Daytona、3 小时、每题一次。横轴取各组运行结束日期，三组运行时间有重叠。",
+    "evidence": "organizer",
+    "sources": [
+      "https://huggingface.co/datasets/IntelligenceLab/LHTB-leaderboard/raw/main/submissions/longer-horizon-terminal-bench-2.0/candidate-77/terminus-2__gpt-5.6-sol-3h/README.md"
+    ]
+  },
+  {
+    "id": "lhtb-archive-doubao-seed-2.1-pro",
+    "baseline": "lhtb-2-dense",
+    "model": "Doubao Seed 2.1 Pro",
+    "score": "0.4536",
+    "date": "2026-09-20",
+    "date_kind": "evaluated",
+    "track": "Official archive · Terminus-2 · 3h",
+    "protocol": "主办方归档的 candidate-77 平均稠密奖励。Terminus-2、Daytona、3 小时、每题一次。横轴取各组运行结束日期，三组运行时间有重叠。",
+    "evidence": "organizer",
+    "sources": [
+      "https://huggingface.co/datasets/IntelligenceLab/LHTB-leaderboard/raw/main/submissions/longer-horizon-terminal-bench-2.0/candidate-77/terminus-2__doubao-seed-2.1-pro-3h/README.md"
     ]
   }
 ]

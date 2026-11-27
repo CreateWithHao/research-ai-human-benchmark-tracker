@@ -727,6 +727,36 @@
       "metric": "Task success rate",
       "unit": "%",
       "reference": "100% corresponds to success on all 812 tasks."
+    },
+    "matharena-irt-20261128": {
+      "edition": "Overall · 2026-11-28 snapshot",
+      "metric": "Expected performance",
+      "reference": "Expected performance on a 0–100 scale, weighting every non-deprecated problem equally. The official IRT model estimates missing results."
+    },
+    "cais-agi-v3": {
+      "edition": "Paper v3",
+      "metric": "Ten-domain aggregate",
+      "reference": "A value of 100% would reach every threshold in the paper’s ten-domain framework."
+    },
+    "cais-text-20261128": {
+      "edition": "Official dashboard · 2026-11-28 snapshot",
+      "metric": "Displayed average",
+      "reference": "Dashboard average on the 100-point scale, using the HLE and TextQuests columns visible in this snapshot."
+    },
+    "cais-vision-20261128": {
+      "edition": "Official dashboard · 2026-11-28 snapshot",
+      "metric": "Displayed average",
+      "reference": "Dashboard average on the 100-point scale, using the ERQA, MindCube, SpatialViz, IntPhys 2, EnigmaEval columns visible in this snapshot."
+    },
+    "vsi-full-score": {
+      "edition": "Full task set",
+      "metric": "Eight-task mean",
+      "reference": "Average of eight task types on the full test, with a maximum of 100."
+    },
+    "mirrorcode-0-1-200": {
+      "edition": "Harness v0.1.200",
+      "metric": "Fully solved task rate",
+      "reference": "Same harness version and fixed 30-task set. Three repetitions per task, averaged for full solves."
     }
   },
   "observations": {
@@ -1071,6 +1101,201 @@
     },
     "web-verified-northcua-pro": {
       "protocol": "NorthCUA technical report Table 10 and Appendix I.2. One evaluation over all 812 tasks."
+    },
+    "matharena-irt-gpt4o": {
+      "protocol": "Models compared within the same overall snapshot, indexed by the model dates in the leaderboard. The published uncertainty is ±1.6 points."
+    },
+    "matharena-irt-gpt5": {
+      "protocol": "Models compared within the same overall snapshot, indexed by the model dates in the leaderboard. The published uncertainty is ±2.7 points."
+    },
+    "matharena-irt-gpt52": {
+      "protocol": "Models compared within the same overall snapshot, indexed by the model dates in the leaderboard. The published uncertainty is ±4.8 points."
+    },
+    "matharena-irt-gpt54": {
+      "protocol": "Models compared within the same overall snapshot, indexed by the model dates in the leaderboard. The published uncertainty is ±6.6 points."
+    },
+    "matharena-irt-gpt55": {
+      "protocol": "Models compared within the same overall snapshot, indexed by the model dates in the leaderboard. The published uncertainty is ±4.7 points."
+    },
+    "matharena-irt-gpt6astra": {
+      "protocol": "Models compared within the same overall snapshot, indexed by the model dates in the leaderboard. The published uncertainty is ±4.3 points."
+    },
+    "matharena-irt-gpt61sol": {
+      "protocol": "Models compared within the same overall snapshot, indexed by the model dates in the leaderboard. The published uncertainty is ±2.5 points."
+    },
+    "matharena-irt-carbon": {
+      "protocol": "Models compared within the same overall snapshot, indexed by the model dates in the leaderboard. The published uncertainty is ±3.0 points."
+    },
+    "matharena-irt-gpt62astra": {
+      "protocol": "Models compared within the same overall snapshot, indexed by the model dates in the leaderboard. The published uncertainty is ±2.2 points."
+    },
+    "cais-agi-gpt4": {
+      "protocol": "Retrospective comparison in Table 1 of the same paper. The x-axis date is the model release."
+    },
+    "cais-agi-gpt5": {
+      "protocol": "Retrospective comparison in Table 1 of the same paper. The x-axis date is the model release."
+    },
+    "cais-text-20261128-gemini31": {
+      "protocol": "Models compared using the same dashboard snapshot from 2026-11-28. The x-axis is model release date. Individual evaluation dates were not published."
+    },
+    "cais-text-20261128-fable52": {
+      "protocol": "Models compared using the same dashboard snapshot from 2026-11-28. The x-axis is model release date. Individual evaluation dates were not published."
+    },
+    "cais-text-20261128-carbon": {
+      "protocol": "Models compared using the same dashboard snapshot from 2026-11-28. The x-axis is model release date. Individual evaluation dates were not published."
+    },
+    "cais-text-20261128-gpt62astra": {
+      "protocol": "Models compared using the same dashboard snapshot from 2026-11-28. The x-axis is model release date. Individual evaluation dates were not published."
+    },
+    "cais-vision-20261128-gemini31": {
+      "protocol": "Models compared using the same dashboard snapshot from 2026-11-28. The x-axis is model release date. Individual evaluation dates were not published."
+    },
+    "cais-vision-20261128-fable52": {
+      "protocol": "Models compared using the same dashboard snapshot from 2026-11-28. The x-axis is model release date. Individual evaluation dates were not published."
+    },
+    "cais-vision-20261128-carbon": {
+      "protocol": "Models compared using the same dashboard snapshot from 2026-11-28. The x-axis is model release date. Individual evaluation dates were not published."
+    },
+    "cais-vision-20261128-gpt62astra": {
+      "protocol": "Models compared using the same dashboard snapshot from 2026-11-28. The x-axis is model release date. Individual evaluation dates were not published."
+    },
+    "frontiermath-open-pilot": {
+      "protocol": "At the pilot launch, Epoch AI reported zero known AI solves on the initial 14 problems."
+    },
+    "frontiermath-open-archive-2026-06-09": {
+      "protocol": "Cumulative count by solution date in the 2026-10-07 archive. Includes solved problems with neither the human-only nor human–AI status flag."
+    },
+    "frontiermath-open-archive-2026-07-27": {
+      "protocol": "Cumulative count by solution date in the 2026-10-07 archive. Includes solved problems with neither the human-only nor human–AI status flag."
+    },
+    "frontiermath-open-archive-2026-07-30": {
+      "protocol": "Cumulative count by solution date in the 2026-10-07 archive. Includes solved problems with neither the human-only nor human–AI status flag."
+    },
+    "frontiermath-open-archive-2026-09-03": {
+      "protocol": "Cumulative count by solution date in the 2026-10-07 archive. Includes solved problems with neither the human-only nor human–AI status flag."
+    },
+    "frontiermath-open-archive-2026-10-06": {
+      "protocol": "Cumulative count by solution date in the 2026-10-07 archive. Includes solved problems with neither the human-only nor human–AI status flag."
+    },
+    "egoexo-next-gpt": {
+      "protocol": "Same paper, Table 1. Average over 2,503 questions and eight settings. Study publication: 2026-10-03. The x-axis is the model date."
+    },
+    "egoexo-next-gemini": {
+      "protocol": "Same paper, Table 1. Average over 2,503 questions and eight settings. Study publication: 2026-10-03. The x-axis is the model date."
+    },
+    "egoexo-next-opus": {
+      "protocol": "Same paper, Table 1. Average over 2,503 questions and eight settings. Study publication: 2026-10-03. The x-axis is the model date."
+    },
+    "egomonth-qwen": {
+      "protocol": "Same paper, Table 3. Macro-average across 14 tasks and 1,443 questions. Study publication: 2026-08-13. The x-axis is the model date."
+    },
+    "egomonth-gemini": {
+      "protocol": "Same paper, Table 3. Macro-average across 14 tasks and 1,443 questions. Gemini 2.5 Pro is dated to general availability. Study publication: 2026-08-13. The x-axis is the model date."
+    },
+    "iol-2026-opus": {
+      "protocol": "Same paper, Table 5. Jury-graded results on the five 2026 problems, with an uncapped compute budget in the parallel track. Study publication: 2026-08-18. The x-axis is the model date."
+    },
+    "iol-2026-gemini": {
+      "protocol": "Same paper, Table 5. Jury-graded results on the five 2026 problems, with an uncapped compute budget in the parallel track. Study publication: 2026-08-18. The x-axis is the model date."
+    },
+    "us-social-norms-gemini3flash": {
+      "protocol": "Mean absolute error from Supplementary Table 1. All text prompts were evaluated in January 2026 on the same 555-item set. The x-axis is the model date. Study publication: 2026-09-01. The x-axis is the model date."
+    },
+    "us-social-norms-llama31-70b": {
+      "protocol": "Mean absolute error from Supplementary Table 1. All text prompts were evaluated in January 2026 on the same 555-item set. The x-axis is the model date."
+    },
+    "us-social-norms-deepseek-v3": {
+      "protocol": "Mean absolute error from Supplementary Table 1. All text prompts were evaluated in January 2026 on the same 555-item set. The x-axis is the model date."
+    },
+    "us-social-norms-sonnet45": {
+      "protocol": "Mean absolute error from Supplementary Table 1. All text prompts were evaluated in January 2026 on the same 555-item set. The x-axis is the model date."
+    },
+    "us-social-norms-gpt52": {
+      "protocol": "Mean absolute error from Supplementary Table 1. All text prompts were evaluated in January 2026 on the same 555-item set. The x-axis is the model date."
+    },
+    "frontierswe-v2-fable": {
+      "protocol": "FrontierSWE v2 official board. Proximus harness, five trials on each of 34 tasks. The date is when the result went live according to the official changelog."
+    },
+    "frontierswe-v2-astra": {
+      "protocol": "FrontierSWE v2 official board. Proximus harness, five trials on each of 34 tasks. The date is when the result went live according to the official changelog."
+    },
+    "frontierswe-v2-neon": {
+      "protocol": "FrontierSWE v2 official board. Proximus harness, five trials on each of 34 tasks. The date is when the result went live according to the official changelog."
+    },
+    "frontierswe-v2-muse": {
+      "protocol": "FrontierSWE v2 official board. Proximus harness, five trials on each of 34 tasks. The date is when the result went live according to the official changelog."
+    },
+    "deepswe-v11-opus5": {
+      "protocol": "DeepSWE v1.1 official board. Date from the organizer’s changelog, precise score cross-checked in the public evaluation table."
+    },
+    "deepswe-v11-gemini38": {
+      "protocol": "DeepSWE v1.1 official board. Date from the organizer’s changelog, precise score cross-checked in the public evaluation table."
+    },
+    "tb21-gemini35": {
+      "protocol": "Both model cards use the same 89 tasks and Terminus-2 harness."
+    },
+    "tb21-gemini36": {
+      "protocol": "Both model cards use the same 89 tasks and Terminus-2 harness."
+    },
+    "charxiv-gemini35-task": {
+      "protocol": "CharXiv Reasoning without tools, as reported in the Google model card."
+    },
+    "charxiv-gemini37-task": {
+      "protocol": "CharXiv Reasoning without tools, as reported in the Google model card."
+    },
+    "charxiv-gemini38-task": {
+      "protocol": "CharXiv Reasoning without tools, as reported in the Google model card."
+    },
+    "web-verified-sonnet46": {
+      "protocol": "System card Figure 2.18.2.A. Mean over five runs on the full 812 tasks, using the official scorer."
+    },
+    "glue-2019-roberta": {
+      "protocol": "Aggregate score on the original official GLUE test set, using an ensemble."
+    },
+    "glue-2019-albert": {
+      "protocol": "Aggregate score on the original official GLUE test set, using an ensemble."
+    },
+    "vsi-full-gemini15": {
+      "protocol": "Original paper Table 1 full-set average."
+    },
+    "vsi-full-qwen235": {
+      "protocol": "Technical report §5.8 score for the full VSI-Bench."
+    },
+    "vsi-full-cross": {
+      "protocol": "Paper Table 4, with 64 input frames and a mean over eight tasks."
+    },
+    "mlebench-naive-n05": {
+      "protocol": "Provider report using the same 30-task benchmark and mean position score, with a different execution harness."
+    },
+    "mirrorcode-0200-gpt61sol": {
+      "protocol": "Epoch run jGPEpcBgJ4gakLdxgAqbR8. The x-axis shows the run start date in the public CSV."
+    },
+    "mirrorcode-0200-opus5": {
+      "protocol": "Epoch run mNbPPJ3qiGSKnpqRsbxeKv. The x-axis shows the run start date in the public CSV."
+    },
+    "mirrorcode-0200-opus55": {
+      "protocol": "Epoch run M2dkPVSr5EVDErXzKnSecn. The x-axis shows the run start date in the public CSV."
+    },
+    "frontiermath-erdos-astra": {
+      "protocol": "Epoch run bloom68-ultima-e1dhs43ykrmakree. One attempt per problem on the fixed 68-problem set, with a 72-hour limit. The x-axis is the run start date in the public data."
+    },
+    "frontiermath-erdos-sol61": {
+      "protocol": "Epoch run bloom68-alv3junt54xqrybd. One attempt per problem on the fixed 68-problem set, with a 72-hour limit. The x-axis is the run start date in the public data."
+    },
+    "frontiermath-erdos-astra62": {
+      "protocol": "Epoch run b68p-ep-01-hownocyynwpj07cl. One attempt per problem on the fixed 68-problem set, with a 72-hour limit. The x-axis is the run start date in the public data."
+    },
+    "frontiermath-erdos-neon": {
+      "protocol": "Epoch run gem4neon-xh-bloom68-72owyabc3jtrx646. One attempt per problem on the fixed 68-problem set, with a 72-hour limit. The x-axis is the run start date in the public data."
+    },
+    "lhtb-archive-gpt-6-astra": {
+      "protocol": "Organizer archive, mean dense reward on candidate-77. Terminus-2, Daytona, three hours and one trial per task. The chart uses each group’s completion date. Their evaluation windows overlap."
+    },
+    "lhtb-archive-gpt-5.6-sol": {
+      "protocol": "Organizer archive, mean dense reward on candidate-77. Terminus-2, Daytona, three hours and one trial per task. The chart uses each group’s completion date. Their evaluation windows overlap."
+    },
+    "lhtb-archive-doubao-seed-2.1-pro": {
+      "protocol": "Organizer archive, mean dense reward on candidate-77. Terminus-2, Daytona, three hours and one trial per task. The chart uses each group’s completion date. Their evaluation windows overlap."
     }
   },
   "protocols": {

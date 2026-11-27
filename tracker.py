@@ -19,6 +19,8 @@ ROOT = Path(__file__).resolve().parent
 SIMPLEBENCH_SITE = "https://simple-bench.com/"
 SIMPLEBENCH = "https://epoch.ai/data/external_benchmarks/simplebench.csv"
 SQUAD = "https://rajpurkar.github.io/SQuAD-explorer/"
+FRONTIER_OPEN = "https://epoch.ai/frontiermath/open-problems"
+FRONTIER_BASELINE = "frontiermath-open-ai-solved"
 BASELINE_KINDS = {"human_mean", "gold_cutoff", "human_reference", "task_maximum", "raw_metric"}
 EVIDENCE = {
     "organizer": "测评方公开",
@@ -33,7 +35,7 @@ STATUS = {
     "threshold_not_met": "未跨越门槛",
     "reference_only": "背景观测",
 }
-DATE_KINDS = {"year": "年份", "month": "月份", "published": "发布", "leaderboard": "榜单", "retrieved": "检索", "available": "公开可查", "model_release": "模型日期"}
+DATE_KINDS = {"year": "年份", "month": "月份", "published": "发布", "leaderboard": "榜单", "retrieved": "检索", "available": "公开可查", "model_release": "模型日期", "solution_date": "档案解题日期", "evaluated": "评测运行日期"}
 RECORD_FIELDS = ["id", "baseline", "model", "score", "date", "date_kind", "track", "protocol", "evidence", "sources"]
 MONTHS = dict(zip("Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(), range(1, 13)))
 
@@ -290,14 +292,38 @@ def check_simplebench_baseline(text, target):
         raise ValueError("SimpleBench human MCQ baseline changed; review before updating")
 
 
+def frontier_open_snapshot(text, today, previous):
+    matches = set(re.findall(r"Solved\s*\(AI\)\s*\((\d+)\)", re.sub(r"<[^>]+>", " ", text)))
+    if len(matches) != 1:
+        raise ValueError("FrontierMath Open Problems AI-only count is missing or ambiguous")
+    score = matches.pop()
+    latest = max((row for row in previous if row["baseline"] == FRONTIER_BASELINE and row["date_kind"] == "retrieved"),
+                 key=lambda row: row["date"], default=None)
+    if latest and latest["score"] == score:
+        return None
+    return record(
+        "frontiermath-open-" + today.replace("-", ""), FRONTIER_BASELINE, "Epoch AI 题库统计", score,
+        today, "retrieved", "主页未筛选 · AI 已解", "动态目录当日公开标签的计数，随题库和归类规则更新。",
+        "organizer", [FRONTIER_OPEN],
+    )
+
+
 def refresh(baselines, previous, today):
     # Validate sources before writing. A changed or unavailable feed fails the run.
-    with ThreadPoolExecutor(max_workers=3) as pool:
+    with ThreadPoolExecutor(max_workers=4) as pool:
         simple = pool.submit(download, SIMPLEBENCH)
         baseline_page = pool.submit(download, SIMPLEBENCH_SITE)
         squad = pool.submit(download, SQUAD)
+        frontier = pool.submit(download, FRONTIER_OPEN)
         check_simplebench_baseline(baseline_page.result(), baselines["simplebench-mcq"]["value"])
         incoming = simplebench_rows(simple.result(), today) + squad_rows(squad.result(), baselines["squad11-em"]["value"])
+        try:
+            snapshot = frontier_open_snapshot(frontier.result(), today, previous)
+        except (OSError, ValueError) as exc:
+            print(f"FrontierMath Open Problems snapshot unavailable; keeping previous counts: {exc}", file=sys.stderr)
+        else:
+            if snapshot:
+                incoming.append(snapshot)
     incoming_ids = set()
     indexed = {row["id"]: row for row in previous}
     for row in incoming:

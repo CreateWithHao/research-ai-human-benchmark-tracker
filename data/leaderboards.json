@@ -1,5 +1,19 @@
 [
   {
+    "id": "frontiermath-open-20261128",
+    "baseline": "frontiermath-open-ai-solved",
+    "model": "Epoch AI 题库统计",
+    "score": "5",
+    "date": "2026-11-28",
+    "date_kind": "retrieved",
+    "track": "主页未筛选 · AI 已解",
+    "protocol": "动态目录当日公开标签的计数，随题库和归类规则更新。",
+    "evidence": "organizer",
+    "sources": [
+      "https://epoch.ai/frontiermath/open-problems"
+    ]
+  },
+  {
     "id": "simplebench:rec0QIxD9Dbi1PU3M",
     "baseline": "simplebench-mcq",
     "model": "DeepSeek-V3 (Mar 2025)",
