@@ -44,7 +44,7 @@ jobs:
         run: python3 discover.py
       - name: Publish updated observations
         run: |
-          git add data/leaderboards.json results.json results.csv results.md candidates.md
+          git add data/leaderboards.json results.json results.csv results.md candidates.md data/candidates.json
           if git diff --cached --quiet; then
             echo "Upstream results are unchanged."
             exit 0
