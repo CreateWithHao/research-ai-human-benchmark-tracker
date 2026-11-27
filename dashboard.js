@@ -53,7 +53,8 @@ function chartPointText(point, chartMode) {
   const {row, value} = point;
   const label = chartMode === "task" ? "任务得分 " + relativeNumber.format(value) + "%" : "参照指数 " + relativeNumber.format(value);
   const reference = {human_mean: "人类样本均值", gold_cutoff: "当届金牌线", human_reference: "人类参照", task_maximum: "任务满分"};
-  return rowTitle(row) + "\n" + row.model + " · " + row.date + "（" + dateNames[row.date_kind] + "）\n" + label
+  const date = (point.contest ? point.row.baseline.slice(-4) + " 届 · " : "") + row.date + "（" + dateNames[row.date_kind] + "）";
+  return rowTitle(row) + "\n" + row.model + " · " + date + "\n" + label
     + " · " + scoreText(row) + " " + row.unit + " · " + reference[row.reference_kind];
 }
 
@@ -66,8 +67,10 @@ function showPoint(point, chartMode) {
 
 function useFeatured() {
   const items = eligible[mode];
+  const connected = new Set(graphs[mode].filter(points => datedPoints(points).length > 1)
+    .map(points => points[0].row.project));
   const featured = items.filter(item => item.featured);
-  selections[mode] = new Set((featured.length ? featured : items).slice(0, 11).map(item => item.id));
+  selections[mode] = connected.size ? connected : new Set((featured.length ? featured : items).map(item => item.id));
 }
 
 function plot() {
@@ -215,9 +218,8 @@ async function getData(url) {
 async function load() {
   try {
     [records, catalog] = await Promise.all([getData("./results.json"), getData("./data/catalog.json")]);
-    for (const [index, item] of catalog.entries()) {
+    for (const item of catalog) {
       projects.set(item.id, item);
-      colors.set(item.id, seriesPalette[index % seriesPalette.length]);
       recordsByProject.set(item.id, []);
       const option = element("option", item.name);
       option.value = item.id;
@@ -230,6 +232,14 @@ async function load() {
       const present = new Set(graphs[kind].map(points => points[0].row.project));
       eligible[kind] = catalog.filter(item => present.has(item.id));
     }
+    const ordered = new Set();
+    for (const kind of ["reference", "task"]) {
+      for (const points of graphs[kind]) {
+        if (datedPoints(points).length > 1) ordered.add(points[0].row.project);
+      }
+    }
+    for (const item of catalog) ordered.add(item.id);
+    [...ordered].forEach((id, index) => colors.set(id, seriesPalette[index % seriesPalette.length]));
     byId("project-count").textContent = catalog.length;
     byId("mean-count").textContent = records.filter(row => row.status === "above_human_mean").length;
     byId("gold-count").textContent = records.filter(row => row.status === "gold_standard").length;

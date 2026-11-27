@@ -42,6 +42,7 @@
       <div class="chart-toolbar">
         <div class="plot-key" id="plot-key">
           <span><i class="key-reference" aria-hidden="true"></i><span id="reference-label">100 = 对应参照</span></span>
+          <span><i class="key-changed" aria-hidden="true"></i>条件或届次变化</span>
           <span><i class="key-hollow" aria-hidden="true"></i>检索日观测</span>
         </div>
         <label class="period">时间
@@ -53,20 +54,20 @@
           </select>
         </label>
       </div>
-      <div class="legend-tools">
-        <span id="legend-count" role="status"></span>
-        <button type="button" class="text-button" id="featured">精选</button>
-        <button type="button" class="text-button" id="legend-expand" aria-expanded="false" aria-controls="legend">选择项目</button>
-        <button type="button" class="text-button" id="all-series">显示全部</button>
-        <button type="button" class="text-button" id="clear-series">清空</button>
-      </div>
-      <div class="legend" id="legend" aria-label="测评曲线筛选"></div>
       <div class="plot-wrap" id="plot-wrap">
         <canvas id="plot" role="img" aria-label="按年份绘制的 AI 公开测评趋势" aria-describedby="chart-caption chart-note">测评成绩和来源可在下方记录中查阅。</canvas>
         <div id="plot-tip" class="plot-tip" hidden aria-hidden="true"></div>
       </div>
       <div id="chart-detail" class="chart-detail" hidden></div>
-      <p class="chart-note" id="chart-note">同项目、同版本、同评测轨仅连接公开观测。密集榜单按年和评测轨显示最高成绩，完整记录可在下方查询。</p>
+      <div class="legend-tools">
+        <span id="legend-count" role="status"></span>
+        <button type="button" class="text-button" id="featured">趋势精选</button>
+        <button type="button" class="text-button" id="legend-expand" aria-expanded="false" aria-controls="legend">选择项目</button>
+        <button type="button" class="text-button" id="all-series">显示全部</button>
+        <button type="button" class="text-button" id="clear-series">清空</button>
+      </div>
+      <div class="legend" id="legend" aria-label="测评曲线筛选"></div>
+      <p class="chart-note" id="chart-note">曲线连接公开成绩点。IMO、IOI 按赛事届次显示已收录的最高达线比例，密集榜单按年取最高成绩。点击数据点可查原始分数和评测条件。</p>
     </section>
 
     <div class="metrics" aria-label="收录概况">

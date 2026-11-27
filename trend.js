@@ -1,10 +1,25 @@
 "use strict";
 
 const seriesPalette = [
-  "#6750a4", "#006b5c", "#a03a67", "#2c629d", "#a35b0d", "#436823", "#92362d", "#276980",
-  "#825625", "#614ba5", "#056a7b", "#8d3778", "#3b6248", "#a04514", "#3661a6", "#794b83",
-  "#8e423e", "#4a6c16", "#005f90", "#af3156", "#65458c", "#8a5b00", "#30734f", "#8b4137",
+  "#148258", "#146dcc", "#b86006", "#b63d67", "#007f99", "#587c09", "#bb4930", "#187fbc",
+  "#2466a1", "#9b5719", "#087d70", "#8a6500", "#166bda", "#168a53", "#bd4339", "#006481",
+  "#8e4883", "#2770aa", "#b24e16", "#287837", "#ba435f", "#007d84", "#427008", "#987014",
 ];
+
+// These evidence IDs refer to the same task and question set across reports.
+const taskSeries = {
+  "arc-agi2-task": "arc2-semi-private",
+  "audit-arc-agi-2-02": "arc2-semi-private",
+  "audit-frontiermath-01": "frontiermath-v1",
+  "audit-frontiermath-02": "frontiermath-v1",
+  "audit-gpqa-01": "gpqa-diamond",
+  "audit-gpqa-02": "gpqa-diamond",
+  "audit-gpqa-03": "gpqa-diamond",
+  "audit-otis-01": "otis-2024-2025",
+  "audit-otis-02": "otis-2024-2025",
+  "audit-hle-01": "hle-original",
+  "audit-hle-04": "hle-original",
+};
 
 function valueOnChart(row, mode) {
   if (row.reference_value === null) return null;
@@ -27,21 +42,31 @@ function plotGroups(rows, mode) {
   for (const row of rows) {
     const value = valueOnChart(row, mode);
     if (!Number.isFinite(value)) continue;
-    const key = [row.project, row.baseline, row.track].join("|");
+    const contest = row.reference_kind === "gold_cutoff" && /^(imo|ioi)-\d{4}$/.test(row.baseline);
+    const series = mode === "task" ? taskSeries[row.baseline] : null;
+    const time = yearValue(contest ? row.baseline.slice(-4) : row.date);
+    const key = JSON.stringify(contest ? [row.project, row.metric, row.reference_kind]
+      : series ? [series, row.project, row.project === "hle" ? row.track : ""]
+        : [row.project, row.baseline, row.metric, row.direction, mode === "task" ? row.track : ""]);
     if (!tracks.has(key)) tracks.set(key, []);
-    tracks.get(key).push({row, value, time: yearValue(row.date)});
+    tracks.get(key).push({row, value, time, contest});
   }
   return [...tracks.values()].map((points) => {
-    if (points.length > 15) {
-      const byYear = new Map();
-      for (const point of points) {
-        const key = point.row.date.slice(0, 4) + (point.row.date_kind === "retrieved" ? "-retrieved" : "");
-        if (!byYear.has(key) || byYear.get(key).value < point.value) byYear.set(key, point);
-      }
-      points = [...byYear.values()];
+    const dense = points.length > 15;
+    const best = new Map();
+    for (const point of points) {
+      const observed = point.row.date_kind === "retrieved";
+      const time = dense ? Math.floor(point.time) : point.time;
+      const key = time + (observed ? "-retrieved" : "");
+      const prior = best.get(key);
+      if (!prior || point.value > prior.value || (point.value === prior.value && point.row.date < prior.row.date)) best.set(key, point);
     }
-    return points.sort((a, b) => a.time - b.time);
+    return [...best.values()].sort((a, b) => a.time - b.time);
   });
+}
+
+function datedPoints(points) {
+  return points.filter(point => point.row.date_kind !== "retrieved");
 }
 
 class TrendChart {
@@ -50,6 +75,9 @@ class TrendChart {
     this.tooltip = tooltip;
     this.format = format;
     this.onSelect = onSelect;
+    const style = getComputedStyle(canvas);
+    this.ink = Object.fromEntries(["muted", "outline-soft", "surface-white", "plot", "plot-above", "gold"]
+      .map(name => [name, style.getPropertyValue("--" + name).trim()]));
     this.points = [];
     this.data = {groups: [], selected: new Set(), mode: "reference", from: 0, colors: new Map()};
     new ResizeObserver(() => this.draw()).observe(canvas);
@@ -120,7 +148,8 @@ class TrendChart {
     this.points = [];
 
     if (!visible.length) {
-      context.fillStyle = "#51495a";
+      canvas.setAttribute("aria-label", "当前没有可显示的测评数据。");
+      context.fillStyle = this.ink.muted;
       context.font = "14px system-ui, sans-serif";
       context.textAlign = "center";
       context.fillText(groups.length ? "此范围暂无所选测评数据，请选择项目或更改时间。" : "正在读取测评数据…", width / 2, height / 2, width - 10);
@@ -144,10 +173,10 @@ class TrendChart {
     const x = value => left + (right - left) * (value - start) / (end - start);
     const y = value => bottom - (bottom - top) * (value - lo) / (hi - lo);
 
-    context.fillStyle = "#faf6fc";
+    context.fillStyle = this.ink.plot;
     context.fillRect(left, top, right - left, bottom - top);
     if (mode === "reference" && hi > 100) {
-      context.fillStyle = "#f0e9fa";
+      context.fillStyle = this.ink["plot-above"];
       context.fillRect(left, top, right - left, y(100) - top);
     }
     context.font = (small ? 11 : 12) + "px system-ui, sans-serif";
@@ -157,13 +186,13 @@ class TrendChart {
     for (const value of [...horizontal].sort((a, b) => a - b)) {
       if (value !== 100 && value !== lo && value !== hi && Math.abs(y(value) - y(100)) < 17) continue;
       const row = y(value);
-      context.strokeStyle = value === 100 ? "#716187" : "#e4dceb";
+      context.strokeStyle = value === 100 ? this.ink.gold : this.ink["outline-soft"];
       context.setLineDash(value === 100 ? [6, 4] : []);
       context.beginPath();
       context.moveTo(left, row);
       context.lineTo(right, row);
       context.stroke();
-      context.fillStyle = value === 100 ? "#49376a" : "#51495a";
+      context.fillStyle = value === 100 ? this.ink.gold : this.ink.muted;
       context.textAlign = "right";
       context.textBaseline = "middle";
       context.fillText(String(value) + (mode === "task" ? "%" : ""), left - 8, row);
@@ -181,42 +210,50 @@ class TrendChart {
     }
     for (const year of years) {
       const col = x(year);
-      context.strokeStyle = "#e4dceb";
+      context.strokeStyle = this.ink["outline-soft"];
       context.beginPath();
       context.moveTo(col, top);
       context.lineTo(col, bottom);
       context.stroke();
-      context.fillStyle = "#51495a";
+      context.fillStyle = this.ink.muted;
       context.fillText(String(year), col, bottom + 9);
     }
 
     for (const line of lines) {
       const color = colors.get(line[0].row.project);
-      const dated = line.filter(point => point.row.date_kind !== "retrieved");
-      if (dated.length > 1) {
-        context.strokeStyle = color;
-        context.globalAlpha = .78;
-        context.lineWidth = 2;
-        context.lineJoin = "round";
+      const dated = datedPoints(line);
+      context.strokeStyle = color;
+      context.lineWidth = small ? 2.1 : 2.6;
+      context.lineCap = "round";
+      for (let index = 1; index < dated.length; index++) {
+        const a = dated[index - 1], b = dated[index];
+        const ax = x(a.time), bx = x(b.time), ay = y(a.value), by = y(b.value);
+        const bend = (bx - ax) * .35;
+        const changed = a.row.track !== b.row.track || a.row.baseline !== b.row.baseline || a.row.edition !== b.row.edition;
+        context.setLineDash(changed ? [5, 4] : []);
         context.beginPath();
-        context.moveTo(x(dated[0].time), y(dated[0].value));
-        for (const point of dated.slice(1)) context.lineTo(x(point.time), y(point.value));
+        context.moveTo(ax, ay);
+        context.bezierCurveTo(ax + bend, ay, bx - bend, by, bx, by);
         context.stroke();
-        context.globalAlpha = 1;
       }
+      context.setLineDash([]);
+    }
+    for (const line of lines) {
+      const color = colors.get(line[0].row.project);
       for (const point of line) {
         const col = x(point.time), row = y(point.value);
         context.beginPath();
         context.arc(col, row, small ? 3.6 : 4.5, 0, 2 * Math.PI);
-        context.fillStyle = point.row.date_kind === "retrieved" ? "#fffaff" : color;
+        context.fillStyle = point.row.date_kind === "retrieved" ? this.ink["surface-white"] : color;
         context.fill();
-        context.strokeStyle = point.row.date_kind === "retrieved" ? color : "#fffaff";
+        context.strokeStyle = point.row.date_kind === "retrieved" ? color : this.ink["surface-white"];
         context.lineWidth = point.row.date_kind === "retrieved" ? 2 : 1.1;
         context.stroke();
         this.points.push({...point, x: col, y: row});
       }
     }
 
-    canvas.setAttribute("aria-label", "测评趋势图，" + lines.length + " 个评测轨，" + this.points.length + " 个观测点。可在下方查看逐条证据。");
+    const connections = lines.filter(line => datedPoints(line).length > 1).length;
+    canvas.setAttribute("aria-label", "测评趋势图，" + connections + " 条曲线，" + this.points.length + " 个观测点。可在下方查看逐条证据。");
   }
 }
