@@ -4,6 +4,7 @@
 
 | 发布日期 | 索引 | 候选来源 |
 | --- | --- | --- |
+| 2026-11-28 | Crossref | [Geological expert: a benchmark for the large language model and its implication for geoscience agent](https://doi.org/10.1007/s12145-026-02325-1) |
 | 2026-11-20 | arXiv | [RoboDyna: A Benchmark for Evaluating Robotic Manipulation under Physically Grounded Dynamics](https://arxiv.org/abs/2611.26969v1) |
 | 2026-11-20 | Crossref | [Comparative Accuracy of a Commercial Multimodal Large Language Model Versus Clinicians in Dental Age and Sex Estimation from Panoramic Radiographs: A Benchmark Study](https://doi.org/10.3390/jcm15229123) |
 | 2026-11-18 | arXiv | [Can AI Understand Indonesian Children's Book Illustrations? Compliance, Safety, and the Cultural Alignment Gap](https://arxiv.org/abs/2611.23887v1) |
