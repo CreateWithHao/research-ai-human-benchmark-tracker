@@ -2,7 +2,7 @@
 
 持续收集 AI 在公开测评中超过特定人类样本均值、达到国际赛事金牌线的成绩。每条记录给出模型、版本、日期、评测条件、原始分数和来源。
 
-[打开交互结果页](https://createwithhao.github.io/ai-human-benchmark-tracker/) · [查看结果表](results.md) · [新测评候选](candidates.md) · [下载 CSV](results.csv) · [读取 JSON](results.json) · [查看更新运行记录](https://github.com/CreateWithHao/ai-human-benchmark-tracker/actions)
+[打开交互结果页](https://createwithhao.github.io/research-ai-human-benchmark-tracker/) · [查看结果表](results.md) · [新测评候选](candidates.md) · [下载 CSV](results.csv) · [读取 JSON](results.json) · [查看更新运行记录](https://github.com/CreateWithHao/research-ai-human-benchmark-tracker/actions)
 
 ## 判定方法
 
