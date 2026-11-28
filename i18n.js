@@ -1,18 +1,23 @@
 "use strict";
 
 const copy = {
-  pageTitle: ["AI Benchmarks | Create with Hao", "AI 测评 | Create with Hao"],
+  pageTitle: ["AI Benchmarks | Create with Hao", "AI 基准追踪 | 卓浩AI创造"],
+  brandName: ["AI Benchmarks | Create with Hao", "AI 基准追踪 | 卓浩AI创造"],
+  footerBrand: ["Create with Hao · Zhuohao Wu", "卓浩AI创造 · 吴卓浩"],
   pageDescription: ["Track public AI benchmark results against human and competition standards.", "追踪 AI 相对人类水平和赛事门槛的公开测评成绩。"],
   nav: ["Page navigation", "页面导航"],
   trends: ["Trends", "趋势"],
   catalog: ["Benchmarks", "测评目录"],
+  recordsNav: ["Records", "记录"],
   method: ["Method", "方法"],
   language: ["Switch to Chinese", "切换为英文"],
+  themeToDark: ["Switch to dark mode", "切换为深色模式"],
+  themeToLight: ["Switch to light mode", "切换为浅色模式"],
   heroSubject: ["human performance", "人类表现"],
   intro: ["Track when AI surpasses human benchmarks, reaches gold-medal scores, and improves on other public evaluations.", "从公开测评和竞赛成绩，追踪 AI 何时超过人类基准、达到金牌线，以及它在其他任务上的进展。"],
   chartHeading: ["Benchmark trends", "测评成绩变化"],
   chartModes: ["Chart metric", "图表指标"],
-  referenceMode: ["Human & medal benchmarks", "人类与赛事参照"],
+  referenceMode: ["Human & medal", "人类与赛事参照"],
   taskMode: ["Task scores", "任务成绩"],
   openMode: ["Open problems", "开放题解题数"],
   openCaption: ["FrontierMath: Open Problems · number classified by Epoch AI as solved by AI", "FrontierMath Open Problems · Epoch AI 标记为 AI 独立解决的题数"],
@@ -26,6 +31,8 @@ const copy = {
   taskCaption: ["Task percentages and composite scores on a 0–100 scale", "任务得分百分比与 0–100 综合指标"],
   refLine: ["100 = reference", "100 = 对应参照"],
   taskLine: ["100% = full score", "100% = 该任务满分"],
+  thresholdBadgeRef: ["100 · Human / Gold threshold ↑", "100 · 人类 / 金牌参照线 ↑"],
+  thresholdBadgeTask: ["100% · Full score", "100% · 任务满分"],
   belowLine: ["Threshold not passed", "尚未跨越参照线"],
   changedLine: ["Protocol or edition changed", "条件或届次变化"],
   retrievedLine: ["Snapshot date", "检索日观测"],
@@ -38,22 +45,24 @@ const copy = {
   focusScores: ["Dotted guides mark changes in score spacing. Scores from 50 to 160 get more room.", "点状网格线标出得分刻度间距变化，参照指数 50–160 的区间获得更多空间。"],
   allYears: ["All years", "全部年份"],
   sinceYear: ["Since {0}", "{0} 年起"],
-  featured: ["With trends", "趋势精选"],
-  chooseProjects: ["Choose benchmarks", "选择项目"],
-  hideProjects: ["Hide unselected", "收起项目"],
+  featured: ["Featured", "精选代表"],
+  chooseProjects: ["Expand list ({0})", "展开全部 ({0})"],
+  hideProjects: ["Collapse list", "收起列表"],
   showAll: ["Show all", "显示全部"],
   clear: ["Clear", "清空"],
+  chartDomainFilter: ["Filter chart by field", "按领域筛选图表"],
+  allFieldsShort: ["All fields", "全部领域"],
   filters: ["Benchmark chart filters", "测评曲线筛选"],
-  selectedCount: ["{0} of {1} benchmarks shown · {2} curves", "显示 {0} / {1} 个可绘项目 · {2} 条曲线"],
+  selectedCount: ["{0} of {1} benchmarks shown · {2} curves", "已选 {0} / {1} 个项目 · {2} 条曲线"],
   plotCoverage: ["Chart coverage: {0} of {1} benchmarks.", "图表合计覆盖 {0} / {1} 个测评项目。"],
   awaitingCoverage: ["{0} projects are awaiting verified scores in the directory.", "另有 {0} 个项目在目录中待核验。"],
-  chartNote: ["Competition curves can use exam editions, including retrospective evaluations. Some datasets compare models by release date. Hover for the date type and source details.", "赛事曲线可按赛题届次绘制，包含赛后复测。部分曲线按模型发布日期比较。悬停可查看日期类型和证据信息。"],
+  chartNote: ["Competition curves can use exam editions, including retrospective evaluations. Some datasets compare models by release date. Hover or tap a point for date type and source details.", "赛事曲线可按赛题届次绘制，包含赛后复测。部分曲线按模型发布日期比较。悬停或点按数据点可查看日期类型与证据详情。"],
   overview: ["Coverage summary", "收录概况"],
-  benchmarkCount: ["Benchmarks tracked", "测评项目"],
-  meanCount: ["Scores above human mean", "条超过样本均值"],
+  benchmarkCount: ["Benchmarks tracked", "已追踪测评项目"],
+  meanCount: ["Scores above human mean", "条超过人类均值"],
   goldCount: ["Scores at gold level", "条达到金牌线"],
   recent: ["Latest observation", "最近观测日期"],
-  coverage: ["Includes all {0} benchmarks from the original chart. {1} currently have source-linked observations.", "完整保留原 HTML 的 {0} 项测评。目前 {1} 项已有可追溯的观测。"],
+  coverage: ["Tracking {1} benchmarks with primary-source observations (including {0} from the baseline series).", "共收录 {1} 项可追溯来源的公开测评（完整保留基线系列的 {0} 项）。"],
   area: ["Field", "领域"],
   allAreas: ["All fields", "全部领域"],
   searchProject: ["Find a benchmark", "搜索项目"],
@@ -63,8 +72,9 @@ const copy = {
   moreProjects: ["Show more benchmarks", "显示更多项目"],
   awaiting: ["Awaiting verification", "待核验"],
   recordQuantity: ["{0} observations", "{0} 条记录"],
-  recentDate: ["Latest observation {0}", "最近观测 {0}"],
-  openRecords: ["View observations", "查看记录"],
+  recentDate: ["Latest {0}", "最近 {0}"],
+  latestScore: ["Latest: {0} {1}", "最新：{0} {1}"],
+  openRecords: ["View observations →", "查看记录 →"],
   leads: ["Verification leads", "核验线索"],
   records: ["Score records", "逐条记录"],
   recordsIntro: ["Open a record to see the score, reference and original sources.", "展开记录查看得分、参照与原始来源。"],
@@ -77,6 +87,11 @@ const copy = {
   gold_standard: ["At gold level", "达到金牌线"],
   reference_only: ["Reference observation", "背景观测"],
   threshold_not_met: ["Below threshold", "未跨越门槛"],
+  badgeGold: ["Gold", "金牌"],
+  badgeMean: ["Above human", "超人类"],
+  badgeBelow: ["Below", "未过线"],
+  badgeRef: ["Reference", "背景"],
+  badgeAwaiting: ["Pending", "待核验"],
   search: ["Search", "搜索"],
   recordPlaceholder: ["Model, metric, or year", "模型、指标、年份"],
   recordsShown: ["Showing {0} of {1} observations", "显示 {0} / {1} 条"],
@@ -123,7 +138,7 @@ const copy = {
   referenceIndex: ["Reference index {0}", "参照指数 {0}"],
   problemsSolved: ["{0} problems solved", "已解 {0} 题"],
   nearestScore: ["Nearest recorded score", "最近的观测成绩"],
-  viewEvidence: ["View evidence", "查看证据"],
+  viewEvidence: ["View evidence →", "查看证据 →"],
 };
 
 let language = "en";
@@ -147,4 +162,9 @@ function applyLanguage() {
   const toggle = document.getElementById("language");
   toggle.textContent = language === "en" ? "中文" : "EN";
   toggle.lang = language === "en" ? "zh-CN" : "en";
+  const themeBtn = document.getElementById("theme");
+  if (themeBtn) {
+    const dark = document.documentElement.dataset.theme === "dark";
+    themeBtn.setAttribute("aria-label", t(dark ? "themeToLight" : "themeToDark"));
+  }
 }

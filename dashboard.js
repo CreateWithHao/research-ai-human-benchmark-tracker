@@ -8,10 +8,17 @@ const scoreText = row => row.reference_value === null ? row.score : row.score + 
 const relativeNumber = new Intl.NumberFormat("en", {maximumFractionDigits: 1});
 const chart = new TrendChart(byId("plot"), byId("plot-tip"), chartPointText, showPoint, t);
 
+// Iconic landmark benchmarks prioritized for the clean default spotlight view.
+const spotlightOrder = [
+  "imagenet", "squad", "glue", "gpqa", "imo", "ioi", "arc-agi-2",
+  "frontiermath", "simplebench", "swe-verified", "hle", "osworld-verified",
+  "webarena", "mmlu", "videomme", "charxiv",
+];
+
 let records = [], catalog = [], catalogEn = {}, evidenceEn = {}, loadFailed = false, activePoint = null;
-const projects = new Map(), recordsByProject = new Map(), colors = new Map();
-const graphs = {}, selections = {}, eligible = {};
-let mode = "reference", legendExpanded = false, recordLimit = 20, projectLimit = 12;
+const projects = new Map(), recordsByProject = new Map(), colorIndex = new Map(), colors = new Map();
+const graphs = {}, selections = {}, eligible = {}, selectionPreset = {};
+let mode = "reference", legendExpanded = false, activeDomain = "", recordLimit = 20, projectLimit = 12;
 
 function projectText(item) {
   return language === "en" ? {...item, ...catalogEn[item.id]} : item;
@@ -36,6 +43,11 @@ function button(text, className, action) {
   node.type = "button";
   node.addEventListener("click", action);
   return node;
+}
+
+function refreshColors() {
+  const palette = paletteForTheme();
+  for (const [id, index] of colorIndex.entries()) colors.set(id, palette[index % palette.length]);
 }
 
 function addSources(container, label, urls) {
@@ -71,21 +83,42 @@ function showPoint(point, chartMode) {
   detail.hidden = false;
 }
 
-function useFeatured() {
-  const items = eligible[mode];
-  const connected = new Set(graphs[mode].filter(points => datedPoints(points, mode).length > 1)
+function featuredSetFor(kind) {
+  const items = eligible[kind] ?? [];
+  if (items.length <= 10) return new Set(items.map(item => item.id));
+  const connected = new Set(graphs[kind].filter(points => datedPoints(points, kind).length > 1)
     .map(points => points[0].row.project));
-  const featured = items.filter(item => item.featured);
-  selections[mode] = connected.size ? connected : new Set((featured.length ? featured : items).map(item => item.id));
+  const picked = [];
+  const add = id => {
+    if (picked.length < 10 && !picked.includes(id) && items.some(item => item.id === id)) picked.push(id);
+  };
+  for (const id of spotlightOrder) if (connected.has(id)) add(id);
+  for (const item of items) if (item.featured && connected.has(item.id)) add(item.id);
+  for (const item of items) if (item.featured) add(item.id);
+  for (const item of items) if (connected.has(item.id)) add(item.id);
+  return new Set(picked);
+}
+
+function useFeatured() {
+  selections[mode] = featuredSetFor(mode);
+  selectionPreset[mode] = "featured";
+  activeDomain = "";
+}
+
+function updateLegendButtons() {
+  const preset = selectionPreset[mode] ?? "custom";
+  byId("featured").setAttribute("aria-pressed", preset === "featured");
+  byId("all-series").setAttribute("aria-pressed", preset === "all");
 }
 
 function plot() {
   const selection = selections[mode];
   if (!selection) return;
-  const focus = mode === "reference" && byId("scale").value === "focus";
-  chart.update({groups: graphs[mode], selected: selection, mode, from: Number(byId("period").value), colors, focus});
-  const {projects, connections, timeDivider, scoreFocus} = chart.summary;
-  byId("legend-count").textContent = t("selectedCount", projects, eligible[mode].length, connections);
+  const focus = mode !== "open" && byId("scale").value === "focus";
+  const names = new Map(eligible[mode].map(item => [item.id, projectText(item).label]));
+  chart.update({groups: graphs[mode], selected: selection, mode, from: Number(byId("period").value), colors, focus, names});
+  const {projects: shownProjects, connections, timeDivider, scoreFocus} = chart.summary;
+  byId("legend-count").textContent = t("selectedCount", shownProjects, eligible[mode].length, connections);
   const note = byId("scale-note");
   note.hidden = !timeDivider && !scoreFocus;
   if (!note.hidden) note.textContent = t(timeDivider ? (scoreFocus ? "focusBoth" : "focusYears") : "focusScores", timeDivider);
@@ -93,24 +126,79 @@ function plot() {
   byId("chart-detail").hidden = true;
 }
 
+function renderDomainPills() {
+  const container = byId("legend-domains");
+  const categories = [...new Set((eligible[mode] ?? []).map(item => item.category))];
+  if (categories.length <= 1) {
+    container.hidden = true;
+    return;
+  }
+  container.hidden = false;
+  const categoryNames = new Map(catalog.map(item => [item.category, projectText(item).category]));
+  const pills = [];
+  const allBtn = button(t("allFieldsShort"), "domain-pill", () => {
+    activeDomain = "";
+    renderDomainPills();
+    renderLegend();
+  });
+  allBtn.setAttribute("aria-pressed", activeDomain === "");
+  pills.push(allBtn);
+
+  for (const category of categories) {
+    const pill = button(categoryNames.get(category) ?? category, "domain-pill", () => {
+      activeDomain = activeDomain === category ? "" : category;
+      if (activeDomain) {
+        selections[mode] = new Set(eligible[mode].filter(item => item.category === activeDomain).map(item => item.id));
+        selectionPreset[mode] = "domain";
+        legendExpanded = true;
+      } else {
+        useFeatured();
+      }
+      updateLegendButtons();
+      renderDomainPills();
+      renderLegend();
+      plot();
+    });
+    pill.setAttribute("aria-pressed", activeDomain === category);
+    pills.push(pill);
+  }
+  container.replaceChildren(...pills);
+}
+
+function updateLegendOverflow() {
+  const legend = byId("legend");
+  const wrap = byId("legend-wrap");
+  if (!legend || !wrap) return;
+  const overflows = !legendExpanded && legend.scrollHeight > legend.clientHeight + 4;
+  wrap.classList.toggle("has-overflow", overflows);
+}
+
 function renderLegend() {
   const selected = selections[mode];
   const expanded = legendExpanded;
-  const items = expanded ? eligible[mode] : eligible[mode].filter(item => selected.has(item.id));
+  const pool = activeDomain ? eligible[mode].filter(item => item.category === activeDomain) : eligible[mode];
+  const items = expanded ? pool : [...pool].sort((a, b) => Number(selected.has(b.id)) - Number(selected.has(a.id)));
   byId("legend").classList.toggle("expanded", expanded);
   byId("legend-expand").setAttribute("aria-expanded", expanded);
-  byId("legend-expand").textContent = t(expanded ? "hideProjects" : "chooseProjects");
+  byId("legend-expand").textContent = expanded ? t("hideProjects") : t("chooseProjects", pool.length);
+  updateLegendButtons();
+
   const chips = items.map((item) => {
     const localized = projectText(item);
     const chip = button(undefined, "chip", () => {
       const selection = selections[mode];
       if (!selection.delete(item.id)) selection.add(item.id);
+      selectionPreset[mode] = "custom";
       chip.setAttribute("aria-pressed", selection.has(item.id));
-      if (!selection.size) renderLegend();
+      updateLegendButtons();
       plot();
     });
     chip.setAttribute("aria-pressed", selections[mode].has(item.id));
     chip.title = localized.name;
+    chip.addEventListener("pointerenter", () => {
+      if (selections[mode].has(item.id)) chart.setHighlight(item.id);
+    });
+    chip.addEventListener("pointerleave", () => chart.setHighlight(null));
     const dot = element("i", undefined, "series-dot");
     const below = mode === "reference" && !graphs.reference.some(points => points[0].row.project === item.id && crossedReference(points));
     dot.style.color = below ? "var(--below)" : colors.get(item.id);
@@ -119,34 +207,72 @@ function renderLegend() {
     return chip;
   });
   byId("legend").replaceChildren(...chips);
+  requestAnimationFrame(updateLegendOverflow);
 }
 
 function switchMode(next) {
   if (!eligible[next]) return;
   mode = next;
-  if (!selections[mode]) selections[mode] = new Set(eligible[mode].map(item => item.id));
+  activeDomain = "";
+  if (!selections[mode]) {
+    selections[mode] = featuredSetFor(mode);
+    selectionPreset[mode] = "featured";
+  }
   for (const kind of chartModes) byId(kind + "-mode").setAttribute("aria-pressed", mode === kind);
   byId("chart-caption").textContent = t(mode + "Caption");
   byId("reference-label").textContent = t(mode === "reference" ? "refLine" : "taskLine");
   byId("below-key").hidden = mode !== "reference";
   byId("reference-key").hidden = mode === "open";
-  byId("scale-control").hidden = mode !== "reference";
+  byId("scale-control").hidden = mode === "open";
   byId("chart-note").textContent = t(mode === "open" ? "openNote" : "chartNote");
+  renderDomainPills();
   renderLegend();
   plot();
+}
+
+function statusMeta(status) {
+  if (status === "gold_standard") return {cls: "gold", shortKey: "badgeGold"};
+  if (status === "above_human_mean") return {cls: "mean", shortKey: "badgeMean"};
+  if (status === "threshold_not_met") return {cls: "below", shortKey: "badgeBelow"};
+  return {cls: "reference", shortKey: "badgeRef"};
+}
+
+function bestStatusFor(rows) {
+  if (!rows.length) return {cls: "reference", shortKey: "badgeAwaiting"};
+  if (rows.some(r => r.status === "gold_standard")) return statusMeta("gold_standard");
+  if (rows.some(r => r.status === "above_human_mean")) return statusMeta("above_human_mean");
+  if (rows.some(r => r.status === "threshold_not_met")) return statusMeta("threshold_not_met");
+  return statusMeta("reference_only");
 }
 
 function projectCard(project) {
   const item = projectText(project);
   const card = element("article", undefined, "project");
   const rows = recordsByProject.get(item.id) ?? [];
-  card.append(element("h3", item.name), element("p", item.category + " · " + (rows.length ? t("recordQuantity", rows.length) : t("awaiting"))));
+  const head = element("div", undefined, "project-head");
+  const badge = bestStatusFor(rows);
+  head.append(element("h3", item.name), element("span", t(badge.shortKey), "status-pill " + badge.cls));
+  card.append(head);
+
+  const meta = element("p");
   if (rows.length) {
-    card.append(element("p", t("recentDate", rows[0].date)));
+    meta.append(item.category + " · " + t("recordQuantity", rows.length) + " · ", element("span", t("recentDate", rows[0].date), "nowrap"));
+  } else {
+    meta.textContent = item.category + " · " + t("awaiting");
   }
-  if (item.note && !rows.length) card.append(element("p", item.note));
-  if (rows.length) card.append(button(t("openRecords"), "text-button", () => openRecord(item.id)));
-  else addSources(card, t("leads"), item.sources);
+  card.append(meta);
+
+  if (rows.length) {
+    const latest = recordText(rows[0]);
+    card.append(element("p", t("latestScore", scoreText(latest), latest.unit) + " · " + latest.model, "project-score"));
+  } else if (item.note) {
+    card.append(element("p", item.note));
+  }
+
+  const foot = element("div", undefined, "project-foot");
+  if (rows.length) foot.append(button(t("openRecords"), "text-button", () => openRecord(item.id)));
+  else addSources(foot, t("leads"), item.sources);
+  card.append(foot);
   return card;
 }
 
@@ -170,11 +296,13 @@ function renderRecord(observation) {
   details.id = "entry-" + row.id;
   const summary = element("summary");
   const title = element("span");
-  title.append(element("span", rowTitle(row), "item-title"), element("span", [row.model, row.date, t(row.date_kind)].join(" · "), "item-meta"));
-  const color = row.status === "gold_standard" ? "gold" : row.status === "above_human_mean" ? "mean" : "";
+  const meta = element("span", undefined, "item-meta");
+  meta.append(row.model + " · ", element("span", row.date + " · " + t(row.date_kind), "nowrap"));
+  title.append(element("span", rowTitle(row), "item-title"), meta);
+  const st = statusMeta(row.status);
   const score = element("span", scoreText(row), "datum");
   score.append(element("small", row.unit + " · " + t(row.reference_value === null ? "rawMetric" : "scoreVsRef")));
-  summary.append(title, element("span", t(row.status), "status-pill " + color), score);
+  summary.append(title, element("span", t(row.status), "status-pill " + st.cls), score);
   const body = element("div", undefined, "record-body");
   for (const [label, content] of [
     ["metric", row.metric + (row.direction === "lower" ? t("lower") : "")],
@@ -234,6 +362,15 @@ function openRecord(projectId, rowId) {
   }
 }
 
+function jumpToRecordsWithStatus(statusValue) {
+  byId("record-project").value = "";
+  byId("status").value = statusValue;
+  byId("search").value = "";
+  recordLimit = 20;
+  renderRecords();
+  byId("results").scrollIntoView({block: "start"});
+}
+
 async function getData(url) {
   const response = await fetch(url, {cache: "no-cache"});
   if (!response.ok) throw new Error(url + " · HTTP " + response.status);
@@ -264,24 +401,27 @@ async function load() {
       eligible[kind] = catalog.filter(item => present.has(item.id));
     }
     const ordered = new Set();
+    for (const id of spotlightOrder) ordered.add(id);
     for (const kind of chartModes) {
       for (const points of graphs[kind]) {
         if (datedPoints(points, kind).length > 1) ordered.add(points[0].row.project);
       }
     }
     for (const item of catalog) ordered.add(item.id);
-    [...ordered].forEach((id, index) => colors.set(id, seriesPalette[index % seriesPalette.length]));
+    [...ordered].forEach((id, index) => colorIndex.set(id, index));
+    refreshColors();
+
     byId("project-count").textContent = catalog.length;
     byId("mean-count").textContent = records.filter(row => row.status === "above_human_mean").length;
     byId("gold-count").textContent = records.filter(row => row.status === "gold_standard").length;
     byId("last-date").textContent = records[0]?.date ?? "—";
     const year = records[0]?.date.slice(0, 4);
-    if (year) {
-      byId("latest-period").value = year;
-    }
+    if (year) byId("latest-period").value = year;
+    byId("plot-wrap").classList.remove("is-loading");
     renderLanguage();
   } catch (error) {
     loadFailed = true;
+    byId("plot-wrap").classList.remove("is-loading");
     byId("chart-caption").textContent = t("loadError");
     console.error(error);
   }
@@ -311,11 +451,31 @@ function renderLanguage() {
   renderRecords();
 }
 
+function toggleTheme() {
+  const nextDark = document.documentElement.dataset.theme !== "dark";
+  if (nextDark) document.documentElement.dataset.theme = "dark";
+  else delete document.documentElement.dataset.theme;
+  try { localStorage.setItem("benchmark-theme", nextDark ? "dark" : "light"); } catch (_) {}
+  byId("theme").setAttribute("aria-label", t(nextDark ? "themeToLight" : "themeToDark"));
+  refreshColors();
+  if (eligible[mode]) {
+    renderLegend();
+    plot();
+  }
+}
+
+byId("theme").addEventListener("click", toggleTheme);
 byId("language").addEventListener("click", () => {
   language = language === "en" ? "zh" : "en";
   try { localStorage.setItem("benchmark-language", language); } catch (_) {}
   renderLanguage();
 });
+
+byId("metric-projects").addEventListener("click", () => byId("catalog").scrollIntoView({block: "start"}));
+byId("metric-mean").addEventListener("click", () => jumpToRecordsWithStatus("above_human_mean"));
+byId("metric-gold").addEventListener("click", () => jumpToRecordsWithStatus("gold_standard"));
+byId("metric-recent").addEventListener("click", () => jumpToRecordsWithStatus("all"));
+
 for (const kind of chartModes) byId(kind + "-mode").addEventListener("click", () => switchMode(kind));
 byId("period").addEventListener("change", plot);
 byId("scale").addEventListener("change", plot);
@@ -323,16 +483,24 @@ byId("legend-expand").addEventListener("click", () => {
   if (!eligible[mode]?.length) return;
   legendExpanded = !legendExpanded;
   renderLegend();
-  plot();
 });
 for (const id of ["featured", "all-series", "clear-series"]) {
   byId(id).addEventListener("click", () => {
     if (!eligible[mode]) return;
-    if (id === "featured") useFeatured();
-    else {
-      selections[mode] = new Set(id === "all-series" ? eligible[mode].map(item => item.id) : []);
-      if (id === "clear-series") legendExpanded = true;
+    if (id === "featured") {
+      useFeatured();
+      legendExpanded = false;
+    } else if (id === "all-series") {
+      activeDomain = "";
+      selections[mode] = new Set(eligible[mode].map(item => item.id));
+      selectionPreset[mode] = "all";
+    } else {
+      activeDomain = "";
+      selections[mode] = new Set();
+      selectionPreset[mode] = "custom";
+      legendExpanded = true;
     }
+    renderDomainPills();
     renderLegend();
     plot();
   });
@@ -345,5 +513,6 @@ for (const [id, event] of [["record-project", "change"], ["status", "change"], [
 }
 byId("more-projects").addEventListener("click", () => { projectLimit += 12; renderCatalog(); });
 byId("more-records").addEventListener("click", () => { recordLimit += 20; renderRecords(); });
+window.addEventListener("resize", updateLegendOverflow);
 applyLanguage();
 load();

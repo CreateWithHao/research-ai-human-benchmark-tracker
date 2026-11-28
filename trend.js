@@ -1,10 +1,22 @@
 "use strict";
 
-const seriesPalette = [
-  "#148258", "#146dcc", "#b86006", "#b63d67", "#007f99", "#587c09", "#bb4930", "#187fbc",
-  "#2466a1", "#9b5719", "#087d70", "#8a6500", "#166bda", "#168a53", "#bd4339", "#006481",
-  "#8e4883", "#2770aa", "#b24e16", "#287837", "#ba435f", "#007d84", "#427008", "#987014",
+const seriesPaletteLight = [
+  "#0f7c55", "#1565c0", "#b85d06", "#b23764", "#007a94", "#557a08", "#bc452c", "#1976b8",
+  "#2660a4", "#9a5418", "#0a7a6e", "#8c6300", "#1b65d6", "#158450", "#be3f36", "#00617e",
+  "#8b4580", "#266ca6", "#b04b14", "#277535", "#b83f5d", "#007980", "#426e08", "#966d12",
 ];
+
+const seriesPaletteDark = [
+  "#4de0ad", "#6eb2ff", "#f6a94b", "#f281aa", "#4fd2ec", "#a7d44c", "#f3886c", "#74bff7",
+  "#88b2f8", "#e3a669", "#54d9c8", "#efc554", "#7db1ff", "#65df9e", "#f4837a", "#5ec4e2",
+  "#d592cc", "#7db8eb", "#ee9762", "#78d688", "#f085a0", "#58d3d9", "#98cc52", "#dfba5c",
+];
+
+function paletteForTheme() {
+  return document.documentElement.dataset.theme === "dark" ? seriesPaletteDark : seriesPaletteLight;
+}
+
+const seriesPalette = seriesPaletteLight;
 
 // These evidence IDs refer to the same task and question set across reports.
 const taskSeries = {
@@ -90,8 +102,8 @@ function crossedReference(points) {
 
 function focusYear(value, start, end, divider) {
   if (!divider) return (value - start) / (end - start);
-  if (value <= divider) return .36 * (value - start) / (divider - start);
-  return .36 + .64 * (value - divider) / (end - divider);
+  if (value <= divider) return .34 * (value - start) / (divider - start);
+  return .34 + .66 * (value - divider) / (end - divider);
 }
 
 function focusScore(value, lo, hi, focus) {
@@ -101,21 +113,56 @@ function focusScore(value, lo, hi, focus) {
   return .79 + .21 * Math.log1p((value - 160) / 75) / Math.log1p((hi - 160) / 75);
 }
 
-function curveDistance(first, second, x, y) {
-  if (x < first.x - 9 || x > second.x + 9) return Infinity;
-  const width = second.x - first.x;
-  const target = Math.min(1, Math.max(0, (x - first.x) / width));
-  let low = 0, high = 1;
-  // Find the position on the drawn Bézier with the same screen x.
-  for (let index = 0; index < 10; index++) {
-    const t = (low + high) / 2, u = 1 - t;
-    const fraction = 3 * u * u * t * .35 + 3 * u * t * t * .65 + t ** 3;
-    if (fraction < target) low = t;
-    else high = t;
+// Fritsch-Carlson monotone cubic Hermite slopes: smooth without overshooting extrema.
+function monotoneTangents(pts) {
+  const n = pts.length;
+  const slopes = new Array(n).fill(0);
+  if (n < 2) return slopes;
+  const dx = [], dy = [], sec = [];
+  for (let i = 0; i < n - 1; i++) {
+    dx[i] = pts[i + 1].x - pts[i].x;
+    dy[i] = pts[i + 1].y - pts[i].y;
+    sec[i] = dx[i] > 1e-6 ? dy[i] / dx[i] : 0;
   }
-  const t = (low + high) / 2;
-  const fittedY = first.y + (second.y - first.y) * t * t * (3 - 2 * t);
-  return Math.hypot(first.x + target * width - x, fittedY - y);
+  slopes[0] = sec[0];
+  slopes[n - 1] = sec[n - 2];
+  for (let i = 1; i < n - 1; i++) {
+    if (sec[i - 1] * sec[i] <= 0) slopes[i] = 0;
+    else slopes[i] = (sec[i - 1] + sec[i]) / 2;
+  }
+  for (let i = 0; i < n - 1; i++) {
+    if (Math.abs(sec[i]) < 1e-9) {
+      slopes[i] = 0;
+      slopes[i + 1] = 0;
+    } else {
+      const a = slopes[i] / sec[i];
+      const b = slopes[i + 1] / sec[i];
+      const h = Math.hypot(a, b);
+      if (h > 3) {
+        const scale = 3 / h;
+        slopes[i] = scale * a * sec[i];
+        slopes[i + 1] = scale * b * sec[i];
+      }
+    }
+  }
+  return slopes;
+}
+
+function cubicAt(seg, x) {
+  const {a, b, cp1y, cp2y} = seg;
+  const dx = b.x - a.x;
+  if (dx <= 1e-6) return (a.y + b.y) / 2;
+  const t = Math.min(1, Math.max(0, (x - a.x) / dx));
+  const u = 1 - t;
+  return u * u * u * a.y + 3 * u * u * t * cp1y + 3 * u * t * t * cp2y + t * t * t * b.y;
+}
+
+function segmentDistance(seg, x, y) {
+  const {a, b} = seg;
+  if (x < a.x - 10 || x > b.x + 10) return Infinity;
+  const clampedX = Math.min(b.x, Math.max(a.x, x));
+  const fittedY = cubicAt(seg, clampedX);
+  return Math.hypot(clampedX - x, fittedY - y);
 }
 
 class TrendChart {
@@ -125,13 +172,13 @@ class TrendChart {
     this.format = format;
     this.onSelect = onSelect;
     this.labels = labels;
-    const style = getComputedStyle(canvas);
-    this.ink = Object.fromEntries(["muted", "outline", "outline-soft", "surface-white", "plot", "plot-above", "gold", "below"]
-      .map(name => [name, style.getPropertyValue("--" + name).trim()]));
+    this.ink = {};
     this.points = [];
     this.curves = [];
     this.highlight = null;
-    this.data = {groups: [], selected: new Set(), mode: "reference", from: 0, colors: new Map()};
+    this.externalHighlight = null;
+    this.data = {groups: [], selected: new Set(), mode: "reference", from: 0, colors: new Map(), names: new Map()};
+    this.summary = {projects: 0, connections: 0, timeDivider: null, scoreFocus: false};
     new ResizeObserver(() => this.draw()).observe(canvas);
     canvas.addEventListener("pointermove", (event) => {
       if (event.pointerType === "mouse") this.hover(event);
@@ -146,10 +193,29 @@ class TrendChart {
     });
   }
 
+  readTheme() {
+    const style = getComputedStyle(this.canvas);
+    const keys = [
+      "muted", "outline", "outline-soft", "surface-white", "plot", "plot-above",
+      "gold", "below", "primary", "plot-badge-bg", "plot-badge-ink", "text",
+    ];
+    this.ink = Object.fromEntries(keys.map(name => [name, style.getPropertyValue("--" + name).trim()]));
+  }
+
   update(data) {
     this.data = data;
     this.hideTip();
     this.draw();
+  }
+
+  setHighlight(projectId) {
+    if (this.externalHighlight === projectId) return;
+    this.externalHighlight = projectId;
+    this.draw();
+  }
+
+  activeProject() {
+    return this.highlight ?? this.externalHighlight;
   }
 
   hideTip() {
@@ -164,8 +230,9 @@ class TrendChart {
   nearest(event) {
     const rect = this.canvas.getBoundingClientRect();
     const x = event.clientX - rect.left, y = event.clientY - rect.top;
+    const touch = event.pointerType === "touch" || matchMedia("(pointer: coarse)").matches;
     let closest = null;
-    let limit = event.pointerType === "touch" ? 17 : 8;
+    let limit = touch ? 22 : 10;
     for (const point of this.points) {
       const distance = Math.hypot(point.x - x, point.y - y);
       if (distance <= limit) {
@@ -174,12 +241,12 @@ class TrendChart {
       }
     }
     if (closest) return closest;
-    limit = event.pointerType === "touch" ? 14 : 10;
-    for (const [first, second] of this.curves) {
-      const distance = curveDistance(first, second, x, y);
+    limit = touch ? 18 : 11;
+    for (const seg of this.curves) {
+      const distance = segmentDistance(seg, x, y);
       if (distance < limit) {
         limit = distance;
-        closest = Math.abs(first.x - x) <= Math.abs(second.x - x) ? first : second;
+        closest = Math.abs(seg.a.x - x) <= Math.abs(seg.b.x - x) ? seg.a : seg.b;
       }
     }
     return closest ? {...closest, fromCurve: true, cursorX: x, cursorY: y} : null;
@@ -197,22 +264,28 @@ class TrendChart {
     this.tooltip.hidden = false;
     const x = point.cursorX ?? point.x, y = point.cursorY ?? point.y;
     const left = x + this.tooltip.offsetWidth + 14 < box.width
-      ? x + 12 : Math.max(0, x - this.tooltip.offsetWidth - 10);
+      ? x + 12 : Math.max(8, x - this.tooltip.offsetWidth - 12);
     this.tooltip.style.left = left + "px";
-    this.tooltip.style.top = Math.max(0, y - this.tooltip.offsetHeight - 10) + "px";
+    this.tooltip.style.top = Math.max(8, y - this.tooltip.offsetHeight - 12) + "px";
     this.canvas.style.cursor = "pointer";
   }
 
   draw() {
-    const {groups, selected, mode, from, colors, focus} = this.data;
+    this.readTheme();
+    const {groups, selected, mode, from, colors, focus, names} = this.data;
+    const activeId = this.activeProject();
     const lines = groups.filter(points => selected.has(points[0].row.project))
-      .map(points => ({points: points.filter(point => point.time >= from), project: points[0].row.project,
-        below: mode === "reference" && !crossedReference(points)})).filter(line => line.points.length);
-    lines.sort((a, b) => Number(a.project === this.highlight) - Number(b.project === this.highlight)
+      .map(points => ({
+        points: points.filter(point => point.time >= from),
+        project: points[0].row.project,
+        below: mode === "reference" && !crossedReference(points),
+      })).filter(line => line.points.length);
+    lines.sort((a, b) => Number(a.project === activeId) - Number(b.project === activeId)
       || Number(b.below) - Number(a.below));
     const visible = lines.flatMap(line => line.points);
+    const projectSet = new Set(lines.map(line => line.project));
     const connections = lines.filter(line => datedPoints(line.points, mode).length > 1).length;
-    this.summary = {projects: new Set(lines.map(line => line.project)).size, connections, timeDivider: null, scoreFocus: false};
+    this.summary = {projects: projectSet.size, connections, timeDivider: null, scoreFocus: false};
     const canvas = this.canvas;
     const width = canvas.clientWidth, height = canvas.clientHeight;
     if (!width || !height) return;
@@ -225,20 +298,28 @@ class TrendChart {
     this.curves = [];
 
     if (!visible.length) {
+      context.fillStyle = this.ink.plot;
+      context.fillRect(0, 0, width, height);
       canvas.setAttribute("aria-label", this.labels("noPlot"));
       context.fillStyle = this.ink.muted;
       context.font = "14px system-ui, sans-serif";
       context.textAlign = "center";
-      context.fillText(this.labels(groups.length ? "noPlot" : "loading"), width / 2, height / 2, width - 10);
+      context.fillText(this.labels(groups.length ? "noPlot" : "loading"), width / 2, height / 2, width - 20);
       return;
     }
 
     const small = width < 560;
-    const left = small ? 42 : 60, top = 14, right = width - (small ? 13 : 20), bottom = height - (small ? 27 : 36);
+    const showEndLabels = !small && projectSet.size <= 14;
+    const labelGutter = showEndLabels ? Math.min(148, Math.round(width * 0.165)) : 0;
+    const left = small ? 42 : 58;
+    const top = 16;
+    const right = width - (small ? 14 : 20) - labelGutter;
+    const bottom = height - (small ? 28 : 36);
+
     const minTime = Math.min(...visible.map(point => point.time));
     const maxTime = Math.max(...visible.map(point => point.time));
     const start = Math.max(from, Math.floor(minTime));
-    let end = maxTime + (maxTime - start > 3 ? .22 : .07);
+    let end = maxTime + (maxTime - start > 3 ? .25 : .08);
     if (end - start < .75) end = start + 1;
     const minValue = Math.min(0, ...visible.map(point => point.value));
     const counts = mode === "open";
@@ -249,27 +330,28 @@ class TrendChart {
     const lo = Math.floor(minValue / step) * step;
     const hi = mode === "task" && maxValue <= 100 ? 100 : Math.ceil((maxValue + (counts ? .5 : 2)) / step) * step;
     const recent = Math.floor(maxTime) - 3;
-    const timeDivider = focus && end - start >= 9 && recent - start >= 4 ? recent : null;
-    const scoreFocus = focus && maxValue >= 260;
+    const timeDivider = focus && end - start >= 6 && recent - start >= 2 ? recent : null;
+    const scoreFocus = focus && mode === "reference" && maxValue >= 260;
     this.summary.timeDivider = timeDivider;
     this.summary.scoreFocus = scoreFocus;
     const x = value => left + (right - left) * focusYear(value, start, end, timeDivider);
     const y = value => bottom - (bottom - top) * focusScore(value, lo, hi, scoreFocus);
 
     context.fillStyle = this.ink.plot;
-    context.fillRect(left, top, right - left, bottom - top);
+    context.fillRect(0, 0, width, height);
     if (mode === "reference" && hi > 100) {
       context.fillStyle = this.ink["plot-above"];
       context.fillRect(left, top, right - left, y(100) - top);
     }
+
     context.font = (small ? 11 : 12) + "px system-ui, sans-serif";
-    context.lineWidth = 1;
     const horizontal = new Set(counts ? [lo, hi] : [lo, hi, 100]);
     if (scoreFocus) {
       for (const value of [25, 50, 75, 125, 150, 160, 200, 300, 600, 1000]) {
         if (value < hi) horizontal.add(value);
       }
     } else for (let tick = lo; tick <= hi; tick += step) horizontal.add(tick);
+
     const requiredTicks = new Set([...horizontal].filter(tick => tick === lo || tick === hi
       || (!counts && tick === 100) || (scoreFocus && (tick === 50 || tick === 160))));
     const usedLabels = [...requiredTicks];
@@ -279,6 +361,7 @@ class TrendChart {
       if (!requiredTicks.has(value)) usedLabels.push(value);
       const row = y(value);
       const referenceLine = !counts && value === 100;
+      context.lineWidth = referenceLine ? 1.6 : 1;
       context.strokeStyle = referenceLine ? this.ink.gold : divider ? this.ink.outline : this.ink["outline-soft"];
       context.setLineDash(referenceLine ? [6, 4] : divider ? [2, 4] : []);
       context.beginPath();
@@ -286,11 +369,36 @@ class TrendChart {
       context.lineTo(right, row);
       context.stroke();
       context.fillStyle = referenceLine ? this.ink.gold : this.ink.muted;
+      context.font = (referenceLine ? "600 " : "") + (small ? 11 : 12) + "px system-ui, sans-serif";
       context.textAlign = "right";
       context.textBaseline = "middle";
       context.fillText(String(value) + (mode === "task" ? "%" : ""), left - 8, row);
     }
     context.setLineDash([]);
+    context.lineWidth = 1;
+
+    // Inline threshold callout pill inside the plot
+    if (!counts) {
+      const refY = y(100);
+      const badgeText = this.labels(mode === "reference" ? "thresholdBadgeRef" : "thresholdBadgeTask");
+      context.font = "600 " + (small ? 10 : 11) + "px system-ui, sans-serif";
+      const tw = context.measureText(badgeText).width;
+      const padX = 8, bh = small ? 18 : 20, bw = tw + padX * 2;
+      const bx = left + 8;
+      const by = top + 8;
+      context.fillStyle = this.ink["plot-badge-bg"];
+      context.beginPath();
+      if (context.roundRect) context.roundRect(bx, by, bw, bh, 999);
+      else context.rect(bx, by, bw, bh);
+      context.fill();
+      context.fillStyle = this.ink["plot-badge-ink"];
+      context.textAlign = "left";
+      context.textBaseline = "middle";
+      context.fillText(badgeText, bx + padX, by + bh / 2 + .5);
+    }
+
+    // Vertical grid & year labels
+    context.font = (small ? 11 : 12) + "px system-ui, sans-serif";
     context.textAlign = "center";
     context.textBaseline = "top";
     const yearStep = Math.max(1, Math.ceil((end - start) / (small ? 4 : 8)));
@@ -325,46 +433,101 @@ class TrendChart {
     }
     context.setLineDash([]);
 
+    // Draw monotone cubic curves
     for (const line of lines) {
-      const active = line.project === this.highlight;
+      const active = line.project === activeId;
       const color = line.below && !active ? this.ink.below : colors.get(line.project);
       line.pixels = line.points.map(point => ({...point, x: x(point.time), y: y(point.value)}));
       const dated = datedPoints(line.pixels, mode);
-      context.globalAlpha = this.highlight && !active ? .21 : 1;
+      const tangents = monotoneTangents(dated);
+      context.globalAlpha = activeId && !active ? .14 : 1;
       context.strokeStyle = color;
-      context.lineWidth = active ? 3.6 : line.below ? 1.25 : small ? 2.25 : 2.8;
+      context.lineWidth = active ? 3.5 : line.below ? 1.4 : small ? 2.1 : 2.6;
       context.lineCap = "round";
       for (let index = 1; index < dated.length; index++) {
         const a = dated[index - 1], b = dated[index];
-        const {x: ax, y: ay} = a, {x: bx, y: by} = b;
-        const bend = (bx - ax) * .35;
+        const dx = (b.x - a.x) / 3;
+        const cp1x = a.x + dx, cp1y = a.y + tangents[index - 1] * dx;
+        const cp2x = b.x - dx, cp2y = b.y - tangents[index] * dx;
         const changed = a.row.track !== b.row.track || a.row.baseline !== b.row.baseline || a.row.edition !== b.row.edition;
         context.setLineDash(changed ? [5, 4] : []);
         context.beginPath();
-        context.moveTo(ax, ay);
-        context.bezierCurveTo(ax + bend, ay, bx - bend, by, bx, by);
+        context.moveTo(a.x, a.y);
+        context.bezierCurveTo(cp1x, cp1y, cp2x, cp2y, b.x, b.y);
         context.stroke();
-        this.curves.push([a, b]);
+        this.curves.push({a, b, cp1y, cp2y});
       }
       context.setLineDash([]);
     }
+
+    // Draw observation points
     for (const line of lines) {
-      const active = this.highlight === line.project;
+      const active = activeId === line.project;
       const color = line.below && !active ? this.ink.below : colors.get(line.project);
-      context.globalAlpha = this.highlight && !active ? .21 : 1;
+      context.globalAlpha = activeId && !active ? .14 : 1;
       for (const point of line.pixels) {
         const {x: col, y: row} = point;
         context.beginPath();
-        context.arc(col, row, active ? 4.6 : line.below ? 2.7 : small ? 3.5 : 4.1, 0, 2 * Math.PI);
+        context.arc(col, row, active ? 4.8 : line.below ? 2.8 : small ? 3.4 : 4.0, 0, 2 * Math.PI);
         context.fillStyle = point.row.date_kind === "retrieved" ? this.ink["surface-white"] : color;
         context.fill();
         context.strokeStyle = point.row.date_kind === "retrieved" ? color : this.ink["surface-white"];
-        context.lineWidth = point.row.date_kind === "retrieved" ? 2 : 1.1;
+        context.lineWidth = point.row.date_kind === "retrieved" ? 2 : 1.2;
         context.stroke();
         this.points.push(point);
       }
     }
 
+    // Direct right-side end labels with vertical collision avoidance (when <= 14 projects on desktop)
+    if (showEndLabels && names) {
+      const endMap = new Map();
+      for (const line of lines) {
+        const last = line.pixels.at(-1);
+        const prior = endMap.get(line.project);
+        if (!prior || last.x > prior.x || (last.x === prior.x && last.y < prior.y)) {
+          endMap.set(line.project, {
+            project: line.project,
+            x: last.x,
+            y: last.y,
+            rawY: last.y,
+            color: line.below && line.project !== activeId ? this.ink.below : colors.get(line.project),
+            label: names.get(line.project) ?? line.project,
+          });
+        }
+      }
+      const items = [...endMap.values()].sort((a, b) => a.y - b.y);
+      const minGap = 15;
+      for (let i = 1; i < items.length; i++) {
+        if (items[i].y < items[i - 1].y + minGap) items[i].y = items[i - 1].y + minGap;
+      }
+      if (items.length && items.at(-1).y > bottom - 4) {
+        items.at(-1).y = bottom - 4;
+        for (let i = items.length - 2; i >= 0; i--) {
+          if (items[i].y > items[i + 1].y - minGap) items[i].y = items[i + 1].y - minGap;
+        }
+      }
+      for (const item of items) item.y = Math.max(top + 8, Math.min(bottom - 4, item.y));
+      context.textAlign = "left";
+      context.textBaseline = "middle";
+      for (const item of items) {
+        const isActive = item.project === activeId;
+        context.globalAlpha = activeId && !isActive ? .2 : 1;
+        // Subtle leader line from endpoint to right margin
+        context.strokeStyle = item.color;
+        context.lineWidth = isActive ? 1.5 : 0.85;
+        context.setLineDash([2, 2]);
+        context.beginPath();
+        context.moveTo(item.x + 5, item.rawY);
+        context.lineTo(right + 7, item.y);
+        context.stroke();
+        context.setLineDash([]);
+        context.font = (isActive ? "700 " : "600 ") + "11.5px system-ui, sans-serif";
+        context.fillStyle = item.color;
+        context.fillText(item.label, right + 10, item.y, labelGutter - 14);
+      }
+    }
+
+    context.globalAlpha = 1;
     canvas.setAttribute("aria-label", this.labels("plotSummary", connections, this.points.length));
   }
 }

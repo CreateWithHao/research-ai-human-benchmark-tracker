@@ -5,6 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Track public AI benchmark results against human and competition standards.">
   <title>AI Benchmarks | Create with Hao</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("benchmark-theme");
+        var dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+        if (dark) document.documentElement.dataset.theme = "dark";
+      } catch (_) {}
+    })();
+  </script>
   <link rel="stylesheet" href="dashboard.css">
   <script src="i18n.js" defer></script>
   <script src="trend.js" defer></script>
@@ -13,13 +22,23 @@
 <body>
   <header class="topbar">
     <div class="wrap topbar-inner">
-      <a class="brand" href="./"><span aria-hidden="true" class="brand-mark"><i></i><i></i><i></i></span>AI Benchmarks | Create with Hao</a>
+      <a class="brand" href="./">
+        <span aria-hidden="true" class="brand-mark"><i></i><i></i><i></i></span>
+        <span class="brand-text" data-text="brandName">AI Benchmarks | Create with Hao</span>
+      </a>
+      <div class="topbar-actions">
+        <button id="theme" type="button" class="icon-button" data-aria="themeToDark" aria-label="Switch to dark mode">
+          <svg class="icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <button id="language" type="button" class="language" lang="zh-CN" data-aria="language" aria-label="Switch to Chinese">中文</button>
+      </div>
       <nav aria-label="Page navigation" data-aria="nav">
         <a href="#trend" data-text="trends">Trends</a>
         <a href="#catalog" data-text="catalog">Benchmarks</a>
+        <a href="#results" data-text="recordsNav">Records</a>
         <a href="#method" data-text="method">Method</a>
-        <a href="https://github.com/CreateWithHao/ai-human-benchmark-tracker">GitHub</a>
-        <button id="language" type="button" class="language" lang="zh-CN" data-aria="language" aria-label="Switch to Chinese">中文</button>
+        <a href="https://github.com/CreateWithHao/ai-human-benchmark-tracker" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
     </div>
   </header>
@@ -30,6 +49,25 @@
       <p data-text="intro">Track when AI surpasses human benchmarks, reaches gold-medal scores, and improves on other public evaluations.</p>
     </header>
 
+    <section class="metrics" aria-label="Coverage summary" data-aria="overview">
+      <button type="button" class="metric-card" id="metric-projects">
+        <strong id="project-count">—</strong>
+        <span data-text="benchmarkCount">Benchmarks tracked</span>
+      </button>
+      <button type="button" class="metric-card metric-mean" id="metric-mean">
+        <strong id="mean-count">—</strong>
+        <span data-text="meanCount">Scores above human mean</span>
+      </button>
+      <button type="button" class="metric-card metric-gold" id="metric-gold">
+        <strong id="gold-count">—</strong>
+        <span data-text="goldCount">Scores at gold level</span>
+      </button>
+      <button type="button" class="metric-card" id="metric-recent">
+        <strong id="last-date">—</strong>
+        <span data-text="recent">Latest observation</span>
+      </button>
+    </section>
+
     <section class="surface trend" id="trend" aria-labelledby="trend-heading">
       <div class="section-header">
         <div>
@@ -37,11 +75,12 @@
           <p id="chart-caption" data-text="loading">Loading benchmark data…</p>
         </div>
         <div class="segments" role="group" aria-label="Chart metric" data-aria="chartModes">
-          <button type="button" id="reference-mode" aria-pressed="true" data-text="referenceMode">Human & medal benchmarks</button>
+          <button type="button" id="reference-mode" aria-pressed="true" data-text="referenceMode">Human &amp; medal benchmarks</button>
           <button type="button" id="task-mode" aria-pressed="false" data-text="taskMode">Task scores</button>
           <button type="button" id="open-mode" aria-pressed="false" data-text="openMode">Open problems</button>
         </div>
       </div>
+
       <div class="chart-toolbar">
         <div class="plot-key" id="plot-key">
           <span id="reference-key"><i class="key-reference" aria-hidden="true"></i><span id="reference-label" data-text="refLine">100 = reference</span></span>
@@ -50,46 +89,52 @@
           <span><i class="key-hollow" aria-hidden="true"></i><span data-text="retrievedLine">Snapshot date</span></span>
         </div>
         <div class="chart-controls">
-        <label class="period" id="scale-control"><span data-text="axes">Axes</span>
-          <select id="scale">
-            <option value="focus" data-text="focusedAxes">Focused</option>
-            <option value="linear" data-text="linearAxes">Linear</option>
-          </select>
-        </label>
-        <label class="period"><span data-text="time">Time</span>
-          <select id="period">
-            <option value="0" data-text="allYears">All years</option>
-            <option value="2020" data-year>Since 2020</option>
-            <option value="2024" data-year>Since 2024</option>
-            <option id="latest-period" value="2026" data-year>Since 2026</option>
-          </select>
-        </label>
+          <label class="period" id="scale-control"><span data-text="axes">Axes</span>
+            <select id="scale">
+              <option value="focus" data-text="focusedAxes">Focused</option>
+              <option value="linear" data-text="linearAxes">Linear</option>
+            </select>
+          </label>
+          <label class="period"><span data-text="time">Time</span>
+            <select id="period">
+              <option value="0" data-text="allYears">All years</option>
+              <option value="2020" data-year>Since 2020</option>
+              <option value="2024" data-year>Since 2024</option>
+              <option id="latest-period" value="2026" data-year>Since 2026</option>
+            </select>
+          </label>
         </div>
       </div>
+
       <p class="chart-note scale-note" id="scale-note" hidden></p>
-      <div class="plot-wrap" id="plot-wrap">
+
+      <div class="plot-wrap is-loading" id="plot-wrap">
+        <div class="plot-skeleton" id="plot-skeleton" aria-hidden="true"></div>
         <canvas id="plot" role="img" aria-label="AI benchmark trend chart" aria-describedby="chart-caption scale-note chart-note" data-text="accessibleScores">Scores and sources are listed below.</canvas>
         <div id="plot-tip" class="plot-tip" hidden aria-hidden="true"></div>
       </div>
+
       <div id="chart-detail" class="chart-detail" hidden></div>
+
       <div class="legend-tools">
         <span id="legend-count" role="status"></span>
-        <button type="button" class="text-button" id="featured" data-text="featured">With trends</button>
-        <button type="button" class="text-button" id="legend-expand" aria-expanded="false" aria-controls="legend">Choose benchmarks</button>
-        <button type="button" class="text-button" id="all-series" data-text="showAll">Show all</button>
-        <button type="button" class="text-button" id="clear-series" data-text="clear">Clear</button>
+        <div class="legend-actions">
+          <button type="button" class="pill-action" id="featured" aria-pressed="true" data-text="featured">Featured</button>
+          <button type="button" class="pill-action" id="all-series" aria-pressed="false" data-text="showAll">Show all</button>
+          <button type="button" class="text-button" id="clear-series" data-text="clear">Clear</button>
+          <button type="button" class="text-button" id="legend-expand" aria-expanded="false" aria-controls="legend">All benchmarks</button>
+        </div>
       </div>
-      <div class="legend" id="legend" aria-label="Benchmark chart filters" data-aria="filters"></div>
-      <p class="chart-note" id="plot-coverage"></p>
-      <p class="chart-note" id="chart-note" data-text="chartNote">Curves connect published observations. IMO and IOI use the highest recorded ratio to the gold cutoff for each edition. Dense leaderboards show annual best scores. Hover for the nearest published score and click for evidence.</p>
-    </section>
 
-    <div class="metrics" aria-label="Coverage summary" data-aria="overview">
-      <div><strong id="project-count">—</strong><span data-text="benchmarkCount">Benchmarks tracked</span></div>
-      <div><strong id="mean-count">—</strong><span data-text="meanCount">Scores above human mean</span></div>
-      <div><strong id="gold-count">—</strong><span data-text="goldCount">Scores at gold level</span></div>
-      <div><strong id="last-date">—</strong><span data-text="recent">Latest observation</span></div>
-    </div>
+      <div class="legend-domains" id="legend-domains" role="group" aria-label="Filter chart by field" data-aria="chartDomainFilter" hidden></div>
+
+      <div class="legend-wrap" id="legend-wrap">
+        <div class="legend" id="legend" aria-label="Benchmark chart filters" data-aria="filters"></div>
+      </div>
+
+      <p class="chart-note" id="plot-coverage"></p>
+      <p class="chart-note" id="chart-note" data-text="chartNote">Competition curves can use exam editions, including retrospective evaluations. Some datasets compare models by release date. Hover or tap a point for date type and source details.</p>
+    </section>
 
     <section class="surface" id="catalog" aria-labelledby="catalog-heading">
       <div class="section-header">
@@ -131,13 +176,20 @@
     <section class="surface method" id="method" aria-labelledby="method-heading">
       <h2 id="method-heading" data-text="readChart">How to read the chart</h2>
       <dl class="rules">
-        <div><dt data-text="referenceMode">Human & medal benchmarks</dt><dd data-text="readReference">A value of 100 marks the relevant reference. For metrics where higher is better, the index is the AI score divided by the reference and multiplied by 100. For errors and other metrics where lower is better, the index adds the percentage improvement to 100. The evidence identifies single-participant results, expert estimates, and other human samples.</dd></div>
+        <div><dt data-text="referenceMode">Human &amp; medal benchmarks</dt><dd data-text="readReference">A value of 100 marks the relevant reference. For metrics where higher is better, the index is the AI score divided by the reference and multiplied by 100. For errors and other metrics where lower is better, the index adds the percentage improvement to 100. The evidence identifies single-participant results, expert estimates, and other human samples.</dd></div>
         <div><dt data-text="taskMode">Task scores</dt><dd data-text="readTask">100% is the full score for the task. Original values for Elo, solved open problems, and composite scales are in the benchmark records.</dd></div>
         <div><dt data-text="crossing">Threshold rules</dt><dd data-text="readCrossing">A score must be strictly better than the comparable human mean to count as exceeding it. Gold uses the official cutoff for the edition. Records describe retrospective testing, tool access, and scoring.</dd></div>
       </dl>
-      <div class="method-links"><a href="https://github.com/CreateWithHao/ai-human-benchmark-tracker/blob/main/README.md" data-text="fullMethod">Full methodology and updates</a><a href="https://github.com/CreateWithHao/ai-human-benchmark-tracker/blob/main/candidates.md" data-text="openLeads">Unverified leads</a><a href="https://m3.material.io/">Material Design 3</a></div>
+      <div class="method-links">
+        <a href="https://github.com/CreateWithHao/ai-human-benchmark-tracker/blob/main/README.md" data-text="fullMethod">Full methodology and updates</a>
+        <a href="https://github.com/CreateWithHao/ai-human-benchmark-tracker/blob/main/candidates.md" data-text="openLeads">Unverified leads</a>
+      </div>
     </section>
   </main>
-  <footer class="wrap footer"><span>Create with Hao</span><a href="https://github.com/CreateWithHao/ai-human-benchmark-tracker" data-text="sourceCode">Source code</a></footer>
+
+  <footer class="wrap footer">
+    <a href="https://createwithhao.com" target="_blank" rel="noopener noreferrer" data-text="footerBrand">Create with Hao · Zhuohao Wu</a>
+    <a href="https://github.com/CreateWithHao/ai-human-benchmark-tracker" target="_blank" rel="noopener noreferrer" data-text="sourceCode">Source code</a>
+  </footer>
 </body>
 </html>
