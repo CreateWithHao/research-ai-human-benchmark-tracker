@@ -633,6 +633,25 @@ select, input[type="search"] {
 #more-projects, #more-records { margin-top: .85rem; }
 
 /* Methodology & Footer */
+.beyond-card {
+  margin-top: .9rem;
+  background: var(--nested-bg);
+  border: 1px solid var(--nested-border);
+  border-left: 3px solid var(--primary);
+  border-radius: 1rem;
+  padding: 1rem 1.15rem;
+}
+.beyond-card h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: .38rem;
+}
+.beyond-card p {
+  color: var(--text);
+  font-size: .94rem;
+  line-height: 1.68;
+}
 .rules { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem 1rem; margin-top: .85rem; }
 .rules div { background: var(--nested-bg); border: 1px solid var(--nested-border); border-radius: 1rem; padding: .95rem 1.05rem; }
 .rules dt { font-weight: 680; margin-bottom: .32rem; }

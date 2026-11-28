@@ -1,10 +1,10 @@
 "use strict";
 
 const copy = {
-  pageTitle: ["AI Benchmarks | Create with Hao", "AI 基准追踪 | 卓浩AI创造"],
-  brandName: ["AI Benchmarks | Create with Hao", "AI 基准追踪 | 卓浩AI创造"],
+  pageTitle: ["Where AI meets human benchmarks | Create with Hao", "AI 与人类能力边界 | 卓浩AI创造"],
+  brandName: ["AI Benchmarks | Create with Hao", "AI 能力边界追踪 | 卓浩AI创造"],
   footerBrand: ["Create with Hao · Zhuohao Wu", "卓浩AI创造 · 吴卓浩"],
-  pageDescription: ["Track public AI benchmark results against human and competition standards.", "追踪 AI 相对人类水平和赛事门槛的公开测评成绩。"],
+  pageDescription: ["Tracking narrow, public AI tests against human baselines—so we can see real progress clearly without losing sight of what belongs to people.", "用一手公开证据追踪 AI 在具体考题上的真实进展，既看清技术走到哪一步，也看清考卷之外属于人的天地。"],
   nav: ["Page navigation", "页面导航"],
   trends: ["Trends", "趋势"],
   catalog: ["Benchmarks", "测评目录"],
@@ -13,8 +13,15 @@ const copy = {
   language: ["Switch to Chinese", "切换为英文"],
   themeToDark: ["Switch to dark mode", "切换为深色模式"],
   themeToLight: ["Switch to light mode", "切换为浅色模式"],
-  heroSubject: ["human performance", "人类表现"],
-  intro: ["Track when AI surpasses human benchmarks, reaches gold-medal scores, and improves on other public evaluations.", "从公开测评和竞赛成绩，追踪 AI 何时超过人类基准、达到金牌线，以及它在其他任务上的进展。"],
+  heroLead: ["Where AI meets", "AI 与"],
+  heroSubject: ["human benchmarks", "人类能力边界"],
+  intro: ["Tracking narrow, public tests against human baselines—so we can see real progress clearly without losing sight of what belongs to people.", "用一手公开证据追踪 AI 在具体考题上的真实进展，既看清技术走到哪一步，也看清考卷之外属于人的天地。"],
+  beyondLink: ["What these tests don’t measure →", "写在分数之外：考卷量不出什么 →"],
+  beyondTitle: ["Beyond the scoreboard", "写在分数之外"],
+  beyondBody: [
+    "A benchmark only measures what can be graded on a bounded test. When a model passes a human average or reaches a contest gold line, it tells us something real about that specific exam—not about human worth, lived judgment, care, or the courage to ask a question nobody has graded yet. We track these numbers honestly so we can worry less about headlines, and spend more of our energy on the creative work that remains unmistakably human.",
+    "任何测评能量出的，都只是规则清晰、有标准答案的那一小块考卷。AI 在某场考试里跨过人类均值或拿到金牌线，说明它在这类题目上确实进步很快，但并不意味着人就被替代了——真实生活里的体察、关键时刻的取舍、从无到有提出一个好问题的勇气，以及人与人之间的牵挂，从来不在任何一张考卷里。如实记录这些分数，是为了帮大家少一点被标题党吓出来的焦虑，把更多心力留给真正属于人的创造力。",
+  ],
   chartHeading: ["Benchmark trends", "测评成绩变化"],
   chartModes: ["Chart metric", "图表指标"],
   referenceMode: ["Human & medal", "人类与赛事参照"],

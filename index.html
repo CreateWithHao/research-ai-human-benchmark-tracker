@@ -3,8 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Track public AI benchmark results against human and competition standards.">
-  <title>AI Benchmarks | Create with Hao</title>
+  <meta name="description" content="Tracking narrow, public AI tests against human baselines—so we can see real progress clearly without losing sight of what belongs to people.">
+  <meta property="og:title" content="Where AI meets human benchmarks · Create with Hao">
+  <meta property="og:description" content="79 public AI benchmarks audited against primary sources—separating verified progress from hype, and showing what stays unmistakably human.">
+  <meta property="og:image" content="https://createwithhao.github.io/research-ai-human-benchmark-tracker/social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Where AI meets human benchmarks | Create with Hao</title>
   <script>
     (function () {
       try {
@@ -45,8 +49,8 @@
 
   <main class="wrap">
     <header class="intro">
-      <h1>AI vs. <span class="hero-subject" data-text="heroSubject">human performance</span></h1>
-      <p data-text="intro">Track when AI surpasses human benchmarks, reaches gold-medal scores, and improves on other public evaluations.</p>
+      <h1><span data-text="heroLead">Where AI meets</span> <span class="hero-subject" data-text="heroSubject">human benchmarks</span></h1>
+      <p data-text="intro">Tracking narrow, public tests against human baselines—so we can see real progress clearly without losing sight of what belongs to people.</p>
     </header>
 
     <section class="metrics" aria-label="Coverage summary" data-aria="overview">
@@ -134,6 +138,7 @@
 
       <p class="chart-note" id="plot-coverage"></p>
       <p class="chart-note" id="chart-note" data-text="chartNote">Competition curves can use exam editions, including retrospective evaluations. Some datasets compare models by release date. Hover or tap a point for date type and source details.</p>
+      <p class="chart-note"><a href="#beyond" data-text="beyondLink">What these tests don’t measure →</a></p>
     </section>
 
     <section class="surface" id="catalog" aria-labelledby="catalog-heading">
@@ -175,6 +180,10 @@
 
     <section class="surface method" id="method" aria-labelledby="method-heading">
       <h2 id="method-heading" data-text="readChart">How to read the chart</h2>
+      <aside class="beyond-card" id="beyond" aria-labelledby="beyond-heading">
+        <h3 id="beyond-heading" data-text="beyondTitle">Beyond the scoreboard</h3>
+        <p data-text="beyondBody">A benchmark only measures what can be graded on a bounded test. When a model passes a human average or reaches a contest gold line, it tells us something real about that specific exam—not about human worth, lived judgment, care, or the courage to ask a question nobody has graded yet. We track these numbers honestly so we can worry less about headlines, and spend more of our energy on the creative work that remains unmistakably human.</p>
+      </aside>
       <dl class="rules">
         <div><dt data-text="referenceMode">Human &amp; medal benchmarks</dt><dd data-text="readReference">A value of 100 marks the relevant reference. For metrics where higher is better, the index is the AI score divided by the reference and multiplied by 100. For errors and other metrics where lower is better, the index adds the percentage improvement to 100. The evidence identifies single-participant results, expert estimates, and other human samples.</dd></div>
         <div><dt data-text="taskMode">Task scores</dt><dd data-text="readTask">100% is the full score for the task. Original values for Elo, solved open problems, and composite scales are in the benchmark records.</dd></div>
