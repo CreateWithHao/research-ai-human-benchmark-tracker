@@ -6,6 +6,12 @@
     "https://doi.org/10.1007/s12145-026-02325-1"
   ],
   [
+    "2026-11-25",
+    "arXiv",
+    "Alphabet-Sequence Analogical Reasoning Across Large Language Models",
+    "https://arxiv.org/abs/2611.35158v1"
+  ],
+  [
     "2026-11-20",
     "arXiv",
     "RoboDyna: A Benchmark for Evaluating Robotic Manipulation under Physically Grounded Dynamics",
@@ -88,11 +94,5 @@
     "arXiv",
     "From GAN-Based Models to GPT-5: A Taxonomy-Guided Study of Human Performance in Detecting Deepfake Face Images",
     "https://arxiv.org/abs/2610.23144v2"
-  ],
-  [
-    "2026-10-15",
-    "arXiv",
-    "At the Limits of Computability: Steps Towards Autonomous AI Discovery on the Busy Beaver Frontier",
-    "https://arxiv.org/abs/2610.22603v2"
   ]
 ]
