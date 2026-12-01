@@ -1,5 +1,11 @@
 [
   [
+    "2026-11-30",
+    "arXiv",
+    "When Agreement Hides Disagreement: Are We Evaluating LLM Judges Fairly?",
+    "https://arxiv.org/abs/2611.40719v1"
+  ],
+  [
     "2026-11-28",
     "Crossref",
     "Geological expert: a benchmark for the large language model and its implication for geoscience agent",
@@ -88,11 +94,5 @@
     "arXiv",
     "How Prompt Style Affects AI Accuracy and Speed in Competitive Programming",
     "https://arxiv.org/abs/2610.30223v1"
-  ],
-  [
-    "2026-10-16",
-    "arXiv",
-    "From GAN-Based Models to GPT-5: A Taxonomy-Guided Study of Human Performance in Detecting Deepfake Face Images",
-    "https://arxiv.org/abs/2610.23144v2"
   ]
 ]

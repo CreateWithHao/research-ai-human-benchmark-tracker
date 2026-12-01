@@ -4,6 +4,7 @@
 
 | 发布日期 | 索引 | 候选来源 |
 | --- | --- | --- |
+| 2026-11-30 | arXiv | [When Agreement Hides Disagreement: Are We Evaluating LLM Judges Fairly?](https://arxiv.org/abs/2611.40719v1) |
 | 2026-11-28 | Crossref | [Geological expert: a benchmark for the large language model and its implication for geoscience agent](https://doi.org/10.1007/s12145-026-02325-1) |
 | 2026-11-25 | arXiv | [Alphabet-Sequence Analogical Reasoning Across Large Language Models](https://arxiv.org/abs/2611.35158v1) |
 | 2026-11-20 | arXiv | [RoboDyna: A Benchmark for Evaluating Robotic Manipulation under Physically Grounded Dynamics](https://arxiv.org/abs/2611.26969v1) |
@@ -19,4 +20,3 @@
 | 2026-10-27 | arXiv | [Can LLMs Reliably Grade Olympiad Proofs? A Study of Mathematical Verification with LLMs](https://arxiv.org/abs/2610.36767v1) |
 | 2026-10-21 | arXiv | [Psychophysics of Duration Perception in Multimodal Large Language Models](https://arxiv.org/abs/2611.33176v1) |
 | 2026-10-21 | arXiv | [How Prompt Style Affects AI Accuracy and Speed in Competitive Programming](https://arxiv.org/abs/2610.30223v1) |
-| 2026-10-16 | arXiv | [From GAN-Based Models to GPT-5: A Taxonomy-Guided Study of Human Performance in Detecting Deepfake Face Images](https://arxiv.org/abs/2610.23144v2) |
