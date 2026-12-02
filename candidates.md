@@ -4,7 +4,9 @@
 
 | 发布日期 | 索引 | 候选来源 |
 | --- | --- | --- |
+| 2026-12-01 | arXiv | [Comparing Humans and LLMs in Software Engineering Research](https://arxiv.org/abs/2612.01451v1) |
 | 2026-11-30 | arXiv | [When Agreement Hides Disagreement: Are We Evaluating LLM Judges Fairly?](https://arxiv.org/abs/2611.40719v1) |
+| 2026-11-30 | arXiv | [Reinforcing Abstention in 3D-LLMs: Why the Starting Checkpoint Matters](https://arxiv.org/abs/2612.00442v1) |
 | 2026-11-28 | Crossref | [Geological expert: a benchmark for the large language model and its implication for geoscience agent](https://doi.org/10.1007/s12145-026-02325-1) |
 | 2026-11-25 | arXiv | [Alphabet-Sequence Analogical Reasoning Across Large Language Models](https://arxiv.org/abs/2611.35158v1) |
 | 2026-11-20 | arXiv | [RoboDyna: A Benchmark for Evaluating Robotic Manipulation under Physically Grounded Dynamics](https://arxiv.org/abs/2611.26969v1) |
