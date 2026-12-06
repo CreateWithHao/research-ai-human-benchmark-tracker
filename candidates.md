@@ -20,5 +20,3 @@
 | 2026-10-30 | Crossref | [Human likeness is a misplaced benchmark for artificial intelligence](https://doi.org/10.31234/osf.io/zn5u9_v1) |
 | 2026-10-29 | arXiv | [Ramanujan Challenge Results: AI-Assisted Evaluation Pipeline for Multi-Format Proofs](https://arxiv.org/abs/2610.40551v2) |
 | 2026-10-27 | arXiv | [Can LLMs Reliably Grade Olympiad Proofs? A Study of Mathematical Verification with LLMs](https://arxiv.org/abs/2610.36767v1) |
-| 2026-10-21 | arXiv | [Psychophysics of Duration Perception in Multimodal Large Language Models](https://arxiv.org/abs/2611.33176v1) |
-| 2026-10-21 | arXiv | [How Prompt Style Affects AI Accuracy and Speed in Competitive Programming](https://arxiv.org/abs/2610.30223v1) |
