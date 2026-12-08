@@ -91,8 +91,8 @@
 
 | 日期 | 测评与版本 | 模型 | AI / 参照 | 参照对象 | 评测条件与证据 |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-08 · 检索 | FrontierMath Open Problems · 动态目录 · 被官方标为 AI 已解的题数 | Epoch AI 题库统计 | 8 题 | 动态目录的 AI 已解标记，另有“人类与 AI 联合解决”标签。 | 测评方公开。动态目录当日公开标签的计数，随题库和归类规则更新。 [1](https://epoch.ai/frontiermath/open-problems) |
 | 2026-11-28 · 检索 | LiveBench · 2.0 · 2026-11 官网 · 总体加权分 | Gemini 4 Neon | 87.4 分 | LiveBench 2.0 对有分数的各组加权平均，滚动版本与组别权重可能随时更新。 | 测评方公开。官网索引快照中的总体加权分。 [1](https://livebench.ai/?authuser=0) |
-| 2026-11-28 · 检索 | FrontierMath Open Problems · 动态目录 · 被官方标为 AI 已解的题数 | Epoch AI 题库统计 | 5 题 | 动态目录的 AI 已解标记，另有“人类与 AI 联合解决”标签。 | 测评方公开。动态目录当日公开标签的计数，随题库和归类规则更新。 [1](https://epoch.ai/frontiermath/open-problems) |
 | 2026-11-25 · 检索 | GPQA Diamond · Epoch AI 独立评测 · 准确率 | GPT-6.2 Astra | 96.8 / 100 % | 任务满分。原论文的专家样本存在选择偏差，独立模型评测与其条件有差异。 | 测评方公开。Epoch AI 公布 96.8% ±1.2 个百分点，日期为原网页核验补充记录。 [1](https://epoch.ai/benchmarks/gpqa-diamond) [2](https://arxiv.org/html/2311.12022v1) |
 | 2026-11-24 · 发布 | Humanity’s First Exam · HFE · 原版 · 题组稳定性 family pass⁴ | GPT-6.2 Astra (xhigh) | 92.4 / 100 % | 题组稳定性指标的满分。 | 论文。每组四个提示变体，每个提示四次生成，统计全部通过的联合稳定性；论文表 4。 [1](https://storage.googleapis.com/deepmind-media/papers/hfe_tech_paper.pdf) |
 | 2026-11-17 · 模型日期 | MathArena · 综合榜 · 2026-11-28 快照 · 预期表现 | GPT-6.2 Astra (max) | 92.9 / 100 % | 跨未弃用赛题等权平均的 0–100 预期表现。缺失成绩按官方 IRT 模型估计。 | 测评方公开。同一次综合榜快照内的模型比较，横轴为榜单列出的模型日期。官方给出的误差范围为 ±2.2 个百分点。 [1](https://matharena.ai/models) [2](https://matharena.ai/?comp=overall) |

@@ -1,5 +1,33 @@
 [
   {
+    "id": "frontiermath-open-20261208",
+    "baseline": "frontiermath-open-ai-solved",
+    "model": "Epoch AI 题库统计",
+    "score": "8",
+    "date": "2026-12-08",
+    "date_kind": "retrieved",
+    "track": "主页未筛选 · AI 已解",
+    "protocol": "动态目录当日公开标签的计数，随题库和归类规则更新。",
+    "evidence": "organizer",
+    "sources": [
+      "https://epoch.ai/frontiermath/open-problems"
+    ],
+    "status": "reference_only",
+    "benchmark": "FrontierMath Open Problems",
+    "project": "frontiermath-open",
+    "edition": "动态目录",
+    "metric": "被官方标为 AI 已解的题数",
+    "unit": "题",
+    "reference_kind": "raw_metric",
+    "reference": "动态目录的 AI 已解标记，另有“人类与 AI 联合解决”标签。",
+    "reference_value": null,
+    "reference_sources": [
+      "https://epoch.ai/frontiermath/open-problems"
+    ],
+    "direction": "higher",
+    "ratio_pct": null
+  },
+  {
     "id": "livebench2-neon-20261128",
     "baseline": "livebench-2-overall",
     "model": "Gemini 4 Neon",
