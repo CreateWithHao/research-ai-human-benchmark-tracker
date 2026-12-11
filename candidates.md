@@ -4,6 +4,7 @@
 
 | 发布日期 | 索引 | 候选来源 |
 | --- | --- | --- |
+| 2026-12-09 | arXiv | [Running a Lap Until LLMs Output the Same Word: Language Models Converge Faster and More Directly Than Humans in As One](https://arxiv.org/abs/2612.15785v1) |
 | 2026-12-02 | Crossref | [An expert-referenced synthetic benchmark of depression-related response scoring across 20 large language models (LLMs) using Reflect-10](https://doi.org/10.64898/2026.12.01.26369359) |
 | 2026-12 | Crossref | [ERA26-RES-3084 Accuracy of large language model responses to patient questions on tolvaptan treatment in ADPKD: an expert panel evaluation](https://doi.org/10.1093/ndt/gfag160.680) |
 | 2026-11-30 | arXiv | [When Agreement Hides Disagreement: Are We Evaluating LLM Judges Fairly?](https://arxiv.org/abs/2611.40719v1) |
@@ -19,4 +20,3 @@
 | 2026-10-30 | arXiv | [AutoAnalysis: An automated, self-updating meta-analysis of human-AI collaboration](https://arxiv.org/abs/2610.42001v1) |
 | 2026-10-30 | Crossref | [Human likeness is a misplaced benchmark for artificial intelligence](https://doi.org/10.31234/osf.io/zn5u9_v1) |
 | 2026-10-29 | arXiv | [Ramanujan Challenge Results: AI-Assisted Evaluation Pipeline for Multi-Format Proofs](https://arxiv.org/abs/2610.40551v2) |
-| 2026-10-27 | arXiv | [Can LLMs Reliably Grade Olympiad Proofs? A Study of Mathematical Verification with LLMs](https://arxiv.org/abs/2610.36767v1) |
