@@ -6,6 +6,7 @@
 | --- | --- | --- |
 | 2026-12-09 | arXiv | [Running a Lap Until LLMs Output the Same Word: Language Models Converge Faster and More Directly Than Humans in As One](https://arxiv.org/abs/2612.15785v1) |
 | 2026-12-02 | Crossref | [An expert-referenced synthetic benchmark of depression-related response scoring across 20 large language models (LLMs) using Reflect-10](https://doi.org/10.64898/2026.12.01.26369359) |
+| 2026-12-01 | arXiv | [Comparing Humans and LLMs in Software Engineering Research](https://arxiv.org/abs/2612.01451v1) |
 | 2026-12 | Crossref | [ERA26-RES-3084 Accuracy of large language model responses to patient questions on tolvaptan treatment in ADPKD: an expert panel evaluation](https://doi.org/10.1093/ndt/gfag160.680) |
 | 2026-11-30 | arXiv | [When Agreement Hides Disagreement: Are We Evaluating LLM Judges Fairly?](https://arxiv.org/abs/2611.40719v1) |
 | 2026-11-30 | arXiv | [Reinforcing Abstention in 3D-LLMs: Why the Starting Checkpoint Matters](https://arxiv.org/abs/2612.00442v1) |
