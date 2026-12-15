@@ -1,9 +1,21 @@
 [
   [
+    "2026-12-12",
+    "arXiv",
+    "ARD-Review: Generating Accurate, Reasonable, and Diverse AI Peer Reviews",
+    "https://arxiv.org/abs/2612.19869v1"
+  ],
+  [
     "2026-12-09",
     "arXiv",
     "Running a Lap Until LLMs Output the Same Word: Language Models Converge Faster and More Directly Than Humans in As One",
     "https://arxiv.org/abs/2612.15785v1"
+  ],
+  [
+    "2026-12-09",
+    "arXiv",
+    "Community detection in AI-agent social networks: A comparative study of Moltbook",
+    "https://arxiv.org/abs/2612.14793v2"
   ],
   [
     "2026-12-02",
@@ -66,6 +78,12 @@
     "https://arxiv.org/abs/2611.23887v1"
   ],
   [
+    "2026-11-15",
+    "arXiv",
+    "Making Preemption Productive in Long-Output LLM Serving",
+    "https://arxiv.org/abs/2611.20106v1"
+  ],
+  [
     "2026-11-13",
     "Crossref",
     "Quantum-Assisted Optimization for Ergonomics-Aware Human–Robot Task Allocation in Human-Centric Manufacturing - A QUBO Formulation, Quantum-Annealing and QAOA Benchmark Against Classical Baselines",
@@ -82,23 +100,5 @@
     "arXiv",
     "ScrapeBench: Evaluating Legal Compliance of AI Agents in Website Scraping",
     "https://arxiv.org/abs/2611.11306v3"
-  ],
-  [
-    "2026-10-30",
-    "arXiv",
-    "AutoAnalysis: An automated, self-updating meta-analysis of human-AI collaboration",
-    "https://arxiv.org/abs/2610.42001v1"
-  ],
-  [
-    "2026-10-30",
-    "Crossref",
-    "Human likeness is a misplaced benchmark for artificial intelligence",
-    "https://doi.org/10.31234/osf.io/zn5u9_v1"
-  ],
-  [
-    "2026-10-29",
-    "arXiv",
-    "Ramanujan Challenge Results: AI-Assisted Evaluation Pipeline for Multi-Format Proofs",
-    "https://arxiv.org/abs/2610.40551v2"
   ]
 ]
