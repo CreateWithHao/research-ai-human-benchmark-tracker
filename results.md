@@ -33,10 +33,11 @@
 | 2026 · 发布 | IOI · 2026 | 达到金牌线 | NVIDIA Nemotron + GenCorrect | 535.4 / 361.12 分 [成绩](https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-3-Competitive-Coding-550B-A55B-NVFP4/blob/main/README.md) |
 | 2026 · 发布 | ARC-AGI-2 · 半私有题集 | 超过人类样本均值 | GPT-6.2 Astra (max) | 95.8 / 60 % [成绩](https://arcprize.org/results/openai-gpt-6-2) |
 
-## 超过人类样本均值（32 条）
+## 超过人类样本均值（33 条）
 
 | 日期 | 测评与版本 | 模型 | AI / 参照 | 参照对象 | 评测条件与证据 |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-11 · 模型日期 | SimpleBench · 选择题 · AVG@5 | GPT-6.3 Astra (unknown thinking) | 86.6 / 83.7 % | 9 位非专业受试者的均值。 | 测评榜单存档。模型五次平均。配置随榜单条目而异，unknown 表示存档未说明。 日期为 Epoch 记录的模型版本发布日期，评测发生时间未公开。 [1](https://simple-bench.com/) [2](https://epoch.ai/data/external_benchmarks/simplebench.csv) |
 | 2026-11-18 · 模型日期 | SimpleBench · 选择题 · AVG@5 | Gemini 4 Neon (unknown) | 94.4 / 83.7 % | 9 位非专业受试者的均值。 | 测评榜单存档。模型五次平均。配置随榜单条目而异，unknown 表示存档未说明。 日期为 Epoch 记录的模型版本发布日期，评测发生时间未公开。 [1](https://simple-bench.com/) [2](https://epoch.ai/data/external_benchmarks/simplebench.csv) |
 | 2026-11-17 · 发布 | ARC-AGI-2 · 半私有题集 · 解题率（每题两次机会） | GPT-6.2 Astra (max) | 95.8 / 60 % | ARC Prize 公布的半私有人类小组平均成绩。人类合解所有题与小组均值属不同统计量。 | 测评方公开。ARC Prize 的标准榜模型结果，max 推理强度。当前模型与早期模型的推理预算不同。 [1](https://arcprize.org/results/openai-gpt-6-2) [2](https://arcprize.org/blog/announcing-arc-agi-2-and-arc-prize-2025) |
 | 2026-11-12 · 模型日期 | SimpleBench · 选择题 · AVG@5 | Gemini 4 Hydrogen (unknown) | 91.7 / 83.7 % | 9 位非专业受试者的均值。 | 测评榜单存档。模型五次平均。配置随榜单条目而异，unknown 表示存档未说明。 日期为 Epoch 记录的模型版本发布日期，评测发生时间未公开。 [1](https://simple-bench.com/) [2](https://epoch.ai/data/external_benchmarks/simplebench.csv) |

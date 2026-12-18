@@ -1,5 +1,34 @@
 [
   {
+    "id": "simplebench:recWIu2Nayptnl3DR",
+    "baseline": "simplebench-mcq",
+    "model": "GPT-6.3 Astra (unknown thinking)",
+    "score": "86.6",
+    "date": "2026-12-11",
+    "date_kind": "model_release",
+    "track": "MCQ AVG@5",
+    "protocol": "模型五次平均。配置随榜单条目而异，unknown 表示存档未说明。 日期为 Epoch 记录的模型版本发布日期，评测发生时间未公开。",
+    "evidence": "archived_leaderboard",
+    "sources": [
+      "https://simple-bench.com/",
+      "https://epoch.ai/data/external_benchmarks/simplebench.csv"
+    ],
+    "status": "above_human_mean",
+    "benchmark": "SimpleBench",
+    "project": "simplebench",
+    "edition": "选择题",
+    "metric": "AVG@5",
+    "unit": "%",
+    "reference_kind": "human_mean",
+    "reference": "9 位非专业受试者的均值。",
+    "reference_value": "83.7",
+    "reference_sources": [
+      "https://simple-bench.com/"
+    ],
+    "direction": "higher",
+    "ratio_pct": "103.46"
+  },
+  {
     "id": "frontiermath-open-20261208",
     "baseline": "frontiermath-open-ai-solved",
     "model": "Epoch AI 题库统计",
