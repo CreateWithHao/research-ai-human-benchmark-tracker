@@ -1,5 +1,11 @@
 [
   [
+    "2026-12-17",
+    "arXiv",
+    "LLMs Judge You Harshly When You Speak Figuratively",
+    "https://arxiv.org/abs/2612.29571v1"
+  ],
+  [
     "2026-12-16",
     "Crossref",
     "Solitude, loneliness, and social withdrawal in human-AI interaction: a blinded multi-turn benchmark of large language model calibration",
@@ -36,12 +42,6 @@
     "https://doi.org/10.64898/2026.12.01.26369359"
   ],
   [
-    "2026-12-01",
-    "arXiv",
-    "Comparing Humans and LLMs in Software Engineering Research",
-    "https://arxiv.org/abs/2612.01451v1"
-  ],
-  [
     "2026-12",
     "Crossref",
     "ERA26-RES-3084 Accuracy of large language model responses to patient questions on tolvaptan treatment in ADPKD: an expert panel evaluation",
@@ -52,12 +52,6 @@
     "arXiv",
     "When Agreement Hides Disagreement: Are We Evaluating LLM Judges Fairly?",
     "https://arxiv.org/abs/2611.40719v1"
-  ],
-  [
-    "2026-11-30",
-    "arXiv",
-    "Reinforcing Abstention in 3D-LLMs: Why the Starting Checkpoint Matters",
-    "https://arxiv.org/abs/2612.00442v1"
   ],
   [
     "2026-11-28",
@@ -76,6 +70,12 @@
     "arXiv",
     "RoboDyna: A Benchmark for Evaluating Robotic Manipulation under Physically Grounded Dynamics",
     "https://arxiv.org/abs/2611.26969v1"
+  ],
+  [
+    "2026-11-20",
+    "Crossref",
+    "Comparative Accuracy of a Commercial Multimodal Large Language Model Versus Clinicians in Dental Age and Sex Estimation from Panoramic Radiographs: A Benchmark Study",
+    "https://doi.org/10.3390/jcm15229123"
   ],
   [
     "2026-11-18",
