@@ -1,9 +1,9 @@
 [
   [
-    "2026-12-17",
+    "2026-12-20",
     "arXiv",
-    "LLMs Judge You Harshly When You Speak Figuratively",
-    "https://arxiv.org/abs/2612.29571v1"
+    "PostTrainBench-Pro: How Well Can AI Agents Post-Train Domain-Level Capabilities under Controlled Compute?",
+    "https://arxiv.org/abs/2612.33171v1"
   ],
   [
     "2026-12-16",
@@ -88,12 +88,6 @@
     "Crossref",
     "Quantum-Assisted Optimization for Ergonomics-Aware Human–Robot Task Allocation in Human-Centric Manufacturing - A QUBO Formulation, Quantum-Annealing and QAOA Benchmark Against Classical Baselines",
     "https://doi.org/10.21203/rs.3.rs-11057389/v1"
-  ],
-  [
-    "2026-11-09",
-    "arXiv",
-    "FraudBench: A Legal Evaluation of AI Deception",
-    "https://arxiv.org/abs/2611.12167v1"
   ],
   [
     "2026-11-08",
