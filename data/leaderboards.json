@@ -1018,6 +1018,21 @@
     ]
   },
   {
+    "id": "simplebench:recX4SoDnzD2IFPrB",
+    "baseline": "simplebench-mcq",
+    "model": "Claude Opus 5.6 (unknown)",
+    "score": "93.1",
+    "date": "2026-12-21",
+    "date_kind": "model_release",
+    "track": "MCQ AVG@5",
+    "protocol": "模型五次平均。配置随榜单条目而异，unknown 表示存档未说明。 日期为 Epoch 记录的模型版本发布日期，评测发生时间未公开。",
+    "evidence": "archived_leaderboard",
+    "sources": [
+      "https://simple-bench.com/",
+      "https://epoch.ai/data/external_benchmarks/simplebench.csv"
+    ]
+  },
+  {
     "id": "simplebench:recX4og5KAbGbOhwv",
     "baseline": "simplebench-mcq",
     "model": "Kimi-K2-Instruct",
@@ -1083,6 +1098,21 @@
     "model": "o1-mini-2024-09-12_medium",
     "score": "18.1",
     "date": "2024-09-12",
+    "date_kind": "model_release",
+    "track": "MCQ AVG@5",
+    "protocol": "模型五次平均。配置随榜单条目而异，unknown 表示存档未说明。 日期为 Epoch 记录的模型版本发布日期，评测发生时间未公开。",
+    "evidence": "archived_leaderboard",
+    "sources": [
+      "https://simple-bench.com/",
+      "https://epoch.ai/data/external_benchmarks/simplebench.csv"
+    ]
+  },
+  {
+    "id": "simplebench:recY8zXd8h4tQrp7a",
+    "baseline": "simplebench-mcq",
+    "model": "Claude Sonnet 5.6 (unknown)",
+    "score": "88.9",
+    "date": "2026-12-21",
     "date_kind": "model_release",
     "track": "MCQ AVG@5",
     "protocol": "模型五次平均。配置随榜单条目而异，unknown 表示存档未说明。 日期为 Epoch 记录的模型版本发布日期，评测发生时间未公开。",

@@ -2,6 +2,8 @@
 
 从近期论文索引和实验室公告检索。核对原文中的模型分数、人类样本定义或赛事门槛后，再加入结果。
 
+本轮暂不可访问，沿用上次成功数据：arXiv。
+
 | 发布日期 | 索引 | 候选来源 |
 | --- | --- | --- |
 | 2026-12-20 | arXiv | [PostTrainBench-Pro: How Well Can AI Agents Post-Train Domain-Level Capabilities under Controlled Compute?](https://arxiv.org/abs/2612.33171v1) |
