@@ -2,10 +2,9 @@
 
 从近期论文索引和实验室公告检索。核对原文中的模型分数、人类样本定义或赛事门槛后，再加入结果。
 
-本轮暂不可访问，沿用上次成功数据：arXiv。
-
 | 发布日期 | 索引 | 候选来源 |
 | --- | --- | --- |
+| 2026-12-22 | arXiv | [From Olympiads to Word Problems: Exposing Reasoning Gaps in Large Language Models](https://arxiv.org/abs/2612.37882v1) |
 | 2026-12-20 | arXiv | [PostTrainBench-Pro: How Well Can AI Agents Post-Train Domain-Level Capabilities under Controlled Compute?](https://arxiv.org/abs/2612.33171v1) |
 | 2026-12-16 | Crossref | [Solitude, loneliness, and social withdrawal in human-AI interaction: a blinded multi-turn benchmark of large language model calibration](https://doi.org/10.3389/fpsyt.2026.2012566) |
 | 2026-12-15 | arXiv | [AI as Additional Intelligence: A Measurable Standard for Human Augmentation](https://arxiv.org/abs/2612.23579v1) |
@@ -21,4 +20,3 @@
 | 2026-11-20 | Crossref | [Comparative Accuracy of a Commercial Multimodal Large Language Model Versus Clinicians in Dental Age and Sex Estimation from Panoramic Radiographs: A Benchmark Study](https://doi.org/10.3390/jcm15229123) |
 | 2026-11-18 | arXiv | [Can AI Understand Indonesian Children's Book Illustrations? Compliance, Safety, and the Cultural Alignment Gap](https://arxiv.org/abs/2611.23887v1) |
 | 2026-11-13 | Crossref | [Quantum-Assisted Optimization for Ergonomics-Aware Human–Robot Task Allocation in Human-Centric Manufacturing - A QUBO Formulation, Quantum-Annealing and QAOA Benchmark Against Classical Baselines](https://doi.org/10.21203/rs.3.rs-11057389/v1) |
-| 2026-11-08 | arXiv | [ScrapeBench: Evaluating Legal Compliance of AI Agents in Website Scraping](https://arxiv.org/abs/2611.11306v3) |

@@ -1,5 +1,11 @@
 [
   [
+    "2026-12-22",
+    "arXiv",
+    "From Olympiads to Word Problems: Exposing Reasoning Gaps in Large Language Models",
+    "https://arxiv.org/abs/2612.37882v1"
+  ],
+  [
     "2026-12-20",
     "arXiv",
     "PostTrainBench-Pro: How Well Can AI Agents Post-Train Domain-Level Capabilities under Controlled Compute?",
@@ -88,11 +94,5 @@
     "Crossref",
     "Quantum-Assisted Optimization for Ergonomics-Aware Human–Robot Task Allocation in Human-Centric Manufacturing - A QUBO Formulation, Quantum-Annealing and QAOA Benchmark Against Classical Baselines",
     "https://doi.org/10.21203/rs.3.rs-11057389/v1"
-  ],
-  [
-    "2026-11-08",
-    "arXiv",
-    "ScrapeBench: Evaluating Legal Compliance of AI Agents in Website Scraping",
-    "https://arxiv.org/abs/2611.11306v3"
   ]
 ]
