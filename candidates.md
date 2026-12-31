@@ -2,10 +2,9 @@
 
 从近期论文索引和实验室公告检索。核对原文中的模型分数、人类样本定义或赛事门槛后，再加入结果。
 
-本轮暂不可访问，沿用上次成功数据：Crossref。
-
 | 发布日期 | 索引 | 候选来源 |
 | --- | --- | --- |
+| 2026-12-30 | arXiv | [TetrisDog XR: Evidence-Based Human Supervision for Physical AI and Embodied Robots](https://arxiv.org/abs/2612.48208v1) |
 | 2026-12-22 | arXiv | [From Olympiads to Word Problems: Exposing Reasoning Gaps in Large Language Models](https://arxiv.org/abs/2612.37882v1) |
 | 2026-12-20 | arXiv | [PostTrainBench-Pro: How Well Can AI Agents Post-Train Domain-Level Capabilities under Controlled Compute?](https://arxiv.org/abs/2612.33171v1) |
 | 2026-12-16 | Crossref | [Solitude, loneliness, and social withdrawal in human-AI interaction: a blinded multi-turn benchmark of large language model calibration](https://doi.org/10.3389/fpsyt.2026.2012566) |
