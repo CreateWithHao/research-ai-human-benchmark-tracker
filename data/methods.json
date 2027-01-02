@@ -1,0 +1,80 @@
+[
+  {
+    "id": "suites",
+    "title": ["What goes into an overall score?", "综合榜单把哪些能力加在了一起？"],
+    "note": ["HELM reports scenarios and metrics separately. OpenCompass runs suites across model families. Artificial Analysis combines multiple tests into an index. Check the version, task weights and reasoning settings before reading a change in rank.", "HELM 按场景和指标展开，OpenCompass 支持多种模型和题集，Artificial Analysis 把多项任务合成指数。比较名次前先核对榜单版本、题目权重和推理设置。"],
+    "sources": [
+      ["HELM", "https://arxiv.org/abs/2211.09110"],
+      ["OpenCompass", "https://github.com/open-compass/opencompass"],
+      ["Artificial Analysis", "https://artificialanalysis.ai/methodology/intelligence-benchmarking"]
+    ]
+  },
+  {
+    "id": "preference",
+    "title": ["Would people choose this answer?", "用户更喜欢哪个回答？"],
+    "note": ["Chatbot Arena and France’s compar:IA collect choices between responses. A vote measures preference within a pool of users, prompts and opponents. To measure factuality or whether a request was fulfilled, inspect those criteria separately.", "Chatbot Arena 和法国的 compar:IA 让用户对比回答并表达偏好。投票结果受用户、问题和对手分布影响。要判断是否符合事实、是否完成请求，还需逐项核对。"],
+    "sources": [
+      ["Chatbot Arena", "https://arxiv.org/abs/2403.04132"],
+      ["compar:IA", "https://comparia.beta.gouv.fr/"]
+    ]
+  },
+  {
+    "id": "local",
+    "title": ["Does a result travel across languages?", "换到另一种语言或地区还成立吗？"],
+    "note": ["SEA-HELM focuses on Southeast Asian languages. The Japanese LLM leaderboard uses local tasks. MasakhaNER tests named entities in African languages. Look for native questions, dialect coverage, translation steps and the weight of each language.", "SEA-HELM 聚焦东南亚语言，日本的 LLM 排行榜评估本地任务，MasakhaNER 测非洲语言的命名实体识别。可检查题目是否原生、涵盖哪些方言、是否经过翻译，以及每种语言如何加权。"],
+    "sources": [
+      ["SEA-HELM", "https://leaderboard.sea-lion.ai/"],
+      ["Japanese LLM Leaderboard", "https://github.com/wandb/llm-leaderboard"],
+      ["MasakhaNER", "https://github.com/masakhane-io/masakhane-ner"]
+    ]
+  },
+  {
+    "id": "agents",
+    "title": ["Can an agent finish the work?", "智能体能把工作做完吗？"],
+    "note": ["SWE-bench tests repository changes. OSWorld checks application state. METR estimates the human task duration associated with a given agent success probability. A 50% time horizon describes task difficulty, not hours of uninterrupted autonomous work.", "SWE-bench 用测试检查代码修改，OSWorld 检查应用状态。METR 的 50% 时间跨度指智能体成功率约为一半时，这类任务通常要花人类专家多长时间。不能把它当成智能体可连续运行的小时数。"],
+    "sources": [
+      ["SWE-bench", "https://www.swebench.com/"],
+      ["OSWorld", "https://os-world.github.io/"],
+      ["METR", "https://metr.org/time-horizons/"]
+    ]
+  },
+  {
+    "id": "reproduction",
+    "title": ["Can the result be repeated?", "同一个分数能复现吗？"],
+    "note": ["Inspect and the LM Evaluation Harness help define tasks and scoring. LiveBench introduces new questions to limit exposure. Save the question release, model identifier, tools, attempts and grader. A fresh release can change difficulty.", "Inspect 和 LM Evaluation Harness 帮助定义任务及评分。LiveBench 用新题降低题目提前曝光的风险。复核时需要题集版本、模型标识、工具、尝试次数和裁判。新题也可能改变整体难度。"],
+    "sources": [
+      ["Inspect", "https://inspect.aisi.org.uk/"],
+      ["LM Evaluation Harness", "https://github.com/EleutherAI/lm-evaluation-harness"],
+      ["LiveBench", "https://arxiv.org/abs/2406.19314"]
+    ]
+  },
+  {
+    "id": "impact",
+    "title": ["Does deployment save time or resources?", "投入实际使用后，节省了什么？"],
+    "note": ["MLPerf measures systems under latency and throughput constraints. METR’s early-2025 developer study measured people working with and without AI. An agent solving a task alone and a person finishing it faster with AI require separate experiments.", "MLPerf 关注延迟和吞吐约束下的系统表现。METR 在 2025 年初的开发者研究中比较了人使用和不使用 AI 的耗时。智能体能独立做题和用户能否更快完成工作，需要分别实验。"],
+    "sources": [
+      ["MLPerf Inference", "https://mlcommons.org/benchmarks/inference-datacenter/"],
+      ["METR developer study", "https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/"],
+      ["Stanford AI Index", "https://hai.stanford.edu/ai-index/"]
+    ]
+  },
+  {
+    "id": "development-time",
+    "title": ["Why do coding studies disagree on time saved?", "为什么编程研究对节省时间的结论不同？"],
+    "note": ["In a randomized JavaScript server task, developers who finished averaged 71 minutes with Copilot and 161 without. METR randomized 246 issues in familiar repositories among 16 experienced contributors. In early 2025, allowing AI increased time by 19%. The tasks, tools and participants differed. METR later warned about self-selection in its follow-up.", "一项随机实验要求编写 JavaScript 服务器。只看完成人员，使用 Copilot 的一组平均用时 71 分钟，对照组为 161 分钟。METR 在 2025 年初让 16 名熟悉项目的开发者做 246 项真实任务，逐项随机决定是否允许使用 AI。允许使用时耗时增加 19%。两项实验的任务、工具和人群不同。METR 后续还提示参与者自选带来的偏差。"],
+    "sources": [
+      ["Copilot · p. 5", "https://arxiv.org/pdf/2302.06590v1#page=5"],
+      ["METR · 2025", "https://arxiv.org/pdf/2507.09089v2#page=1"],
+      ["METR · 2026", "https://metr.org/blog/2026-02-24-uplift-update/"]
+    ]
+  },
+  {
+    "id": "workplace",
+    "title": ["What should a workplace trial measure?", "在真实工作中，应该衡量什么？"],
+    "note": ["A randomized writing study with 453 professionals reported 40% less time and 18% higher quality on the assigned tasks. In an early Swedish screening trial analysis, AI support reduced image-reading workload by 44.3%. Workload, detection rates and longer-term patient outcomes are separate endpoints. Both studies evaluate people using AI.", "一项包含 453 名专业人士的随机写作实验中，研究者报告用时减少 40%，作品质量评分提高 18%。瑞典 MASAI 试验的早期分析显示，AI 辅助使筛查阅片工作量减少 44.3%。工作量、检出率与患者长期结局是不同指标。这两项研究都评估了使用 AI 的人。"],
+    "sources": [
+      ["Noy & Zhang · Science", "https://doi.org/10.1126/science.adh2586"],
+      ["MASAI · 2023", "https://pubmed.ncbi.nlm.nih.gov/37541274/"]
+    ]
+  }
+]

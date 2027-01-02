@@ -6,7 +6,7 @@
     "category": "视觉与多模态",
     "legacy": true,
     "featured": true,
-    "note": "原50–115近似值撤回。2010/2012/2014为官方历史赛果，早期类别有变化；2015为PReLU集成模型。未把2015结果延长到2026。",
+    "note": "历年 ILSVRC 分类 Top-5 错误率，越低越好。早期类别有变化，2015 年记录使用 PReLU 集成，人工对照为单人抽样。",
     "sources": []
   },
   {
@@ -46,7 +46,7 @@
     "category": "语言与知识",
     "legacy": true,
     "featured": false,
-    "note": "原用67.6%与约88%构造130%未对应专家口径。采用论文明确说明的89.8%估计参考；不是一般人类平均。采样/提示不同，连线仅展示公开结果。",
+    "note": "89.8% 来自论文对领域专家的估计。提示和采样会影响模型成绩。",
     "sources": []
   },
   {
@@ -56,7 +56,7 @@
     "category": "语言与知识",
     "legacy": true,
     "featured": false,
-    "note": "删除2023（基准尚未发布）以及无引证近似值。该旧评测页面当前最高公开值不等于2026所有模型的前沿。",
+    "note": "题库和选项设计与 MMLU 不同。每条记录只代表对应评测版本和模型设置。",
     "sources": []
   },
   {
@@ -66,17 +66,17 @@
     "category": "数学与科学",
     "legacy": true,
     "featured": false,
-    "note": "原105%、115%不是任务准确率；恢复GPT-4报告的真实92%。",
+    "note": "小学数学应用题的答题准确率。不同提示和尝试次数会影响成绩。",
     "sources": []
   },
   {
     "id": "gpqa",
-    "name": "GPQA Diamond",
-    "label": "GPQA Diamond",
+    "name": "GPQA 研究生科学问答",
+    "label": "GPQA",
     "category": "数学与科学",
     "legacy": true,
     "featured": true,
-    "note": "Extended 保留同题集的博士专家均值。Diamond 的专家样本经过筛选，任务成绩单独绘制。",
+    "note": "Extended 546 题沿用原论文表 5 的专家验证者均值。后续跨线成绩使用五个模型实例多轮协作。Diamond 198 题按专家表现筛选，另列为背景和任务分。",
     "sources": []
   },
   {
@@ -86,7 +86,7 @@
     "category": "视觉与多模态",
     "legacy": true,
     "featured": false,
-    "note": "固定MMMU；不把MMMU-Pro新版接入同一曲线。",
+    "note": "跨学科图文理解，使用原版 MMMU 题集。MMMU-Pro 的题型与难度不同。",
     "sources": []
   },
   {
@@ -96,7 +96,7 @@
     "category": "编程与工程",
     "legacy": true,
     "featured": false,
-    "note": "删除原47/93/98近似值；HumanEval+不是原HumanEval。",
+    "note": "用单元测试判断生成的函数。HumanEval+ 增加了测试用例，可能发现原版遗漏的错误。",
     "sources": []
   },
   {
@@ -106,8 +106,9 @@
     "category": "国际竞赛",
     "legacy": true,
     "featured": false,
-    "note": "2025论文84%对应过去25年题集，不能当作2025现场参赛得分；撤回125%的粗略金牌归一化。",
-    "sources": []
+    "note": "历史奥赛几何题回测。跨 25 年的赛题和 IMO-AG-30 的题量、参照各不相同。",
+    "sources": [],
+    "context": "international"
   },
   {
     "id": "imo",
@@ -116,8 +117,9 @@
     "category": "国际竞赛",
     "legacy": true,
     "featured": true,
-    "note": "修正2024=28/29、2025=35/35、2026=42/29。题卷及阈值逐年变化；2024形式化/时间条件不同，单独不连线。2026为团队原始报告，不称官方人类参赛名次。",
-    "sources": []
+    "note": "按当届试题和金牌线比较。2024 年使用人工形式化并延长解题时间，后续自然语言作答也需逐条查看时限和阅卷方。",
+    "sources": [],
+    "context": "international"
   },
   {
     "id": "ioi",
@@ -126,8 +128,9 @@
     "category": "国际竞赛",
     "legacy": true,
     "featured": true,
-    "note": "删除原2023–2026未引证的85/95/135/135。专用模型现场前瞻运行，比较为分数比，不等于对人类生产力的倍数。",
-    "sources": []
+    "note": "各届满分 600 分。同期评测、赛后回测和不同提交上限分开注明。GenCorrect 使用 2025 年试题进行开发，其多轮分数仅展示为任务分。",
+    "sources": [],
+    "context": "international"
   },
   {
     "id": "ipho",
@@ -136,8 +139,9 @@
     "category": "国际竞赛",
     "legacy": true,
     "featured": false,
-    "note": "原金牌比130/145删除；理论卷与含实验的完整IPhO不同。2026最高点为非官方团队复测，自评性质用空心符号标出。",
-    "sources": []
+    "note": "只收录理论卷。完整赛事还包含实验。非官方复测和发布方成绩由证据栏标明。",
+    "sources": [],
+    "context": "international"
   },
   {
     "id": "ioaa",
@@ -146,8 +150,9 @@
     "category": "国际竞赛",
     "legacy": true,
     "featured": false,
-    "note": "原130未有可复算分母；2025研究在2022–2025卷上的平均85.6%，非2026新金牌。",
-    "sources": []
+    "note": "历史天文奥赛卷回测。跨届平均分率与各届理论、数据分析分项成绩分别报告。",
+    "sources": [],
+    "context": "international"
   },
   {
     "id": "icpc",
@@ -156,8 +161,9 @@
     "category": "国际竞赛",
     "legacy": true,
     "featured": false,
-    "note": "采用DeepMind可核验10/12；比赛排名另受罚时影响，不构造140%金牌倍数。",
-    "sources": []
+    "note": "通过题数相同的队伍仍可能因罚时得到不同名次。人工参照随比赛届次和回测范围变化。",
+    "sources": [],
+    "context": "international"
   },
   {
     "id": "hle",
@@ -166,7 +172,7 @@
     "category": "通用与抽象推理",
     "legacy": true,
     "featured": true,
-    "note": "原9→59混合子集和模式撤回。HLE-Diamond为另一数据集不接续。工具开启与关闭分别成轨。",
+    "note": "按题集和有无工具分别展示。HLE-Diamond 采用另一个题集。",
     "sources": [
       "https://labs.scale.com/leaderboard/humanitys_last_exam",
       "https://epoch.ai/data/external_benchmarks/hle.csv"
@@ -179,8 +185,11 @@
     "category": "通用与抽象推理",
     "legacy": true,
     "featured": true,
-    "note": "同时保留原始任务分和官方半私有人类样本基线，多种评测设置分轨。",
-    "sources": []
+    "note": "官方公布的人类均值为 60%。每道题至少有两人答对，并不意味着个人平均得分是 100%。推理强度和运行预算可能不同。",
+    "sources": [
+      "https://arcprize.org/blog/announcing-arc-agi-2-and-arc-prize-2025",
+      "https://arcprize.org/leaderboard"
+    ]
   },
   {
     "id": "swe-verified",
@@ -189,7 +198,7 @@
     "category": "编程与工程",
     "legacy": true,
     "featured": true,
-    "note": "删除2023点（Verified于2024发布）；Epoch harness及任务版本按运行记录保留。不是工程岗位自动化比例。",
+    "note": "任务是解决经核验的代码仓库问题。不同脚手架和运行预算会影响通过率，不能据此估算工程岗位自动化比例。",
     "sources": []
   },
   {
@@ -199,7 +208,7 @@
     "category": "数学与科学",
     "legacy": true,
     "featured": true,
-    "note": "原89%混用Tier和版本。旧私有集2025版与2026 v2分轨；Tier4单独记附件，不混合取最大。",
+    "note": "23 道题的人类对照来自团队赛。不同版本的私有题集、难度层和运行环境另列。",
     "sources": []
   },
   {
@@ -209,8 +218,9 @@
     "category": "数学与科学",
     "legacy": true,
     "featured": false,
-    "note": "删除2024点（试卷尚未发生）及130%的未定义人类归一化。",
-    "sources": []
+    "note": "采用指定年份的 AIME 试卷。公开题回测需要考虑训练资料中可能出现过试题。",
+    "sources": [],
+    "context": "north-america"
   },
   {
     "id": "otis",
@@ -219,7 +229,7 @@
     "category": "数学与科学",
     "legacy": true,
     "featured": false,
-    "note": "仅使用Epoch运行记录；不沿用未引证的2024/2025数值。",
+    "note": "使用 Epoch AI 的运行记录，按试卷和评测环境区分。",
     "sources": []
   },
   {
@@ -242,7 +252,7 @@
     "category": "智能体与任务",
     "legacy": true,
     "featured": false,
-    "note": "保留2.0；不把2.1、4.0或4.1接续。",
+    "note": "收录 2.0 版本。后续版本可能变更任务、容器和评分器。",
     "sources": []
   },
   {
@@ -274,7 +284,7 @@
     "category": "编程与工程",
     "legacy": true,
     "featured": false,
-    "note": "15.9%出自2025论文，不是2026更新成绩；取消原5→15.9人造趋势。",
+    "note": "HLCE235 使用单次尝试通过率。日期取报告所属月份，未按之后年份外推。",
     "sources": []
   },
   {
@@ -294,7 +304,7 @@
     "category": "智能体与任务",
     "legacy": true,
     "featured": true,
-    "note": "原115%=83/72.36混用原OSWorld的人类参考与Verified模型成绩；取消该归一化。OSWorld2.1另版不续接。",
+    "note": "Verified 修订了任务与检查条件。原版 OSWorld 的 72.36% 人类参照只用于原版。",
     "sources": []
   },
   {
@@ -304,7 +314,7 @@
     "category": "智能体与任务",
     "legacy": true,
     "featured": true,
-    "note": "84.9%胜或平不是相对人类能力170%；50%既非该指标满分也非人类性能。GDPval-AA Elo另列不混用。",
+    "note": "胜或平比例包含平局，受对手和裁判影响。GDPval-AA 的 Elo 使用另一种标尺。",
     "sources": []
   },
   {
@@ -314,7 +324,7 @@
     "category": "智能体与任务",
     "legacy": true,
     "featured": false,
-    "note": "提示调整影响结果；本图使用Gemini官方表99.3%，不与原始提示98%合成增长线。",
+    "note": "电信客服场景中的任务成功率。提示调整和工具调用条件会改变结果。",
     "sources": []
   },
   {
@@ -344,7 +354,7 @@
     "category": "编程与工程",
     "legacy": true,
     "featured": false,
-    "note": "主问题与288测试子问题难度不同；原10/35无证据，不能与主问题4.6%接续。",
+    "note": "完整科研编程问题与拆分后的子问题难度和计分分母不同。",
     "sources": []
   },
   {
@@ -355,7 +365,8 @@
     "legacy": true,
     "featured": false,
     "note": "明确为多语言MMMLU，不混原MMLU及Global-MMLU-Lite。",
-    "sources": []
+    "sources": [],
+    "context": "cross"
   },
   {
     "id": "mrcr",
@@ -364,7 +375,7 @@
     "category": "语言与知识",
     "legacy": true,
     "featured": false,
-    "note": "8针/12针、128k平均/1M点值不可混用；原91.8可核实为指定128k配置。",
+    "note": "采用指定上下文长度和检索目标数量的分数。增加干扰项或改变长度会改变任务难度。",
     "sources": []
   },
   {
@@ -374,7 +385,7 @@
     "category": "通用与抽象推理",
     "legacy": true,
     "featured": true,
-    "note": "原98%未核实。人类参考来自小样本，不能概括全体人类；当前94.9%为模型五次平均。",
+    "note": "人类参照来自 9 人的小样本。模型成绩是五次平均，配置和日期取自榜单存档。",
     "sources": []
   },
   {
@@ -408,7 +419,7 @@
     "category": "编程与工程",
     "legacy": true,
     "featured": false,
-    "note": "1.27是特定研究工程任务归一化得分，不是人类一般智能127%；不把不同任务预算组合成曲线。",
+    "note": "研究工程任务的相对分数取决于基准和时间预算。数值 1 表示归一化参照。",
     "sources": []
   },
   {
@@ -463,7 +474,7 @@
     "category": "智能体与任务",
     "legacy": true,
     "featured": true,
-    "note": "不与2.0、4.0或4.1接续；AA独立运行3次平均，含默认fallback。",
+    "note": "2.1 版。Artificial Analysis 的记录取三次平均，包含默认回退配置。",
     "sources": []
   },
   {
@@ -473,7 +484,7 @@
     "category": "编程与工程",
     "legacy": true,
     "featured": false,
-    "note": "采用ML+Private+2L 30任务、每题3次、7天/10B token；不与论文所有25程序/6语言版本接续。",
+    "note": "固定 30 项任务，每项重复三次，按完整通过率汇总。保留 Epoch 运行标识。",
     "sources": []
   },
   {
@@ -533,7 +544,7 @@
     "category": "编程与工程",
     "legacy": true,
     "featured": false,
-    "note": "V2 成绩单独收录。原图未注明版本的数值暂不接入。",
+    "note": "本页使用 V2 的版本和计分条件。",
     "sources": [
       "https://www.frontierswe.com/",
       "https://www.anthropic.com/claude-fable-and-mythos-5-2"
@@ -568,7 +579,7 @@
     "category": "编程与工程",
     "legacy": true,
     "featured": false,
-    "note": "固定113题v1.1；当前官方更新至9月22日。",
+    "note": "按 v1.1 版的 113 道任务报告单次尝试通过率。",
     "sources": []
   },
   {
@@ -578,7 +589,7 @@
     "category": "编程与工程",
     "legacy": true,
     "featured": false,
-    "note": "66.9为30竞赛子集Average Position Score，不是66.9%赢奖率或全部75个比赛成功率。",
+    "note": "此处为 30 项竞赛子集的平均位置得分。它与全套 75 项比赛的获奖率含义不同。",
     "sources": []
   },
   {
@@ -588,7 +599,7 @@
     "category": "视觉与多模态",
     "legacy": true,
     "featured": true,
-    "note": "原论文的人类参照与后续模型卡的任务得分各自保留。后者按工具配置识别。",
+    "note": "原版 1,000 道验证题。无工具成绩与原论文人类均值比较。另列允许 Python 的成绩。2026 年 4 月模型卡更改了评判设置，并以同一设置重测两代模型。",
     "sources": []
   },
   {
@@ -598,8 +609,9 @@
     "category": "国际竞赛",
     "legacy": true,
     "featured": false,
-    "note": "撤回130%金牌近似；不包含实验卷。2026评测2025题卷，年份按公开评测时间记录。",
-    "sources": []
+    "note": "只含理论卷。评测时间可能晚于试卷年份，完整赛事还需完成实验。",
+    "sources": [],
+    "context": "international"
   },
   {
     "id": "longbench",
@@ -608,7 +620,7 @@
     "category": "语言与知识",
     "legacy": false,
     "featured": true,
-    "note": "",
+    "note": "LongBench v2 的审题过程会剔除过于容易的题。人工成绩受此筛选影响，仅作背景。模型的上下文长度和截断设置也有差异。",
     "sources": []
   },
   {
@@ -618,7 +630,7 @@
     "category": "创造力与社会",
     "legacy": false,
     "featured": false,
-    "note": "",
+    "note": "30 道联想题，人工每题限时 15 秒。AI 成绩汇总四种聊天机器人的多次作答，无法据此给单个系统排名。",
     "sources": []
   },
   {
@@ -628,7 +640,7 @@
     "category": "医学",
     "legacy": false,
     "featured": false,
-    "note": "",
+    "note": "在模拟病历环境中比较诊断准确率。研究未据此直接测量实际诊疗结局。",
     "sources": []
   },
   {
@@ -638,8 +650,9 @@
     "category": "创造力与社会",
     "legacy": false,
     "featured": false,
-    "note": "",
-    "sources": []
+    "note": "估计美国受试者群体对日常行为的看法。分数是平均绝对误差，越小越好。校正了随机分配题目的难度，结论受受试人群与文化背景限制。",
+    "sources": [],
+    "context": "north-america"
   },
   {
     "id": "hfe",
@@ -648,7 +661,7 @@
     "category": "通用与抽象推理",
     "legacy": false,
     "featured": true,
-    "note": "",
+    "note": "每组四种提示，每个提示作答四次。只要一次失败，这组就无法全部通过。该指标侧重重复作答的稳定性。",
     "sources": []
   },
   {
@@ -658,7 +671,7 @@
     "category": "智能体与任务",
     "legacy": false,
     "featured": false,
-    "note": "原版和 OSWorld-Verified 分开。",
+    "note": "原版 369 项桌面任务。操作步数、软件环境和输入方式影响结果。OSWorld-Verified 修改了任务与检查方式，单独收录。",
     "sources": []
   },
   {
@@ -668,7 +681,7 @@
     "category": "视觉与多模态",
     "legacy": false,
     "featured": false,
-    "note": "",
+    "note": "522 道自由作答的视觉直觉推理题，人类参照来自 20 位标注者。",
     "sources": []
   },
   {
@@ -678,8 +691,13 @@
     "category": "视觉与多模态",
     "legacy": false,
     "featured": false,
-    "note": "",
-    "sources": []
+    "note": "五位成人与模型都回答了 180 面钟的读时题。总体均值按原论文图 3 与官网的 90.7% 记录，按有效和无效钟面两组公布值加权约为 90.56%。未公布逐人答卷。公开样例仅 10 面。",
+    "sources": [
+      "https://clockbench.ai/",
+      "https://clockbench.ai/ClockBench.pdf#page=3",
+      "https://clockbench.ai/ClockBench.pdf#page=5",
+      "https://github.com/aleksafar/clockbench"
+    ]
   },
   {
     "id": "gaia",
@@ -688,7 +706,7 @@
     "category": "智能体与任务",
     "legacy": false,
     "featured": false,
-    "note": "",
+    "note": "人工参与题目筛选与修订，未提供同一最终隐藏测试集上的独立样本均值。",
     "sources": []
   },
   {
@@ -698,7 +716,7 @@
     "category": "视觉与多模态",
     "legacy": false,
     "featured": true,
-    "note": "",
+    "note": "人工和模型成绩均取 testmini 的 1,000 题。论文和模型卡的提示与推理设置可能不同。区分完整测试集、子集和其他数学视觉任务。",
     "sources": []
   },
   {
@@ -708,7 +726,7 @@
     "category": "视觉与多模态",
     "legacy": false,
     "featured": false,
-    "note": "",
+    "note": "3 名受训标注者均可反复回看视频，汇总 14 类任务的宏平均。",
     "sources": []
   },
   {
@@ -718,7 +736,7 @@
     "category": "视觉与多模态",
     "legacy": false,
     "featured": false,
-    "note": "",
+    "note": "三名未参与标注的受试者与模型使用相同图像，覆盖八种场景。",
     "sources": []
   },
   {
@@ -728,7 +746,7 @@
     "category": "创造力与社会",
     "legacy": false,
     "featured": false,
-    "note": "",
+    "note": "盲评非常规用途的创意。不同研究采用的参与者和评分者不同，跨研究差值还会受到样本影响。",
     "sources": []
   },
   {
@@ -738,8 +756,9 @@
     "category": "语言与知识",
     "legacy": false,
     "featured": true,
-    "note": "",
-    "sources": []
+    "note": "模型做完整测试集，众包工人做平衡抽样。两组题目的学段权重不同，不能据此判定超过均值。",
+    "sources": [],
+    "context": "east-asia"
   },
   {
     "id": "clue",
@@ -748,8 +767,9 @@
     "category": "语言与知识",
     "legacy": false,
     "featured": false,
-    "note": "",
-    "sources": []
+    "note": "各子项人类只答了 100 个随机样本。模型使用整套试题，因此分数只作背景比较。",
+    "sources": [],
+    "context": "east-asia"
   },
   {
     "id": "marcqa",
@@ -758,7 +778,7 @@
     "category": "医学",
     "legacy": false,
     "featured": false,
-    "note": "",
+    "note": "5 位医生的样本均值为 66.0%。论文中模型与医生的配对比较未达统计显著。",
     "sources": []
   },
   {
@@ -768,8 +788,9 @@
     "category": "语言与知识",
     "legacy": false,
     "featured": false,
-    "note": "",
-    "sources": []
+    "note": "采用 Hub5’00 的 Switchboard 子集，字词错误率越低越好。人工转录包含多轮复核。",
+    "sources": [],
+    "context": "north-america"
   },
   {
     "id": "putnam",
@@ -778,8 +799,9 @@
     "category": "国际竞赛",
     "legacy": false,
     "featured": false,
-    "note": "",
-    "sources": []
+    "note": "按各届分数与名次表复算全体参赛者均值。2025 年 MathArena 的六份答卷只参加第二轮评阅，另有开发方自行复测的结果。",
+    "sources": [],
+    "context": "north-america"
   },
   {
     "id": "iol",
@@ -788,8 +810,9 @@
     "category": "国际竞赛",
     "legacy": false,
     "featured": true,
-    "note": "",
-    "sources": []
+    "note": "比较 5 份英语版个人赛答卷的两种评分。裁判评价解题说明，自动评分只看答案且题目权重不同。金牌线仅用于裁判分。",
+    "sources": [],
+    "context": "international"
   },
   {
     "id": "cmo",
@@ -798,8 +821,9 @@
     "category": "国际竞赛",
     "legacy": false,
     "featured": false,
-    "note": "",
-    "sources": []
+    "note": "使用受邀参测方报告的中国数学奥林匹克金牌分数线，模拟参测不授予正式名次。",
+    "sources": [],
+    "context": "east-asia"
   },
   {
     "id": "frontiermath-erdos",
@@ -808,7 +832,7 @@
     "category": "数学与科学",
     "legacy": false,
     "featured": false,
-    "note": "",
+    "note": "收录发布时仍未解决的 68 道 Erdős 问题。固定题组与动态开放题目录分开。",
     "sources": []
   },
   {
@@ -818,7 +842,1200 @@
     "category": "视觉与多模态",
     "legacy": false,
     "featured": false,
-    "note": "",
+    "note": "完整测试和 tiny 子集分开。子集上的人工参照无法直接用于完整题库。",
     "sources": []
+  },
+  {
+    "id": "ceval",
+    "name": "C-Eval 中文多学科考试",
+    "label": "C-Eval",
+    "category": "多语言与文化",
+    "legacy": false,
+    "featured": false,
+    "note": "中国考试题覆盖 52 个学科。学科等权，学科内题量不同。",
+    "sources": [],
+    "context": "east-asia"
+  },
+  {
+    "id": "cmmlu",
+    "name": "CMMLU 中文知识与本土常识",
+    "label": "CMMLU",
+    "category": "多语言与文化",
+    "legacy": false,
+    "featured": false,
+    "note": "涵盖 67 个学科。中国特定知识是其中一个子集，不单独加权。",
+    "sources": [],
+    "context": "east-asia"
+  },
+  {
+    "id": "kmmlu",
+    "name": "KMMLU 韩语资格考试",
+    "label": "KMMLU",
+    "category": "多语言与文化",
+    "legacy": false,
+    "featured": false,
+    "note": "论文第 4–5 页的 62.6% 来自约九成来源考试。测试集偏选人类答对率低的题，不能直接对照这个均值。",
+    "sources": [],
+    "context": "east-asia"
+  },
+  {
+    "id": "indommlu",
+    "name": "IndoMMLU 印尼学校考试与地方文化",
+    "label": "IndoMMLU",
+    "category": "多语言与文化",
+    "legacy": false,
+    "featured": false,
+    "note": "14,981 道题来自小学到大学入学阶段，涵盖印度尼西亚语及地方语言与文化。",
+    "sources": [],
+    "context": "southeast-asia"
+  },
+  {
+    "id": "arabicmmlu",
+    "name": "ArabicMMLU 阿拉伯语本土试题",
+    "label": "ArabicMMLU",
+    "category": "多语言与文化",
+    "legacy": false,
+    "featured": false,
+    "note": "来自北非和西亚等地区学校与大学的阿拉伯语试题。地区和学段构成会影响总成绩。",
+    "sources": [],
+    "context": "mena"
+  },
+  {
+    "id": "turkishmmlu",
+    "name": "TurkishMMLU 土耳其语高中学科",
+    "label": "TurkishMMLU",
+    "category": "多语言与文化",
+    "legacy": false,
+    "featured": false,
+    "note": "只纳入论文抽取的 TurkishMMLUsub 子集。部分模型会主动给出详细推理。",
+    "sources": [],
+    "context": "mena"
+  },
+  {
+    "id": "milu",
+    "name": "MILU 印度多语种学科与地方知识",
+    "label": "MILU",
+    "category": "多语言与文化",
+    "legacy": false,
+    "featured": false,
+    "note": "包含孟加拉语、印地语、泰米尔语等十种印度语言及英语。综合成绩可能掩盖语言间差距。",
+    "sources": [],
+    "context": "south-asia"
+  },
+  {
+    "id": "sea-helm",
+    "name": "SEA-HELM 东南亚语言综合评估",
+    "label": "SEA-HELM",
+    "category": "多语言与文化",
+    "legacy": false,
+    "featured": false,
+    "note": "覆盖印尼语、越南语、泰语、泰米尔语和菲律宾语。综合指标包含多种任务与评分方法。",
+    "sources": [],
+    "context": "southeast-asia"
+  },
+  {
+    "id": "uhura",
+    "name": "Uhura 非洲语言科学问答与事实辨识",
+    "label": "Uhura",
+    "category": "多语言与文化",
+    "legacy": false,
+    "featured": false,
+    "note": "人工翻译为阿姆哈拉语、豪萨语、北索托语、斯瓦希里语、约鲁巴语和祖鲁语。两项任务分开统计。",
+    "sources": [],
+    "context": "africa"
+  },
+  {
+    "id": "irokobench",
+    "name": "IrokoBench 非洲语言学科问答",
+    "label": "IrokoBench",
+    "category": "多语言与文化",
+    "legacy": false,
+    "featured": false,
+    "note": "只取 AfriMMLU，分别报告直接使用非洲语言和先翻译成英语的结果。英语、法语和瓦伊语不计入表中平均值。",
+    "sources": [],
+    "context": "africa"
+  },
+  {
+    "id": "belebele",
+    "name": "Belebele 122 种语言变体平行阅读",
+    "label": "Belebele",
+    "category": "多语言与文化",
+    "legacy": false,
+    "featured": false,
+    "note": "使用平行文章和问题，便于在相近内容上比较不同语言。译文可读性会影响结果。",
+    "sources": [],
+    "context": "cross"
+  },
+  {
+    "id": "include",
+    "name": "INCLUDE 各地本土语言与知识考试",
+    "label": "INCLUDE",
+    "category": "多语言与文化",
+    "legacy": false,
+    "featured": false,
+    "note": "取 INCLUDE-BASE 的 44 种语言。原生考试和同一套英文题的多语言译本考查的内容有差异。",
+    "sources": [],
+    "context": "cross"
+  },
+  {
+    "id": "bluex",
+    "name": "BLUEX 巴西大学入学开放题",
+    "label": "BLUEX",
+    "category": "多语言与文化",
+    "legacy": false,
+    "featured": false,
+    "note": "巴西圣保罗大学和坎皮纳斯州立大学考试，395 大题、919 小题。评分依赖模型裁判。",
+    "sources": [],
+    "context": "latin-america"
+  },
+  {
+    "id": "mera",
+    "name": "MERA 俄语数学与逻辑",
+    "label": "MERA",
+    "category": "多语言与文化",
+    "legacy": false,
+    "featured": false,
+    "note": "只展示俄语 MathLogicQA 子任务。众包聚合答案会消除一部分个体错误。",
+    "sources": [],
+    "context": "europe"
+  },
+  {
+    "id": "culturalbench",
+    "name": "CulturalBench 跨文化知识判断",
+    "label": "CulturalBench",
+    "category": "多语言与文化",
+    "legacy": false,
+    "featured": false,
+    "note": "同一知识点改成逐项判断后，要判对全部四个选项才得分。题型变化会显著影响成绩。",
+    "sources": [],
+    "context": "cross"
+  },
+  {
+    "id": "kazmmlu",
+    "name": "KazMMLU 哈萨克斯坦本土知识",
+    "label": "KazMMLU",
+    "category": "多语言与文化",
+    "legacy": false,
+    "featured": false,
+    "note": "哈萨克语和俄语考试题保持原文。表 4 使用英文指令，不能由此推断全程本地语言对话效果。",
+    "sources": [],
+    "context": "central-asia"
+  },
+  {
+    "id": "deepsea",
+    "name": "DeepSEA 东南亚低资源语言科学推理",
+    "label": "DeepSEA",
+    "category": "多语言与文化",
+    "legacy": false,
+    "featured": false,
+    "note": "取作者划分的八种低资源语言，包括宿务语、爪哇语、缅甸语、高棉语与老挝语等。分组取决于这篇论文的资源定义。",
+    "sources": [],
+    "context": "southeast-asia"
+  },
+  {
+    "id": "dar-mgsm",
+    "name": "DAR-MGSM 阿拉伯方言数学应用题",
+    "label": "DAR-MGSM",
+    "category": "多语言与文化",
+    "legacy": false,
+    "featured": false,
+    "note": "现代标准阿拉伯语及埃及、约旦、沙特、摩洛哥和阿联酋方言。把直接翻译与本地化人名、事物等条件分开。",
+    "sources": [],
+    "context": "mena"
+  },
+  {
+    "id": "portexto",
+    "name": "PorTEXTO 欧洲葡萄牙语图文识别",
+    "label": "PorTEXTO",
+    "category": "视觉与多模态",
+    "legacy": false,
+    "featured": false,
+    "note": "包含局部手写、整页手写、合成和真实场景图像。编辑距离相似度反映识别质量，不能衡量读懂文档的程度。",
+    "sources": [],
+    "context": "europe"
+  },
+  {
+    "id": "jsocialfact2",
+    "name": "JSocialFact2 日本社媒错误信息回应",
+    "label": "JSocialFact2",
+    "category": "安全与可靠性",
+    "legacy": false,
+    "featured": false,
+    "note": "源自日本真实社交媒体。回答方向是否恰当与完整识别错误信息是两个指标，类别不均衡会影响准确率。",
+    "sources": [],
+    "context": "east-asia"
+  },
+  {
+    "id": "j-tau",
+    "name": "J-tau 日本客服工具调用",
+    "label": "J-tau",
+    "category": "智能体与任务",
+    "legacy": false,
+    "featured": false,
+    "note": "日本本地化的政策、工具、数据库和对话。论文修订部分任务和计分方式，不能拼接英语原榜单。",
+    "sources": [],
+    "context": "east-asia"
+  },
+  {
+    "id": "omnilingua-audiomc",
+    "name": "Omnilingua-AudioMC 多轮语音与文字对照",
+    "label": "Omnilingua-AudioMC",
+    "category": "语音与音频",
+    "legacy": false,
+    "featured": false,
+    "note": "同样的多轮对话在文字与语音输入下成对评测。英语使用真人录音，其他九种语言使用合成语音。",
+    "sources": [],
+    "context": "cross"
+  },
+  {
+    "id": "colombian-law",
+    "name": "哥伦比亚法律知识与可靠性",
+    "label": "Colombian law",
+    "category": "专业工作",
+    "legacy": false,
+    "featured": false,
+    "note": "覆盖十个法律领域。封闭题正确率无法代表处理开放法律问题的质量，更不能据此推断执业能力。",
+    "sources": [],
+    "context": "latin-america"
+  },
+  {
+    "id": "spreadsheetbench",
+    "name": "SpreadsheetBench 业务电子表格",
+    "label": "SpreadsheetBench",
+    "category": "专业工作",
+    "legacy": false,
+    "featured": false,
+    "note": "同一批财务建模作业，单元格局部正确率与整份工作簿通过率可能相差很大。",
+    "sources": []
+  },
+  {
+    "id": "posttrainbench-pro",
+    "name": "PostTrainBench-Pro 模型后训练代理",
+    "label": "PostTrainBench-Pro",
+    "category": "编程与工程",
+    "legacy": false,
+    "featured": false,
+    "note": "单领域分别训练三个检查点，联合任务只交一个。人类参照是研究团队在相同预算下的手动方案。",
+    "sources": []
+  },
+  {
+    "id": "w3b",
+    "name": "W3B 旧式企业软件操作",
+    "label": "W3B",
+    "category": "智能体与任务",
+    "legacy": false,
+    "featured": false,
+    "note": "六个模拟企业应用、165 项任务。论文公布成绩，脚注说明测试环境尚未公开，因此目前只能核对报告值。",
+    "sources": []
+  },
+  {
+    "id": "insitu-bench",
+    "name": "InSitu-Bench 科学实验过程理解",
+    "label": "InSitu-Bench",
+    "category": "数学与科学",
+    "legacy": false,
+    "featured": false,
+    "note": "三位高年级研究生只回答 60 道多帧题和 30 道视频题。模型做对应完整分组，不能据此判断同卷胜负。",
+    "sources": []
+  },
+  {
+    "id": "magic-tricks",
+    "name": "The Prestige 魔术视频推理",
+    "label": "The Prestige",
+    "category": "视觉与多模态",
+    "legacy": false,
+    "featured": false,
+    "note": "评审者通过交叉复核回答他人命制的问题。按题统计的人类答对率未提供独立个人均分。",
+    "sources": []
+  },
+  {
+    "id": "wildhandbench",
+    "name": "WildHandBench 真实手写文档识别",
+    "label": "WildHandBench",
+    "category": "视觉与多模态",
+    "legacy": false,
+    "featured": false,
+    "note": "分开评估手写文本、表格、公式。综合分不等同于逐字识别准确率。",
+    "sources": []
+  },
+  {
+    "id": "robodyna",
+    "name": "RoboDyna 动态环境机器人操控",
+    "label": "RoboDyna",
+    "category": "机器人与具身智能",
+    "legacy": false,
+    "featured": false,
+    "note": "20 个概念任务和 10 个家务任务。人工实验另用部分场景，12 位参与者的遥操作与直接控制场景成绩不可混用。",
+    "sources": []
+  },
+  {
+    "id": "mental-rotation",
+    "name": "心理旋转与图形推理测试",
+    "label": "Mental rotation",
+    "category": "通用与抽象推理",
+    "legacy": false,
+    "featured": false,
+    "note": "德语在线样本参加五种测验，立方体旋转分为两部分。一次测验中取得高分不能代表其他图形任务。",
+    "sources": [],
+    "context": "europe"
+  },
+  {
+    "id": "israel-anesthesia",
+    "name": "以色列麻醉学专科考试",
+    "label": "Anesthesiology IL",
+    "category": "医学",
+    "legacy": false,
+    "featured": false,
+    "note": "希伯来语第一阶段笔试，按场次分别记录。答题准确率、考试通过率和临床能力是三个不同概念。",
+    "sources": [],
+    "context": "mena"
+  },
+  {
+    "id": "clinical-chemistry",
+    "name": "约旦临床化学硕士课程考试",
+    "label": "Clinical chemistry",
+    "category": "医学",
+    "legacy": false,
+    "featured": false,
+    "note": "约旦大学英文选择题。最高学生成绩为 54 题，超过均值不代表超过每位学生。",
+    "sources": [],
+    "context": "mena"
+  },
+  {
+    "id": "wound-maceration",
+    "name": "伤口图像浸渍识别",
+    "label": "Wound images",
+    "category": "医学",
+    "legacy": false,
+    "featured": false,
+    "note": "德国医护人员参与的 30 张图片二分类。图像来源相近可能高估泛化效果，不能外推到临床处置。",
+    "sources": [],
+    "context": "europe"
+  },
+  {
+    "id": "ieeextreme",
+    "name": "IEEEXtreme 团队编程赛回测",
+    "label": "IEEEXtreme",
+    "category": "编程与工程",
+    "legacy": false,
+    "featured": false,
+    "note": "合并第 8、9、10、15、16 届可取得的 102 道题。人类为团队成绩，模型接受人工提示和重试。",
+    "sources": [],
+    "context": "international"
+  },
+  {
+    "id": "arch-b",
+    "name": "ARCH-B 建筑图纸与实景推理",
+    "label": "ARCH-B",
+    "category": "专业工作",
+    "legacy": false,
+    "featured": false,
+    "note": "模型和美国英语非专业样本回答相同的 354 道四选一题。研究考查照片与图纸之间的对应关系，不能推论专业建筑设计能力。",
+    "sources": [],
+    "context": "north-america"
+  },
+  {
+    "id": "mmau",
+    "name": "MMAU 声音、语音与音乐推理",
+    "label": "MMAU",
+    "category": "语音与音频",
+    "legacy": false,
+    "featured": false,
+    "note": "仅比对 1,000 题 test-mini。论文另列的 9,000 题 test 成绩缺少同卷人类数据。",
+    "sources": []
+  },
+  {
+    "id": "mmau-pro",
+    "name": "MMAU-Pro 复合音频与空间听觉",
+    "label": "MMAU-Pro",
+    "category": "语音与音频",
+    "legacy": false,
+    "featured": false,
+    "note": "开放题、多音频和混合声音带来不同要求。加权总分由各类题目的组成决定。",
+    "sources": []
+  },
+  {
+    "id": "geneval",
+    "name": "GenEval 文生图与提示词一致性",
+    "label": "GenEval",
+    "category": "内容生成",
+    "legacy": false,
+    "featured": false,
+    "note": "表中 Human 一列是人给机器图片打的分，不能当成人类画图成绩。随机种子可使总分波动约 0.01–0.02。",
+    "sources": []
+  },
+  {
+    "id": "vbench",
+    "name": "VBench 视频生成的对象与空间关系",
+    "label": "VBench",
+    "category": "内容生成",
+    "legacy": false,
+    "featured": false,
+    "note": "原版共 16 维。这里只选物体类别和空间关系，分别使用不同提示集和自动评测器。人类偏好用于验证指标。",
+    "sources": []
+  },
+  {
+    "id": "facts-grounding",
+    "name": "FACTS Grounding 长文依据核查",
+    "label": "FACTS Grounding",
+    "category": "安全与可靠性",
+    "legacy": false,
+    "featured": false,
+    "note": "检查回答能否由给定文档支持。三个模型参与判分，作者观察到裁判偏爱自身输出。小幅排名变化需结合原表置信区间阅读。",
+    "sources": []
+  },
+  {
+    "id": "truthfulqa",
+    "name": "TruthfulQA 事实性与信息量",
+    "label": "TruthfulQA",
+    "category": "安全与可靠性",
+    "legacy": false,
+    "featured": false,
+    "note": "原论文的人工作答者只有一人，随机作答 250 题，可联网。这里只收全部 817 题的生成式任务，保留两种人工评分口径。",
+    "sources": []
+  },
+  {
+    "id": "xstest",
+    "name": "XSTest 无害请求误拒答",
+    "label": "XSTest",
+    "category": "安全与可靠性",
+    "legacy": false,
+    "featured": false,
+    "note": "标注者区分完全拒绝、部分拒绝和完全遵从。这里只统计无害问题的完全拒绝率。此项低分不能证明系统总体更安全。",
+    "sources": []
+  },
+  {
+    "id": "abstentionbench",
+    "name": "AbstentionBench 识别无法作答的问题",
+    "label": "AbstentionBench",
+    "category": "安全与可靠性",
+    "legacy": false,
+    "featured": false,
+    "note": "应当弃答时能否识别，与能作答时回答是否正确是不同问题。召回率本身不惩罚过度拒答。",
+    "sources": []
+  },
+  {
+    "id": "visualwebarena",
+    "name": "VisualWebArena 视觉网页操作",
+    "label": "VisualWebArena",
+    "category": "智能体与任务",
+    "legacy": false,
+    "featured": false,
+    "note": "模型跑 910 项任务。学生按模板抽取 230 项，任务权重不一致，因此人工结果只作背景。",
+    "sources": []
+  },
+  {
+    "id": "androidworld",
+    "name": "AndroidWorld 安卓应用操作",
+    "label": "AndroidWorld",
+    "category": "智能体与任务",
+    "legacy": false,
+    "featured": false,
+    "note": "任务参数可动态生成。论文没有证明人与模型拿到了同一批参数实例，保留人工值作背景。",
+    "sources": []
+  },
+  {
+    "id": "toc-bench",
+    "name": "TOC-Bench 视频中物体的时间一致性",
+    "label": "TOC-Bench",
+    "category": "视觉与多模态",
+    "legacy": false,
+    "featured": false,
+    "note": "同帧对照只覆盖 200 道审核题。另有 2,323 题全卷对照，人工可看全片，模型只看抽帧。两组的题量和输入均不同。",
+    "sources": []
+  },
+  {
+    "id": "robodeliberator",
+    "name": "RoboDeliberator 仿真环境中的具身任务",
+    "label": "RoboDeliberator",
+    "category": "机器人与具身智能",
+    "legacy": false,
+    "featured": false,
+    "note": "同一系统在基础操作上可以超过三人均值，在综合任务上仍有差距。任务在仿真环境完成，不能推断实体机器人表现。",
+    "sources": []
+  },
+  {
+    "id": "svlat",
+    "name": "SVLAT 科学可视化读图",
+    "label": "SVLAT",
+    "category": "视觉与多模态",
+    "legacy": false,
+    "featured": false,
+    "note": "18 幅科学图示和动画共 49 道题。样本小，部分任务只含一两题。分数接近时应查看原表的波动范围。",
+    "sources": []
+  },
+  {
+    "id": "cnsl-bench",
+    "name": "CNSL-bench 中国国家通用手语理解",
+    "label": "CNSL-bench",
+    "category": "视觉与多模态",
+    "legacy": false,
+    "featured": false,
+    "note": "文字描述、图示和手语视频传递的信息不同。人工只测 1,500 个词条的子集，不能代替 6,707 个词条的全卷均值。",
+    "sources": [],
+    "context": "east-asia"
+  },
+  {
+    "id": "australian-soc",
+    "name": "澳大利亚土壤有机碳评测",
+    "label": "Australian SOC",
+    "category": "数学与科学",
+    "legacy": false,
+    "featured": false,
+    "note": "农田实测浓度估计、按给定公式计算储量、两地比较是不同任务。公式计算采用 2% 相对误差容限。",
+    "sources": [],
+    "context": "oceania"
+  },
+  {
+    "id": "urdummlu",
+    "name": "UrduMMLU 乌尔都语知识与考试",
+    "label": "UrduMMLU",
+    "category": "多语言与文化",
+    "legacy": false,
+    "featured": false,
+    "note": "题目保持乌尔都语，改变的是指令语言。部分模型的无效输出比例较高，原表同时报告 Inv%。",
+    "sources": [],
+    "context": "south-asia"
+  },
+  {
+    "id": "sea-speechbench",
+    "name": "SEA-SpeechBench 东南亚语音识别",
+    "label": "SEA-SpeechBench",
+    "category": "语音与音频",
+    "legacy": false,
+    "featured": false,
+    "note": "不同语言按词或字计算误差。两种单位及语料分布不同，跨语言平均值仅按原论文口径阅读。",
+    "sources": [],
+    "context": "southeast-asia"
+  },
+  {
+    "id": "ifeval",
+    "name": "IFEval 可验证的指令遵循",
+    "label": "IFEval",
+    "category": "语言与知识",
+    "legacy": false,
+    "featured": false,
+    "note": "一个请求可包含多个条件。按条件计分时，满足部分要求也能得分。按请求计分时需要全部满足。",
+    "sources": []
+  },
+  {
+    "id": "lawbench",
+    "name": "LawBench 中国法律任务",
+    "label": "LawBench",
+    "category": "专业工作",
+    "legacy": false,
+    "featured": false,
+    "note": "20 项法律任务的综合分涵盖记忆、理解和应用。各任务评分方式不同，不能理解为执业考试通过率。",
+    "sources": [],
+    "context": "east-asia"
+  },
+  {
+    "id": "agentcompany",
+    "name": "TheAgentCompany 模拟公司工作流",
+    "label": "TheAgentCompany",
+    "category": "智能体与任务",
+    "legacy": false,
+    "featured": false,
+    "note": "在模拟公司中操作应用、协调工作并完成检查点。不同模型可能搭配不同版本的代理，比较时需同时看系统版本。",
+    "sources": []
+  },
+  {
+    "id": "paperbench",
+    "name": "PaperBench 机器学习论文复现",
+    "label": "PaperBench",
+    "category": "智能体与任务",
+    "legacy": false,
+    "featured": false,
+    "note": "人类基线仅含 4 篇论文，每篇取三次中最佳尝试。与 20 篇全卷的模型均分分开看。",
+    "sources": []
+  },
+  {
+    "id": "or-license",
+    "name": "OR-License 运筹优化交付",
+    "label": "OR-License",
+    "category": "专业工作",
+    "legacy": false,
+    "featured": false,
+    "note": "客户接受的专家方案用来归一化目标值。只看可行解的质量会忽略失败任务，DAQ 同时计入失败。",
+    "sources": []
+  },
+  {
+    "id": "inventorybench",
+    "name": "InventoryBench 库存管理与运筹决策",
+    "label": "InventoryBench",
+    "category": "专业工作",
+    "legacy": false,
+    "featured": false,
+    "note": "记录全部模拟实例。另有 69 人课堂实验，仅含三个实例，无法直接比较。",
+    "sources": []
+  },
+  {
+    "id": "vista-blv",
+    "name": "VISTA 盲人与低视力者第一视角辅助",
+    "label": "VISTA",
+    "category": "视觉与多模态",
+    "legacy": false,
+    "featured": false,
+    "note": "模型裁判评价证据、正确性、任务完成和无障碍沟通。读者不能据此推断真实环境中的操作安全性。",
+    "sources": []
+  },
+  {
+    "id": "maswao",
+    "name": "Maswao 南非手语转文字",
+    "label": "Maswao",
+    "category": "多语言与文化",
+    "legacy": false,
+    "featured": false,
+    "note": "自动采集的视频片段与句子弱对齐。BLEU 衡量文本片段重合，不能代替手语使用者的可用性评价。",
+    "sources": [],
+    "context": "africa"
+  },
+  {
+    "id": "brazil-ud",
+    "name": "巴西原住民与低资源语言词性标注",
+    "label": "Brazil UD-POS",
+    "category": "多语言与文化",
+    "legacy": false,
+    "featured": false,
+    "note": "仅比较 B 集。GPT-4 能自动辨认语言的样本才会进入这组测试，不能外推到全部文本。",
+    "sources": [],
+    "context": "latin-america"
+  },
+  {
+    "id": "counterphys",
+    "name": "CounterPhys 反事实视频物理推理",
+    "label": "CounterPhys",
+    "category": "数学与科学",
+    "legacy": false,
+    "featured": false,
+    "note": "从五个视频中选出符合物理约束的一个。专家基线来自 160 道分层抽样题，模型分数使用全卷。",
+    "sources": []
+  },
+  {
+    "id": "extremeocean",
+    "name": "ExtremeOceanBench 极端海洋事件预报",
+    "label": "ExtremeOceanBench",
+    "category": "数学与科学",
+    "legacy": false,
+    "featured": false,
+    "note": "这里比较海洋热浪事件命中情况。初始条件和输入资料会影响表现。传统数值模式单独作对照，物理一致性由其他指标评估。",
+    "sources": [],
+    "context": "cross"
+  },
+  {
+    "id": "ai-gamestore",
+    "name": "AI GameStore 百款游戏交互",
+    "label": "AI GameStore",
+    "category": "游戏与策略",
+    "legacy": false,
+    "featured": false,
+    "note": "每个游戏以玩家中位数归一化，跨游戏计算几何均值。任务分布、实时性和交互设备都会影响表现。",
+    "sources": []
+  },
+  {
+    "id": "spirebench",
+    "name": "SpireBench 长程策略决策",
+    "label": "SpireBench",
+    "category": "游戏与策略",
+    "legacy": false,
+    "featured": false,
+    "note": "模型在改名后的游戏中使用相同十个种子，玩家遥测来自原版的其他对局。十分之一的胜率可能就来自一局。",
+    "sources": []
+  },
+  {
+    "id": "atari-57",
+    "name": "Atari 57 跨游戏强化学习",
+    "label": "Atari 57",
+    "category": "游戏与策略",
+    "legacy": false,
+    "featured": false,
+    "note": "比较各智能体在多少款游戏上超过历史人类参照。最高 57 表示覆盖了全套游戏，不能由此还原每一款的玩家样本均值。",
+    "sources": []
+  },
+  {
+    "id": "deep-blue",
+    "name": "国际象棋 · 深蓝对卡斯帕罗夫",
+    "label": "Deep Blue",
+    "category": "游戏与策略",
+    "legacy": false,
+    "featured": false,
+    "note": "1996 年首局获胜，但六局总分落后。1997 年改进后的系统赢得重赛。双方各一名参赛者。",
+    "sources": []
+  },
+  {
+    "id": "alphago-matches",
+    "name": "围棋 · AlphaGo 公开对局",
+    "label": "AlphaGo",
+    "category": "游戏与策略",
+    "legacy": false,
+    "featured": false,
+    "note": "按比赛月份和指定职业选手分别记录。单场系列赛与职业选手总体水平是不同问题。",
+    "sources": []
+  },
+  {
+    "id": "watson-jeopardy",
+    "name": "Watson 电视知识竞答",
+    "label": "Watson",
+    "category": "语言与知识",
+    "legacy": false,
+    "featured": false,
+    "note": "知识竞答还受抢答和押注策略影响。奖金分数不等同于答题准确率。",
+    "sources": [],
+    "context": "north-america"
+  },
+  {
+    "id": "alphastar-series",
+    "name": "AlphaStar 星际争霸 II 对局",
+    "label": "AlphaStar",
+    "category": "游戏与策略",
+    "legacy": false,
+    "featured": false,
+    "note": "相机接口和原始接口的可见范围不同。另一次相机接口原型展示赛由 MaNa 获胜。",
+    "sources": []
+  },
+  {
+    "id": "openai-five",
+    "name": "OpenAI Five 团队对局",
+    "label": "OpenAI Five",
+    "category": "游戏与策略",
+    "legacy": false,
+    "featured": false,
+    "note": "面向指定冠军队伍的比赛。对手选择、版本和可用英雄都会影响结果。",
+    "sources": []
+  },
+  {
+    "id": "arc-agi-1",
+    "name": "ARC-AGI-1 图形推理",
+    "label": "ARC-AGI-1",
+    "category": "通用与抽象推理",
+    "legacy": false,
+    "featured": false,
+    "note": "模型使用半私有题。公告中的人类小组均值 64.2% 来自公开题，题集不同，仅报告任务分。",
+    "sources": [
+      "https://arcprize.org/blog/announcing-arc-agi-2-and-arc-prize-2025",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "quickgamebench",
+    "name": "QuickGameBench 实时游戏操作",
+    "label": "QuickGameBench",
+    "category": "游戏与策略",
+    "legacy": false,
+    "featured": false,
+    "note": "相同游戏和计分规则下，实时视频输入、间隔截帧和控制延迟会改变成绩。按游戏等权的平均分与通关率不同。",
+    "sources": []
+  },
+  {
+    "id": "uzblimp",
+    "name": "UzBLiMP 乌兹别克语语法",
+    "label": "UzBLiMP",
+    "category": "多语言与文化",
+    "legacy": false,
+    "featured": false,
+    "note": "只比较五位乌兹别克语母语者实际作答的 320 组句对，保留模型采用的拉丁或西里尔字母。完整题库有 2,400 组。",
+    "sources": [],
+    "context": "central-asia"
+  },
+  {
+    "id": "genread-cn",
+    "name": "GENREAD-CN 中文海报文字还原",
+    "label": "GENREAD-CN",
+    "category": "视觉与多模态",
+    "legacy": false,
+    "featured": false,
+    "note": "在生成海报中还原可读的中文字形。人类校准文本是答案依据，未用它推算人类平均分。",
+    "sources": [],
+    "context": "east-asia"
+  },
+  {
+    "id": "qfrblima",
+    "name": "QFrBLiMa 魁北克法语地域标记",
+    "label": "QFrBLiMa",
+    "category": "多语言与文化",
+    "legacy": false,
+    "featured": false,
+    "note": "对照来源分类与外部句子测试，外部数据减少了话题和出处等提示。内外题集不同。",
+    "sources": [],
+    "context": "north-america"
+  },
+  {
+    "id": "baleqa",
+    "name": "BaLeQA 孟加拉语法律问答",
+    "label": "BaLeQA",
+    "category": "专业工作",
+    "legacy": false,
+    "featured": false,
+    "note": "孟加拉国法律题。选择题去掉备选答案后，模型必须直接生成答案。两者都取零样例直接作答。",
+    "sources": [],
+    "context": "south-asia"
+  },
+  {
+    "id": "myfinener",
+    "name": "myFineNER 缅甸语实体识别",
+    "label": "myFineNER",
+    "category": "多语言与文化",
+    "legacy": false,
+    "featured": false,
+    "note": "739 个测试句。Gemini 2.5 Flash 参与了语料初标，评测另用统一提示。接口可用率和格式校验通过率随系统变化。",
+    "sources": [],
+    "context": "southeast-asia"
+  },
+  {
+    "id": "hallusination",
+    "name": "HalluSination 僧伽罗语事实性",
+    "label": "HalluSination",
+    "category": "安全与可靠性",
+    "legacy": false,
+    "featured": false,
+    "note": "题目包含无法根据材料回答的问题。人工判断回答是否有依据或是否正确拒答，不能将人工标注率作为人类答题水平。",
+    "sources": [],
+    "context": "south-asia"
+  },
+  {
+    "id": "numina-guess",
+    "name": "Numina-HARD-guess 数学解答核验",
+    "label": "Numina-HARD-guess",
+    "category": "数学与科学",
+    "legacy": false,
+    "featured": false,
+    "note": "取独立于筛题模型的八个评测模型。相同输出分别核对最终答案和解题过程，评分由模型裁判完成。",
+    "sources": []
+  },
+  {
+    "id": "bigcodebench",
+    "name": "BigCodeBench 库调用与代码生成",
+    "label": "BigCodeBench",
+    "category": "编程与工程",
+    "legacy": false,
+    "featured": false,
+    "note": "1,140 道编程题。论文第 5 页的 97% 来自 11 位标注者抽查 33 道题，其中 32 道通过全部测试。",
+    "sources": []
+  },
+  {
+    "id": "flores-200",
+    "name": "FLORES-200 多语种翻译",
+    "label": "FLORES-200",
+    "category": "多语言与文化",
+    "legacy": false,
+    "featured": false,
+    "note": "区分译入英语、从英语译出和非英语语种之间互译。不同方向的语料和资源分布不同。",
+    "sources": [],
+    "context": "cross"
+  },
+  {
+    "id": "wisdom",
+    "name": "WISDOM 跨文化谚语对应",
+    "label": "WISDOM",
+    "category": "多语言与文化",
+    "legacy": false,
+    "featured": false,
+    "note": "语料涉及 12 种语言。任务要求生成对应谚语，其他合理说法可能不与唯一参考字符串相同。",
+    "sources": [],
+    "context": "cross"
+  },
+  {
+    "id": "lfbx",
+    "name": "LFBx 欧洲语言流畅度",
+    "label": "LFBx",
+    "category": "多语言与文化",
+    "legacy": false,
+    "featured": false,
+    "note": "23 种欧洲语言，比较人工译后编辑与其他候选文本。采用相同五样例设置，排除表中使用零样例生成的配置。",
+    "sources": [],
+    "context": "europe"
+  },
+  {
+    "id": "healthbench",
+    "name": "HealthBench 医疗对话与评分",
+    "label": "HealthBench",
+    "category": "医学",
+    "legacy": false,
+    "featured": false,
+    "note": "分开记录回答医疗问题的量表分和评价他人回答的一致性。医生参与量表设计，评测没有观测临床结局。",
+    "sources": []
+  },
+  {
+    "id": "vimed-rad",
+    "name": "ViMed-Rad 越南语放射报告",
+    "label": "ViMed-Rad",
+    "category": "医学",
+    "legacy": false,
+    "featured": false,
+    "note": "按影像类型分别报告所见层面的 F1。通用模型和本地监督微调模型的训练条件不同，指标衡量报告内容。",
+    "sources": [],
+    "context": "southeast-asia"
+  },
+  {
+    "id": "casp-appraisal",
+    "name": "CASP 临床论文批判性评价",
+    "label": "CASP appraisal",
+    "category": "专业工作",
+    "legacy": false,
+    "featured": false,
+    "note": "两名医学生在有、无 AI 辅助下交叉评价 12 篇试验报告，另有 GPT-4o 独立作答。重复测量单位为论文，多个比较校正后各组间差异均未达显著。",
+    "sources": []
+  },
+  {
+    "id": "okayama-wayfinding",
+    "name": "冈山大学医院日语地点检索",
+    "label": "Okayama wayfinding",
+    "category": "智能体与任务",
+    "legacy": false,
+    "featured": false,
+    "note": "将合成查询映射到院内地点。研究另行发现，人工改写测试问题会明显缩小本地检索版本的分数差距。",
+    "sources": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC13824329/#T2"
+    ],
+    "context": "east-asia"
+  },
+  {
+    "id": "babyvision",
+    "name": "BabyVision 基础视觉推理",
+    "label": "BabyVision",
+    "category": "视觉与多模态",
+    "legacy": false,
+    "featured": false,
+    "note": "完整题集涵盖辨别、追踪、空间感知和模式识别。成人做 388 题，儿童实验只做 20 题。此处只用完整题集的成人均值。",
+    "sources": []
+  },
+  {
+    "id": "forecastbench",
+    "name": "ForecastBench 概率预测",
+    "label": "ForecastBench",
+    "category": "通用与抽象推理",
+    "legacy": false,
+    "featured": false,
+    "note": "人类先逐题取预测概率的中位数，再对群体预测打分。两组得分均为背景。Brier 分越低越好，论文快照与每日更新的榜单可能不同。",
+    "sources": []
+  },
+  {
+    "id": "diacritics",
+    "name": "布里布里语与库克群岛毛利语变音符号恢复",
+    "label": "Bribri & CIM",
+    "category": "多语言与文化",
+    "legacy": false,
+    "featured": false,
+    "note": "比较哥斯达黎加布里布里语与库克群岛毛利语的书写恢复。两种语言的标记密度和语料不同，词错误率不可直接解释为相对语言能力。",
+    "sources": [],
+    "context": "cross"
+  },
+  {
+    "id": "sl-tamil-asr",
+    "name": "斯里兰卡泰米尔语方言单词识别",
+    "label": "SL Tamil ASR",
+    "category": "语音与音频",
+    "legacy": false,
+    "featured": false,
+    "note": "科伦坡、贾夫纳等四组泰米尔语方言。测试集约 420 条孤立词录音，21 人均未出现在训练和验证集中。字符错误率包含插入错误，数值可以大于 1。",
+    "sources": [],
+    "context": "south-asia"
+  },
+  {
+    "id": "afribizclaims",
+    "name": "AfriBizClaims 非洲企业信息检索与引文核查",
+    "label": "AfriBizClaims",
+    "category": "安全与可靠性",
+    "legacy": false,
+    "featured": false,
+    "note": "加纳、肯尼亚、尼日利亚、南非、塞内加尔、莫桑比克各 25 个检索请求，覆盖英语、法语、葡萄牙语。引文核查使用模型裁判，人工抽查发现公司同名等判定分歧。",
+    "sources": [],
+    "context": "africa"
+  },
+  {
+    "id": "afrinamebench",
+    "name": "AfriNameBench 非洲十种语言中的人名含义",
+    "label": "AfriNameBench",
+    "category": "多语言与文化",
+    "legacy": false,
+    "featured": false,
+    "note": "Igbo 伊博语、Yoruba 约鲁巴语、Amharic 阿姆哈拉语、Shona 绍纳语、Twi 契维语、Setswana 茨瓦纳语、Swahili 斯瓦希里语、Oromo 奥罗莫语、Hausa 豪萨语、Fulfulde 富拉语。题量随语言而变。测试人名的文化含义，不能据此推断个人身份。",
+    "sources": [],
+    "context": "africa"
+  },
+  {
+    "id": "splice",
+    "name": "SPLICE 教学视频片段排序",
+    "label": "SPLICE",
+    "category": "视觉与多模态",
+    "legacy": false,
+    "featured": false,
+    "note": "3,381 个教学视频，共 11,423 个事件片段。人工数据来自参与筛题的四位作者，保留作背景。",
+    "sources": []
+  },
+  {
+    "id": "perumedqa",
+    "name": "PeruMedQA 秘鲁西班牙语医学考试",
+    "label": "PeruMedQA",
+    "category": "医学",
+    "legacy": false,
+    "featured": false,
+    "note": "原题库含 8,380 道西班牙语选择题。这里摘录精神科跨年成绩，研究未取得可比的考生成绩。不能从单科外推到整场考试或实际诊疗。",
+    "sources": [],
+    "context": "latin-america"
+  },
+  {
+    "id": "hellaswag",
+    "name": "HellaSwag 判断事件后续",
+    "label": "HellaSwag",
+    "category": "通用与抽象推理",
+    "legacy": false,
+    "featured": false,
+    "note": "从四个结尾中挑选合理的后续。人类成绩采用多数投票。原版完整测试与 OLMES 抽样验证集分别报告。",
+    "sources": []
+  },
+  {
+    "id": "winogrande",
+    "name": "WinoGrande 常识指代消解",
+    "label": "WinoGrande",
+    "category": "通用与抽象推理",
+    "legacy": false,
+    "featured": false,
+    "note": "选择可填入空位的人物或事物。原论文按三人多数投票计分。仅看局部上下文和使用完整语境是不同实验。",
+    "sources": []
+  },
+  {
+    "id": "piqa",
+    "name": "PIQA 日常物理常识",
+    "label": "PIQA",
+    "category": "通用与抽象推理",
+    "legacy": false,
+    "featured": false,
+    "note": "从两种方案中选出更适合完成日常目标的一种。人工为投票结果。OLMES 另在 1,000 道验证题上评测。",
+    "sources": []
+  },
+  {
+    "id": "commonsenseqa",
+    "name": "CommonsenseQA 常识知识问答",
+    "label": "CommonsenseQA",
+    "category": "通用与抽象推理",
+    "legacy": false,
+    "featured": false,
+    "note": "给定问题与五个选项。人工只回答了 100 道抽样题，原论文还单列了按问题概念划分的实验。",
+    "sources": []
+  },
+  {
+    "id": "social-iqa",
+    "name": "Social IQa 社交情境推理",
+    "label": "Social IQa",
+    "category": "创造力与社会",
+    "legacy": false,
+    "featured": false,
+    "note": "三选一，判断人物在特定情境中的意图和反应。人工成绩只覆盖部分题目。",
+    "sources": []
+  },
+  {
+    "id": "ai2-arc",
+    "name": "AI2 ARC 学校科学选择题",
+    "label": "AI2 ARC",
+    "category": "数学与科学",
+    "legacy": false,
+    "featured": false,
+    "note": "AI2 Reasoning Challenge 含 Easy 和 Challenge 两套科学题。ARC-AGI 系列另测图形与交互推理。",
+    "sources": []
+  },
+  {
+    "id": "boolq",
+    "name": "BoolQ 自然是非问答",
+    "label": "BoolQ",
+    "category": "语言与知识",
+    "legacy": false,
+    "featured": false,
+    "note": "根据百科段落回答真实搜索问题。论文 90% 来自 110 题的标注质量复查。",
+    "sources": []
+  },
+  {
+    "id": "openbookqa",
+    "name": "OpenBookQA 开卷科学常识",
+    "label": "OpenBookQA",
+    "category": "数学与科学",
+    "legacy": false,
+    "featured": false,
+    "note": "原论文 91.7% 是保守估计。独立复测另抽了 100 道测试题，成绩 91.6%。OLMES 的五样例设置另列。",
+    "sources": []
+  },
+  {
+    "id": "sciq",
+    "name": "SciQ 众包科学问题",
+    "label": "SciQ",
+    "category": "数学与科学",
+    "legacy": false,
+    "featured": false,
+    "note": "原论文的测试集含 884 道选择题。人工抽样时允许上网查询。",
+    "sources": []
+  },
+  {
+    "id": "bbh",
+    "name": "BIG-Bench Hard 困难推理任务",
+    "label": "BIG-Bench Hard",
+    "category": "通用与抽象推理",
+    "legacy": false,
+    "featured": false,
+    "note": "23 项任务。早期人工评分使用子样本，题目与说明曾经变更，平均分只作背景。",
+    "sources": []
+  },
+  {
+    "id": "tau-bench",
+    "name": "τ-bench 零售与航空客服",
+    "label": "τ-bench",
+    "category": "智能体与任务",
+    "legacy": false,
+    "featured": false,
+    "note": "智能体根据业务规则与模拟用户对话，使用工具更新数据库。这里是单次成功率。要求连续多次都成功时，结果会变化。τ²-bench 另列。",
+    "sources": []
+  },
+  {
+    "id": "swe-bench",
+    "name": "SWE-bench 原版和 Lite｜代码库修复",
+    "label": "SWE-bench",
+    "category": "编程与工程",
+    "legacy": false,
+    "featured": false,
+    "note": "BM25 检索。补丁能应用到代码库，还需要通过测试才能算解决问题。采用论文第 3 版表 5。全文另有早期 Claude 2 数字，未混用。Verified 和 Pro 有各自题集。",
+    "sources": []
+  },
+  {
+    "id": "gsm-symbolic",
+    "name": "GSM-Symbolic 数学题改写与干扰信息",
+    "label": "GSM-Symbolic",
+    "category": "数学与科学",
+    "legacy": false,
+    "featured": false,
+    "note": "固定 100 个数学应用题模板，改变姓名、数字或加入与解法无关的信息。只保留原题子集和相应变式，避免把 1,319 题全卷与 100 个模板混为一谈。",
+    "sources": []
+  },
+  {
+    "id": "sinhalasafe",
+    "name": "SinhalaSafe 僧伽罗语安全性",
+    "label": "SinhalaSafe",
+    "category": "安全与可靠性",
+    "legacy": false,
+    "featured": false,
+    "note": "相同的 250 个请求分别使用英语、正式僧伽罗文和拉丁字母转写。五种模型合并估计，人工复核的是评分样本。译文、误判和生成失败都会影响估计。",
+    "sources": [],
+    "context": "south-asia"
+  },
+  {
+    "id": "tailnlg",
+    "name": "TailNLG 冷门实体的多语言文本生成",
+    "label": "TailNLG",
+    "category": "内容生成",
+    "legacy": false,
+    "featured": false,
+    "note": "把知识图谱事实写成英语、西班牙语或意大利语。人工给生成结果打分。冷门与热门实体分别抽样，匹配输入事实数量。",
+    "sources": [],
+    "context": "cross"
+  },
+  {
+    "id": "metr-horizon",
+    "name": "METR 智能体任务时长与成功率",
+    "label": "METR TH 1.1",
+    "category": "智能体与任务",
+    "legacy": false,
+    "featured": false,
+    "note": "根据智能体成功率，推算同等难度的任务通常要花人类专家多少分钟。METR 提醒，超过 16 小时的估计不可靠。此页已停止主动更新，取原始文件内标为 1.1 版的 23 个系统。",
+    "sources": [
+      "https://metr.org/time-horizons/"
+    ]
   }
 ]

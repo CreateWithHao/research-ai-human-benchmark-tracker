@@ -26,6 +26,8 @@ jobs:
           persist-credentials: false
       - run: python3 -m unittest discover -s tests -v
       - run: python3 tracker.py check
+      - run: node --test tests/*.test.js
+      - run: python3 package_dashboard.py
 
   refresh:
     if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
@@ -38,10 +40,12 @@ jobs:
       - run: python3 -m unittest discover -s tests -v
       - run: python3 tracker.py update
       - run: python3 tracker.py check
+      - run: node --test tests/*.test.js
       - name: Find candidate benchmarks
         id: discovery
         continue-on-error: true
         run: python3 discover.py
+      - run: python3 package_dashboard.py
       - name: Publish updated observations
         run: |
           git add data/leaderboards.json results.json results.csv results.md candidates.md data/candidates.json
@@ -57,8 +61,9 @@ jobs:
       - name: Prepare static dashboard
         run: |
           mkdir -p _site/data
-          cp index.html dashboard.css dashboard.js trend.js i18n.js results.json results.csv _site/
-          cp data/catalog.json data/catalog-en.json data/evidence-en.json _site/data/
+          cp index.html dashboard.css dashboard.js evidence.js trend.js i18n.js social-preview.png results.json results.csv _site/
+          cp dist/ai-human-benchmarks.html _site/
+          cp data/catalog.json data/catalog-en.json data/evidence-en.json data/comparisons.json data/methods.json _site/data/
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4.0.0
         with:

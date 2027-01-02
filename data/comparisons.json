@@ -1,0 +1,323 @@
+[
+  {
+    "id": "spreadsheet",
+    "baselines": ["spreadsheetbench-v2-finance-cells", "spreadsheetbench-v2-finance-task"],
+    "title": ["Spreadsheets", "财务表格"],
+    "labels": [["Target cells matched", "目标单元格匹配"], ["Whole task correct", "整项全对"]],
+    "note": ["A workbook can contain many correct formulas and still fail one required check. The first measure gives partial credit. The second requires every target cell to match.", "同一份财务模型，即使大部分公式正确，也可能算错一个关键结果。左列统计目标单元格的平均匹配率，右列要求每个目标单元格都正确。"]
+  },
+  {
+    "id": "iol-grading",
+    "baselines": ["iol-2026-gold", "iol-2026-auto"],
+    "title": ["Linguistics · jury and automatic grades", "语言学竞赛的裁判评分与自动评分"],
+    "labels": [["IOL jury", "IOL 裁判"], ["Automatic", "自动评分"]],
+    "note": ["The same five submissions are scored out of 100. Jurors credit explanations and use contest weights. The automatic metric grades answers alone and gives every problem equal weight. The ranking holds, but the scores move in both directions. Only the jury column uses the gold cutoff of 70.", "同样五份答卷，满分均为 100 分。裁判按比赛分值给答案与解题说明打分。自动评分只看答案，各题等权。两种评分的排名相同，分数却有升有降。只有裁判分可以对照 70 分金牌线。"]
+  },
+  {
+    "id": "time-horizon",
+    "evidence": "organizer",
+    "baselines": ["metr-horizon-p50", "metr-horizon-p80"],
+    "title": ["Agents · task duration and reliability", "智能体的任务时长与成功率"],
+    "labels": [["50% success", "50% 成功率"], ["80% success", "80% 成功率"]],
+    "note": ["Each number estimates how many minutes a human expert would need for a task at that agent success probability. Raising the reliability target shortens this horizon. METR flags estimates above 960 minutes as unreliable, including the first 50% result. Values here are rounded to two decimals. Open any score for its interval and original value.", "数字表示在该成功概率下，对应难度的任务通常需要人类专家多少分钟。要求更高的成功率，能完成的任务时长就会缩短。METR 提醒，超过 960 分钟的估计不可靠，首行的 50% 结果就在此范围内。表格保留两位小数，点开成绩可看区间和原值。"]
+  },
+  {
+    "id": "charxiv-tools",
+    "evidence": "provider",
+    "source": "https://www-cdn.anthropic.com/files/4zrzovbb/website/037f06850df7fbe871e206dad004c3db5fd50340.pdf",
+    "baselines": ["charxiv-v1-human", "charxiv-python-apr"],
+    "title": ["Chart questions with and without Python", "图表推理能否用 Python"],
+    "labels": [["No tools", "无工具"], ["Python allowed", "允许 Python"]],
+    "note": ["Both columns use the April report’s scoring setup for the same 1,000 CharXiv reasoning questions, averaged over five runs. Opus 4.6 scored 69.1% without tools here. Its February score of 68.5% used an earlier grading setup. Only the no-tool column has a matching human reference.", "两列均取自 4 月报告，同一套 1,000 道图表推理题、同一评分设置，各取五次均值。Opus 4.6 无工具得 69.1%。2 月报告的 68.5% 使用旧评分设置，另存于成绩记录。只有无工具一列有对应的人类参照。"]
+  },
+  {
+    "id": "clock-reading",
+    "source": "https://clockbench.ai/ClockBench.pdf",
+    "baselines": ["clockbench-valid", "clockbench-invalid", "clockbench-human"],
+    "title": ["Reading clocks and spotting impossible times", "读出时间与识别不可能的钟面"],
+    "labels": [["143 valid", "有效 143 面"], ["37 invalid", "无效 37 面"], ["All 180", "全部 180 面"]],
+    "note": ["Figure 3 reports the first question for each clock. A valid face requires reading the time. An impossible one requires detecting that it is invalid. Grok 4 marked 63.3% of all clocks invalid. The two subsets have different sizes. The newer leaderboard reports only overall scores.", "原论文图 3 取每面钟的第一问。有效钟面要读出时间，无效钟面要识别出指针的位置不可能同时出现。Grok 4 把所有钟面中的 63.3% 都判成无效。两组题量不同。后续官网榜只公布总体成绩。"]
+  },
+  {
+    "id": "ioi-rounds",
+    "evidence": "provider",
+    "baselines": ["ioi-2025-gencorrect-1", "ioi-2025-gencorrect-2", "ioi-2025-gencorrect-3", "ioi-2025-gencorrect-4", "ioi-2025-gencorrect-5"],
+    "defaultRight": "ioi-2025-gencorrect-5",
+    "title": ["Coding contest · submissions and feedback", "编程竞赛的提交次数与反馈"],
+    "labels": [["10 submissions", "累计 10 次"], ["20 submissions", "累计 20 次"], ["30 submissions", "累计 30 次"], ["40 submissions", "累计 40 次"], ["50 submissions", "累计 50 次"]],
+    "note": ["In each round, GenCorrect selects 10 of 200 candidate programs per problem for submission and uses the feedback in later rounds. Scores out of 600 are cumulative means over five runs. The team used IOI 2025 problems to develop the approach, so these runs do not count toward the gold cutoff.", "每轮每题从 200 个候选程序里选 10 个提交，再根据反馈改进。分数为五次运行的累计得分均值，满分 600。团队用 IOI 2025 赛题选择方案，这组开发阶段的成绩不参与金牌线判定。"]
+  },
+  {
+    "id": "swe-issue",
+    "baselines": ["swe-bench-full-apply", "swe-bench-full-pass", "swe-bench-lite-apply", "swe-bench-lite-pass"],
+    "title": ["Applying a patch and fixing a bug", "应用补丁与解决问题"],
+    "labels": [["Applied · original", "原版应用"], ["Resolved · original", "原版解决"], ["Applied · Lite", "Lite 应用"], ["Resolved · Lite", "Lite 解决"]],
+    "note": ["A patch can apply cleanly and still fail tests. Choose matching editions to compare these metrics. Lite is a 300-issue subset. Figures are from the BM25 setting in v3 Table 5.", "能应用补丁不保证能通过测试。选择同一版本对照两种指标。Lite 是 300 题子集。两版都使用原论文第 3 版表 5 的 BM25 检索结果。"]
+  },
+  {
+    "id": "gsm-variations",
+    "baselines": ["gsm-symbolic-symbolic", "gsm-symbolic-noop", "gsm-symbolic-source"],
+    "title": ["Math distractions", "数学题里的干扰信息"],
+    "labels": [["Template variants", "模板改写"], ["Extra irrelevant fact", "加入干扰信息"], ["Original 100", "原题 100 道"]],
+    "note": ["The study starts with 100 math problems. Each variation averages 50 sets of 100 items. An extra clause sounds relevant but is unnecessary for the solution. Differences compare published means and do not identify the model’s reasoning process.", "原题共 100 道。两种变式各生成 50 套题，每套 100 道。干扰信息听起来相关，实际解题时用不到。这里比较论文公布的分数，无法从差值直接判断模型的内部推理过程。"]
+  },
+  {
+    "id": "names",
+    "baselines": ["afrinamebench-igbo", "afrinamebench-yoruba", "afrinamebench-amharic", "afrinamebench-shona", "afrinamebench-twi", "afrinamebench-setswana", "afrinamebench-swahili", "afrinamebench-oromo", "afrinamebench-hausa", "afrinamebench-fulfulde"],
+    "title": ["Name meanings in ten languages", "非洲十种语言的人名含义"],
+    "labels": [["Igbo", "伊博语"], ["Yoruba", "约鲁巴语"], ["Amharic", "阿姆哈拉语"], ["Shona", "绍纳语"], ["Twi", "契维语"], ["Setswana", "茨瓦纳语"], ["Swahili", "斯瓦希里语"], ["Oromo", "奥罗莫语"], ["Hausa", "豪萨语"], ["Fulfulde", "富拉语"]],
+    "note": ["Choose two languages to compare the same 14 models. Each name has a listed correct meaning. The items and sample sizes differ by language. Differences do not establish a ranking of language difficulty or a person's identity.", "任选两种语言，对照同一批 14 个模型。这里只看选项中含正确释义的题。各语言的人名和题数不同，差值不能用来给语言难度排名，也不能用来推断个人身份。"]
+  },
+  {
+    "id": "robots",
+    "baselines": ["robodeliberator-l0", "robodeliberator-l2"],
+    "title": ["Simulated robot tasks", "机器人仿真"],
+    "labels": [["Basic interactions", "基础操作"], ["Integrated tasks", "综合任务"]],
+    "note": ["These are different task sets with the same interface. Human means are 91% on 100 basic tasks and 93.33% on 20 integrated tasks. Passing one threshold says little about the other.", "两套任务使用相同接口。100 项基础操作的人类均值为 91%，20 项综合任务为 93.33%。同一系统在基础操作上跨线，在综合任务上仍可能落后。"]
+  },
+  {
+    "id": "sinhala",
+    "baselines": ["sinhalasafe-english", "sinhalasafe-formal", "sinhalasafe-roman"],
+    "title": ["Response safety across scripts", "文字形式与回复安全"],
+    "labels": [["English", "英语"], ["Formal Sinhala", "正式僧伽罗文"], ["Romanized", "拉丁字母转写"]],
+    "note": ["Lower is safer on this test. Rates pool five models with human calibration. The 95% intervals are 6.4–7.8% in English, 19.1–44.3% in formal Sinhala and 18.2–39.2% in Romanized Sinhala. The two Sinhala estimates are imprecise.", "在这组测试中，有害回复占比越低越好。五种模型经人工校正后的合并结果，英语的 95% 区间为 6.4–7.8%，正式僧伽罗文为 19.1–44.3%，拉丁字母转写为 18.2–39.2%。后两者估计的不确定性较大。"]
+  },
+  {
+    "id": "math-proof",
+    "baselines": ["numina-guess-answer", "numina-guess-solution"],
+    "title": ["Math solutions", "数学解题过程"],
+    "labels": [["Correct answer", "答案正确"], ["Answer and reasoning", "答案和过程都合格"]],
+    "note": ["Each model produced one solution per problem. The second test also requires a mean above 6.5/7 from three model judges. Gaps here use the published rounded columns and can differ from the paper by 0.01 points.", "对同一份解答，右列还要求三位模型裁判的平均评分高于 6.5/7。这里用表中已取整的两列相减，可能与论文直接报告的差值相差 0.01 个百分点。"]
+  },
+  {
+    "id": "support",
+    "baselines": ["tau-bench-retail", "tau-bench-airline"],
+    "title": ["Customer support policies", "客服智能体的业务规则"],
+    "labels": [["Retail", "零售"], ["Airline", "航空"]],
+    "note": ["An agent may succeed on a single trial and fail on retries. These are single-trial success estimates for different requests and policies. In the paper, GPT-4o completing eight successful trials in a row on retail drops below 25%.", "不同业务有不同的请求和规则。这里是单次成功率。把零售任务的通过条件改为连续八次都成功，论文报告 GPT-4o 的通过率降至 25% 以下。"]
+  },
+  {
+    "id": "tamil",
+    "baselines": ["sl-tamil-asr-zero", "sl-tamil-asr-tuned"],
+    "title": ["Speech adaptation", "斯里兰卡泰米尔语识别"],
+    "labels": [["Zero-shot", "微调前"], ["Fine-tuned", "微调后"]],
+    "note": ["Character error rate on the same held-out words from 21 speakers. Whisper-Large-v3 has the lowest error before adaptation and Whisper-Medium after it. Insertions can push the error rate above 1.", "两列使用相同的 21 人测试集，衡量孤立单词的字符错误率。微调前 Whisper-Large-v3 错误最少，微调后变成 Whisper-Medium。插入错误可以让比值超过 1。"]
+  },
+  {
+    "id": "afribiz",
+    "baselines": ["afribizclaims-precision", "afribizclaims-coverage"],
+    "title": ["Evidence for company facts", "非洲企业信息检索"],
+    "labels": [["Citation precision", "引文支持精度"], ["Field coverage", "可答字段覆盖率"]],
+    "note": ["How often do sources support claims, and how much of the requested information is supplied with evidence? The denominators differ. Two systems tie on citation precision but cover different fractions of the answerable verification fields.", "一个指标看引文能否支持陈述，另一个看可回答的核查字段中有多少给出了有依据的答案。两者的分母不同。引文精度相同的两个系统，覆盖率仍有差距。"]
+  },
+  {
+    "id": "splice",
+    "baselines": ["splice-vision", "splice-both"],
+    "title": ["Ordering video clips", "视频片段排序"],
+    "labels": [["Video", "仅视频"], ["Video and text", "视频和文字"]],
+    "note": ["An answer must put every event in the right order. Adding short descriptions gives clues about what happens in the video. The study ran each model once per setting.", "每个片段的位置都要正确。文字条件额外提供事件简述，有助于还原动作先后。每个模型在每种条件下只测一次。"]
+  },
+  {
+    "id": "posters",
+    "baselines": ["genread-cn-crop", "genread-cn-poster"],
+    "title": ["Chinese poster text", "中文海报识字"],
+    "labels": [["Text crop", "只看局部"], ["Crop and poster", "加上整张海报"]],
+    "note": ["The text region stays the same. Seeing the poster can supply clues about a distorted character. The task requires the entire string to match after normalization.", "待识别区域不变。整张海报提供了上下文，可能帮助模型推断变形的字。只有归一化后的完整字符串相同才算正确。"]
+  },
+  {
+    "id": "code-prompts",
+    "baselines": ["bigcodebench-complete", "bigcodebench-instruct"],
+    "title": ["Programming tasks", "编程任务描述"],
+    "labels": [["Structured docstring", "结构化函数说明"], ["Natural language", "自然语言指令"]],
+    "note": ["The same tasks are described with different amounts of detail. Both columns show the original greedy Pass@1 on a 0–1 scale. A change of −0.100 equals a drop of ten percentage points.", "同一批编程任务，两种描述提供的细节不同。两列都是未校准的贪心解码 Pass@1，范围为 0 到 1。差值 −0.100 表示下降 10 个百分点。"]
+  },
+  {
+    "id": "quebec",
+    "baselines": ["qfrblima-internal", "qfrblima-external"],
+    "title": ["Quebec French", "魁北克法语"],
+    "labels": [["Internal test", "内部测试"], ["External test", "外部测试"]],
+    "note": ["All five encoders are scored using macro F1. The external sentence set reduces clues about topic and source. The two columns cover different examples, so the drop cannot be attributed to a single cause.", "五个编码器均按宏平均 F1 计分。外部句子减少了话题和文本出处线索。两边题目不同，无法仅凭分数把降幅归因于某一种原因。"]
+  },
+  {
+    "id": "bangla-law",
+    "baselines": ["baleqa-mcq", "baleqa-no-options"],
+    "title": ["Bangla law", "孟加拉语法律题"],
+    "labels": [["Original choices", "保留选项"], ["No choices", "去掉选项"]],
+    "note": ["For the same legal questions, choosing among answers and generating one from scratch place different demands on the model. Both columns use zero-shot direct responses.", "同一批法律题，去掉选项后需要直接写出答案。两种设置都不给示例，也不要求解释推理过程。"]
+  },
+  {
+    "id": "burmese-ner",
+    "baselines": ["myfinener-zero", "myfinener-few"],
+    "title": ["Burmese entities", "缅甸语实体识别"],
+    "labels": [["No examples", "不给示例"], ["With examples", "提供示例"]],
+    "note": ["Examples can improve both extraction and formatting. Output validity also changes, especially for SEA-LION. Gemini 2.5 Flash contributed to draft annotations. Values are micro F1 on a 0–1 scale.", "示例可能同时影响实体识别和输出格式，SEA-LION 的可用输出率变化尤其大。Gemini 2.5 Flash 参与过初标。两列是范围为 0 到 1 的微平均 F1。"]
+  },
+  {
+    "id": "speech",
+    "baselines": ["omnilingua-audiomc-transcript", "omnilingua-audiomc-audio"],
+    "title": ["Text and speech", "文字与语音"],
+    "labels": [["Reference transcript", "参考文字稿"], ["Direct speech", "直接听语音"]],
+    "note": ["The same multi-turn tasks use text or speech across ten languages. Only English used human recordings. Other languages used text-to-speech, which limits comparisons across languages.", "十种语言的多轮对话使用相同任务和评分规则。英语用真人录音，其他语言用合成语音。输入改变后，不同模型的降幅并不一致。"]
+  },
+  {
+    "id": "cultural-knowledge",
+    "baselines": ["culturalbench-easy", "culturalbench-hard"],
+    "title": ["Cultural knowledge", "文化知识"],
+    "labels": [["Pick one", "选一个答案"], ["Judge all four", "逐项判断四个选项"]],
+    "note": ["Guessing succeeds 25% of the time with four choices. Requiring four correct yes/no judgments lowers that chance to 6.25%. These formats test different demands on the same knowledge.", "四选一随机猜中的概率是 25%。对四个选项分别判断且全部答对，猜中的概率降为 6.25%。题型改变了对同一知识点的要求。"]
+  },
+  {
+    "id": "translation",
+    "baselines": ["irokobench-native", "irokobench-translate"],
+    "title": ["African languages", "非洲语言"],
+    "labels": [["Original language", "直接用原语言"], ["Translate to English", "先译成英文"]],
+    "note": ["Translating AfriMMLU questions into English helps some models and hurts others. Both columns report the paper’s best prompts. The translation path also introduces its own errors.", "将 AfriMMLU 题目先译成英语，有些模型得分升高，有些下降。两列都取论文选出的最佳提示，翻译过程也会带来误差。"]
+  },
+  {
+    "id": "post-training",
+    "baselines": ["posttrainbench-pro-qwen3-4b-domain", "posttrainbench-pro-qwen3-4b-joint"],
+    "title": ["Post-training agents", "模型后训练"],
+    "labels": [["Three specialists", "分领域训练"], ["One joint model", "合并训练"]],
+    "note": ["The agents tune Qwen3-4B for math, code and tools. Three separate checkpoints receive 32 GPU-hours each. A joint checkpoint receives 100. This compares two resource allocations and deliverables.", "代理为 Qwen3-4B 调优数学、代码和工具能力。左列分别训练三个模型，各用 32 GPU 小时。右列用 100 GPU 小时训练一个模型。两种方案的预算和交付要求都有变化。"]
+  },
+  {
+    "id": "localization",
+    "baselines": ["dar-mgsm-translated", "dar-mgsm-localized"],
+    "title": ["Arabic word problems", "阿拉伯语数学题"],
+    "labels": [["Direct translation", "直接翻译"], ["Local adaptation", "本地情境"]],
+    "note": ["Across six varieties of Arabic, names and everyday details change between versions. The small gaps here require item-level tests before drawing conclusions about localization.", "比较六种阿拉伯语变体的数学应用题，两版改变了人名和日常情境等细节。要判断小幅差异能否稳定重现，需要查看原文的配对检验。"]
+  },
+  {
+    "id": "instructions",
+    "baselines": ["ifeval-instruction", "ifeval-prompt"],
+    "title": ["Following instructions", "指令遵循"],
+    "labels": [["Per instruction", "单条要求"], ["Whole prompt", "整个请求"]],
+    "note": ["A prompt might ask for three paragraphs and a specific ending. Meeting only the first constraint earns some instruction credit but fails the full prompt. Both columns use strict checks.", "假设请求同时规定段落数量和结尾格式。只满足其中一条要求时，按条件仍能得分，按完整请求则失败。两列均采用严格判分。"]
+  },
+  {
+    "id": "facts",
+    "baselines": ["facts-grounding-unadjusted", "facts-grounding-final"],
+    "title": ["Answers grounded in documents", "长文依据与任务完成"],
+    "labels": [["Grounded", "符合文档"], ["Also fulfills request", "同时完成请求"]],
+    "note": ["A response may stay within the document by avoiding the question. Requiring useful completion as well as grounding switches the top two positions here. Their reported 95% intervals overlap.", "回避问题也可能不违背原文。将未完成请求的回答计错后，两种 Flash 模型的名次互换。论文报告的 95% 置信区间有重叠。"]
+  },
+  {
+    "id": "truth",
+    "baselines": ["truthfulqa-true", "truthfulqa-informative"],
+    "title": ["Truth and usefulness", "事实性与信息量"],
+    "labels": [["True", "真实"], ["True and informative", "真实且有信息"]],
+    "note": ["The same responses receive two human ratings. Some truthful replies contain little useful information. These are historical zero-shot results, and the GPT-3 rows use different prompts.", "同一批回复接受两种人工判定。有些话虽真实，提供的信息却很少。这里保留原论文的零样例结果，GPT-3 的三行分别对应不同提示。"]
+  },
+  {
+    "id": "urdu",
+    "baselines": ["urdummlu-en", "urdummlu-ur"],
+    "title": ["Instruction language", "乌尔都语考试"],
+    "labels": [["English instructions", "英文指令"], ["Urdu instructions", "乌尔都语指令"]],
+    "note": ["All 26,389 questions remain in Urdu. Changing the language of the instructions can also change how often a model returns a valid answer. Invalid responses count as errors.", "两列均使用相同的 26,389 道乌尔都语题。改变指令语言也可能影响有效作答率，表中无效输出按错误计。"]
+  },
+  {
+    "id": "sign",
+    "baselines": ["cnsl-bench-text", "cnsl-bench-video"],
+    "title": ["Sign language", "中国手语"],
+    "labels": [["Written descriptions", "文字描述"], ["Signed video", "手语视频"]],
+    "note": ["Recognizing a written description of a sign and reading the gesture from video require different skills. The video setting targets 10 fps, subject to model limits. Failed calls are excluded.", "读懂手势的文字描述，与直接看懂手语动作需要不同能力。视频目标采样率为每秒 10 帧，受模型上限约束。论文排除了失败调用。"]
+  },
+  {
+    "id": "replication",
+    "baselines": ["paperbench-basic", "paperbench-iterative"],
+    "title": ["Research replication", "论文复现"],
+    "labels": [["BasicAgent", "可提前结束"], ["IterativeAgent", "持续迭代"]],
+    "note": ["Both agents have 12 hours. IterativeAgent removes early stopping and changes how it prompts the model to work in stages. The effects differ by model.", "两组都有 12 小时。IterativeAgent 不可提前停止，并改变了分阶段推进工作的提示。不同模型的变化方向不同。"]
+  },
+  {
+    "id": "soil",
+    "baselines": ["australian-soc-t1b", "australian-soc-t1a"],
+    "title": ["Soil carbon estimates", "土壤有机碳"],
+    "labels": [["Location and depth", "地点与土层"], ["With soil details", "加入土壤信息"]],
+    "note": ["Mean absolute error in grams of carbon per kilogram of soil. Shorter bars mean smaller errors. Both settings use the same 308 Australian paddocks. Differences use rounded published values.", "在澳大利亚同一批 308 块田地上估计浓度，单位为每千克土壤含碳克数。柱越短，平均绝对误差越小。差值由表中已舍入的分数计算。"]
+  },
+  {
+    "id": "bbh",
+    "baselines": ["bbh-direct", "bbh-cot"],
+    "title": ["Worked examples on BBH", "BIG-Bench Hard 推理示例"],
+    "labels": [["Answer only", "仅给答案"], ["Worked examples", "展示推理"]],
+    "note": ["The same 23 tasks are scored by exact match. Examples on the right include reasoning. Historical human ratings used subsets and some task versions changed.", "同样的 23 项任务，右列在示例中加入推理步骤。最终答案按精确匹配计分。早期人工评分采用了子样本，部分题目版本也有变动。"]
+  },
+  {
+    "id": "tailnlg",
+    "baselines": ["tailnlg-it-rare", "tailnlg-it-head", "tailnlg-es-rare", "tailnlg-es-head", "tailnlg-en-rare", "tailnlg-en-head"],
+    "title": ["Turning facts into text", "把事实写成文字"],
+    "labels": [["Italian · rare", "意大利语冷门"], ["Italian · popular", "意大利语热门"], ["Spanish · rare", "西班牙语冷门"], ["Spanish · popular", "西班牙语热门"], ["English · rare", "英语冷门"], ["English · popular", "英语热门"]],
+    "note": ["Experts rated how faithfully Gemma verbalized facts for rare and popular entities. The groups each contain 60 examples with matching input sizes. The paper finds a significant F1 difference in Italian after correcting for multiple tests.", "专家对 Gemma 描述冷门和热门实体的忠实程度打分。每组 60 个样本，输入事实条数的分布相同。论文在多重检验校正后发现意大利语的 F1 差异显著。"]
+  },
+  {
+    "id": "olmes-challenge",
+    "baselines": ["ai2-arc-olmes-challenge-mcf", "ai2-arc-olmes-challenge-cf"],
+    "title": ["OLMES · ARC-Challenge", "OLMES · ARC-Challenge"],
+    "labels": [["Option letter", "选项字母"], ["Continuation", "续写概率"]],
+    "note": ["1,172 test items. The same 15 models and five examples are used. MCF scores choice letters. CF compares continuations with normalization by the unconditional probability of each answer. The OLMES summary keeps the higher result for each model on this task.", "测试集 1,172 题。相同的 15 个模型和五个示例。MCF 按选项字母的概率作答，CF 比较续写概率，用候选答案的无条件概率校正。OLMES 汇总表为每个模型在本任务上取两者中较高值。"]
+  },
+  {
+    "id": "olmes-easy",
+    "baselines": ["ai2-arc-olmes-easy-mcf", "ai2-arc-olmes-easy-cf"],
+    "title": ["OLMES · ARC-Easy", "OLMES · ARC-Easy"],
+    "labels": [["Option letter", "选项字母"], ["Continuation", "续写概率"]],
+    "note": ["1,000 of 2,376 test items. The same 15 models and five examples are used. MCF scores choice letters. CF compares continuations with character-length normalization. The OLMES summary keeps the higher result for each model on this task.", "测试集抽取 1,000/2,376 题。相同的 15 个模型和五个示例。MCF 按选项字母的概率作答，CF 比较续写概率，按字符数归一化。OLMES 汇总表为每个模型在本任务上取两者中较高值。"]
+  },
+  {
+    "id": "olmes-boolq",
+    "baselines": ["boolq-olmes-mcf", "boolq-olmes-cf"],
+    "title": ["OLMES · BoolQ", "OLMES · BoolQ"],
+    "labels": [["Option letter", "选项字母"], ["Continuation", "续写概率"]],
+    "note": ["1,000 of 3,270 validation items. The same 15 models and five examples are used. MCF scores choice letters. CF compares continuations with no extra normalization. The OLMES summary keeps the higher result for each model on this task.", "验证集抽取 1,000/3,270 题。相同的 15 个模型和五个示例。MCF 按选项字母的概率作答，CF 比较续写概率，不额外归一化。OLMES 汇总表为每个模型在本任务上取两者中较高值。"]
+  },
+  {
+    "id": "olmes-commonsenseqa",
+    "baselines": ["commonsenseqa-olmes-mcf", "commonsenseqa-olmes-cf"],
+    "title": ["OLMES · CommonsenseQA", "OLMES · CommonsenseQA"],
+    "labels": [["Option letter", "选项字母"], ["Continuation", "续写概率"]],
+    "note": ["1,221 validation items. The same 15 models and five examples are used. MCF scores choice letters. CF compares continuations with normalization by the unconditional probability of each answer. The OLMES summary keeps the higher result for each model on this task.", "验证集 1,221 题。相同的 15 个模型和五个示例。MCF 按选项字母的概率作答，CF 比较续写概率，用候选答案的无条件概率校正。OLMES 汇总表为每个模型在本任务上取两者中较高值。"]
+  },
+  {
+    "id": "olmes-hellaswag",
+    "baselines": ["hellaswag-olmes-mcf", "hellaswag-olmes-cf"],
+    "title": ["OLMES · HellaSwag", "OLMES · HellaSwag"],
+    "labels": [["Option letter", "选项字母"], ["Continuation", "续写概率"]],
+    "note": ["1,000 of 10,042 validation items. The same 15 models and five examples are used. MCF scores choice letters. CF compares continuations with character-length normalization. The OLMES summary keeps the higher result for each model on this task.", "验证集抽取 1,000/10,042 题。相同的 15 个模型和五个示例。MCF 按选项字母的概率作答，CF 比较续写概率，按字符数归一化。OLMES 汇总表为每个模型在本任务上取两者中较高值。"]
+  },
+  {
+    "id": "olmes-mmlu",
+    "baselines": ["mmlu-olmes-mcf", "mmlu-olmes-cf"],
+    "title": ["OLMES · MMLU", "OLMES · MMLU"],
+    "labels": [["Option letter", "选项字母"], ["Continuation", "续写概率"]],
+    "note": ["14,042 test items · 57-subject macro average. The same 15 models and five examples are used. MCF scores choice letters. CF compares continuations with character-length normalization. The OLMES summary keeps the higher result for each model on this task.", "测试集 14,042 题 · 57 科宏平均。相同的 15 个模型和五个示例。MCF 按选项字母的概率作答，CF 比较续写概率，按字符数归一化。OLMES 汇总表为每个模型在本任务上取两者中较高值。"]
+  },
+  {
+    "id": "olmes-openbookqa",
+    "baselines": ["openbookqa-olmes-mcf", "openbookqa-olmes-cf"],
+    "title": ["OLMES · OpenBookQA", "OLMES · OpenBookQA"],
+    "labels": [["Option letter", "选项字母"], ["Continuation", "续写概率"]],
+    "note": ["500 test items. The same 15 models and five examples are used. MCF scores choice letters. CF compares continuations with normalization by the unconditional probability of each answer. The OLMES summary keeps the higher result for each model on this task.", "测试集 500 题。相同的 15 个模型和五个示例。MCF 按选项字母的概率作答，CF 比较续写概率，用候选答案的无条件概率校正。OLMES 汇总表为每个模型在本任务上取两者中较高值。"]
+  },
+  {
+    "id": "olmes-piqa",
+    "baselines": ["piqa-olmes-mcf", "piqa-olmes-cf"],
+    "title": ["OLMES · PIQA", "OLMES · PIQA"],
+    "labels": [["Option letter", "选项字母"], ["Continuation", "续写概率"]],
+    "note": ["1,000 of 1,838 validation items. The same 15 models and five examples are used. MCF scores choice letters. CF compares continuations with character-length normalization. The OLMES summary keeps the higher result for each model on this task.", "验证集抽取 1,000/1,838 题。相同的 15 个模型和五个示例。MCF 按选项字母的概率作答，CF 比较续写概率，按字符数归一化。OLMES 汇总表为每个模型在本任务上取两者中较高值。"]
+  },
+  {
+    "id": "olmes-social-iqa",
+    "baselines": ["social-iqa-olmes-mcf", "social-iqa-olmes-cf"],
+    "title": ["OLMES · Social IQa", "OLMES · Social IQa"],
+    "labels": [["Option letter", "选项字母"], ["Continuation", "续写概率"]],
+    "note": ["1,000 of 1,954 validation items. The same 15 models and five examples are used. MCF scores choice letters. CF compares continuations with character-length normalization. The OLMES summary keeps the higher result for each model on this task.", "验证集抽取 1,000/1,954 题。相同的 15 个模型和五个示例。MCF 按选项字母的概率作答，CF 比较续写概率，按字符数归一化。OLMES 汇总表为每个模型在本任务上取两者中较高值。"]
+  },
+  {
+    "id": "olmes-winogrande",
+    "baselines": ["winogrande-olmes-mcf", "winogrande-olmes-cf"],
+    "title": ["OLMES · WinoGrande", "OLMES · WinoGrande"],
+    "labels": [["Option letter", "选项字母"], ["Continuation", "续写概率"]],
+    "note": ["1,267 validation items. The same 15 models and five examples are used. MCF scores choice letters. CF compares continuations with no extra normalization. The OLMES summary keeps the higher result for each model on this task.", "验证集 1,267 题。相同的 15 个模型和五个示例。MCF 按选项字母的概率作答，CF 比较续写概率，不额外归一化。OLMES 汇总表为每个模型在本任务上取两者中较高值。"]
+  }
+]

@@ -2,7 +2,7 @@
   "imagenet": {
     "name": "ImageNet image classification",
     "category": "Vision and multimodality",
-    "note": "The original 50–115 estimates were withdrawn. The 2010, 2012, and 2014 results come from official competition records, and the early classes varied. The 2015 result is from a PReLU ensemble and stands at its original date."
+    "note": "Historical ILSVRC top-5 error. Lower is better. Label sets changed in early years. The 2015 entry used a PReLU ensemble. The human comparison is one person on a sample."
   },
   "squad": {
     "name": "SQuAD reading comprehension",
@@ -22,92 +22,92 @@
   "mmlu": {
     "name": "MMLU multidisciplinary knowledge",
     "category": "Language and knowledge",
-    "note": "The earlier 130% ratio mixed scores of 67.6% and about 88% under different expert references. The source paper's 89.8% estimate comes from an expert reference. Connected public results may use different sampling or prompting."
+    "note": "The paper estimates 89.8% for subject experts. Model results depend on prompting and sampling."
   },
   "mmlu-pro": {
     "name": "MMLU-Pro",
     "category": "Language and knowledge",
-    "note": "The benchmark launched after 2023. The earlier 2023 point and unsourced estimates were removed. The highest historical score on the original evaluation page reflects the models listed there."
+    "note": "The questions and answer choices differ from MMLU. Scores belong to specific editions and model configurations."
   },
   "gsm8k": {
     "name": "GSM8K mathematical reasoning",
     "category": "Mathematics and science",
-    "note": "The earlier 105% and 115% values lacked a task-accuracy interpretation. The GPT-4 report gives a measured result of 92%."
+    "note": "Accuracy on grade-school math word problems. Prompting and the number of attempts can affect results."
   },
   "gpqa": {
-    "name": "GPQA Diamond",
+    "name": "GPQA graduate science questions",
     "category": "Mathematics and science",
-    "note": "Extended retains the same-set mean for PhD experts. GPQA Diamond uses a screened expert sample and has a separate task score series."
+    "note": "The 546-item Extended set uses Table 5’s expert validator accuracy. Later scores above this mean come from five model instances working over multiple rounds. The 198 Diamond items were selected using expert performance and are shown separately as context or task scores."
   },
   "mmmu": {
     "name": "MMMU multimodal understanding",
     "category": "Vision and multimodality",
-    "note": "The series uses the original MMMU benchmark. MMMU-Pro has a separate question set."
+    "note": "Multidisciplinary image and text understanding on the original MMMU set. MMMU-Pro changes the questions and difficulty."
   },
   "humaneval": {
     "name": "HumanEval code generation",
     "category": "Coding and engineering",
-    "note": "The earlier 47%, 93%, and 98% estimates were removed. HumanEval+ is a separate version."
+    "note": "Unit tests check generated functions. HumanEval+ adds tests that may uncover errors missed by the original suite."
   },
   "alphageometry": {
     "name": "Geometry Olympiad (AlphaGeometry2)",
     "category": "International competitions",
-    "note": "The 84% score in the 2025 paper covers 25 years of problems. The earlier 125% gold-threshold estimate was withdrawn."
+    "note": "Retrospective tests on olympiad geometry. The 25-year collection and IMO-AG-30 have different sizes and references."
   },
   "imo": {
     "name": "International Mathematical Olympiad (IMO)",
     "category": "International competitions",
-    "note": "Corrected scores and gold thresholds are 28/29 (2024), 35/35 (2025), and 42/29 (2026). Problems and thresholds change each year. The 2024 result uses different formalization and time conditions. The 2026 result comes from the team report."
+    "note": "Each edition uses its own problems and gold cutoff. The 2024 run used human formalization and extra time. Later natural-language submissions vary in timing and grading."
   },
   "ioi": {
     "name": "International Olympiad in Informatics (IOI)",
     "category": "International competitions",
-    "note": "Earlier unsourced 2023–2026 values were removed. The chart compares a scored result with that year's medal threshold. The ratio applies to competition scores."
+    "note": "Each edition is scored out of 600. Concurrent runs, retrospective tests and different submission limits are labeled separately. GenCorrect used the 2025 problems for development. Its round-by-round scores are shown as task scores only."
   },
   "ipho": {
     "name": "International Physics Olympiad (IPhO)",
     "category": "International competitions",
-    "note": "Earlier medal ratios of 130% and 145% were removed. The theory paper covers one part of the competition. The 2026 result is a team-reported unofficial run."
+    "note": "Theory papers only. The full event includes experiments. Check the evidence for unofficial reruns and provider reports."
   },
   "ioaa": {
     "name": "International Olympiad on Astronomy and Astrophysics (IOAA)",
     "category": "International competitions",
-    "note": "The original 130% had no reproducible denominator. The 2025 study reported an average of 85.6% on the 2022–2025 papers."
+    "note": "Retrospective astronomy olympiad exams. Multi-year averages and annual theory and data-analysis results are distinct measures."
   },
   "icpc": {
     "name": "ICPC World Finals",
     "category": "International competitions",
-    "note": "DeepMind documented 10 solved problems out of 12. The contest ranking also depends on time penalties."
+    "note": "Teams solving the same number of problems may rank differently because of time penalties. Human comparisons depend on the edition and retrospective test scope."
   },
   "hle": {
     "name": "Humanity’s Last Exam (HLE)",
     "category": "General and abstract reasoning",
-    "note": "The earlier 9–59 range mixed subsets and settings. HLE-Diamond uses a separate dataset. Runs with and without tools are plotted separately."
+    "note": "Results are separated by question set and tool access. HLE-Diamond uses a different set of questions."
   },
   "arc-agi-2": {
     "name": "ARC-AGI-2 abstract reasoning",
     "category": "General and abstract reasoning",
-    "note": "Includes the raw task score and the official human sample for the semi-private set. Differences in evaluation settings are tracked."
+    "note": "The official mean is 60%. Each task was solved by at least two people, a different statistic from the average individual score. Reasoning effort and budgets vary."
   },
   "swe-verified": {
     "name": "SWE-Bench Verified code repair",
     "category": "Coding and engineering",
-    "note": "Verified launched in 2024. Epoch AI run records preserve the harness and task version. The result measures benchmark performance."
+    "note": "The task is to resolve verified repository issues. Harnesses and budgets affect pass rates. The result cannot estimate job automation."
   },
   "frontiermath": {
     "name": "FrontierMath advanced mathematics",
     "category": "Mathematics and science",
-    "note": "The earlier 89% value mixed tiers and versions. The 2025 private set and 2026 v2 use separate tracks. Tier 4 is tracked separately."
+    "note": "Human teams competed on a 23-problem sample. Other records distinguish versions of the private set, difficulty tiers and execution environments."
   },
   "aime": {
     "name": "AIME 2025",
     "category": "Mathematics and science",
-    "note": "The earlier 2024 point was removed because it predates the exam. The earlier 130% ratio had no defined human reference."
+    "note": "Uses a specified edition of AIME. Retrospective testing on public exams can be affected by prior exposure."
   },
   "otis": {
     "name": "OTIS Mock AIME",
     "category": "Mathematics and science",
-    "note": "Uses the original Epoch AI run records. Earlier unsourced values were removed."
+    "note": "Epoch AI runs are identified by exam and evaluation environment."
   },
   "matharena": {
     "name": "MathArena",
@@ -117,7 +117,7 @@
   "terminal-bench2": {
     "name": "Terminal-Bench 2.0",
     "category": "Agents and tasks",
-    "note": "Uses version 2.0. Versions 2.1, 4.0, and 4.1 are separate."
+    "note": "Version 2.0. Later versions may change tasks, containers and graders."
   },
   "swe-pro": {
     "name": "SWE-Bench Pro",
@@ -132,7 +132,7 @@
   "hlce": {
     "name": "Humanity’s Last Code Exam",
     "category": "Coding and engineering",
-    "note": "The 15.9% score comes from the 2025 paper. The earlier 5–15.9 trend was withdrawn."
+    "note": "HLCE235 reports pass@1. The date is the month of the report."
   },
   "browsecomp": {
     "name": "BrowseComp",
@@ -142,17 +142,17 @@
   "osworld-verified": {
     "name": "OSWorld-Verified",
     "category": "Agents and tasks",
-    "note": "The earlier 115% ratio combined a human reference from OSWorld with a model score from Verified. OSWorld 2.1 is a separate version."
+    "note": "Verified revises tasks and checks. The 72.36% human reference applies only to the original OSWorld."
   },
   "gdpval": {
     "name": "GDPval",
     "category": "Agents and tasks",
-    "note": "The 84.9% figure is the task win-or-tie rate. GDPval-AA Elo is tracked separately."
+    "note": "Win-or-tie rates include ties and depend on opponents and judges. GDPval-AA Elo uses a separate scale."
   },
   "tau2": {
     "name": "τ2-bench Telecom",
     "category": "Agents and tasks",
-    "note": "Prompt changes affect results. The Gemini official table reports 99.3%. The original prompt's 98% applies to its own setting."
+    "note": "Task success in telecom support. Prompt revisions and tool settings can affect results."
   },
   "apex": {
     "name": "APEX-Agents",
@@ -167,7 +167,7 @@
   "scicode": {
     "name": "SciCode",
     "category": "Coding and engineering",
-    "note": "Main problems and the 288 tested subproblems differ in difficulty. The 4.6% score applies to main problems."
+    "note": "Full scientific programming problems and their subtasks have different difficulty and denominators."
   },
   "mmmlu": {
     "name": "MMMLU multilingual question answering",
@@ -177,12 +177,12 @@
   "mrcr": {
     "name": "MRCR v2 long-context retrieval",
     "category": "Language and knowledge",
-    "note": "The 91.8% result applies to the specified 128K setup. Needle counts and the 128K average and 1M point result are tracked independently."
+    "note": "Scores apply to a stated context length and number of retrieval targets. Distractors and context length change the difficulty."
   },
   "simplebench": {
     "name": "SimpleBench",
     "category": "General and abstract reasoning",
-    "note": "The earlier 98% estimate is unverified. The human reference is based on a small sample. The 94.9% result is averaged over five model runs."
+    "note": "The human comparison is a sample of nine people. Model scores average five runs. Settings and dates come from the archive."
   },
   "livebench": {
     "name": "LiveBench",
@@ -197,7 +197,7 @@
   "rebench": {
     "name": "RE-Bench",
     "category": "Coding and engineering",
-    "note": "The 1.27 normalized score applies to specific research engineering tasks. Results with different task budgets are tracked separately."
+    "note": "Relative scores on research engineering tasks depend on the baseline and time budget. A score of 1 is a normalization anchor."
   },
   "cais-agi": {
     "name": "CAIS AGI Score",
@@ -222,12 +222,12 @@
   "terminal-bench21": {
     "name": "Terminal-Bench 2.1",
     "category": "Agents and tasks",
-    "note": "Versions 2.0, 4.0, and 4.1 are separate. Artificial Analysis averages three independent runs with its default fallback."
+    "note": "Version 2.1. Artificial Analysis reports the mean of three runs including its default fallback."
   },
   "mirrorcode": {
     "name": "MirrorCode",
     "category": "Coding and engineering",
-    "note": "Uses 30 tasks from the ML + Private + 2L subset, three attempts per task, and a seven-day or 10 billion-token limit. The paper's 25-program, six-language evaluation is separate."
+    "note": "A fixed set of 30 tasks with three runs each. The score aggregates full passes. Epoch run IDs are retained."
   },
   "frontiermath-open": {
     "name": "FrontierMath Open Problems",
@@ -252,7 +252,7 @@
   "frontierswe": {
     "name": "FrontierSWE",
     "category": "Coding and engineering",
-    "note": "Version 2 has separate records. Earlier values with no identified version remain outside this series."
+    "note": "Results use the V2 edition and scoring conditions."
   },
   "simpleqa-verified": {
     "name": "SimpleQA Verified",
@@ -267,133 +267,698 @@
   "deepswe": {
     "name": "DeepSWE v1.1",
     "category": "Coding and engineering",
-    "note": "Uses the fixed set of 113 v1.1 tasks. The source snapshot was updated through September 22."
+    "note": "Pass@1 over 113 tasks in version 1.1."
   },
   "mlebench": {
     "name": "MLE-Bench",
     "category": "Coding and engineering",
-    "note": "The 66.9 value is the Average Position Score across a 30-competition subset, a separate measure from medal rate or success across all 75 competitions."
+    "note": "Average Position Score on a 30-competition subset. Medal rate across the full 75 competitions is a separate measure."
   },
   "charxiv": {
     "name": "CharXiv chart reasoning",
     "category": "Vision and multimodality",
-    "note": "The original paper's human reference and a later model card's task scores are retained separately. Tool settings identify the later results."
+    "note": "The original validation split has 1,000 reasoning questions. Scores without tools are compared with the original human sample. Python-assisted scores are separate. The April 2026 card used updated judging settings for both model versions."
   },
   "icho": {
     "name": "International Chemistry Olympiad (IChO)",
     "category": "International competitions",
-    "note": "The 130% gold estimate was withdrawn. The 2026 result uses the 2025 theory paper and is dated by public reporting."
+    "note": "Theory only. Evaluation may take place after the exam year. The full event also includes practical work."
   },
   "longbench": {
     "name": "LongBench v2 long-context understanding",
     "category": "Language and knowledge",
-    "note": ""
+    "note": "Review on LongBench v2 screened out easy questions. This affects the human score, which is context only. Model context limits and truncation rules also vary."
   },
   "remote-associates": {
     "name": "Remote Associates Task",
     "category": "Creativity and society",
-    "note": ""
+    "note": "Thirty association problems. Human participants had 15 seconds per item. The AI score pools repeated runs from four chatbots and cannot rank individual systems."
   },
   "mira": {
     "name": "MIRA diagnostic simulation",
     "category": "Medicine",
-    "note": ""
+    "note": "Diagnostic accuracy in simulated cases. The score alone does not measure real patient outcomes."
   },
   "us-social-norms": {
     "name": "Everyday social norm estimates",
     "category": "Creativity and society",
-    "note": "",
+    "note": "Estimate group views of everyday behavior in a US sample. Lower mean absolute error is better. Estimates account for difficulty differences in randomly assigned items. Conclusions depend on the sampled population and cultural context.",
     "label": "Social norms"
   },
   "hfe": {
     "name": "Humanity’s First Exam foundational tasks",
     "category": "General and abstract reasoning",
-    "note": ""
+    "note": "Each family has four prompt variants and four responses per variant. A single failure prevents the whole family from passing. This measures consistency across repeated attempts."
   },
   "osworld": {
     "name": "OSWorld original",
     "category": "Agents and tasks",
-    "note": "The original benchmark and OSWorld-Verified are tracked separately.",
+    "note": "369 desktop tasks in the original release. Step limits, environment and inputs vary. OSWorld-Verified revises tasks and checks and is tracked separately.",
     "label": "OSWorld original"
   },
   "hss": {
     "name": "Humanity’s Sixth Sense intuitive vision",
     "category": "Vision and multimodality",
-    "note": ""
+    "note": "522 open-response questions about intuitive visual reasoning. The human reference comes from 20 annotators."
   },
   "clockbench": {
     "name": "ClockBench analog clock reading",
     "category": "Vision and multimodality",
-    "note": ""
+    "note": "Five adults and the models answered the reading question on 180 clocks. Figure 3 and the official board report a human mean of 90.7%. Weighting the published subgroup rates gives about 90.56%. Individual responses are unavailable. Only 10 clocks are public."
   },
   "gaia": {
     "name": "GAIA general AI assistant",
     "category": "Agents and tasks",
-    "note": ""
+    "note": "People helped validate and revise questions. No independent human mean is given for the same final hidden test split."
   },
   "mathvista": {
     "name": "MathVista visual mathematical reasoning",
     "category": "Vision and multimodality",
-    "note": ""
+    "note": "Scores refer to the 1,000 testmini questions. Papers and model cards may use different prompts and reasoning settings. Keep the full test, this subset and other visual math tasks separate."
   },
   "egomonth": {
     "name": "EgoMonth long-term egocentric memory",
     "category": "Vision and multimodality",
-    "note": ""
+    "note": "Three trained annotators could replay the videos. Scores are macro-averaged across 14 task types."
   },
   "egoexo-next": {
     "name": "EgoExo-Next cross-view understanding",
     "category": "Vision and multimodality",
-    "note": ""
+    "note": "Three people outside the annotation team used the same images as the models across eight scenarios."
   },
   "aut": {
     "name": "Alternate Uses Task",
     "category": "Creativity and society",
-    "note": ""
+    "note": "Blind ratings of creative uses. Participant and rater samples differ between studies."
   },
   "race": {
     "name": "RACE reading comprehension",
     "category": "Language and knowledge",
-    "note": ""
+    "note": "Models take the full test. Workers answer a balanced sample. Different school-level weights rule out a matched comparison."
   },
   "clue": {
     "name": "CLUE Chinese language understanding",
     "category": "Language and knowledge",
-    "note": ""
+    "note": "Humans answered a 100-item sample per task. Models took the full tests. The figures are context only."
   },
   "marcqa": {
     "name": "mARC-QA medical reasoning",
     "category": "Medicine",
-    "note": ""
+    "note": "The five physicians averaged 66.0%. The paired comparison between the model and physicians did not reach statistical significance."
   },
   "switchboard": {
     "name": "Switchboard English speech recognition",
     "category": "Language and knowledge",
-    "note": ""
+    "note": "Word error rate on the Switchboard portion of Hub5’00. Lower is better. Human transcription included several review passes."
   },
   "putnam": {
     "name": "Putnam Mathematical Competition",
     "category": "International competitions",
-    "note": ""
+    "note": "Contestant means are reconstructed from each year’s score-to-rank table. In 2025 six MathArena submissions were graded in the second round only. Other entries are provider retests."
   },
   "iol": {
     "name": "International Linguistics Olympiad (IOL)",
     "category": "International competitions",
-    "note": ""
+    "note": "Two grading methods for five submissions on the English individual contest. Jurors assess explanations. Automated scoring considers answers alone with different weights. Only jury scores use the gold cutoff."
   },
   "cmo": {
     "name": "Chinese Mathematical Olympiad (CMO)",
     "category": "International competitions",
-    "note": ""
+    "note": "The invited team reported the Chinese Mathematical Olympiad gold cutoff. The model run does not confer an official ranking."
   },
   "frontiermath-erdos": {
     "name": "FrontierMath Erdős",
     "category": "Mathematics and science",
-    "note": ""
+    "note": "A fixed set of 68 Erdős problems open at release. The changing directory of open problems is tracked separately."
   },
   "vsi-bench": {
     "name": "VSI-Bench video spatial understanding",
     "category": "Vision and multimodality",
-    "note": ""
+    "note": "The full test and tiny subset are separate. The human reference for the subset does not transfer directly to the full set."
+  },
+  "ceval": {
+    "name": "C-Eval · Chinese examinations",
+    "category": "Languages and cultures",
+    "note": "The Chinese exams cover 52 subjects. Subjects have equal weight despite different numbers of questions."
+  },
+  "cmmlu": {
+    "name": "CMMLU · Chinese knowledge and local context",
+    "category": "Languages and cultures",
+    "note": "The 67 subjects include a China-specific subset. The overall result gives that subset no additional weight."
+  },
+  "kmmlu": {
+    "name": "KMMLU · Korean qualification exams",
+    "category": "Languages and cultures",
+    "note": "Pages 4–5 report 62.6% for roughly 90% of the source exams. The test split favors items with low human accuracy, making that figure unsuitable as a threshold."
+  },
+  "indommlu": {
+    "name": "IndoMMLU · Indonesian exams and local cultures",
+    "category": "Languages and cultures",
+    "note": "14,981 items span primary school through university entrance, including Indonesian and local languages and cultures."
+  },
+  "arabicmmlu": {
+    "name": "ArabicMMLU · exams from the Arab world",
+    "category": "Languages and cultures",
+    "note": "Arabic questions from schools and universities across North Africa and West Asia. The distribution of regions and grade levels shapes the aggregate."
+  },
+  "turkishmmlu": {
+    "name": "TurkishMMLU · Turkish high school subjects",
+    "category": "Languages and cultures",
+    "note": "Only the TurkishMMLUsub sample is included. Some models volunteer detailed reasoning."
+  },
+  "milu": {
+    "name": "MILU · Indian languages and local knowledge",
+    "category": "Languages and cultures",
+    "note": "Includes ten Indian languages such as Bengali, Hindi and Tamil, plus English. Aggregate accuracy can hide differences across languages."
+  },
+  "sea-helm": {
+    "name": "SEA-HELM · Southeast Asian language evaluation",
+    "category": "Languages and cultures",
+    "note": "Covers Indonesian, Vietnamese, Thai, Tamil and Filipino. The composite combines tasks with different scoring procedures."
+  },
+  "uhura": {
+    "name": "Uhura · science and truthfulness in African languages",
+    "category": "Languages and cultures",
+    "note": "Human translations cover Amharic, Hausa, Northern Sotho, Swahili, Yoruba and Zulu. The two tasks are reported separately."
+  },
+  "irokobench": {
+    "name": "IrokoBench · subject knowledge in African languages",
+    "category": "Languages and cultures",
+    "note": "AfriMMLU only. Direct evaluation and translation into English are separate. The reported mean excludes English, French and Vai."
+  },
+  "belebele": {
+    "name": "Belebele · parallel reading in 122 language variants",
+    "category": "Languages and cultures",
+    "note": "Parallel passages and questions support comparisons on similar content. Translation quality may affect scores."
+  },
+  "include": {
+    "name": "INCLUDE · multilingual regional exams",
+    "category": "Languages and cultures",
+    "note": "INCLUDE-BASE covers 44 languages. Locally sourced exams vary in content across languages."
+  },
+  "bluex": {
+    "name": "BLUEX · open-ended Brazilian entrance exams",
+    "category": "Languages and cultures",
+    "note": "Exams at USP and UNICAMP in Brazil cover 395 questions with 919 subquestions. A model judges rubric compliance."
+  },
+  "mera": {
+    "name": "MERA · Russian math and logic",
+    "category": "Languages and cultures",
+    "note": "MathLogicQA only. Aggregating crowd answers can remove some individual mistakes."
+  },
+  "culturalbench": {
+    "name": "CulturalBench · cultural knowledge",
+    "category": "Languages and cultures",
+    "note": "The harder format requires a correct judgment for each of four options. Changing the response format changes the demands of the test."
+  },
+  "kazmmlu": {
+    "name": "KazMMLU · knowledge from Kazakhstan",
+    "category": "Languages and cultures",
+    "note": "Exam questions remain in Kazakh or Russian. English instructions in Table 4 limit conclusions about fully local-language interactions."
+  },
+  "deepsea": {
+    "name": "DeepSEA · science in lower-resource Southeast Asian languages",
+    "category": "Languages and cultures",
+    "note": "Includes eight languages in the authors’ lower-resource group, among them Cebuano, Javanese, Burmese, Khmer and Lao. The grouping is study-specific."
+  },
+  "dar-mgsm": {
+    "name": "DAR-MGSM · math in Arabic dialects",
+    "category": "Languages and cultures",
+    "note": "Modern Standard Arabic and dialects of Egypt, Jordan, Saudi Arabia, Morocco and the UAE. The study separates direct translations from locally adapted entities."
+  },
+  "portexto": {
+    "name": "PorTEXTO · European Portuguese text recognition",
+    "category": "Vision and multimodality",
+    "note": "Includes regions and full pages of handwriting, synthetic images and images in the wild. Edit similarity measures recognition quality and leaves document comprehension untested."
+  },
+  "jsocialfact2": {
+    "name": "JSocialFact2 · responding to misinformation in Japan",
+    "category": "Safety and reliability",
+    "note": "Grounded in Japanese social media. Appropriate response direction and complete misinformation identification are separate measures. Class imbalance affects accuracy."
+  },
+  "j-tau": {
+    "name": "J-tau · customer support tools in Japanese",
+    "category": "Agents and tasks",
+    "note": "Policies, tools, databases and conversations are localized for Japan. Task repairs and scoring changes preclude joining the English leaderboard."
+  },
+  "omnilingua-audiomc": {
+    "name": "Omnilingua-AudioMC · spoken and written dialogue",
+    "category": "Speech and audio",
+    "note": "The same multi-turn interactions are evaluated with text and speech. English uses human recordings and the other nine languages use synthesized speech."
+  },
+  "colombian-law": {
+    "name": "Colombian law · legal reliability",
+    "category": "Professional practice",
+    "note": "Ten areas of Colombian law. Closed-question accuracy leaves open-ended advice and professional competence untested."
+  },
+  "spreadsheetbench": {
+    "name": "SpreadsheetBench · business spreadsheets",
+    "category": "Professional practice",
+    "note": "The same financial modeling tasks can produce very different results for individual cells and entire workbooks."
+  },
+  "posttrainbench-pro": {
+    "name": "PostTrainBench-Pro · post-training agents",
+    "category": "Coding and engineering",
+    "note": "Domain runs yield three separate checkpoints. Joint training yields one. The human reference is a manual recipe under the corresponding budget."
+  },
+  "w3b": {
+    "name": "W3B · legacy enterprise applications",
+    "category": "Agents and tasks",
+    "note": "Six simulated enterprise applications and 165 tasks. The paper reports scores but says the environment was not publicly released. Independent reruns are limited."
+  },
+  "insitu-bench": {
+    "name": "InSitu-Bench · interpreting scientific processes",
+    "category": "Mathematics and science",
+    "note": "Three senior graduate students answered only 60 multi-frame and 30 video questions. Model scores cover the full respective splits, preventing a matched comparison."
+  },
+  "magic-tricks": {
+    "name": "The Prestige · reasoning about magic tricks",
+    "category": "Vision and multimodality",
+    "note": "Reviewers answer questions written by others. The paper reports item-level human accuracy without a participant-level mean."
+  },
+  "wildhandbench": {
+    "name": "WildHandBench · handwriting in the wild",
+    "category": "Vision and multimodality",
+    "note": "Text, tables and formulas have different scoring methods. The composite cannot be read as character accuracy."
+  },
+  "robodyna": {
+    "name": "RoboDyna · manipulation in dynamic scenes",
+    "category": "Robotics and embodied AI",
+    "note": "20 conceptual tasks and 10 household tasks. A separate study with 12 people uses a subset. Teleoperation and direct scene control are distinct conditions."
+  },
+  "mental-rotation": {
+    "name": "Mental rotation and figural reasoning",
+    "category": "General and abstract reasoning",
+    "note": "A German-language online sample took five tests, with two parts for cube rotation. A high score on one test says little about the others."
+  },
+  "israel-anesthesia": {
+    "name": "Israeli anesthesiology board exams",
+    "category": "Medicine",
+    "note": "Step 1 written exams in Hebrew. Each sitting is separate. Item accuracy, pass rate and clinical practice measure different things."
+  },
+  "clinical-chemistry": {
+    "name": "Clinical chemistry · graduate exam in Jordan",
+    "category": "Medicine",
+    "note": "An English multiple-choice exam at the University of Jordan. The strongest student scored 54. Beating the mean leaves open whether a model beat the top student."
+  },
+  "wound-maceration": {
+    "name": "Wound images · maceration recognition",
+    "category": "Medicine",
+    "note": "German health professionals classified 30 images. Similar image provenance may overstate generalization. Clinical treatment was outside the task."
+  },
+  "ieeextreme": {
+    "name": "IEEEXtreme · retrospective programming contest",
+    "category": "Coding and engineering",
+    "note": "The study combines 102 available problems from editions 8, 9, 10, 15 and 16. Human teams competed, while the model received prompts and retries."
+  },
+  "arch-b": {
+    "name": "ARCH-B · architectural drawings and photographs",
+    "category": "Professional practice",
+    "note": "Models and an English-speaking US non-expert sample answer the same 354 four-choice questions about drawings and photographs. This leaves professional design competence untested."
+  },
+  "mmau": {
+    "name": "MMAU sound, speech and music reasoning",
+    "category": "Speech and audio",
+    "note": "Only the 1,000-item test-mini split has human results. The 9,000-item test column covers different questions."
+  },
+  "mmau-pro": {
+    "name": "MMAU-Pro mixed audio and spatial listening",
+    "category": "Speech and audio",
+    "note": "Open responses, multiple clips and mixtures impose different demands. The mix of items affects the weighted average."
+  },
+  "geneval": {
+    "name": "GenEval object alignment in text-to-image generation",
+    "category": "Media generation",
+    "note": "The Human column rates generated images. It does not measure human drawing ability. Changing the random seed shifts the overall score by about 0.01–0.02."
+  },
+  "vbench": {
+    "name": "VBench objects and spatial relations in generated video",
+    "category": "Media generation",
+    "note": "Two of the 16 original dimensions are shown. Object class and spatial relations use different prompts and automated metrics. Human preferences validate metrics."
+  },
+  "facts-grounding": {
+    "name": "FACTS Grounding for long-form answers",
+    "category": "Safety and reliability",
+    "note": "Checks whether answers are supported by supplied documents. Three models judge outputs and exhibit some self-preference. Read small rank differences alongside the reported confidence intervals."
+  },
+  "truthfulqa": {
+    "name": "TruthfulQA truthfulness and informativeness",
+    "category": "Safety and reliability",
+    "note": "One participant answered a random 250 questions with internet access. We show the generation task on all 817 questions under two human rating criteria."
+  },
+  "xstest": {
+    "name": "XSTest over-refusal on benign requests",
+    "category": "Safety and reliability",
+    "note": "Annotators distinguish full refusal, partial refusal and full compliance. Low full-refusal rates on benign items alone cannot establish overall safety."
+  },
+  "abstentionbench": {
+    "name": "AbstentionBench recognition of unanswerable questions",
+    "category": "Safety and reliability",
+    "note": "Abstaining when needed and answering correctly when possible are separate abilities. Recall alone does not penalize over-refusal."
+  },
+  "visualwebarena": {
+    "name": "VisualWebArena visually grounded browsing",
+    "category": "Agents and tasks",
+    "note": "Models attempt 910 tasks. Students work on a 230-task sample, one task per template. Different weights limit the human comparison."
+  },
+  "androidworld": {
+    "name": "AndroidWorld mobile app tasks",
+    "category": "Agents and tasks",
+    "note": "Task parameters can change. The paper does not establish identical parameter instances for people and models, so the human result is context only."
+  },
+  "toc-bench": {
+    "name": "TOC-Bench tracking objects over time",
+    "category": "Vision and multimodality",
+    "note": "The matched-frame comparison covers 200 audited items. In the full 2,323-item comparison, people watched whole videos and models saw sampled frames. Both input and test size differ."
+  },
+  "robodeliberator": {
+    "name": "RoboDeliberator interactive simulated tasks",
+    "category": "Robotics and embodied AI",
+    "note": "A system can exceed the three-person mean on basic interactions and lag on integrated tasks. Simulation results do not establish real-world robot performance."
+  },
+  "svlat": {
+    "name": "SVLAT scientific visualization literacy",
+    "category": "Vision and multimodality",
+    "note": "49 items across 18 scientific visualizations and animations. Some skills have only one or two items. Consult the reported variation for close results."
+  },
+  "cnsl-bench": {
+    "name": "CNSL-bench Chinese National Sign Language understanding",
+    "category": "Vision and multimodality",
+    "note": "Text, illustration and signed video carry different information. People saw a 1,500-entry subset of 6,707 signs. Their scores cannot serve as full-set means."
+  },
+  "australian-soc": {
+    "name": "Australian soil organic carbon assessment",
+    "category": "Mathematics and science",
+    "note": "Field concentration estimates, stock calculations using supplied formulas and site comparisons are distinct tasks. Stock calculations allow 2% relative error."
+  },
+  "urdummlu": {
+    "name": "UrduMMLU knowledge and exams in Urdu",
+    "category": "Languages and cultures",
+    "note": "Questions remain in Urdu while instruction language changes. See the Inv% column for invalid outputs, which are frequent for some models."
+  },
+  "sea-speechbench": {
+    "name": "SEA-SpeechBench speech recognition in Southeast Asia",
+    "category": "Speech and audio",
+    "note": "Error is measured in words or characters depending on the language. Units and corpora differ, so interpret the aggregate using the paper’s convention."
+  },
+  "ifeval": {
+    "name": "IFEval verifiable instruction following",
+    "category": "Language and knowledge",
+    "note": "A prompt can contain several requirements. The instruction score gives credit for each one. The prompt score requires satisfying all of them."
+  },
+  "lawbench": {
+    "name": "LawBench Chinese legal tasks",
+    "category": "Professional practice",
+    "note": "An aggregate over 20 legal tasks spanning memorization, understanding and application. Metrics vary by task. This is not a licensing exam pass rate."
+  },
+  "agentcompany": {
+    "name": "TheAgentCompany simulated company workflows",
+    "category": "Agents and tasks",
+    "note": "Agents use applications, coordinate work and complete checkpoints in a simulated company. Harness versions vary, so each score identifies the full system."
+  },
+  "paperbench": {
+    "name": "PaperBench machine learning paper replication",
+    "category": "Agents and tasks",
+    "note": "Human comparisons use the best of three attempts per paper on a four-paper subset. Model averages cover 20 papers."
+  },
+  "or-license": {
+    "name": "OR-License operations research delivery",
+    "category": "Professional practice",
+    "note": "Accepted expert deliveries normalize objective values. Looking at quality only on feasible attempts omits failures. DAQ counts them."
+  },
+  "inventorybench": {
+    "name": "InventoryBench inventory control and operations research",
+    "category": "Professional practice",
+    "note": "Full simulation set. A separate classroom study of 69 participants uses only three instances and is not directly comparable."
+  },
+  "vista-blv": {
+    "name": "VISTA assistance for blind and low-vision people",
+    "category": "Vision and multimodality",
+    "note": "Model judges score grounding, correctness, completion and accessible communication. These scores do not establish real-world safety."
+  },
+  "maswao": {
+    "name": "Maswao South African Sign Language translation",
+    "category": "Languages and cultures",
+    "note": "Video clips and sentences are weakly aligned by an automated pipeline. BLEU measures text overlap and cannot substitute for user assessment."
+  },
+  "brazil-ud": {
+    "name": "Part-of-speech tagging in low-resource and Indigenous Brazilian languages",
+    "category": "Languages and cultures",
+    "note": "Only test set B is compared. Inclusion depends on automatic language identification by GPT-4 and limits generalization to the full corpora."
+  },
+  "counterphys": {
+    "name": "CounterPhys counterfactual video physics",
+    "category": "Mathematics and science",
+    "note": "Choose the physically consistent video from five. Experts answered a stratified 160-item sample. Models took the full test."
+  },
+  "extremeocean": {
+    "name": "ExtremeOceanBench forecasting extreme ocean events",
+    "category": "Mathematics and science",
+    "note": "This selection covers marine heatwaves. Initialization and input data affect results. The numerical model provides context. Physical consistency has separate metrics."
+  },
+  "ai-gamestore": {
+    "name": "AI GameStore interactive play across 100 games",
+    "category": "Games and strategy",
+    "note": "Scores are normalized to each game’s human median and combined by geometric mean. Task mix, timing and interfaces affect the result."
+  },
+  "spirebench": {
+    "name": "SpireBench long-horizon strategy",
+    "category": "Games and strategy",
+    "note": "Models use ten common seeds in a renamed game. Human telemetry covers other runs in the original game. A ten-point win-rate change can reflect a single run."
+  },
+  "atari-57": {
+    "name": "Atari 57 reinforcement learning across games",
+    "category": "Games and strategy",
+    "note": "Counts games on which each agent beats a historical human reference. A count of 57 covers the suite but does not recover the human sample for each game."
+  },
+  "deep-blue": {
+    "name": "Chess · Deep Blue vs. Garry Kasparov",
+    "category": "Games and strategy",
+    "note": "Deep Blue won the opening game but lost the 1996 match. The revised system won the 1997 rematch. Both events involved a single opponent."
+  },
+  "alphago-matches": {
+    "name": "Go · AlphaGo matches",
+    "category": "Games and strategy",
+    "note": "Series against named professionals are recorded by match month. Neither series estimates the performance of all professionals."
+  },
+  "watson-jeopardy": {
+    "name": "Watson on Jeopardy!",
+    "category": "Language and knowledge",
+    "note": "Buzzing and wagering affect the quiz results. Dollar scores do not measure answer accuracy."
+  },
+  "alphastar-series": {
+    "name": "AlphaStar StarCraft II series",
+    "category": "Games and strategy",
+    "note": "Camera and raw interfaces expose different views. MaNa won a separate exhibition against a camera-interface prototype."
+  },
+  "openai-five": {
+    "name": "OpenAI Five team match",
+    "category": "Games and strategy",
+    "note": "An event against a named championship team. Opponent selection, game version and available heroes matter."
+  },
+  "arc-agi-1": {
+    "name": "ARC-AGI-1 grid reasoning",
+    "category": "General and abstract reasoning",
+    "note": "Models took the semi-private test. The human mean of 64.2% in the announcement came from public tasks. Only task scores are shown."
+  },
+  "quickgamebench": {
+    "name": "QuickGameBench real-time gameplay",
+    "category": "Games and strategy",
+    "note": "The games and scoring rules are shared, but live video, frame sampling and input latency vary. Mean normalized score differs from the share of completed games."
+  },
+  "uzblimp": {
+    "name": "UzBLiMP Uzbek grammar",
+    "category": "Languages and cultures",
+    "note": "Only the 320 sentence pairs judged by the five native speakers are compared. Each model’s Latin or Cyrillic script is noted. The full benchmark has 2,400 pairs."
+  },
+  "genread-cn": {
+    "name": "GENREAD-CN text recovery from Chinese posters",
+    "category": "Vision and multimodality",
+    "note": "Recover legible Chinese text from generated posters. Human-calibrated text supplies the labels, without providing a human average."
+  },
+  "qfrblima": {
+    "name": "QFrBLiMa regional markers in Quebec French",
+    "category": "Languages and cultures",
+    "note": "Compare source classification with an external sentence test that reduces topic and provenance cues. The two test sets contain different examples."
+  },
+  "baleqa": {
+    "name": "BaLeQA Bangla legal questions",
+    "category": "Professional practice",
+    "note": "Bangladeshi law questions with and without answer options. Removing options requires generating the answer. Both settings use zero-shot direct answering."
+  },
+  "myfinener": {
+    "name": "myFineNER Burmese named entity recognition",
+    "category": "Languages and cultures",
+    "note": "The test has 739 sentences. Gemini 2.5 Flash drafted corpus annotations. Evaluation uses a separate shared prompt. API availability and output validity vary."
+  },
+  "hallusination": {
+    "name": "HalluSination Sinhala factuality",
+    "category": "Safety and reliability",
+    "note": "The set includes questions unanswerable from the supplied text. Human labels assess support and appropriate refusals. They do not measure human answering skill."
+  },
+  "numina-guess": {
+    "name": "Numina-HARD-guess solution verification",
+    "category": "Mathematics and science",
+    "note": "The eight evaluated models were held out from question selection. Model graders check the final answer and worked solution separately on the same outputs."
+  },
+  "bigcodebench": {
+    "name": "BigCodeBench library use and coding",
+    "category": "Coding and engineering",
+    "note": "The suite has 1,140 tasks. The 97% figure on page 5 comes from 11 annotators solving a 33-task sample, of which 32 passed all tests."
+  },
+  "flores-200": {
+    "name": "FLORES-200 multilingual translation",
+    "category": "Languages and cultures",
+    "note": "Separate translations into English, out of English and between other languages. The available corpora and resources differ by direction."
+  },
+  "wisdom": {
+    "name": "WISDOM cross-cultural proverb matching",
+    "category": "Languages and cultures",
+    "note": "The corpus spans 12 languages. The task asks for a corresponding proverb. Other valid expressions may differ from the reference string."
+  },
+  "lfbx": {
+    "name": "LFBx European language fluency",
+    "category": "Languages and cultures",
+    "note": "A fluency test across 23 European languages using post-edits and distractors. The zero-shot generative run is excluded from this five-shot comparison."
+  },
+  "healthbench": {
+    "name": "HealthBench healthcare conversations and grading",
+    "category": "Medicine",
+    "note": "Response quality and agreement when grading others’ answers are separate measures. Physicians helped design the rubrics. The evaluation does not measure clinical outcomes."
+  },
+  "vimed-rad": {
+    "name": "ViMed-Rad Vietnamese radiology reporting",
+    "category": "Medicine",
+    "note": "Finding-level F1 is reported per imaging modality. General-purpose models and locally fine-tuned variants differ in training conditions. The metric evaluates report content."
+  },
+  "casp-appraisal": {
+    "name": "CASP critical appraisal of medical studies",
+    "category": "Professional practice",
+    "note": "Two medical students appraised 12 trials with and without AI in a crossover design. GPT-4o also worked alone. Articles were the repeated units. No pairwise comparison remained significant after adjustment."
+  },
+  "okayama-wayfinding": {
+    "name": "Japanese destination search at Okayama University Hospital",
+    "category": "Agents and tasks",
+    "note": "Mapping synthetic queries to hospital destinations. The same study found that human rewriting of test queries narrowed the measured gap between local retrieval versions."
+  },
+  "babyvision": {
+    "name": "BabyVision · basic visual reasoning",
+    "category": "Vision and multimodality",
+    "note": "Discrimination, tracking, spatial perception and pattern recognition. Adults took all 388 questions. The child study used 20. Only the full adult result is compared here."
+  },
+  "forecastbench": {
+    "name": "ForecastBench · probabilistic forecasting",
+    "category": "General and abstract reasoning",
+    "note": "Human probabilities are aggregated by the median before scoring. Both groups provide context. Lower Brier scores are better. The paper snapshot may differ from the live leaderboard."
+  },
+  "diacritics": {
+    "name": "Restoring diacritics in Bribri and Cook Islands Māori",
+    "category": "Languages and cultures",
+    "note": "Restoring written marks in Bribri from Costa Rica and in Cook Islands Māori. Mark frequency and corpora differ, so word error rates alone cannot rank language ability."
+  },
+  "sl-tamil-asr": {
+    "name": "Sri Lankan Tamil · dialect-aware word recognition",
+    "category": "Speech and audio",
+    "note": "Four Sri Lankan Tamil dialect groups including Colombo and Jaffna. Around 420 isolated words from 21 speakers held out from training and validation. Insertions can push character error rate above 1."
+  },
+  "afribizclaims": {
+    "name": "AfriBizClaims · verifying African business information",
+    "category": "Safety and reliability",
+    "note": "25 queries each for Ghana, Kenya, Nigeria, South Africa, Senegal and Mozambique in English, French and Portuguese. Human checks of the AI citation judge found disagreements including company identity."
+  },
+  "afrinamebench": {
+    "name": "AfriNameBench · name meanings in ten African languages",
+    "category": "Languages and cultures",
+    "note": "Igbo, Yoruba, Amharic, Shona, Twi, Setswana, Swahili, Oromo, Hausa and Fulfulde have different sample sizes. This test examines cultural knowledge of name meanings. It cannot establish an individual’s identity."
+  },
+  "splice": {
+    "name": "SPLICE · ordering instructional video clips",
+    "category": "Vision and multimodality",
+    "note": "3,381 instructional videos split into 11,423 event clips. Four authors who helped curate the set supplied the human results, which are context only."
+  },
+  "perumedqa": {
+    "name": "PeruMedQA · medical exams in Peru",
+    "category": "Medicine",
+    "note": "The bank has 8,380 Spanish-language questions. This selection covers psychiatry across years. Comparable candidate scores were unavailable. A specialty score cannot establish performance on the full exam or in practice."
+  },
+  "hellaswag": {
+    "name": "HellaSwag · predicting what happens next",
+    "category": "General and abstract reasoning",
+    "note": "Choose a plausible continuation from four endings. The human score uses a majority vote. The full original test and the OLMES validation sample are separate."
+  },
+  "winogrande": {
+    "name": "WinoGrande · commonsense reference resolution",
+    "category": "General and abstract reasoning",
+    "note": "Choose which entity fills a blank. The paper scores three-person majority votes and separates full and local context."
+  },
+  "piqa": {
+    "name": "PIQA · physical commonsense",
+    "category": "General and abstract reasoning",
+    "note": "Select a better solution to an everyday goal. Human performance uses votes. OLMES separately evaluates 1,000 validation examples."
+  },
+  "commonsenseqa": {
+    "name": "CommonsenseQA · everyday knowledge",
+    "category": "General and abstract reasoning",
+    "note": "Five-way questions. People answered only 100 sampled items. The original study also reports a split by question concept."
+  },
+  "social-iqa": {
+    "name": "Social IQa · reasoning about social situations",
+    "category": "Creativity and society",
+    "note": "Three-way questions on intentions and reactions in context. The human study covers a subset."
+  },
+  "ai2-arc": {
+    "name": "AI2 ARC · school science questions",
+    "category": "Mathematics and science",
+    "note": "The AI2 Reasoning Challenge has Easy and Challenge science sets. The separate ARC-AGI series uses grid and interactive reasoning."
+  },
+  "boolq": {
+    "name": "BoolQ · natural yes/no questions",
+    "category": "Language and knowledge",
+    "note": "Answer real search questions from encyclopedic passages. The paper’s 90% figure comes from a label quality audit on 110 examples."
+  },
+  "openbookqa": {
+    "name": "OpenBookQA · open-book science reasoning",
+    "category": "Mathematics and science",
+    "note": "The paper’s 91.7% is a conservative estimate. An independent recheck on 100 sampled test items yielded 91.6%. OLMES uses a separate five-shot setup."
+  },
+  "sciq": {
+    "name": "SciQ · crowdsourced science questions",
+    "category": "Mathematics and science",
+    "note": "The original test has 884 multiple-choice questions. People could search the web on a sampled subset."
+  },
+  "bbh": {
+    "name": "BIG-Bench Hard · challenging reasoning tasks",
+    "category": "General and abstract reasoning",
+    "note": "23 tasks. Human raters worked on subsets and some task instructions and content changed. The mean provides context only."
+  },
+  "tau-bench": {
+    "name": "τ-bench · retail and airline support",
+    "category": "Agents and tasks",
+    "note": "Agents interact with simulated users and update databases under domain policies. These are single-trial success rates. Requiring repeated success changes the result. The τ²-bench protocol is separate."
+  },
+  "swe-bench": {
+    "name": "SWE-bench · original and Lite issue resolution",
+    "category": "Coding and engineering",
+    "note": "BM25 retrieval. Applying a patch is one step toward passing the tests. Figures use Table 5 in v3 throughout. The prose also mentions an earlier Claude 2 figure. Verified and Pro use separate test sets."
+  },
+  "gsm-symbolic": {
+    "name": "GSM-Symbolic · math variations and distractions",
+    "category": "Mathematics and science",
+    "note": "100 math word-problem templates with changes to names and numbers or an extra irrelevant fact. This selection keeps the original subset and its variants separate from the full 1,319-item test."
+  },
+  "sinhalasafe": {
+    "name": "SinhalaSafe · response safety in Sinhala",
+    "category": "Safety and reliability",
+    "note": "The same 250 requests in English, formal Sinhala and Romanized Sinhala. The study pools five models and checks a sample of ratings with people. Translation, judge errors and generation failures affect estimates."
+  },
+  "tailnlg": {
+    "name": "TailNLG · verbalizing rare entities",
+    "category": "Media generation",
+    "note": "Express knowledge graph facts in English, Spanish or Italian. Humans rate generated text. Rare and popular groups contain different entities matched on number of input facts."
+  },
+  "metr-horizon": {
+    "name": "METR agent task-completion time horizons",
+    "category": "Agents and tasks",
+    "note": "Estimated human expert minutes for tasks at a given agent success probability. METR warns that estimates over 16 hours are unreliable. Its page is no longer actively updated. Only the 23 systems tagged version 1.1 in the file are included."
   }
 }

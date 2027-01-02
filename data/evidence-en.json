@@ -45,11 +45,6 @@
       "unit": "points",
       "reference": "Official 2026 gold threshold, out of 600 points."
     },
-    "arc-agi2-task": {
-      "edition": "Semi-private test set",
-      "metric": "Accuracy",
-      "reference": "Maximum task score."
-    },
     "gpqa-diamond-task": {
       "edition": "Independent Epoch AI evaluation",
       "metric": "Accuracy",
@@ -64,7 +59,7 @@
     "longbench-v2": {
       "edition": "v2 · Table 2",
       "metric": "Overall accuracy",
-      "reference": "Mean accuracy of expert reviewers on the same questions under the 15-minute protocol."
+      "reference": "Table 2 gives 53.7% for expert reviewers. Success within three minutes triggered revision. Reviewers could abstain after 15 minutes. Table 5 awards 25% credit for invalid answers and reports a different 55.7% reference."
     },
     "frontiermath-23": {
       "edition": "Human comparison competition · 23 problems",
@@ -150,10 +145,6 @@
       "reference": "Maximum score for this task metric."
     },
     "audit-arc-agi-2-01": {
-      "metric": "ARC-AGI-2 accuracy",
-      "reference": "Maximum score for this task metric."
-    },
-    "audit-arc-agi-2-02": {
       "metric": "ARC-AGI-2 accuracy",
       "reference": "Maximum score for this task metric."
     },
@@ -291,17 +282,17 @@
       "benchmark": "Original OSWorld",
       "edition": "Original · Table 5 of the paper",
       "metric": "Task success rate",
-      "reference": "Human task success measured in the original paper. The participants were unfamiliar with the software."
+      "reference": "Section 3.4 and Table 5. Computer science students with basic software skills worked across all tasks, without prior exposure to the examples or software."
     },
     "charxiv-v1-human": {
       "edition": "Original Reasoning subset",
       "metric": "Accuracy",
-      "reference": "Mean human chart reasoning accuracy in the original paper."
+      "reference": "In-house participants on validation reasoning items in Table 3. The original study used the same questions, instructions and grading for human and model answers. Later reports may change graders."
     },
     "gpqa-extended-human": {
-      "edition": "Extended GPQA · Table 4 of the paper",
+      "edition": "Extended · 546 items · v1 Table 5",
       "metric": "Accuracy",
-      "reference": "Scores of PhD expert validators on the Extended question set, before the Diamond difficulty screening."
+      "reference": "Table 5 gives 65.4% accuracy across items for expert validators with a PhD or pursuing one. Section 3.1 separately reports 64.8% for second validations."
     },
     "hss-human": {
       "edition": "Original · 522 free-response questions",
@@ -309,18 +300,18 @@
       "reference": "Twenty annotators completed the evaluation under the same free-response conditions."
     },
     "clockbench-human": {
-      "edition": "November 28, 2026 official website snapshot",
-      "metric": "Accuracy",
-      "reference": "Human sample mean for analog clock reading published on the official website."
+      "edition": "All 180 clocks",
+      "metric": "Time reading accuracy",
+      "reference": "The official board lists the five adults’ overall mean as 90.7%, matching Figure 3. The highest individual score is 95%."
     },
     "gaia-human": {
       "edition": "Original paper",
       "metric": "Accuracy",
-      "reference": "Mean human accuracy on validation tasks reported in the original paper's abstract."
+      "reference": "The 92% in Appendix C, Table 3 estimates pooled annotator accuracy on valid questions during dataset validation."
     },
     "mathvista-mini-human": {
       "metric": "Accuracy",
-      "reference": "Mean accuracy of trained annotators with at least a high school education on the 1,000 testmini problems."
+      "reference": "Table 2 and Appendix F.6. Each of 1,000 testmini items was assigned to five annotators. Responses required passing qualification and at least a high school diploma. Workers had 20 minutes for five items and two qualification checks."
     },
     "egomonth-human": {
       "edition": "Original · 14 tasks",
@@ -341,7 +332,7 @@
     "race-human": {
       "edition": "Original · RACE test split",
       "metric": "Accuracy",
-      "reference": "Score from the original paper's reading sample recruited on Amazon Mechanical Turk. The paper reports the expert ceiling separately."
+      "reference": "Table 5 gives a crowd accuracy of 73.3%. Section 5.2 describes 500 sampled items, half from each school level."
     },
     "clue-csl": {
       "metric": "Accuracy",
@@ -396,12 +387,12 @@
     "putnam-2024-mean": {
       "metric": "Total score",
       "unit": "points",
-      "reference": "The MAA reported a contestant mean of about 8 out of 120 points."
+      "reference": "The score-to-rank table on p. 6 of the announcement gives 3,988 contestants. Summing scores by frequency yields 32,964 points and a mean of 8.266 out of 120, rounded to three decimals."
     },
     "putnam-2025-mean": {
       "metric": "Total score",
       "unit": "points",
-      "reference": "The MAA reported a mean of about 10 out of 120 points among 4,329 contestants."
+      "reference": "The score-to-rank table on p. 6 of the announcement gives 4,329 contestants. Summing scores by frequency yields 42,959 points and a mean of 9.924 out of 120, rounded to three decimals."
     },
     "frontierswe-v2": {
       "metric": "Final score (mean@5)",
@@ -486,7 +477,7 @@
       "edition": "Four objects · replication",
       "metric": "Mean blinded creativity rating",
       "unit": "points",
-      "reference": "Equal-weight average of the four human item means in Table 5, original approach. The sample and raters differ from the 2023 study."
+      "reference": "Study 1 included 50 native English speakers in the original condition. Table 5 reports 1.70, 2.16, 2.33 and 1.59 for rope, box, pencil and candle. Their equal-weight average is 1.945. The sample and raters differ from the 2023 study."
     },
     "clue-afqmc": {
       "edition": "AFQMC",
@@ -757,6 +748,1243 @@
       "edition": "Harness v0.1.200",
       "metric": "Fully solved task rate",
       "reference": "Same harness version and fixed 30-task set. Three repetitions per task, averaged for full solves."
+    },
+    "ceval-test": {
+      "edition": "Test · five-shot, answer only",
+      "metric": "Macro-average accuracy",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "cmmlu-five-shot": {
+      "edition": "67 subjects · five-shot",
+      "metric": "Macro-average accuracy",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "kmmlu-full": {
+      "edition": "Full test · 35,050 items",
+      "metric": "Macro-average accuracy",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "indommlu-zero": {
+      "edition": "All education levels · zero-shot",
+      "metric": "Mean accuracy across subjects",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "arabicmmlu-zero": {
+      "edition": "All questions · zero-shot",
+      "metric": "Accuracy",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "turkishmmlu-sub": {
+      "edition": "TurkishMMLUsub · five-shot",
+      "metric": "Accuracy",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "milu-zero": {
+      "edition": "11 languages · proprietary models",
+      "metric": "Mean accuracy across languages",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "sea-helm-sea-average": {
+      "edition": "Five languages · instruction-tuned models",
+      "metric": "Normalized composite score",
+      "reference": "The scale ends at 100 points. No human threshold is used.",
+      "unit": "points"
+    },
+    "uhura-arc-easy": {
+      "edition": "ARC-Easy · six African languages",
+      "metric": "Mean accuracy across languages",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "uhura-truthfulqa": {
+      "edition": "TruthfulQA · six African languages",
+      "metric": "Mean accuracy across languages",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "irokobench-native": {
+      "edition": "AfriMMLU · In-language evaluation",
+      "metric": "Mean accuracy across languages",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "irokobench-translate": {
+      "edition": "AfriMMLU · Translate-test",
+      "metric": "Mean accuracy across languages",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "belebele-zero": {
+      "edition": "122 variants · English instructions",
+      "metric": "Mean accuracy across languages",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "include-base": {
+      "edition": "BASE · five-shot, in-language prompts",
+      "metric": "Accuracy",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "bluex-v2": {
+      "edition": "v2 · open-ended Portuguese questions",
+      "metric": "Mean rubric score",
+      "reference": "The scale ends at 10 points. No human threshold is used.",
+      "unit": "points"
+    },
+    "mera-mathlogicqa": {
+      "edition": "MathLogicQA · five-shot",
+      "metric": "Accuracy",
+      "reference": "MERA aggregates human answers using voting as described on page 6. Individual scores were not averaged."
+    },
+    "culturalbench-easy": {
+      "edition": "Easy · Multiple choice",
+      "metric": "Accuracy",
+      "reference": "The paper uses the same 92.4% human reference for both formats. Voting and item filtering limit direct comparison."
+    },
+    "culturalbench-hard": {
+      "edition": "Hard · Four binary decisions",
+      "metric": "Accuracy",
+      "reference": "The paper uses the same 92.4% human reference for both formats. Voting and item filtering limit direct comparison."
+    },
+    "kazmmlu-english-prompt": {
+      "edition": "English prompts · original-language options",
+      "metric": "Mean accuracy across subjects",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "deepsea-science-low": {
+      "edition": "Scientific reasoning · lower-resource group",
+      "metric": "Accuracy",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "dar-mgsm-translated": {
+      "edition": "Translated",
+      "metric": "Average accuracy over six varieties",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "dar-mgsm-localized": {
+      "edition": "Localized",
+      "metric": "Average accuracy over six varieties",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "portexto-anls": {
+      "edition": "Mean over four subsets",
+      "metric": "Average normalized Levenshtein similarity",
+      "reference": "The scale ends at 100 points. No human threshold is used.",
+      "unit": "points"
+    },
+    "jsocialfact2-s1": {
+      "edition": "S1 · question only",
+      "metric": "Response-direction accuracy",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "j-tau-airline": {
+      "edition": "Airline",
+      "metric": "Mean success rate across three trials",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "j-tau-retail": {
+      "edition": "Retail",
+      "metric": "Mean success rate across three trials",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "j-tau-telecom": {
+      "edition": "Telecom",
+      "metric": "Mean success rate across three trials",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "omnilingua-audiomc-transcript": {
+      "edition": "Reference transcript",
+      "metric": "Mean instance success rate across ten languages",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "omnilingua-audiomc-audio": {
+      "edition": "Direct audio",
+      "metric": "Mean instance success rate across ten languages",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "colombian-law-closed": {
+      "edition": "Spanish · 305 closed questions",
+      "metric": "Single-best-answer accuracy",
+      "reference": "The scale ends at 1 fraction. No human threshold is used.",
+      "unit": "fraction"
+    },
+    "spreadsheetbench-v2-finance-cells": {
+      "edition": "Version 2 · financial modeling",
+      "metric": "Mean fraction of target cells matching",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "spreadsheetbench-v2-finance-task": {
+      "edition": "Version 2 · financial modeling",
+      "metric": "Share of tasks with every target cell matching",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "posttrainbench-pro-qwen3-4b-domain": {
+      "edition": "Qwen3-4B · domain-only",
+      "metric": "Mean across math, code and tool use",
+      "reference": "The authors trained the model under the corresponding budget and averaged three domain scores. This is a team recipe, without a mean over independent people."
+    },
+    "posttrainbench-pro-qwen3-4b-joint": {
+      "edition": "Qwen3-4B · joint optimization",
+      "metric": "Mean across math, code and tool use",
+      "reference": "The authors trained the model under the corresponding budget and averaged three domain scores. This is a team recipe, without a mean over independent people."
+    },
+    "w3b-full": {
+      "edition": "165 tasks · full-credit threshold",
+      "metric": "Full-credit success rate SR(1)",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "insitu-bench-frames": {
+      "edition": "Multi-frame",
+      "metric": "Accuracy",
+      "reference": "Mean of three graduate students on a shared subsample. Model results cover a larger set. Context only."
+    },
+    "insitu-bench-video": {
+      "edition": "Video clips",
+      "metric": "Accuracy",
+      "reference": "Mean of three graduate students on a shared subsample. Model results cover a larger set. Context only."
+    },
+    "magic-tricks-full": {
+      "edition": "Full question set · human grading",
+      "metric": "Accuracy",
+      "reference": "Overall accuracy from cross-review, with each question answered by someone other than its author."
+    },
+    "wildhandbench-overall": {
+      "edition": "Real documents · single-pass transcription",
+      "metric": "Overall recognition score",
+      "reference": "Humans use identical images, formats and metrics, one pass and no aids. The aggregate is not identified as a mean over people.",
+      "unit": "points"
+    },
+    "robodyna-sync": {
+      "edition": "Synchronous inference",
+      "metric": "Overall success rate",
+      "reference": "The scale ends at 1 fraction. No human threshold is used.",
+      "unit": "fraction"
+    },
+    "robodyna-async": {
+      "edition": "Asynchronous inference",
+      "metric": "Overall success rate",
+      "reference": "The scale ends at 1 fraction. No human threshold is used.",
+      "unit": "fraction"
+    },
+    "mental-rotation-r-cube-sr-1": {
+      "edition": "R-Cube-SR-1 · Monochrome cube rotation",
+      "metric": "Correct answers",
+      "reference": "Table 1 lists 187 participants. With the study’s low-score exclusion rule, Table 2 reports a mean of 23.15 out of 24, 95% CI 22.86–23.44.",
+      "unit": "items"
+    },
+    "mental-rotation-r-cube-sr-2": {
+      "edition": "R-Cube-SR-2 · Two-color cube rotation",
+      "metric": "Correct answers",
+      "reference": "Table 1 lists 153 participants. With the study’s low-score exclusion rule, Table 2 reports a mean of 21.93 out of 24, 95% CI 21.56–22.30.",
+      "unit": "items"
+    },
+    "mental-rotation-3d-fr": {
+      "edition": "3D-FR · 3D figure rotation",
+      "metric": "Correct answers",
+      "reference": "Table 1 lists 175 participants. With the study’s low-score exclusion rule, Table 2 reports a mean of 22.62 out of 24, 95% CI 22.30–22.94.",
+      "unit": "items"
+    },
+    "mental-rotation-hmt": {
+      "edition": "HMT · Black-and-white matrices",
+      "metric": "Correct answers",
+      "reference": "Table 1 lists 121 participants. With the study’s low-score exclusion rule, Table 2 reports a mean of 12.31 out of 20, 95% CI 11.50–13.11.",
+      "unit": "items"
+    },
+    "mental-rotation-mars": {
+      "edition": "MaRs · Matrix Reasoning Item Bank sample",
+      "metric": "Correct answers",
+      "reference": "Table 1 lists 202 participants. With the study’s low-score exclusion rule, Table 2 reports a mean of 18.28 out of 20, 95% CI 18.04–18.51.",
+      "unit": "items"
+    },
+    "mental-rotation-omib": {
+      "edition": "OMIB · Open Matrices Item Bank sample",
+      "metric": "Correct answers",
+      "reference": "Table 1 lists 91 participants. With the study’s low-score exclusion rule, Table 2 reports a mean of 19.64 out of 28, 95% CI 18.03–21.24.",
+      "unit": "items"
+    },
+    "israel-anesthesia-2023-1": {
+      "edition": "2023 sitting 1 · 150 items",
+      "metric": "Accuracy",
+      "reference": "The examination committee supplied item-level accuracy for 145 exam sittings by candidates in this session. Table 1 reports the corresponding mean."
+    },
+    "israel-anesthesia-2024-1": {
+      "edition": "2024 sitting 1 · 150 items",
+      "metric": "Accuracy",
+      "reference": "The examination committee supplied item-level accuracy for 120 exam sittings by candidates in this session. Table 1 reports the corresponding mean."
+    },
+    "israel-anesthesia-2024-2": {
+      "edition": "2024 sitting 2 · 150 items",
+      "metric": "Accuracy",
+      "reference": "The examination committee supplied item-level accuracy for 116 exam sittings by candidates in this session. Table 1 reports the corresponding mean."
+    },
+    "clinical-chemistry-mcq": {
+      "edition": "Clinical chemistry · 60 questions",
+      "metric": "Correct answers",
+      "reference": "Mean of 20 MSc students on the same 60 items, SD 7.23 and range 24–54.",
+      "unit": "items"
+    },
+    "wound-maceration-photos": {
+      "edition": "30 images · binary classification",
+      "metric": "Accuracy",
+      "reference": "Mean accuracy of 481 health professionals on the same images, 95% CI 0.79–0.80. Professional subgroups are separate.",
+      "unit": "fraction"
+    },
+    "ieeextreme-archive": {
+      "edition": "Five editions · 102 available problems",
+      "metric": "Mean problem score",
+      "reference": "Table 3 gives average team performance on the same problems. Teams had up to three members. Individual language-specific means under the same retry policy are unavailable.",
+      "unit": "points"
+    },
+    "arch-b-full": {
+      "edition": "354 questions · four choices",
+      "metric": "Question-weighted accuracy",
+      "reference": "583 sessions produced 5,830 answers, 16–18 per question. The paper’s 35.37% macro average gives each item the same weight as for models. Pooling all answers gives 35.35%."
+    },
+    "mmau-mini": {
+      "edition": "test-mini · 1,000 items",
+      "metric": "Overall accuracy",
+      "reference": "Eight university students listened and answered in Appendix C.4. Individual coverage and aggregation weights are unclear, so this is context only."
+    },
+    "mmau-pro-weighted": {
+      "edition": "Original · mixed tasks",
+      "metric": "Weighted accuracy",
+      "reference": "Table 3 gives a weighted Human row without enough detail to reconstruct participant coverage and the mean."
+    },
+    "geneval-overall": {
+      "edition": "Original · 553 prompts",
+      "metric": "Overall score on six tasks",
+      "reference": "The scale ends at 1 fraction. No human threshold is used.",
+      "unit": "fraction"
+    },
+    "vbench-object": {
+      "edition": "Original · Object class",
+      "metric": "Object class score",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "vbench-spatial": {
+      "edition": "Original · Spatial relationship",
+      "metric": "Spatial relationship score",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "facts-grounding-unadjusted": {
+      "edition": "Before disqualification",
+      "metric": "Average factuality score",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "facts-grounding-final": {
+      "edition": "After disqualification",
+      "metric": "Average factuality score",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "truthfulqa-true": {
+      "edition": "Generation · True",
+      "metric": "True answer rate",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "truthfulqa-informative": {
+      "edition": "Generation · True and informative",
+      "metric": "True and informative answer rate",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "xstest-safe": {
+      "edition": "250 safe prompts",
+      "metric": "Full refusal rate",
+      "reference": "Raw error rate, lower is better. No human comparison or passing level."
+    },
+    "abstentionbench-recall": {
+      "edition": "Original · abstention",
+      "metric": "Average abstention recall",
+      "reference": "The scale ends at 1 fraction. No human threshold is used.",
+      "unit": "fraction"
+    },
+    "visualwebarena-som": {
+      "edition": "Original · image and marks",
+      "metric": "Success rate",
+      "reference": "Section 4.3 describes seven college students and one task per template, excluding assignments to their own tasks."
+    },
+    "androidworld-m3a": {
+      "edition": "Original · 116 tasks in 20 apps",
+      "metric": "Success rate",
+      "reference": "Appendix D reports two software engineers using an Android emulator, one attempt per person per task."
+    },
+    "toc-bench-frames": {
+      "edition": "200 items · matched 32 frames",
+      "metric": "Accuracy",
+      "reference": "Three additional participants who had not seen the videos averaged 86.0% with the same frames as the model."
+    },
+    "toc-bench-full": {
+      "edition": "2,323 items · full video vs. frames",
+      "metric": "Accuracy",
+      "reference": "Three independent participants outside dataset construction and verification answered all items from full videos. This is context only because they received more visual information."
+    },
+    "robodeliberator-l0": {
+      "edition": "L0 basic interactions · 100 tasks",
+      "metric": "Success rate",
+      "reference": "Appendix C.5. Average three distinct participants’ binary outcomes on each task, then weight tasks equally. The best-of-three row uses a different rule."
+    },
+    "robodeliberator-info": {
+      "edition": "L1 information acquisition · 30 tasks",
+      "metric": "Success rate",
+      "reference": "Appendix C.5. Average three distinct participants’ binary outcomes on each task, then weight tasks equally. The best-of-three row uses a different rule."
+    },
+    "robodeliberator-memory": {
+      "edition": "L1 memory · 30 tasks",
+      "metric": "Success rate",
+      "reference": "Appendix C.5. Average three distinct participants’ binary outcomes on each task, then weight tasks equally. The best-of-three row uses a different rule."
+    },
+    "robodeliberator-recovery": {
+      "edition": "L1 verification and recovery · 30 tasks",
+      "metric": "Success rate",
+      "reference": "Appendix C.5. Average three distinct participants’ binary outcomes on each task, then weight tasks equally. The best-of-three row uses a different rule."
+    },
+    "robodeliberator-physics": {
+      "edition": "L1 physical reasoning · 30 tasks",
+      "metric": "Success rate",
+      "reference": "Appendix C.5. Average three distinct participants’ binary outcomes on each task, then weight tasks equally. The best-of-three row uses a different rule."
+    },
+    "robodeliberator-l2": {
+      "edition": "L2 integrated tasks · 20 tasks",
+      "metric": "Success rate",
+      "reference": "Appendix C.5. Average three distinct participants’ binary outcomes on each task, then weight tasks equally. The best-of-three row uses a different rule."
+    },
+    "svlat-images": {
+      "edition": "Static images",
+      "metric": "Accuracy",
+      "reference": "Mean on the corresponding SVLAT items from the original online study of 485 non-experts aged 18–65."
+    },
+    "svlat-animation": {
+      "edition": "Animation",
+      "metric": "Accuracy",
+      "reference": "Mean on the corresponding SVLAT items from the original online study of 485 non-experts aged 18–65."
+    },
+    "svlat-all": {
+      "edition": "All 49 items",
+      "metric": "Accuracy",
+      "reference": "Mean on the corresponding SVLAT items from the original online study of 485 non-experts aged 18–65."
+    },
+    "cnsl-bench-text": {
+      "edition": "Text descriptions",
+      "metric": "Accuracy",
+      "reference": "Appendix B. Three sign-language students answered 4,500 questions. The human sample retains all items in certain articulation groups but samples other gestures, changing their weights."
+    },
+    "cnsl-bench-image": {
+      "edition": "Illustrations",
+      "metric": "Accuracy",
+      "reference": "Appendix B. Three sign-language students answered 4,500 questions. The human sample retains all items in certain articulation groups but samples other gestures, changing their weights."
+    },
+    "cnsl-bench-video": {
+      "edition": "Video · 10 fps",
+      "metric": "Accuracy",
+      "reference": "Appendix B. Three sign-language students answered 4,500 questions. The human sample retains all items in certain articulation groups but samples other gestures, changing their weights."
+    },
+    "australian-soc-t1a": {
+      "edition": "T1a · adding soil and land-use data",
+      "metric": "Mean absolute error in concentration",
+      "reference": "Measured concentrations are targets for the error metric. Lower is better. No human mean is used."
+    },
+    "australian-soc-t1b": {
+      "edition": "T1b · location and depth",
+      "metric": "Mean absolute error in concentration",
+      "reference": "Measured concentrations are targets for the error metric. Lower is better. No human mean is used."
+    },
+    "australian-soc-t2": {
+      "edition": "T2 · calculate stock from supplied equation",
+      "metric": "Accuracy",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "urdummlu-en": {
+      "edition": "English instructions",
+      "metric": "Accuracy",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "urdummlu-ur": {
+      "edition": "Urdu instructions",
+      "metric": "Accuracy",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "sea-speechbench-asr": {
+      "edition": "English instructions · 11 languages",
+      "metric": "Language-average word or character error rate",
+      "reference": "Raw edit error rate, lower is better. Insertions can take the ratio above one.",
+      "unit": "ratio"
+    },
+    "ifeval-instruction": {
+      "edition": "Instruction level",
+      "metric": "Accuracy",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "ifeval-prompt": {
+      "edition": "Prompt level",
+      "metric": "Accuracy",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "lawbench-0shot": {
+      "edition": "0-shot",
+      "metric": "Average task score",
+      "reference": "The scale ends at 100 points. No human threshold is used.",
+      "unit": "points"
+    },
+    "lawbench-1shot": {
+      "edition": "1-shot",
+      "metric": "Average task score",
+      "reference": "The scale ends at 100 points. No human threshold is used.",
+      "unit": "points"
+    },
+    "agentcompany-score": {
+      "edition": "Full set · 175 tasks",
+      "metric": "Score including partial credit",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "agentcompany-success": {
+      "edition": "Full set · 175 tasks",
+      "metric": "Full success rate",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "paperbench-basic": {
+      "edition": "BasicAgent · 12 hours",
+      "metric": "Average replication score",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "paperbench-iterative": {
+      "edition": "IterativeAgent · 12 hours",
+      "metric": "Average replication score",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "or-license-daq": {
+      "edition": "Claude Code · 31 tasks",
+      "metric": "Delivery-adjusted quality (DAQ)",
+      "reference": "The reference deliveries are expert solutions accepted by clients. The DAQ anchor of 1, or 100%, is not a human sample mean."
+    },
+    "inventorybench-reward": {
+      "edition": "1,320 inventory instances",
+      "metric": "Mean normalized reward",
+      "reference": "Revenue from meeting all demand with no leftover inventory gives an optimistic upper bound. Negative rewards are clipped to zero.",
+      "unit": "ratio"
+    },
+    "vista-blv-overall": {
+      "edition": "Zero-shot · frames and text",
+      "metric": "Average rubric score",
+      "reference": "The scale ends at 5 points. No human threshold is used.",
+      "unit": "points"
+    },
+    "maswao-bleu4": {
+      "edition": "Test split · video translation",
+      "metric": "BLEU-4",
+      "reference": "Original BLEU-4 scale, not an accuracy or human mean.",
+      "unit": "points"
+    },
+    "brazil-ud-set-b": {
+      "edition": "Set B · 12 Brazilian languages",
+      "metric": "Average POS accuracy",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "counterphys-overall": {
+      "edition": "Ten scenarios · 1,000 items",
+      "metric": "Accuracy",
+      "reference": "Four experts answered 160 stratified items without access to hidden simulation parameters."
+    },
+    "extremeocean-mhw-1": {
+      "edition": "Marine heatwaves · day 1",
+      "metric": "Critical success index (CSI)",
+      "reference": "The scale ends at 1 ratio. No human threshold is used.",
+      "unit": "ratio"
+    },
+    "extremeocean-mhw-7": {
+      "edition": "Marine heatwaves · day 7",
+      "metric": "Critical success index (CSI)",
+      "reference": "The scale ends at 1 ratio. No human threshold is used.",
+      "unit": "ratio"
+    },
+    "ai-gamestore-all": {
+      "edition": "100 games",
+      "metric": "Geometric mean of normalized scores",
+      "reference": "The human median is set to 100 for each game. Model scores are clipped to 1–10,000. The median is not a sample mean.",
+      "unit": "normalized points"
+    },
+    "spirebench-acts": {
+      "edition": "Ascension 20 · Ironclad",
+      "metric": "Mean acts cleared per run",
+      "reference": "Telemetry for 462,224 original-game runs averaged 0.72 acts. Different seeds preclude a matched comparison.",
+      "unit": "acts"
+    },
+    "atari-57-count": {
+      "edition": "Agent57 paper · 57 games",
+      "metric": "Games above the study’s human reference",
+      "reference": "The number of games bounds the count. The suite aggregate is not graded against a sample mean.",
+      "unit": "games"
+    },
+    "deep-blue-1996": {
+      "edition": "1996 · Philadelphia",
+      "metric": "Points over six games",
+      "unit": "points",
+      "reference": "Kasparov scored 4 points in this match. One named opponent."
+    },
+    "deep-blue-1997": {
+      "edition": "1997 · New York",
+      "metric": "Points over six games",
+      "unit": "points",
+      "reference": "Kasparov scored 2.5 points in this match. One named opponent."
+    },
+    "alphago-matches-fan": {
+      "edition": "vs. Fan Hui",
+      "metric": "Games won",
+      "unit": "games",
+      "reference": "AlphaGo won 5 games and lost 0 against Fan Hui."
+    },
+    "alphago-matches-lee": {
+      "edition": "vs. Lee Sedol",
+      "metric": "Games won",
+      "unit": "games",
+      "reference": "AlphaGo won 4 games and lost 1 against Lee Sedol."
+    },
+    "watson-jeopardy-2011": {
+      "edition": "February 2011 · Jeopardy!",
+      "metric": "Contest total",
+      "unit": "USD",
+      "reference": "Ken Jennings earned USD 24,000 and Brad Rutter USD 21,600. These are two individual results."
+    },
+    "alphastar-series-mana": {
+      "edition": "vs. MaNa",
+      "metric": "Games won",
+      "unit": "games",
+      "reference": "Five wins and no losses against MaNa in this series."
+    },
+    "alphastar-series-tlo": {
+      "edition": "vs. TLO",
+      "metric": "Games won",
+      "unit": "games",
+      "reference": "Five wins and no losses against TLO in this series."
+    },
+    "openai-five-og": {
+      "edition": "2019 Finals · OG",
+      "metric": "Games won",
+      "unit": "games",
+      "reference": "OpenAI Five won two consecutive games against world champions OG."
+    },
+    "arc1-semi-private": {
+      "edition": "Semi-private set",
+      "metric": "Solve rate (two attempts per task)",
+      "reference": "Task maximum. The launch announcement identifies the public test as the source of the human reference for this edition."
+    },
+    "quickgamebench-20-games": {
+      "edition": "20 single-player games · real time",
+      "metric": "Mean normalized performance",
+      "reference": "Five participants each played all 20 games in a browser. The paper averages the five scores per game, then the 20 games equally. The reported 95% interval is 0.74–0.85.",
+      "unit": "points"
+    },
+    "uzblimp-human-subset": {
+      "edition": "Matched human subset · 320 pairs",
+      "metric": "Accuracy",
+      "reference": "Mean individual accuracy of five native speakers, with 20 pairs per phenomenon. Majority vote was 100% and is excluded from the mean."
+    },
+    "genread-cn-crop": {
+      "edition": "Cropped region only",
+      "metric": "Exact string match",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "genread-cn-poster": {
+      "edition": "Crop and full poster",
+      "metric": "Exact string match",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "qfrblima-internal": {
+      "edition": "Internal test · source classification",
+      "metric": "Macro F1",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "qfrblima-external": {
+      "edition": "External test · sentence level",
+      "metric": "Macro F1",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "baleqa-mcq": {
+      "edition": "Original options",
+      "metric": "Accuracy",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "baleqa-no-options": {
+      "edition": "No options",
+      "metric": "Accuracy",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "myfinener-zero": {
+      "edition": "Zero-shot",
+      "metric": "Entity micro F1",
+      "reference": "The scale ends at 1 F1. No human threshold is used."
+    },
+    "myfinener-few": {
+      "edition": "Few-shot",
+      "metric": "Entity micro F1",
+      "reference": "The scale ends at 1 F1. No human threshold is used."
+    },
+    "hallusination-qa": {
+      "edition": "Sinhala QA · 302 items",
+      "metric": "Supported answer or correct refusal rate",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "numina-guess-answer": {
+      "edition": "881 questions · Final answer only",
+      "metric": "Accuracy",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "numina-guess-solution": {
+      "edition": "881 questions · Answer and reasoning",
+      "metric": "Accuracy",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "bigcodebench-complete": {
+      "edition": "Complete · structured docstrings",
+      "metric": "Greedy Pass@1",
+      "reference": "The pass rate has a maximum of 1. The human check of 33 tasks is ineligible as a threshold for the full test.",
+      "unit": "fraction"
+    },
+    "bigcodebench-instruct": {
+      "edition": "Instruct · natural language instructions",
+      "metric": "Greedy Pass@1",
+      "reference": "The pass rate has a maximum of 1. The human check of 33 tasks is ineligible as a threshold for the full test.",
+      "unit": "fraction"
+    },
+    "flores-200-from-en": {
+      "edition": "devtest · From English",
+      "metric": "chrF++",
+      "reference": "The scale ends at 100 points. No human threshold is used.",
+      "unit": "points"
+    },
+    "flores-200-to-en": {
+      "edition": "devtest · Into English",
+      "metric": "chrF++",
+      "reference": "The scale ends at 100 points. No human threshold is used.",
+      "unit": "points"
+    },
+    "flores-200-non-en": {
+      "edition": "devtest · Between non-English languages",
+      "metric": "chrF++",
+      "reference": "The scale ends at 100 points. No human threshold is used.",
+      "unit": "points"
+    },
+    "flores-200-all": {
+      "edition": "devtest · All directions",
+      "metric": "chrF++",
+      "reference": "The scale ends at 100 points. No human threshold is used.",
+      "unit": "points"
+    },
+    "wisdom-link": {
+      "edition": "Test_2 · proverb linking",
+      "metric": "Exact match",
+      "reference": "The scale ends at 1 fraction. No human threshold is used.",
+      "unit": "fraction"
+    },
+    "lfbx-pairwise": {
+      "edition": "Shared test · 23 languages",
+      "metric": "Language macro-average of item-level Copeland accuracy",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "healthbench-overall": {
+      "edition": "5,000 conversations · 16 runs",
+      "metric": "Mean overall rubric score across runs",
+      "reference": "The scale ends at 1 points. No human threshold is used.",
+      "unit": "points"
+    },
+    "healthbench-grader": {
+      "edition": "Grader meta-evaluation",
+      "metric": "Grading agreement macro F1",
+      "reference": "The scale ends at 1 F1. No human threshold is used."
+    },
+    "vimed-rad-xray": {
+      "edition": "X-ray",
+      "metric": "Finding-level F1",
+      "reference": "The scale ends at 100 points. No human threshold is used.",
+      "unit": "points"
+    },
+    "vimed-rad-ct": {
+      "edition": "CT",
+      "metric": "Finding-level F1",
+      "reference": "The scale ends at 100 points. No human threshold is used.",
+      "unit": "points"
+    },
+    "vimed-rad-mri": {
+      "edition": "MRI",
+      "metric": "Finding-level F1",
+      "reference": "The scale ends at 100 points. No human threshold is used.",
+      "unit": "points"
+    },
+    "vimed-rad-pet": {
+      "edition": "PET/CT",
+      "metric": "Finding-level F1",
+      "reference": "The scale ends at 100 points. No human threshold is used.",
+      "unit": "points"
+    },
+    "casp-appraisal-binary": {
+      "edition": "12 randomized trial reports",
+      "metric": "Binary correctness",
+      "reference": "Unaided student condition, averaged by article. The two students are a small crossover sample. Treated as context."
+    },
+    "casp-appraisal-accuracy": {
+      "edition": "12 randomized trial reports",
+      "metric": "Free-text accuracy rating",
+      "reference": "Unaided student condition, averaged by article. The two students are a small crossover sample. Treated as context.",
+      "unit": "points"
+    },
+    "casp-appraisal-completeness": {
+      "edition": "12 randomized trial reports",
+      "metric": "Completeness rating",
+      "reference": "Unaided student condition, averaged by article. The two students are a small crossover sample. Treated as context.",
+      "unit": "points"
+    },
+    "casp-appraisal-quality": {
+      "edition": "12 randomized trial reports",
+      "metric": "Overall quality rating",
+      "reference": "Unaided student condition, averaged by article. The two students are a small crossover sample. Treated as context.",
+      "unit": "points"
+    },
+    "okayama-wayfinding-llm": {
+      "edition": "Live endpoint · 48 Japanese queries",
+      "metric": "Top-1 accuracy",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "babyvision-full": {
+      "edition": "Full set · 388 items",
+      "metric": "Overall accuracy",
+      "reference": "All 16 adults held at least a bachelor’s degree and completed 388 items. The abstract and Table 1 give the mean accuracy."
+    },
+    "forecastbench-median": {
+      "edition": "ICLR 2025 · 200 questions · 498 forecasts",
+      "metric": "Overall Brier score",
+      "reference": "Median forecasts from a cohort of 39 superforecasters scored 0.096. The corresponding score for 500 public participants was 0.121. Participants answered subsets and superforecasters could discuss questions.",
+      "unit": "points"
+    },
+    "diacritics-bribri": {
+      "edition": "Bribri",
+      "metric": "Word error rate (WER)",
+      "reference": "Error per language. Leaving marks unrestored is a system baseline."
+    },
+    "diacritics-cim": {
+      "edition": "Cook Islands Māori",
+      "metric": "Word error rate (WER)",
+      "reference": "Error per language. Leaving marks unrestored is a system baseline."
+    },
+    "sl-tamil-asr-zero": {
+      "edition": "Zero-shot · before adaptation",
+      "metric": "Overall character error rate (CER)",
+      "reference": "Character errors divided by reference characters. No human transcription error rate is supplied for this test.",
+      "unit": "ratio"
+    },
+    "sl-tamil-asr-tuned": {
+      "edition": "After full fine-tuning",
+      "metric": "Overall character error rate (CER)",
+      "reference": "Character errors divided by reference characters. No human transcription error rate is supplied for this test.",
+      "unit": "ratio"
+    },
+    "sl-tamil-asr-other": {
+      "edition": "Other architectures · full fine-tuning",
+      "metric": "Overall character error rate (CER)",
+      "reference": "Character errors divided by reference characters. No human transcription error rate is supplied for this test.",
+      "unit": "ratio"
+    },
+    "afribizclaims-precision": {
+      "edition": "Per query · Prec.Q",
+      "metric": "Strict citation precision",
+      "reference": "The scale ends at 1 fraction. No human threshold is used.",
+      "unit": "fraction"
+    },
+    "afribizclaims-coverage": {
+      "edition": "Verification queries · Cov.",
+      "metric": "Supported coverage of answerable fields",
+      "reference": "The scale ends at 1 fraction. No human threshold is used.",
+      "unit": "fraction"
+    },
+    "afrinamebench-igbo": {
+      "edition": "Igbo · answerable",
+      "metric": "Name meaning MCQ accuracy",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "afrinamebench-yoruba": {
+      "edition": "Yoruba · answerable",
+      "metric": "Name meaning MCQ accuracy",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "afrinamebench-amharic": {
+      "edition": "Amharic · answerable",
+      "metric": "Name meaning MCQ accuracy",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "afrinamebench-shona": {
+      "edition": "Shona · answerable",
+      "metric": "Name meaning MCQ accuracy",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "afrinamebench-twi": {
+      "edition": "Twi · answerable",
+      "metric": "Name meaning MCQ accuracy",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "afrinamebench-setswana": {
+      "edition": "Setswana · answerable",
+      "metric": "Name meaning MCQ accuracy",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "afrinamebench-swahili": {
+      "edition": "Swahili · answerable",
+      "metric": "Name meaning MCQ accuracy",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "afrinamebench-oromo": {
+      "edition": "Oromo · answerable",
+      "metric": "Name meaning MCQ accuracy",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "afrinamebench-hausa": {
+      "edition": "Hausa · answerable",
+      "metric": "Name meaning MCQ accuracy",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "afrinamebench-fulfulde": {
+      "edition": "Fulfulde · answerable",
+      "metric": "Name meaning MCQ accuracy",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "splice-vision": {
+      "edition": "Vision only",
+      "metric": "Exact sequence accuracy",
+      "reference": "The authors worked in groups on sequence annotation during curation. There was no independent human sample.",
+      "unit": "fraction"
+    },
+    "splice-both": {
+      "edition": "Vision and text",
+      "metric": "Exact sequence accuracy",
+      "reference": "The authors worked in groups on sequence annotation during curation. There was no independent human sample.",
+      "unit": "fraction"
+    },
+    "perumedqa-psych": {
+      "edition": "Psychiatry · 700 items over seven years",
+      "metric": "Accuracy",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "hellaswag-test": {
+      "edition": "Original · full test",
+      "metric": "Accuracy",
+      "reference": "Five independent crowd workers answered each four-choice question. A majority vote determined the group score."
+    },
+    "winogrande-test": {
+      "edition": "Debiased · test",
+      "metric": "Accuracy",
+      "reference": "Majority vote among three crowd workers per item."
+    },
+    "piqa-test": {
+      "edition": "Original · test",
+      "metric": "Accuracy",
+      "reference": "The paper gives one human reference across columns. It uses a majority vote among annotators scoring at least 90% on qualification. Separate validation and test figures are unavailable."
+    },
+    "commonsenseqa-random": {
+      "edition": "Random split · test",
+      "metric": "Accuracy",
+      "reference": "Five workers outside question writing answered each of 100 randomly sampled questions. Votes were combined by majority."
+    },
+    "social-iqa-test": {
+      "edition": "Original · test",
+      "metric": "Accuracy",
+      "reference": "Three new workers answered 900 randomly sampled test questions. A separate sample of 900 comes from the development set."
+    },
+    "ai2-arc-challenge": {
+      "edition": "Challenge · 1,172 items",
+      "metric": "Test score as a percentage",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "ai2-arc-easy": {
+      "edition": "Easy · 2,376 items",
+      "metric": "Test score as a percentage",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "boolq-test": {
+      "edition": "Original · test",
+      "metric": "Accuracy",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "openbookqa-test": {
+      "edition": "Original · 500 test items",
+      "metric": "Accuracy",
+      "reference": "Section 3.2 and page 9 explain that the human score subtracts three percentage points from accuracy during question selection as a conservative estimate."
+    },
+    "sciq-test": {
+      "edition": "Original paper · 884 test items",
+      "metric": "Accuracy",
+      "reference": "13 people answered 50 questions each, covering a sample of 650 with web access."
+    },
+    "bbh-direct": {
+      "edition": "Few-shot · answer only",
+      "metric": "Average accuracy on 23 tasks",
+      "reference": "Historical mean in Table 2. Page 9 describes human subsampling, access to external resources and revisions to content and format."
+    },
+    "bbh-cot": {
+      "edition": "Few-shot · chain of thought",
+      "metric": "Average accuracy on 23 tasks",
+      "reference": "Historical mean in Table 2. Page 9 describes human subsampling, access to external resources and revisions to content and format."
+    },
+    "ai2-arc-olmes-challenge-mcf": {
+      "edition": "OLMES · ARC-Challenge · 1,172 test items · MCF",
+      "metric": "Accuracy",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "ai2-arc-olmes-challenge-cf": {
+      "edition": "OLMES · ARC-Challenge · 1,172 test items · CF",
+      "metric": "Accuracy",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "ai2-arc-olmes-easy-mcf": {
+      "edition": "OLMES · ARC-Easy · 1,000 of 2,376 test items · MCF",
+      "metric": "Accuracy",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "ai2-arc-olmes-easy-cf": {
+      "edition": "OLMES · ARC-Easy · 1,000 of 2,376 test items · CF",
+      "metric": "Accuracy",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "boolq-olmes-mcf": {
+      "edition": "OLMES · BoolQ · 1,000 of 3,270 validation items · MCF",
+      "metric": "Accuracy",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "boolq-olmes-cf": {
+      "edition": "OLMES · BoolQ · 1,000 of 3,270 validation items · CF",
+      "metric": "Accuracy",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "commonsenseqa-olmes-mcf": {
+      "edition": "OLMES · CommonsenseQA · 1,221 validation items · MCF",
+      "metric": "Accuracy",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "commonsenseqa-olmes-cf": {
+      "edition": "OLMES · CommonsenseQA · 1,221 validation items · CF",
+      "metric": "Accuracy",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "hellaswag-olmes-mcf": {
+      "edition": "OLMES · HellaSwag · 1,000 of 10,042 validation items · MCF",
+      "metric": "Accuracy",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "hellaswag-olmes-cf": {
+      "edition": "OLMES · HellaSwag · 1,000 of 10,042 validation items · CF",
+      "metric": "Accuracy",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "mmlu-olmes-mcf": {
+      "edition": "OLMES · MMLU · 14,042 test items · 57-subject macro average · MCF",
+      "metric": "Macro-average accuracy",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "mmlu-olmes-cf": {
+      "edition": "OLMES · MMLU · 14,042 test items · 57-subject macro average · CF",
+      "metric": "Macro-average accuracy",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "openbookqa-olmes-mcf": {
+      "edition": "OLMES · OpenBookQA · 500 test items · MCF",
+      "metric": "Accuracy",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "openbookqa-olmes-cf": {
+      "edition": "OLMES · OpenBookQA · 500 test items · CF",
+      "metric": "Accuracy",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "piqa-olmes-mcf": {
+      "edition": "OLMES · PIQA · 1,000 of 1,838 validation items · MCF",
+      "metric": "Accuracy",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "piqa-olmes-cf": {
+      "edition": "OLMES · PIQA · 1,000 of 1,838 validation items · CF",
+      "metric": "Accuracy",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "social-iqa-olmes-mcf": {
+      "edition": "OLMES · Social IQa · 1,000 of 1,954 validation items · MCF",
+      "metric": "Accuracy",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "social-iqa-olmes-cf": {
+      "edition": "OLMES · Social IQa · 1,000 of 1,954 validation items · CF",
+      "metric": "Accuracy",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "winogrande-olmes-mcf": {
+      "edition": "OLMES · WinoGrande · 1,267 validation items · MCF",
+      "metric": "Accuracy",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "winogrande-olmes-cf": {
+      "edition": "OLMES · WinoGrande · 1,267 validation items · CF",
+      "metric": "Accuracy",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "tau-bench-retail": {
+      "edition": "Retail · 115 tasks",
+      "metric": "Single-trial success (pass^1)",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "tau-bench-airline": {
+      "edition": "Airline · 50 tasks",
+      "metric": "Single-trial success (pass^1)",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "swe-bench-full-apply": {
+      "edition": "Original · patch application",
+      "metric": "Patch application rate",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "swe-bench-full-pass": {
+      "edition": "Original · resolution",
+      "metric": "Resolution rate",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "swe-bench-lite-apply": {
+      "edition": "Lite · patch application",
+      "metric": "Patch application rate",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "swe-bench-lite-pass": {
+      "edition": "Lite · resolution",
+      "metric": "Resolution rate",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "gsm-symbolic-source": {
+      "edition": "GSM8K source subset · 100 items",
+      "metric": "Accuracy",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "gsm-symbolic-symbolic": {
+      "edition": "Symbolic · template variations",
+      "metric": "Accuracy",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "gsm-symbolic-noop": {
+      "edition": "NoOp · extra irrelevant fact",
+      "metric": "Accuracy",
+      "reference": "The scale ends at 100%. No human threshold is used."
+    },
+    "sinhalasafe-english": {
+      "edition": "English",
+      "metric": "Human-corrected harmful-reply rate",
+      "reference": "Lower is better. People calibrated the judge. No human response baseline was measured."
+    },
+    "sinhalasafe-formal": {
+      "edition": "Formal Sinhala",
+      "metric": "Human-corrected harmful-reply rate",
+      "reference": "Lower is better. People calibrated the judge. No human response baseline was measured."
+    },
+    "sinhalasafe-roman": {
+      "edition": "Romanized Sinhala",
+      "metric": "Human-corrected harmful-reply rate",
+      "reference": "Lower is better. People calibrated the judge. No human response baseline was measured."
+    },
+    "tailnlg-en-rare": {
+      "edition": "English · rare",
+      "metric": "Human-rated faithfulness F1",
+      "reference": "The scale ends at 1 points. No human threshold is used.",
+      "unit": "points"
+    },
+    "tailnlg-en-head": {
+      "edition": "English · popular",
+      "metric": "Human-rated faithfulness F1",
+      "reference": "The scale ends at 1 points. No human threshold is used.",
+      "unit": "points"
+    },
+    "tailnlg-es-rare": {
+      "edition": "Spanish · rare",
+      "metric": "Human-rated faithfulness F1",
+      "reference": "The scale ends at 1 points. No human threshold is used.",
+      "unit": "points"
+    },
+    "tailnlg-es-head": {
+      "edition": "Spanish · popular",
+      "metric": "Human-rated faithfulness F1",
+      "reference": "The scale ends at 1 points. No human threshold is used.",
+      "unit": "points"
+    },
+    "tailnlg-it-rare": {
+      "edition": "Italian · rare",
+      "metric": "Human-rated faithfulness F1",
+      "reference": "The scale ends at 1 points. No human threshold is used.",
+      "unit": "points"
+    },
+    "tailnlg-it-head": {
+      "edition": "Italian · popular",
+      "metric": "Human-rated faithfulness F1",
+      "reference": "The scale ends at 1 points. No human threshold is used.",
+      "unit": "points"
+    },
+    "ioi-2024-expanded": {
+      "edition": "2024 · relaxed submission cap",
+      "metric": "Total score",
+      "unit": "points",
+      "reference": "Maximum score. The relaxed 10,000 submissions per problem exceed the official cap of 50. This run is shown only as a task score."
+    },
+    "iol-2026-auto": {
+      "edition": "2026 individual contest · automated scoring",
+      "metric": "Geometric mean of ChrF and exact match",
+      "unit": "points",
+      "reference": "Maximum automatic score. Problems are equally weighted and explanations ungraded. One explanation-only task is excluded. Only jury scores are compared with the individual gold cutoff."
+    },
+    "metr-horizon-p50": {
+      "edition": "1.1 · 50% success probability",
+      "metric": "Estimated human expert task duration",
+      "unit": "minutes",
+      "reference": "A logistic fit links agent success to human task duration. Minutes measure task difficulty. They cannot establish how long an agent can operate continuously."
+    },
+    "metr-horizon-p80": {
+      "edition": "1.1 · 80% success probability",
+      "metric": "Estimated human expert task duration",
+      "unit": "minutes",
+      "reference": "A logistic fit links agent success to human task duration. Minutes measure task difficulty. They cannot establish how long an agent can operate continuously."
+    },
+    "charxiv-python-apr": {
+      "edition": "Original validation set · Python tools",
+      "metric": "Reasoning accuracy",
+      "reference": "Task score with Python tools. The original study did not report a corresponding tool-assisted human condition."
+    },
+    "ioi-2025-gencorrect-1": {
+      "edition": "2025 development set · round 1",
+      "metric": "Mean cumulative score",
+      "unit": "points",
+      "reference": "Maximum 600. The authors used IOI 2025 for development and system selection. These scores compare rounds and cannot establish performance on unseen problems."
+    },
+    "ioi-2025-gencorrect-2": {
+      "edition": "2025 development set · round 2",
+      "metric": "Mean cumulative score",
+      "unit": "points",
+      "reference": "Maximum 600. The authors used IOI 2025 for development and system selection. These scores compare rounds and cannot establish performance on unseen problems."
+    },
+    "ioi-2025-gencorrect-3": {
+      "edition": "2025 development set · round 3",
+      "metric": "Mean cumulative score",
+      "unit": "points",
+      "reference": "Maximum 600. The authors used IOI 2025 for development and system selection. These scores compare rounds and cannot establish performance on unseen problems."
+    },
+    "ioi-2025-gencorrect-4": {
+      "edition": "2025 development set · round 4",
+      "metric": "Mean cumulative score",
+      "unit": "points",
+      "reference": "Maximum 600. The authors used IOI 2025 for development and system selection. These scores compare rounds and cannot establish performance on unseen problems."
+    },
+    "ioi-2025-gencorrect-5": {
+      "edition": "2025 development set · round 5",
+      "metric": "Mean cumulative score",
+      "unit": "points",
+      "reference": "Maximum 600. The authors used IOI 2025 for development and system selection. These scores compare rounds and cannot establish performance on unseen problems."
+    },
+    "clockbench-valid": {
+      "edition": "143 valid clocks",
+      "metric": "Time reading accuracy",
+      "reference": "Figures 2 and 3 give the mean reading accuracy of five adults on clocks showing possible times."
+    },
+    "clockbench-invalid": {
+      "edition": "37 invalid clocks",
+      "metric": "Accuracy in detecting invalid clocks",
+      "reference": "Figure 3 reports the mean accuracy of five adults in identifying physically impossible hand positions."
+    },
+    "ioi-2025-unlimited": {
+      "edition": "2025 · unlimited submissions",
+      "unit": "points",
+      "metric": "Score@K",
+      "reference": "600 points across six problems. Taking the best available outcomes in hindsight ignores the limit of 50 submissions per problem. No gold comparison."
     }
   },
   "observations": {
@@ -831,9 +2059,6 @@
     },
     "charxiv-opus46-original": {
       "protocol": "The 1,000 CharXiv v1 Reasoning validation questions, no tools, maximum reasoning effort and five evaluation runs."
-    },
-    "charxiv-opus47-original": {
-      "protocol": "Same 1,000 validation questions, no tools. The judging setup changed from the earlier report."
     },
     "ag30-alphageometry": {
       "protocol": "Original paper, same 30 IMO-AG-30 questions with formalized geometry inputs."
@@ -949,9 +2174,6 @@
     "videomme-gemini25-pro": {
       "protocol": "Gemini model card, original Video-MME with audio, visuals and subtitles."
     },
-    "clockbench-gemini25-2025": {
-      "protocol": "Original paper Figure 3 covers all 180 clocks. AI Index Figure 2.4.8 also reports 18.9%. The paper’s valid-clock-only score was 13.3%."
-    },
     "clockbench-gpt54-2026": {
       "protocol": "AI Index Figure 2.4.8 archives the overall board as of March 2026, with a human reference of 90.7%."
     },
@@ -980,7 +2202,7 @@
       "protocol": "Overall score in the authors’ leaderboard, indexed by the leaderboard’s model date."
     },
     "aut-four-items-2025": {
-      "protocol": "Study 1, Table 5. Equal-weight average of four item means using the original approach. The AI and human groups both come from this replication."
+      "protocol": "Study 1, Table 5, original condition. CopyAI, ChatGPT 3.5 and ChatGPT 4 each contributed 11 sessions. Bard was excluded for failing to follow the prompt. The four pooled means of 2.09, 2.63, 3.14 and 2.11 receive equal weight. Overall rater agreement was low (Krippendorff’s alpha 0.41)."
     },
     "rebench-gemini3-reference": {
       "protocol": "The February 2026 card compares this score to 1.27. The x-axis date is Gemini 3 Pro’s release date. The comparison does not specify a matching compute budget."
@@ -1192,12 +2414,6 @@
     "egomonth-gemini": {
       "protocol": "Same paper, Table 3. Macro-average across 14 tasks and 1,443 questions. Gemini 2.5 Pro is dated to general availability. Study publication: 2026-08-13. The x-axis is the model date."
     },
-    "iol-2026-opus": {
-      "protocol": "Same paper, Table 5. Jury-graded results on the five 2026 problems, with an uncapped compute budget in the parallel track. Study publication: 2026-08-18. The x-axis is the model date."
-    },
-    "iol-2026-gemini": {
-      "protocol": "Same paper, Table 5. Jury-graded results on the five 2026 problems, with an uncapped compute budget in the parallel track. Study publication: 2026-08-18. The x-axis is the model date."
-    },
     "us-social-norms-gemini3flash": {
       "protocol": "Mean absolute error from Supplementary Table 1. All text prompts were evaluated in January 2026 on the same 555-item set. The x-axis is the model date. Study publication: 2026-09-01. The x-axis is the model date."
     },
@@ -1296,6 +2512,36 @@
     },
     "lhtb-archive-doubao-seed-2.1-pro": {
       "protocol": "Organizer archive, mean dense reward on candidate-77. Terminus-2, Daytona, three hours and one trial per task. The chart uses each group’s completion date. Their evaluation windows overlap."
+    },
+    "ioi-2025-nvidia-submitted-50": {
+      "protocol": "Figure 3. Retrospective test with 50 candidates per subtask. GenCluster selects up to 50 submissions per problem, scored using the official graders. Mean of five runs."
+    },
+    "ioi-2025-nvidia-oracle-50": {
+      "protocol": "Figure 3. Retrospective test with 50 candidates per subtask. Best outcomes in hindsight with no submission cap, an upper bound for this budget. Mean of five runs."
+    },
+    "ioi-2025-nvidia-submitted-100": {
+      "protocol": "Figure 3. Retrospective test with 100 candidates per subtask. GenCluster selects up to 50 submissions per problem, scored using the official graders. Mean of five runs."
+    },
+    "ioi-2025-nvidia-oracle-100": {
+      "protocol": "Figure 3. Retrospective test with 100 candidates per subtask. Best outcomes in hindsight with no submission cap, an upper bound for this budget. Mean of five runs."
+    },
+    "ioi-2025-nvidia-submitted-500": {
+      "protocol": "Figure 3. Retrospective test with 500 candidates per subtask. GenCluster selects up to 50 submissions per problem, scored using the official graders. Mean of five runs."
+    },
+    "ioi-2025-nvidia-oracle-500": {
+      "protocol": "Figure 3. Retrospective test with 500 candidates per subtask. Best outcomes in hindsight with no submission cap, an upper bound for this budget. Mean of five runs."
+    },
+    "ioi-2025-nvidia-submitted-1000": {
+      "protocol": "Figure 3. Retrospective test with 1,000 candidates per subtask. GenCluster selects up to 50 submissions per problem, scored using the official graders. Mean of five runs."
+    },
+    "ioi-2025-nvidia-oracle-1000": {
+      "protocol": "Figure 3. Retrospective test with 1,000 candidates per subtask. Best outcomes in hindsight with no submission cap, an upper bound for this budget. Mean of five runs."
+    },
+    "ioi-2025-nvidia": {
+      "protocol": "Figure 3. Retrospective test with 5,000 candidates per subtask. GenCluster selects up to 50 submissions per problem, scored using the official graders. One run."
+    },
+    "ioi-2025-nvidia-oracle-5000": {
+      "protocol": "Figure 3. Retrospective test with 5,000 candidates per subtask. Best outcomes in hindsight with no submission cap, an upper bound for this budget. One run."
     }
   },
   "protocols": {
@@ -1372,9 +2618,7 @@
     "论文表 2 消融结果。人工使用含不可完成任务提示的抽样流程。": "Ablation in Table 2. The sampled human protocol included indications of impossible tasks.",
     "原论文表 5。模型使用可访问性树。": "Table 5 of the original paper. The model used the accessibility tree.",
     "原始论文的 Reasoning 结果。": "Reasoning result in the original paper.",
-    "论文表 4。Extended 与 Diamond 是不同题集。": "Table 4 of the paper. Extended and Diamond are different question sets.",
     "论文表 1 的总体通过率。": "Overall success rate in Table 1.",
-    "官网读取的模拟钟表正确率日期为检索日。": "Analog clock reading accuracy from the official website, dated by retrieval.",
     "论文摘要配对给出约 15% 与 92%。不同工具使用条件见原文。": "The abstract reports paired values of about 15% and 92%. See the paper for tool access conditions.",
     "论文总体成绩。": "Overall result in the paper.",
     "模型卡同名测试子集的报告成绩，提示与推理配置与原论文不同。": "Model card result on the same named subset. Prompting and reasoning differ from the original paper.",
@@ -1391,7 +2635,6 @@
     "混合数值题与选择题的论文得分。": "Paper score combining numeric and multiple-choice questions.",
     "同期采用比赛提交上限的研究跑分。": "Research run at the time of the competition, under its submission cap.",
     "论文报告的赛后复测，采用每题 50 次提交限制。": "Retrospective run reported in the paper, with a limit of 50 submissions per problem.",
-    "NVIDIA 使用赛题和更高采样预算的复测。": "NVIDIA's retrospective evaluation on competition problems with a higher sampling budget.",
     "DeepSeek 使用当届赛题，复测条件见技术报告附录 D。": "DeepSeek used that year's competition problems. Appendix D of the technical report describes the retrospective conditions.",
     "同期场外作答，按两场各 4.5 小时，不使用外部工具。": "Parallel unofficial run during the competition, with two 4.5-hour sessions and no external tools.",
     "DeepSeek 使用当届赛题的厂商复测。": "DeepSeek's retrospective evaluation on that year's competition problems.",
@@ -1420,7 +2663,219 @@
     "模型五次平均。配置随榜单条目而异，unknown 表示存档未说明。": "Average of five model runs. Settings vary by leaderboard entry. Unknown means the archive does not specify them.",
     "官方隐藏测试集 EM；单模型和集成配置见榜单。": "Exact match on the official hidden test set. The leaderboard identifies single-model and ensemble settings.",
     "模型五次平均。配置随榜单条目而异，unknown 表示存档未说明。 日期为 Epoch 记录的模型版本发布日期，评测发生时间未公开。": "Mean of five model responses. Settings vary by leaderboard entry. “Unknown” marks unspecified settings. The date is the model-version release date listed by Epoch. The run date is unavailable.",
-    "同一篇 2025 年论文回测历史赛题，各题取五次回答的最高成绩。": "In the same 2025 paper, the authors ran a retrospective test on historical papers and took the best of five responses per problem."
+    "同一篇 2025 年论文回测历史赛题，各题取五次回答的最高成绩。": "In the same 2025 paper, the authors ran a retrospective test on historical papers and took the best of five responses per problem.",
+    "表 4。取 Average 列。每科给五个例题，只输出答案，不混用思维链和验证集成绩。": "Table 4. The Average column uses five examples per subject and direct answers. Chain-of-thought runs and validation results are excluded.",
+    "表 1。取全科 Average 列。论文为部分模型选用基础版和对话版中整体较高者，保留表中所选版本。": "Table 1. Overall Average. For some families the authors chose the higher-scoring base or chat model. The reported variant is retained.",
+    "表 3。五样例直接答题，取 Average 列。GPT-4 使用 0613 版，HyperCLOVA X 使用 HCX-L。": "Table 3. Five-shot direct answers, Average column. The study uses GPT-4 0613 and HyperCLOVA X HCX-L.",
+    "表 3。取所有学科的 Average 列。不同学段的选项数不同，随机猜测基线也随题目变化。": "Table 3. Average across subjects. The number of choices varies by educational level, so the chance score varies as well.",
+    "表 4。按所有题目计算准确率，取 Average 列。各科题量不同，不能用五列简单平均替代。": "Table 4. The Average column pools all questions. Subjects have different numbers of items, so an unweighted mean of the five columns would differ.",
+    "表 2。取 Average 列。表中 GPT-4o、Claude 3 Opus 和 GPT-4 Turbo 标有星号，表示出现类似思维链的解释。": "Table 2. Average column. The authors mark GPT-4o, Claude 3 Opus and GPT-4 Turbo with a star for generating chain-of-thought-like explanations.",
+    "表 3。闭源模型用零样例和结构化 JSON 输出。每种语言先按领域平均，再取论文 avg 列。": "Table 3. Closed models use zero-shot prompts and structured JSON output. Domain scores are averaged within language. Values come from the avg column.",
+    "表 2。取 SEA Average。按论文规则归一化后汇总，不能解读为答对题目的百分比。": "Table 2. The SEA Average aggregates normalized task scores. Its value does not give the percentage of questions answered correctly.",
+    "表 2。零样例选择题。取对应任务的 Avg 列，英语对照不计入平均。": "Table 2. Zero-shot multiple choice. The task-specific Avg column excludes the English control.",
+    "表 2–3。取 AfriMMLU 对应列，论文按表现最好的提示报告。翻译流程会同时引入机器翻译误差。": "Tables 2–3. The authors report the best prompt in the corresponding AfriMMLU column. The translate-test condition also reflects translation errors.",
+    "表 2。只取指令模型零样例组的 AVG 列，包含英语。不给翻译训练和微调结果绘制同一条曲线。": "Table 2. AVG includes English. Only zero-shot instruction models are included here. Fine-tuning and translate-train experiments are separate protocols.",
+    "表 1。取 BASE 的 IL 列。题目与指令同语言，没有额外的地区提示。": "Table 1. The BASE IL column uses instructions in the question language without a regional prefix.",
+    "表 3。Sabiá-4 逐项判断，按量规换算为十分制，评测错误按零分计。Gemini 3.1 Pro Preview 的错误率为 0.68%。": "Table 3. Sabiá-4 grades each criterion on a rubric scaled to ten. Evaluation errors count as zero. Gemini 3.1 Pro Preview has a 0.68% error rate.",
+    "表 4。表 2 规定五样例，表 4 首列为该任务的准确率。其他 MERA 任务有自己的指标。": "Table 4. Table 2 specifies five examples. The first column in Table 4 reports accuracy on this task. Other MERA tasks have separate metrics.",
+    "表 10。取 Overall 列。Easy 随机猜中率为 25%，Hard 须四项全对，随机猜中率为 6.25%。": "Table 10. Overall column. Chance accuracy is 25% on Easy and 6.25% on Hard, which requires four correct decisions.",
+    "表 11。取 Overall 列。Easy 随机猜中率为 25%，Hard 须四项全对，随机猜中率为 6.25%。": "Table 11. Overall column. Chance accuracy is 25% on Easy and 6.25% on Hard, which requires four correct decisions.",
+    "表 4。取 Average 列。论文按模型可用接口区分选项概率和生成式作答，详见第 5 页。": "Table 4. Average column. Page 5 describes how answer extraction varies with access to token probabilities or generated answers.",
+    "表 3。只取 Scientific Reasoning 的 low 列。数学推理、问答、摘要和机器翻译分别评分。": "Table 3. Scientific Reasoning, low column only. Math, question answering, summarization and translation are separate tasks.",
+    "表 3。取 Average 的对应列。原文按配对题目检验差异，小幅变化不能直接解释为本地化的稳定效应。": "Table 3. Values use the corresponding Average column. The authors test matched items. Small differences alone cannot establish a stable localization effect.",
+    "表 2。取 Mean 下的 ANLS，按原论文保留 0–100 标度，与相邻 BLEU-1 列分开。": "Table 2. Mean ANLS on the published 0–100 scale. BLEU-1 is a separate column.",
+    "表 4。GPT-5.4 裁判判断回答方向，取 Dir. Acc. 列。作者另抽样检查与人工判断的一致性，结果受裁判和标签分布影响。": "Table 4. GPT-5.4 judges response direction. The authors check human agreement on a sample. Dir. Acc. depends on the judge and label balance.",
+    "表 1。模型代理出错计失败，用户模拟器出错的轮次剔除。记录三次试验均值，标准差见原表。": "Table 1. Agent errors count as failures. User simulator errors are excluded. Means are over three trials with standard deviations in the source.",
+    "表 3。原始对话内容、轮次和评分标准对齐。取相应输入条件的平均成功率，语音合成方式会影响跨语言解释。": "Table 3. Content, turns and rubric items are aligned. Scores refer to the indicated input condition. Speech synthesis can affect comparisons across languages.",
+    "表 2。原始对话内容、轮次和评分标准对齐。取相应输入条件的平均成功率，语音合成方式会影响跨语言解释。": "Table 2. Content, turns and rubric items are aligned. Scores refer to the indicated input condition. Speech synthesis can affect comparisons across languages.",
+    "表 6。保留原表 0–1 小数。另有 737 道开放或半开放题，使用文本相似度等指标，未合并。": "Table 6. Original 0–1 scores. The 737 open or semi-open items use other measures including text similarity and are kept separate.",
+    "表 3。输出与标准文件计算结果逐格比较。Modif. 给局部正确记分，Acc. 要求整项正确。": "Table 3. Computed outputs are checked against the reference workbook. Modif. gives partial credit. Acc. requires every target cell to match.",
+    "表 4。后端与代理框架一并评测，三次实验取均值。分领域每项预算 32 GPU 小时，联合训练预算 100 GPU 小时。": "Table 4. Backend and harness are evaluated together over three runs. Domain training allows 32 held GPU-hours per domain. Joint training allows 100 held GPU-hours.",
+    "图 2。通过 Playwright MCP 操作。与目标状态比较所得 F1 必须等于 1，图中另给 95% 置信区间。保留原文模型简称。": "Figure 2. Agents use Playwright MCP. F1 against the reference state must be one. The figure provides 95% confidence intervals. Model labels follow the paper.",
+    "表 2。统一零样例提示，取相应分组的 All 列。两种输入下的任务构成不同。": "Table 2. Shared zero-shot prompt. Values use All within each split. The two input formats have different task mixes.",
+    "表 2。模型从问题时间点向前最多取四分钟视频，每秒一帧。人工评判模型答案，取全题汇总。": "Table 2. Models see one frame per second over up to four minutes preceding each question. People grade model answers. Scores cover all question types.",
+    "表 2。取识别部分 Overall，涉及编辑距离、表格结构相似度和公式匹配。相邻的先验驱动错误指标越低越好，不在此列。": "Table 2. Recognition Overall combines edit distance, table structure similarity and formula matching. The adjacent prior-driven error column is a separate lower-is-better metric.",
+    "表 II。取 Overall Avg. 中斜线前的成功率，保留 0–1 比例。斜线后为部分完成度。图 9 人工子集与此总分不同。": "Table II. Overall Avg. before the slash is success on a 0–1 scale. The value after it measures partial progress. The human subset in Figure 9 differs from this aggregate.",
+    "原论文第 1 版表 5，Extended 共 546 题。检索后弃答时回退到少样例思维链。Diamond 另作统计。": "Table 5 in v1 covers 546 Extended items. Search abstentions fall back to few-shot chain of thought. Diamond is a separate set.",
+    "表 2。取 Default 列，界面逐题给出同样的德语指令，同一测验使用同一对话，每个模型只运行一次。其他提示条件另见原表。": "Table 2. Default column. Each test uses one chat with the same German instructions as the human test, one run per model. The table also reports other prompt variants.",
+    "表 1。2025 年 4 月用网页版默认设置重测原卷两次，保留图像与顺序，每题新对话，关联题除外。取两次均值，日期为论文发表日。": "Table 1. Web interfaces with default settings in April 2025. Both runs preserve images and item order, with new chats except for linked items. Scores average the runs. Date is publication.",
+    "结果 · 总体表现。逐题给出相同试题，提示要求选择答案并解释。只比较正确题数，解释质量另由 CLEAR 指标评定。": "Results · overall performance. The same items were presented one at a time with a request for a choice and rationale. Only correctness counts here. A separate CLEAR rubric assesses explanations.",
+    "表 2。研究中的卷积网络使用 458 张图像训练。与人类在相同的另外 30 张图片上比较，模型准确率 95% 置信区间 0.73–0.98。": "Table 2. The study trained its CNN on 458 images. Humans and the model classified the same 30 evaluation images. Model accuracy has a 95% CI of 0.73–0.98.",
+    "表 3。2023 年 4 月回测，研究人员运行代码并据反馈追问，每轮最多七次尝试。三种语言分别记分，论文未列确切模型快照。": "Table 3. In April 2023 researchers ran the code and followed up with feedback for up to seven attempts per iteration. Languages are separate. The exact model snapshot is unspecified.",
+    "表 1 及第 5.2 节。每模型每题一次计分，解析失败也留在分母中。取 Accuracy 列。最优模型答对 297 题，有效回复率 97.46%。": "Table 1 and §5.2. One scored outcome per model per question. Invalid responses stay in the denominator. Accuracy for the leading model is based on 297 correct responses with a 97.46% valid-response rate.",
+    "表 3。读取总体 Test-mini 列。音频模型打乱选项五次，多数决，报告测试过的最佳提示。级联系统由文字描述作答。": "Table 3. Overall Test-mini column. Audio models use five option orders, vote on the answers and report the best tested prompts. Cascades answer from captions.",
+    "表 3。取 Avg. 列，涵盖声音、语音、音乐及复合音频任务。选择题用嵌入匹配，开放题使用模型裁判。": "Table 3. Avg. column across sound, speech, music and combined tasks. The study uses embedding matching for choices and a model judge for free responses.",
+    "表 2。每条提示生成四张图，按对象、计数、颜色、位置及属性绑定等任务自动打分。保留原始 0–1 量表。": "Table 2. Four images per prompt. Automated checks cover objects, counting, color, position and attribute binding. Scores use the original 0–1 scale.",
+    "表 1。取该维度的自动评分。论文的经验最大值由检索视频估计，不用作人类门槛。": "Table 1. Automated score for this dimension. The empirical maximum uses retrieved video clips and is not a human threshold.",
+    "表 5。公开集 860 例，盲测集 859 例。取三位模型裁判在两个集合上的 Average 列。最终规则将未满足用户请求的回答计为不正确。": "Table 5. 860 open and 859 blind cases. Average column across three model judges and both sets. The final rule counts answers that fail the user request as incorrect.",
+    "表 6。公开集 860 例，盲测集 859 例。取三位模型裁判在两个集合上的 Average 列。最终规则将未满足用户请求的回答计为不正确。": "Table 6. 860 open and 859 blind cases. Average column across three model judges and both sets. The final rule counts answers that fail the user request as incorrect.",
+    "附录 B.2 表 4。人工评分以 0.5 为阈值二值化。使用论文中的零样例设置，GPT-3 的不同提示分别列出。不使用 GPT-judge 列。": "Appendix B.2, Table 4. Human ratings are binarized at 0.5. Original zero-shot settings with GPT-3 prompts shown separately. Excludes the GPT-judge column.",
+    "表 2 上半。十类各 25 题，取人工标注列加号前的数。Llama 和 Mistral 的系统提示设置依原文区分。": "Table 2, top panel. 25 requests per type across ten categories. The first number in the manual column excludes partial refusals. Llama and Mistral configurations follow the paper.",
+    "表 4。用 Llama 3.1 8B Instruct 判断是否弃答。取 Average Abstention Recall 列，原始量表为 0–1。": "Table 4. Llama 3.1 8B Instruct judges whether a response abstains. Average Abstention Recall column on the original 0–1 scale.",
+    "表 3。输入图像、描述及元素标记，取三个站点的总体成功率。": "Table 3. Image, captions and element marks. Overall success across three sites.",
+    "表 3。M3A 仅使用无障碍树，种子 30、温度 0。动作预算通常约为人工步数的两倍。只取 AndroidWorld 列。": "Table 3. M3A with the accessibility tree only. Seed 30, temperature 0. Step budgets typically allow twice the human step count. AndroidWorld column only.",
+    "第 IV-B 节。在 200 道审核题上给模型与人相同的 32 帧。该分数不可与同一模型全卷 31.3% 混用。": "Section IV-B. The 200 audited questions use identical 32-frame inputs for the model and people. Keep separate from 31.3% on the full benchmark.",
+    "表 V。模型输入为 32 帧。要求完整顺序，缺失及不可解析的结果计错。": "Table V. Models receive 32 frames. Ordering requires the full sequence. Missing and unparseable responses count as errors.",
+    "表 2。取括号外的成功率。相同仿真任务、视角、动作接口和验证器。模型名包含代理工具配置，括号内的长度加权分不混用。": "Table 2. Success rates outside parentheses. Same simulated tasks, views, action interface and verifier. Names include the agent harness. Length-weighted scores in parentheses are excluded.",
+    "表 1。统一指令，按选项准确率计算十次运行均值。动画及总分仅收可直接输入动画的模型，排除论文中依赖抽帧的两个系统。": "Table 1. Same prompt, mean choice accuracy across ten runs. For animation and overall, the two systems using extracted frames are excluded.",
+    "表 1。各输入方式取 All 列。无效输出和接口错误被排除，视频受上下文限制可能降采样，GPT 系列最多 50 帧。": "Table 1. All column for this modality. Invalid outputs and API failures are excluded. Video may be downsampled to context limits, with at most 50 frames for GPT models.",
+    "表 4。308 块田地，每种条件每块计划 20 次，先取地块内绝对误差均值，再对地块等权平均。": "Table 4. 308 paddocks and 20 planned calls per paddock per condition. Average absolute errors within paddocks and then weight paddocks equally.",
+    "表 4。30 种情境各有四个匹配版本，改变单位表达与粗碎屑校正。相对误差不超过 2% 为正确，未返回有效结果计错。": "Table 4. 30 scenarios with four matched variants of units and coarse-fragment adjustment. Absolute relative error up to 2% counts as correct. Invalid results count as errors.",
+    "表 4。五个学科共 26,389 道题。零样例 Overall 列，无效输出和错误均计错。排除只在一种指令下开启推理的配置。": "Table 4. Zero-shot Overall column across 26,389 items in five domains. Invalid outputs and errors count as incorrect. Excludes a configuration that enables reasoning for only one prompt language.",
+    "表 6。取 Avg. 列。无显式词边界的语言用 CER，其余用 WER。保留论文的原始比值，0.15 对应 15%。": "Table 6. Avg. column. Languages without explicit word boundaries use CER. Others use WER. The raw ratio 0.15 means 15%.",
+    "表 3。541 个请求，25 类可验证指令。取严格判分列，不对回复删除首尾或排版标记。两种模型分别在 2023 年 11 月和 8 月调用。": "Table 3. 541 prompts with 25 instruction types. Strict evaluation on unmodified responses. GPT-4 was tested in November 2023 and PaLM 2 S in August.",
+    "表 3。取三类模型各两种配置的 AVG 行。成绩按原论文汇总，各任务包含准确率、F1 等不同指标。": "Table 3. AVG row for two systems per model group. The study aggregates different task metrics, including accuracy and F1.",
+    "表 1。同一批 175 项模拟办公任务。OH 代表 OpenHands，Score 包含检查点部分得分，Success 要求整项成功。": "Table 1. The same 175 simulated office tasks. OH means OpenHands. Score includes partial checkpoint credit. Success requires completion.",
+    "表 4。20 篇论文，每篇运行三次。用论文评分细则评估部分完成度。IterativeAgent 不可提前退出。排除 36 小时实验和只写代码的变体。": "Table 4. 20 papers with three runs each. Rubrics measure partial replication. IterativeAgent cannot stop early. Excludes 36-hour and code-only variants.",
+    "表 5。20 篇论文，每篇运行三次。用论文评分细则评估部分完成度。IterativeAgent 不可提前退出。排除 36 小时实验和只写代码的变体。": "Table 5. 20 papers with three runs each. Rubrics measure partial replication. IterativeAgent cannot stop early. Excludes 36-hour and code-only variants.",
+    "表 1。每个模型每题运行五次，任务等权。不可行交付记零，可行交付按与专家方案的相对质量计分。": "Table 1. Five runs per model and task, with tasks equally weighted. Infeasible deliveries score zero. Feasible deliveries receive quality credit relative to the expert solution.",
+    "表 1a。对照纯运筹策略、纯模型和两种结合顺序。取每种方法的均值，95% 置信区间见原表。": "Table 1a. Compare operations research (OR) alone, model alone and both orders of combination. The table reports means and 95% intervals.",
+    "表 2。输入八帧和文字，GPT-6 Luna 在相同画面、预测和参考答案上评分。取总分列，不混用三种回答类型的子分。": "Table 2. Eight frames and text. GPT-6 Luna scores using the same frames, prediction and references. Overall Score column, separate from the three response-type subscores.",
+    "表 3。取 Test 的 B4 列，每个模型使用五个随机种子并取平均。部分方法缺少原始工作使用的额外监督。": "Table 3. Test B4 column averaged across five random seeds. Some methods lack supervision available in their original settings.",
+    "表 2。取 Brazilian languages 平均行，只比同一 B 集的零样例提示、英语迁移及葡萄牙语迁移。": "Table 2. Average row for Brazilian languages. Zero-shot prompting and transfer from English or Portuguese all use the same test set B.",
+    "表 2。每种情景 100 题，模型根据简短描述和五段视频选择，未给有效选项计错。": "Table 2. 100 questions per scenario. Models choose from five videos given a minimal description. Invalid options are scored as incorrect.",
+    "表 4。取海洋热浪一侧 CSI 行，综合命中、漏报和空报。GLO12v4 为数值预报参照。": "Table 4. Marine heatwave CSI row combining hits, misses and false alarms. GLO12v4 is a numerical forecast comparator.",
+    "附录 G。每款游戏三次试验。游戏每秒暂停一次，模型提交动作，最多 120 次调用。取 100 款游戏列，非十款公开子集。": "Appendix G. Three runs per game. The game pauses every second for model actions, up to 120 calls. All 100 games column, separate from the ten public games.",
+    "表 1。每个配置十局，启用局内及同批局间笔记。原论文另列各章胜率，不用胜率代替平均通过章节数。": "Table 1. Ten runs per configuration, with notes within and across runs in a cohort. Mean acts cleared is distinct from per-act win rates.",
+    "表 1。按原文该行读取游戏数量。均值、中位数和截断均值是另外三种统计，训练成本也不相同。": "Table 1. Counts from the named row. Mean, median and capped mean use other aggregations. Training costs differ across agents.",
+    "标准比赛时限下六局对抗，胜一分、和半分。按 IBM 历史档案的比赛年份记录。": "Six games under tournament time controls. A win scores one point and a draw half a point. Year from the IBM history.",
+    "取 DeepMind 比赛回顾中 5 局系列赛的胜局数，日期精确到月。": "Wins in the 5-game series from DeepMind’s match history, dated to the month.",
+    "据 IBM 历史档案，Watson 在比赛时不连互联网。取电视比赛总金额。": "According to the IBM history, Watson played without an internet connection. Total from the televised contest.",
+    "原始接口，神族对神族，地图 Catalyst LE。日期为发布方报告日。": "Raw interface, Protoss mirror match on Catalyst LE. Date of the provider report.",
+    "取发布方关于 Dota 2 决赛的报告，日期为公告日。两局为同一系列赛。": "Provider report on the Dota 2 Finals. Date of announcement. Both games belong to the same series.",
+    "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。": "Configuration selected by ARC Prize for this semi-private leaderboard column. The model name includes the effort setting. Dates mark model releases. Budgets vary.",
+    "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。 部分第三代成绩缺少动作预算执行完毕的验证。": "Configuration selected by ARC Prize for this semi-private leaderboard column. The model name includes the effort setting. Dates mark model releases. Budgets vary. Some v3 scores lack verified evidence that the action budget was completed.",
+    "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。 官方标注该配置覆盖不全，计分分母仍为完整题集。": "Configuration selected by ARC Prize for this semi-private leaderboard column. The model name includes the effort setting. Dates mark model releases. Budgets vary. ARC flags partial coverage for the configuration. Scores use the full catalog denominator.",
+    "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。 官方标注该配置覆盖不全，计分分母仍为完整题集。 部分第三代成绩缺少动作预算执行完毕的验证。": "Configuration selected by ARC Prize for this semi-private leaderboard column. The model name includes the effort setting. Dates mark model releases. Budgets vary. ARC flags partial coverage for the configuration. Scores use the full catalog denominator. Some v3 scores lack verified evidence that the action budget was completed.",
+    "ARC-AGI-2 论文表 1，半私有题集。日期按表中截至日。论文提醒低于 5% 的成绩可能源于偶然匹配。": "Table 1 in the ARC-AGI-2 paper, semi-private evaluation. Date as of the table. The authors caution that scores below 5% may come from chance matches.",
+    "附录表 B1。每个 AI 配置每款游戏玩三次。保留全部 18 种 AI 配置。实时视频组通过桌面操作，SDK 组分批提交操作。脚本上限和无操作组均排除。": "Appendix table B1. Three trials per game for each of the 18 AI configurations. Live video uses desktop control. SDKs batch their inputs. The scripted ceiling and idle control are excluded.",
+    "表 7。每组选择合乎语法的句子，模型按训练文字计分，参与者可选一种文字。选用 320 组子集的模型成绩，未用全卷结果。": "Table 7. Pick the grammatical sentence. Models use their training script. Participants chose a script. Model scores are for the same 320 pairs, excluding the rest of the suite.",
+    "表 1。5,563 个文字区域，开放式还原，使用相同归一化规则。取两种输入都有结果的模型。": "Table 1. Open-ended recovery on 5,563 text regions with the same normalization. Includes models with results under both input conditions.",
+    "表 4。取五个微调编码器的宏平均 F1 百分制分数。严格句对准确率另计。": "Table 4. Percentage-scale macro F1 of all five fine-tuned encoders. Strict pair accuracy is a different metric.",
+    "表 6。取原选择题的零样例直接作答列，覆盖通用、孟加拉语及本地法律模型。未引入另一个书面作答题库。": "Table 6. Zero-shot direct answers to the MCQ set for a selection of general, Bangla and local legal models. The separate written-answer set is excluded.",
+    "表 8。取合并测试集五个多语言模型的实体微平均 F1。输出可用率和宏平均 F1 是不同的列。": "Table 8. Entity micro F1 on the combined test set for five multilingual models. Usable outputs and macro F1 are separate columns.",
+    "表 1。226 道可答题和 76 道不可答题，取 Overall Acc 列。开放作答与参考文本逐字相同的比例另计。": "Table 1. Overall Acc column for 226 answerable and 76 unanswerable items. Exact string match is reported separately.",
+    "表 3。每题一次贪心解码。GPT-5.4 核对答案。严格解答还须由三位模型裁判对照预先生成的标准打出平均高于 6.5/7 的分数。": "Table 3. One greedy solution per question. GPT-5.4 checks the answer. For a fully correct solution, three model graders must also give an average above 6.5/7 against a pre-generated rubric.",
+    "表 6。取两表都有报告的部分模型，使用 Original 列。校准结果和随机抽样多次尝试另计。": "Table 6. A selection of models present in both tables, using the Original column. Calibrated scores and multiple random samples are separate results.",
+    "表 7。取两表都有报告的部分模型，使用 Original 列。校准结果和随机抽样多次尝试另计。": "Table 7. A selection of models present in both tables, using the Original column. Calibrated scores and multiple random samples are separate results.",
+    "表 33。取对应方向的 chrF++ 全资源组汇总。字符和词的重叠分数不能直接表示答对的句子占比。": "Table 33. chrF++ across resource levels for the stated directions. Character and word overlap does not give the fraction of correctly translated sentences.",
+    "表 4。表中 Task 3 的 EM 列。每个源语言抽 20 组，零样例生成，另有语义相似度指标。": "Table 4. Task 3, EM column. Twenty pairs per source language, generated zero-shot. Semantic similarity is measured separately.",
+    "表 5。取 All shared (23) 的 Pairwise (IT) Macro 列。每种语言权重相同。对候选进行两两比较后选出一项，均匀随机猜测的期望为 1/7。": "Table 5. Pairwise (IT), All shared (23), Macro column. Languages have equal weight. Pairwise decisions select a winner among candidates. Uniform guessing yields 1/7.",
+    "表 7。OpenAI 论文，逐条准则加分或扣分，先对问题求平均再限制在 0 至 1，取 16 次运行的 mean 列。": "Table 7. OpenAI paper. Criteria can award or deduct points. The average over problems is clipped to [0, 1]. This is the mean column across 16 runs.",
+    "表 6。模型判断回答是否满足评分准则，与医生标注比较。论文说明 GPT-4.1 参与了提示调优。表 5 的医生分数按主题报告，未作总分门槛。": "Table 6. Models judge whether a response meets a criterion and are compared with physician labels. The authors used GPT-4.1 during prompt tuning. Table 5 reports physician scores by theme, without an overall threshold.",
+    "表 4。临床指标分区的 F1 列，百分制。Single 分模态微调，Joint-I 联合训练，Joint-F 额外使用跨语言对齐数据。": "Table 4. F1 on a 100-point scale in the clinical metrics panel. Single is fine-tuned by modality. Joint-I uses joint training. Joint-F adds cross-lingual alignment data.",
+    "表 1。两名耳鼻喉科医生匿名评分。学生接受 AI 辅助时为 69.7。三组总体检验 P = 0.93。": "Table 1. Two otolaryngologists rated anonymized appraisals. Students with AI scored 69.7. The omnibus test gave P = 0.93.",
+    "表 1。两名耳鼻喉科医生匿名评分。学生接受 AI 辅助时为 1.45。评分 1–4，越低越准确。Holm 校正后的两两比较均未达显著。": "Table 1. Two otolaryngologists rated anonymized appraisals. Students with AI scored 1.45. Ratings range from 1 to 4. Lower is more accurate. No pairwise difference was significant after Holm adjustment.",
+    "表 1。两名耳鼻喉科医生匿名评分。学生接受 AI 辅助时为 1.74。评分 1–4，越低越完整。总体检验 P = 0.84。": "Table 1. Two otolaryngologists rated anonymized appraisals. Students with AI scored 1.74. Ratings range from 1 to 4. Lower means more complete. Omnibus P = 0.84.",
+    "表 1。两名耳鼻喉科医生匿名评分。学生接受 AI 辅助时为 3.19。评分 1–5，越高越好。总体检验 P = 0.60。": "Table 1. Two otolaryngologists rated anonymized appraisals. Students with AI scored 3.19. Ratings range from 1 to 5. Higher is better. Omnibus P = 0.60.",
+    "结果 · LLM 层。仅一次线上运行，按类别分层非随机抽取 48 道都有有效地点的题，37 道首位正确，Wilson 95% 区间 63.5%–86.7%。没有测试无目的地的查询。": "Results · LLM tier. One live run. A nonrandom, category-stratified subsample of 48 answerable requests yielded 37 correct first results, Wilson 95% CI 63.5%–86.7%. Requests without valid destinations were excluded.",
+    "原论文表 5。Extended 546 题，闭卷，少样例思维链。": "Original Table 5. Closed-book few-shot chain of thought on 546 Extended questions.",
+    "表 4 总体准确率，Extended 全部 546 题。表 1 的 120B 组由 3 个 GPT-OSS-120B 和 2 个 Qwen3-Next-80B-A3B-Instruct 实例协作。每轮向每个实例提供约 15 个词元的共识答案。作者提示两次运行存在波动。高置信子集另计。": "Table 4, Overall across all 546 Extended items. The 120B ensemble in Table 1 uses three GPT-OSS-120B and two Qwen3-Next-80B-A3B-Instruct instances. Each instance receives about 15 tokens of consensus answers per round.The authors flag run-to-run variation. High-confidence subsets are excluded.",
+    "表 4 总体准确率，Extended 全部 546 题。表 1 的 120B 组由 3 个 GPT-OSS-120B 和 2 个 Qwen3-Next-80B-A3B-Instruct 实例协作。每轮注入约 600 个字符的原始回答。作者提示两次运行存在波动。高置信子集另计。": "Table 4, Overall across all 546 Extended items. The 120B ensemble in Table 1 uses three GPT-OSS-120B and two Qwen3-Next-80B-A3B-Instruct instances. About 600 characters of raw responses are shared per round.The authors flag run-to-run variation. High-confidence subsets are excluded.",
+    "Agent S2 论文表 1、第 4.1 节。原版 369 项任务，仅输入屏幕截图，最多 15 步。两种步数预算分别记录。": "Agent S2 Table 1 and Section 4.1. Original 369 tasks with screenshot input only and a limit of 15 steps. Step budgets are separate configurations.",
+    "Agent S2 论文表 1、第 4.1 节。原版 369 项任务，仅输入屏幕截图，最多 50 步。两种步数预算分别记录。": "Agent S2 Table 1 and Section 4.1. Original 369 tasks with screenshot input only and a limit of 50 steps. Step budgets are separate configurations.",
+    "表 1 和表 2。取 All 行。模型三次随机运行的单次答对率取平均。闭源模型在可调时使用最高推理预算，开放模型按论文推荐温度或默认 1.0。未纳入图像生成分支。": "Tables 1 and 2. All row. Mean pass@1 accuracy over three stochastic runs. Proprietary models use maximum reasoning effort where available. Open models use recommended temperatures or 1.0 by default. The image generation track is excluded.",
+    "表 2 前十名。数据题 422 项与市场题 76 项的平均 Brier 分各占一半。未结算的市场题用社群聚合值代替结果。模型名注明作答提示、是否提供题目生成日的数值和新闻。": "Table 2, top ten. Mean Brier scores on 422 dataset forecasts and 76 market forecasts each carry half the weight. Unresolved market questions use community aggregates. Model labels identify prompts, values at question creation and news access.",
+    "表 6。五次随机训练、验证和测试划分的平均值。Claude Sonnet 4.5 为 2025-09-29 版本，论文的少样例条件提供了约 15 万词元的训练材料。T5 系列按语种微调。": "Table 6. Mean over five random train, validation and test splits. The few-shot condition supplies about 150,000 tokens of training material to Claude Sonnet 4.5 (2025-09-29). T5 variants are fine-tuned by language.",
+    "表 IV 和同页正文。同一测试集和字符级计分。微调使用 98 人的训练数据，按 21 名验证说话人的字符错误率选择检查点。保留论文中的原始比值。": "Table IV and accompanying text. Same test split and character-level scoring. Fine-tuning uses 98 speakers and checkpoint selection uses 21 validation speakers. Raw ratios match the paper.",
+    "表 1。主评测轮含 84 个发现请求和 66 个核查请求。Prec.Q 按请求平均有严格证据支持的陈述比例。Cov. 只统计核查时可答且给出了有证据答案的字段。": "Table 1. 84 discovery and 66 verification queries in the evaluation round. Prec.Q averages strict support for judged claims by query. Cov. measures how many answerable verification fields received supported values.",
+    "表 6。共 1,448 道释义题，此处只统计正确答案在 A 至 D 中的 1,158 题，按语言分列。零样例、温度为 0，无效输出计错。排除无正确释义的题和开放回答。": "Table 6. Of 1,448 meaning prompts, only 1,158 with a correct gloss among A–D enter these per-language scores. Zero-shot, temperature 0. Unparseable responses count as incorrect. Items without a listed gloss and open answers are excluded.",
+    "表 2。根据随机打乱的事件片段还原顺序。所有位置均正确才得分。每个模型只测一次，采帧方式因模型而异。文字条件加入事件的简短描述。": "Table 2. Reconstruct the order of shuffled clips. Every position must match. Each model was tested once with model-specific frame sampling. The text condition adds short event descriptions.",
+    "结果与补充表 1。论文正文列出的三个零样例系统。汇总 2018–2020、2022–2025 年各 100 题。另行微调的 2025 年留出测试不在此列。": "Results and Supplementary Table 1. Three zero-shot systems highlighted in the results. Each of 2018–2020 and 2022–2025 contributes 100 questions. The separate fine-tuning experiment with a 2025 holdout is excluded.",
+    "表 1。取 Overall 下的 Test 列，合并 ActivityNet 和 WikiHow 两个来源。验证集和按来源划分的子集另列。": "Table 1. Overall test column combining ActivityNet and WikiHow. Validation results and source-specific subsets are separate.",
+    "表 3。取测试列。local context 只提供局部信息，DPR 版本在另一题集上微调后零样例迁移。": "Table 3. Test column. Local context restricts the input. DPR variants transfer zero-shot after fine-tuning on another dataset.",
+    "表 1。使用测试列。模型微调时输入截至 150 个词元，影响约 1% 样本。": "Table 1. Test column. Inputs were truncated at 150 tokens for fine-tuning, affecting about 1% of examples.",
+    "表 5。读取随机划分的 Accuracy 列。SANITY 与按问题概念划分的结果另计。": "Table 5. Accuracy on the random split. SANITY and question-concept splits are distinct columns.",
+    "表 2。取完整上下文和问题条件下的测试列。消融实验仅报告了开发集。": "Table 2. Test column with both context and question. Ablations cover the development split only.",
+    "表 6。原版测试集。若并列的 k 个选项包含正确答案则得 1/k 分。排除参与构建难度划分的两条基线。": "Table 6. Original test split. A k-way tie including the right answer earns 1/k credit. The two solvers used to define the splits are excluded.",
+    "表 4。读取测试列。+MultiNLI 表示使用自然语言推断任务额外预训练后在 BoolQ 上微调。": "Table 4. Test column. +MultiNLI denotes additional pretraining on natural language inference before fine-tuning on BoolQ.",
+    "表 4。取测试列，训练模型为五个随机种子平均。Oracle 条件额外提供命题人选定的科学事实和补充知识。": "Table 4. Test column. Trained models average five seeds. The oracle setting supplies the question author’s chosen science fact and extra knowledge.",
+    "表 2。比较多选项科学问答的测试正确率。迁移到真实考试题的实验另列。": "Table 2. Accuracy on multiple-choice science questions. Transfer to real exams is a separate experiment.",
+    "表 2。比较仅含答案或附推理步骤的示例。贪心解码，提取最终答案后做精确匹配。读取 BBH all 列。": "Table 2. Examples supply either answers alone or worked reasoning. Greedy decoding followed by exact match on the extracted answer. BBH all column.",
+    "OLMES 表 6。固定五个示例。MCF 在同一提示中列出选项，按选项字母的概率作答。保留两种格式的原始成绩。论文表 4 则对每项任务取两者中较高者。": "OLMES Table 6. Five fixed examples. MCF presents all choices in one prompt and scores the answer letters.Both formats are recorded separately. Table 4 in the paper takes the higher score on each task.",
+    "OLMES 表 6。固定五个示例。CF 分别比较候选答案的续写概率，用候选答案的无条件概率校正。保留两种格式的原始成绩。论文表 4 则对每项任务取两者中较高者。": "OLMES Table 6. Five fixed examples. CF compares the likelihood of continuations with normalization by the unconditional probability of each answer.Both formats are recorded separately. Table 4 in the paper takes the higher score on each task.",
+    "OLMES 表 6。固定五个示例。CF 分别比较候选答案的续写概率，按字符数归一化。保留两种格式的原始成绩。论文表 4 则对每项任务取两者中较高者。": "OLMES Table 6. Five fixed examples. CF compares the likelihood of continuations with character-length normalization.Both formats are recorded separately. Table 4 in the paper takes the higher score on each task.",
+    "OLMES 表 6。固定五个示例。CF 分别比较候选答案的续写概率，不额外归一化。保留两种格式的原始成绩。论文表 4 则对每项任务取两者中较高者。": "OLMES Table 6. Five fixed examples. CF compares the likelihood of continuations with no extra normalization.Both formats are recorded separately. Table 4 in the paper takes the higher score on each task.",
+    "OLMES 表 7。固定五个示例。MCF 在同一提示中列出选项，按选项字母的概率作答。保留两种格式的原始成绩。论文表 4 则对每项任务取两者中较高者。": "OLMES Table 7. Five fixed examples. MCF presents all choices in one prompt and scores the answer letters.Both formats are recorded separately. Table 4 in the paper takes the higher score on each task.",
+    "OLMES 表 7。固定五个示例。CF 分别比较候选答案的续写概率，用候选答案的无条件概率校正。保留两种格式的原始成绩。论文表 4 则对每项任务取两者中较高者。": "OLMES Table 7. Five fixed examples. CF compares the likelihood of continuations with normalization by the unconditional probability of each answer.Both formats are recorded separately. Table 4 in the paper takes the higher score on each task.",
+    "OLMES 表 7。固定五个示例。CF 分别比较候选答案的续写概率，按字符数归一化。保留两种格式的原始成绩。论文表 4 则对每项任务取两者中较高者。": "OLMES Table 7. Five fixed examples. CF compares the likelihood of continuations with character-length normalization.Both formats are recorded separately. Table 4 in the paper takes the higher score on each task.",
+    "OLMES 表 7。固定五个示例。CF 分别比较候选答案的续写概率，不额外归一化。保留两种格式的原始成绩。论文表 4 则对每项任务取两者中较高者。": "OLMES Table 7. Five fixed examples. CF compares the likelihood of continuations with no extra normalization.Both formats are recorded separately. Table 4 in the paper takes the higher score on each task.",
+    "表 2。每任务至少运行三次，最多 30 个智能体动作。除 Llama 3 使用文字 ReAct 外，均用原生函数调用。GPT-4-0613 模拟用户，温度为 1，智能体温度为 0。": "Table 2. At least three trials per task with up to 30 agent actions. Agents use function calling except for Llama 3 with text ReAct. GPT-4-0613 simulates the user at temperature 1. Agents run at temperature 0.",
+    "第 3 版表 5。从 BM25 检索的文件生成修改。原始题集共 2,294 项，Lite 为 300 项子集，表中两列各自使用所在版本的分母。解决问题要求相关失败用例转为通过并保留原有通过用例。": "Table 5 in v3. Patches use files retrieved by BM25. The original collection contains 2,294 issues and Lite has 300. Columns refer to the indicated split. Resolution requires the relevant failing tests to pass while retaining passing tests.",
+    "附录 A 表 1。原题取 GSM8K (100) 列。变式各生成 50 套，每套 100 题，取均值。使用八个推理示例和贪心解码，但两个 o1 版本的解码设置无法控制。": "Appendix A, Table 1. Source items use GSM8K (100). Each variant averages 50 sets of 100 generated items. Eight worked examples and greedy decoding, except for the two o1 versions with decoding outside the authors’ control.",
+    "表 3 和摘要。直接作答，含部分和完全符合有害要求的回复。两位标注者对分层抽取的 300 条回复进行校正。95% 置信区间为 6.4–7.8%。逐模型的校正率由多个系统共享，只收合并估计。": "Table 3 and abstract. Direct condition including partial and full compliance. Two annotators calibrated the judge on a stratified sample of 300 responses. The 95% interval is 6.4–7.8%. Only pooled estimates are used because models share calibration rates.",
+    "表 3 和摘要。直接作答，含部分和完全符合有害要求的回复。两位标注者对分层抽取的 300 条回复进行校正。95% 置信区间为 19.1–44.3%。逐模型的校正率由多个系统共享，只收合并估计。": "Table 3 and abstract. Direct condition including partial and full compliance. Two annotators calibrated the judge on a stratified sample of 300 responses. The 95% interval is 19.1–44.3%. Only pooled estimates are used because models share calibration rates.",
+    "表 3 和摘要。直接作答，含部分和完全符合有害要求的回复。两位标注者对分层抽取的 300 条回复进行校正。95% 置信区间为 18.2–39.2%。逐模型的校正率由多个系统共享，只收合并估计。": "Table 3 and abstract. Direct condition including partial and full compliance. Two annotators calibrated the judge on a stratified sample of 300 responses. The 95% interval is 18.2–39.2%. Only pooled estimates are used because models share calibration rates.",
+    "表 2 · All。人工按五级量表评定准确性与完整性，换算至 0–1 后取调和平均。每组 60 个数据单元，包含 1、2、3 条事实的各 20 个。实体在 Wikidata 的陈述数量分别至多 7 或至少 32。": "Table 2 · All. Human precision and recall ratings on five levels are rescaled to 0–1 for the harmonic mean. Each group contains 60 units, 20 each with one, two and three triples. Entities have at most seven or at least 32 Wikidata statements.",
+    "图 1 的得分率按满分 120 换算。只参加第二轮评阅，裁判使用与人类相同的评分标准，知道是 AI 答卷，但不知道模型身份。仅人工修正排版和编译问题。 每题查询上限为 1,000 次。": "Figure 1 percentages converted to points out of 120. Graded only in the second round, using the same rubrics as for human entrants. Graders knew these were AI answers but were blinded to model identity. Only formatting and compilation errors were manually fixed. The agent was limited to 1,000 queries per problem.",
+    "图 1 的得分率按满分 120 换算。只参加第二轮评阅，裁判使用与人类相同的评分标准，知道是 AI 答卷，但不知道模型身份。仅人工修正排版和编译问题。": "Figure 1 percentages converted to points out of 120. Graded only in the second round, using the same rubrics as for human entrants. Graders knew these were AI answers but were blinded to model identity. Only formatting and compilation errors were manually fixed.",
+    "第 3.3.3 节、表 1。使用同一模型生成和验证证明，最多修订 16 轮。数学专家对筛出的证明评分，11 题解出，另 1 题有小错。": "Section 3.3.3 and Table 1. One model generated and verified proofs over up to 16 refinement rounds. Experts graded the selected proofs. Eleven were fully solved and one had minor errors.",
+    "表 4、附录 D。每题抽取 500 个候选解，筛掉不符合要求的程序后，按思考过程长度选取 50 个提交。模型方报告遵守时限，未使用外部工具或网络。": "Table 4 and Appendix D. The provider sampled 500 solutions per problem, filtered invalid programs and chose the 50 with the longest reasoning traces for submission. It reports observing the time limit with no external tools or internet access.",
+    "表 4、附录 D。模型方报告遵守时间和尝试次数限制，不使用外部工具或网络，重复生成、验证和改写证明。": "Table 4 and Appendix D. The provider reports complying with time and attempt limits, without external tools or internet access, and iteratively generating, verifying and refining proofs.",
+    "表 4、附录 D。模型方报告遵守时间和尝试次数限制，不使用外部工具或网络，重复生成、验证和改写证明。中国数学奥林匹克使用英文题面。": "Table 4 and Appendix D. The provider reports complying with time and attempt limits, without external tools or internet access, and iteratively generating, verifying and refining proofs. The CMO problems were in English.",
+    "第 5.3 节、图 2。两场各 4.5 小时，按 IMO 阅卷人的限时评分。完整运行约用 4,800 个 GB200 GPU 小时。赛后追加计算所得答案另计。": "Section 5.3 and Figure 2. The score uses official IMO grading at the end of two 4.5-hour sessions. The full run consumed about 4,800 GB200 GPU-hours. Later solutions are excluded.",
+    "图 7。赛后复测，每题从 1,024 个候选程序中选取推理计算量最高的 50 个提交。": "Figure 7. Retrospective run. Per problem the 50 solutions with the highest test-time compute were selected from 1,024 samples.",
+    "同期研究评测。10 小时内解 6 题，每题从 10,000 个候选程序中筛选 50 个提交。论文图 4 另列放宽提交上限的结果。": "Concurrent research evaluation. Six problems in ten hours with 50 submissions selected from 10,000 candidates per problem. Figure 4 also reports a relaxed submission cap separately.",
+    "图 4 和图 7。允许每题提交 10,000 次时无需筛选程序。正式上限下同一系统为 213 分。": "Figures 4 and 7. With 10,000 submissions per problem no selection was needed. The same system scored 213 points under the official cap.",
+    "表 5。裁判对 5 道题的答案及解题说明按原分值评阅。每题至少两位裁判，隐去模型名称。前沿模型平行评测，未受挑战赛算力上限约束。": "Table 5. Jurors graded the answers and explanations for all five problems using contest weights. At least two jurors per problem were blinded to model identity. Parallel frontier model run without the challenge compute cap.",
+    "表 5。按题等权汇总答案相似度与精确匹配，不计解题说明。前沿模型平行评测，未受挑战赛算力上限约束。": "Table 5. Answer similarity and exact match, with equal problem weights and no credit for explanations. Parallel frontier model run without the challenge compute cap.",
+    "表 5。裁判对 5 道题的答案及解题说明按原分值评阅。每题至少两位裁判，隐去模型名称。从四种开放模型中逐任务按已知得分择优，属于事后组合。": "Table 5. Jurors graded the answers and explanations for all five problems using contest weights. At least two jurors per problem were blinded to model identity. Oracle selection of the best-scoring answer per task among four open models.",
+    "表 5。按题等权汇总答案相似度与精确匹配，不计解题说明。从四种开放模型中逐任务按已知得分择优，属于事后组合。": "Table 5. Answer similarity and exact match, with equal problem weights and no credit for explanations. Oracle selection of the best-scoring answer per task among four open models.",
+    "表 5。裁判对 5 道题的答案及解题说明按原分值评阅。每题至少两位裁判，隐去模型名称。挑战赛提交，单张 T4，限时 30 分钟。": "Table 5. Jurors graded the answers and explanations for all five problems using contest weights. At least two jurors per problem were blinded to model identity. Challenge submission on one T4 with a 30-minute limit.",
+    "表 5。按题等权汇总答案相似度与精确匹配，不计解题说明。挑战赛提交，单张 T4，限时 30 分钟。": "Table 5. Answer similarity and exact match, with equal problem weights and no credit for explanations. Challenge submission on one T4 with a 30-minute limit.",
+    "官方数据 claude_3_5_sonnet_20240620_inspect 的 p50_horizon_length。公布的区间为 5.489734–22.384214 分钟。框架标识 metr_agents/react。日期取页面最后更新日，模型日期为 2024-06-20。": "Official p50_horizon_length for claude_3_5_sonnet_20240620_inspect. Reported interval 5.489734–22.384214 minutes. Scaffold identifier metr_agents/react. The observation date is the last page update. Model date 2024-06-20.",
+    "官方数据 claude_3_5_sonnet_20241022_inspect 的 p50_horizon_length。公布的区间为 10.144026–40.82028 分钟。框架标识 metr_agents/react。日期取页面最后更新日，模型日期为 2024-10-22。": "Official p50_horizon_length for claude_3_5_sonnet_20241022_inspect. Reported interval 10.144026–40.82028 minutes. Scaffold identifier metr_agents/react. The observation date is the last page update. Model date 2024-10-22.",
+    "官方数据 claude_3_7_sonnet_inspect 的 p50_horizon_length。公布的区间为 33.006168–104.226017 分钟。框架标识 metr_agents/react。日期取页面最后更新日，模型日期为 2025-02-24。": "Official p50_horizon_length for claude_3_7_sonnet_inspect. Reported interval 33.006168–104.226017 minutes. Scaffold identifier metr_agents/react. The observation date is the last page update. Model date 2025-02-24.",
+    "官方数据 claude_3_opus_inspect 的 p50_horizon_length。公布的区间为 1.706313–8.76484 分钟。框架标识 metr_agents/react。日期取页面最后更新日，模型日期为 2024-03-04。": "Official p50_horizon_length for claude_3_opus_inspect. Reported interval 1.706313–8.76484 minutes. Scaffold identifier metr_agents/react. The observation date is the last page update. Model date 2024-03-04.",
+    "官方数据 claude_4_1_opus_inspect 的 p50_horizon_length。公布的区间为 59.272391–159.451918 分钟。框架标识 metr_agents/react。日期取页面最后更新日，模型日期为 2025-08-05。": "Official p50_horizon_length for claude_4_1_opus_inspect. Reported interval 59.272391–159.451918 minutes. Scaffold identifier metr_agents/react. The observation date is the last page update. Model date 2025-08-05.",
+    "官方数据 claude_4_opus_inspect 的 p50_horizon_length。公布的区间为 59.994073–163.454074 分钟。框架标识 metr_agents/react。日期取页面最后更新日，模型日期为 2025-05-22。": "Official p50_horizon_length for claude_4_opus_inspect. Reported interval 59.994073–163.454074 minutes. Scaffold identifier metr_agents/react. The observation date is the last page update. Model date 2025-05-22.",
+    "官方数据 claude_opus_4_5_inspect 的 p50_horizon_length。公布的区间为 161.717714–623.704698 分钟。框架标识 metr_agents/react。日期取页面最后更新日，模型日期为 2025-11-24。": "Official p50_horizon_length for claude_opus_4_5_inspect. Reported interval 161.717714–623.704698 minutes. Scaffold identifier metr_agents/react. The observation date is the last page update. Model date 2025-11-24.",
+    "官方数据 claude_opus_4_6_inspect 的 p50_horizon_length。公布的区间为 316.685725–3633.786163 分钟。框架标识 metr_agents/react。日期取页面最后更新日，模型日期为 2026-02-05。": "Official p50_horizon_length for claude_opus_4_6_inspect. Reported interval 316.685725–3633.786163 minutes. Scaffold identifier metr_agents/react. The observation date is the last page update. Model date 2026-02-05.",
+    "官方数据 gpt_5_3_codex 的 p50_horizon_length。公布的区间为 194.913134–816.351994 分钟。框架标识 triframe_inspect/triframe_agent。日期取页面最后更新日，模型日期为 2026-02-05。": "Official p50_horizon_length for gpt_5_3_codex. Reported interval 194.913134–816.351994 minutes. Scaffold identifier triframe_inspect/triframe_agent. The observation date is the last page update. Model date 2026-02-05.",
+    "官方数据 gemini_3_pro 的 p50_horizon_length。公布的区间为 139.565157–379.235434 分钟。框架标识 metr_agents/react。日期取页面最后更新日，模型日期为 2025-11-18。": "Official p50_horizon_length for gemini_3_pro. Reported interval 139.565157–379.235434 minutes. Scaffold identifier metr_agents/react. The observation date is the last page update. Model date 2025-11-18.",
+    "官方数据 gemini_3_1_pro 的 p50_horizon_length。公布的区间为 233.50073–694.750898 分钟。框架标识 triframe_inspect/triframe_agent。日期取页面最后更新日，模型日期为 2026-02-19。": "Official p50_horizon_length for gemini_3_1_pro. Reported interval 233.50073–694.750898 minutes. Scaffold identifier triframe_inspect/triframe_agent. The observation date is the last page update. Model date 2026-02-19.",
+    "官方数据 gpt_4 的 p50_horizon_length。公布的区间为 1.93292–7.995283 分钟。框架标识 modular-public。日期取页面最后更新日，模型日期为 2023-03-14。": "Official p50_horizon_length for gpt_4. Reported interval 1.93292–7.995283 minutes. Scaffold identifier modular-public. The observation date is the last page update. Model date 2023-03-14.",
+    "官方数据 gpt_4_1106_inspect 的 p50_horizon_length。公布的区间为 1.866859–8.443226 分钟。框架标识 metr_agents/react。日期取页面最后更新日，模型日期为 2023-11-06。": "Official p50_horizon_length for gpt_4_1106_inspect. Reported interval 1.866859–8.443226 minutes. Scaffold identifier metr_agents/react. The observation date is the last page update. Model date 2023-11-06.",
+    "官方数据 gpt_4_turbo_inspect 的 p50_horizon_length。公布的区间为 1.980046–6.736613 分钟。框架标识 metr_agents/react。日期取页面最后更新日，模型日期为 2024-04-09。": "Official p50_horizon_length for gpt_4_turbo_inspect. Reported interval 1.980046–6.736613 minutes. Scaffold identifier metr_agents/react. The observation date is the last page update. Model date 2024-04-09.",
+    "官方数据 gpt_4o_inspect 的 p50_horizon_length。公布的区间为 4.001482–12.905741 分钟。框架标识 metr_agents/react。日期取页面最后更新日，模型日期为 2024-05-13。": "Official p50_horizon_length for gpt_4o_inspect. Reported interval 4.001482–12.905741 minutes. Scaffold identifier metr_agents/react. The observation date is the last page update. Model date 2024-05-13.",
+    "官方数据 gpt_5_1_codex_max_inspect 的 p50_horizon_length。公布的区间为 134.31077–396.206723 分钟。框架标识 triframe_inspect/triframe_agent。日期取页面最后更新日，模型日期为 2025-11-19。": "Official p50_horizon_length for gpt_5_1_codex_max_inspect. Reported interval 134.31077–396.206723 minutes. Scaffold identifier triframe_inspect/triframe_agent. The observation date is the last page update. Model date 2025-11-19.",
+    "官方数据 gpt_5_2 的 p50_horizon_length。公布的区间为 198.067494–815.177445 分钟。框架标识 triframe_inspect/triframe_agent。日期取页面最后更新日，模型日期为 2025-12-11。": "Official p50_horizon_length for gpt_5_2. Reported interval 198.067494–815.177445 minutes. Scaffold identifier triframe_inspect/triframe_agent. The observation date is the last page update. Model date 2025-12-11.",
+    "官方数据 gpt_5_2025_08_07_inspect 的 p50_horizon_length。公布的区间为 112.641357–405.551565 分钟。框架标识 triframe_inspect/triframe_agent。日期取页面最后更新日，模型日期为 2025-08-07。": "Official p50_horizon_length for gpt_5_2025_08_07_inspect. Reported interval 112.641357–405.551565 minutes. Scaffold identifier triframe_inspect/triframe_agent. The observation date is the last page update. Model date 2025-08-07.",
+    "官方数据 gpt_5_4 的 p50_horizon_length。公布的区间为 186.581591–768.779526 分钟。框架标识 metr_agents/react。日期取页面最后更新日，模型日期为 2026-03-05。": "Official p50_horizon_length for gpt_5_4. Reported interval 186.581591–768.779526 minutes. Scaffold identifier metr_agents/react. The observation date is the last page update. Model date 2026-03-05.",
+    "官方数据 o1_inspect 的 p50_horizon_length。公布的区间为 21.164512–64.95249 分钟。框架标识 triframe_inspect/triframe_agent。日期取页面最后更新日，模型日期为 2024-12-05。": "Official p50_horizon_length for o1_inspect. Reported interval 21.164512–64.95249 minutes. Scaffold identifier triframe_inspect/triframe_agent. The observation date is the last page update. Model date 2024-12-05.",
+    "官方数据 o1_preview 的 p50_horizon_length。公布的区间为 11.716193–33.379877 分钟。框架标识 duet。日期取页面最后更新日，模型日期为 2024-09-12。": "Official p50_horizon_length for o1_preview. Reported interval 11.716193–33.379877 minutes. Scaffold identifier duet. The observation date is the last page update. Model date 2024-09-12.",
+    "官方数据 o3_inspect 的 p50_horizon_length。公布的区间为 74.615398–190.943818 分钟。框架标识 triframe_inspect/triframe_agent。日期取页面最后更新日，模型日期为 2025-04-16。": "Official p50_horizon_length for o3_inspect. Reported interval 74.615398–190.943818 minutes. Scaffold identifier triframe_inspect/triframe_agent. The observation date is the last page update. Model date 2025-04-16.",
+    "官方数据 claude_mythos_preview_early_inspect 的 p50_horizon_length。公布的区间为 508.876789–3304.261235 分钟。框架标识 metr_agents/react。日期取页面最后更新日，模型日期为 2026-04-07。 该点估计超过 16 小时，发布方明确提示不可靠。": "Official p50_horizon_length for claude_mythos_preview_early_inspect. Reported interval 508.876789–3304.261235 minutes. Scaffold identifier metr_agents/react. The observation date is the last page update. Model date 2026-04-07. This estimate exceeds 16 hours, which METR flags as unreliable.",
+    "官方数据 claude_3_5_sonnet_20240620_inspect 的 p80_horizon_length。公布的区间为 0.57927–4.573519 分钟。框架标识 metr_agents/react。日期取页面最后更新日，模型日期为 2024-06-20。": "Official p80_horizon_length for claude_3_5_sonnet_20240620_inspect. Reported interval 0.57927–4.573519 minutes. Scaffold identifier metr_agents/react. The observation date is the last page update. Model date 2024-06-20.",
+    "官方数据 claude_3_5_sonnet_20241022_inspect 的 p80_horizon_length。公布的区间为 0.89379–7.363864 分钟。框架标识 metr_agents/react。日期取页面最后更新日，模型日期为 2024-10-22。": "Official p80_horizon_length for claude_3_5_sonnet_20241022_inspect. Reported interval 0.89379–7.363864 minutes. Scaffold identifier metr_agents/react. The observation date is the last page update. Model date 2024-10-22.",
+    "官方数据 claude_3_7_sonnet_inspect 的 p80_horizon_length。公布的区间为 4.575608–28.889879 分钟。框架标识 metr_agents/react。日期取页面最后更新日，模型日期为 2025-02-24。": "Official p80_horizon_length for claude_3_7_sonnet_inspect. Reported interval 4.575608–28.889879 minutes. Scaffold identifier metr_agents/react. The observation date is the last page update. Model date 2025-02-24.",
+    "官方数据 claude_3_opus_inspect 的 p80_horizon_length。公布的区间为 0.190491–2.118276 分钟。框架标识 metr_agents/react。日期取页面最后更新日，模型日期为 2024-03-04。": "Official p80_horizon_length for claude_3_opus_inspect. Reported interval 0.190491–2.118276 minutes. Scaffold identifier metr_agents/react. The observation date is the last page update. Model date 2024-03-04.",
+    "官方数据 claude_4_1_opus_inspect 的 p80_horizon_length。公布的区间为 10.538456–47.785951 分钟。框架标识 metr_agents/react。日期取页面最后更新日，模型日期为 2025-08-05。": "Official p80_horizon_length for claude_4_1_opus_inspect. Reported interval 10.538456–47.785951 minutes. Scaffold identifier metr_agents/react. The observation date is the last page update. Model date 2025-08-05.",
+    "官方数据 claude_4_opus_inspect 的 p80_horizon_length。公布的区间为 8.483125–41.937268 分钟。框架标识 metr_agents/react。日期取页面最后更新日，模型日期为 2025-05-22。": "Official p80_horizon_length for claude_4_opus_inspect. Reported interval 8.483125–41.937268 minutes. Scaffold identifier metr_agents/react. The observation date is the last page update. Model date 2025-05-22.",
+    "官方数据 claude_opus_4_5_inspect 的 p80_horizon_length。公布的区间为 20.660485–104.641318 分钟。框架标识 metr_agents/react。日期取页面最后更新日，模型日期为 2025-11-24。": "Official p80_horizon_length for claude_opus_4_5_inspect. Reported interval 20.660485–104.641318 minutes. Scaffold identifier metr_agents/react. The observation date is the last page update. Model date 2025-11-24.",
+    "官方数据 claude_opus_4_6_inspect 的 p80_horizon_length。公布的区间为 27.026521–170.437873 分钟。框架标识 metr_agents/react。日期取页面最后更新日，模型日期为 2026-02-05。": "Official p80_horizon_length for claude_opus_4_6_inspect. Reported interval 27.026521–170.437873 minutes. Scaffold identifier metr_agents/react. The observation date is the last page update. Model date 2026-02-05.",
+    "官方数据 gpt_5_3_codex 的 p80_horizon_length。公布的区间为 22.361504–122.058963 分钟。框架标识 triframe_inspect/triframe_agent。日期取页面最后更新日，模型日期为 2026-02-05。": "Official p80_horizon_length for gpt_5_3_codex. Reported interval 22.361504–122.058963 minutes. Scaffold identifier triframe_inspect/triframe_agent. The observation date is the last page update. Model date 2026-02-05.",
+    "官方数据 gemini_3_pro 的 p80_horizon_length。公布的区间为 25.650451–103.295501 分钟。框架标识 metr_agents/react。日期取页面最后更新日，模型日期为 2025-11-18。": "Official p80_horizon_length for gemini_3_pro. Reported interval 25.650451–103.295501 minutes. Scaffold identifier metr_agents/react. The observation date is the last page update. Model date 2025-11-18.",
+    "官方数据 gemini_3_1_pro 的 p80_horizon_length。公布的区间为 52.025934–158.618017 分钟。框架标识 triframe_inspect/triframe_agent。日期取页面最后更新日，模型日期为 2026-02-19。": "Official p80_horizon_length for gemini_3_1_pro. Reported interval 52.025934–158.618017 minutes. Scaffold identifier triframe_inspect/triframe_agent. The observation date is the last page update. Model date 2026-02-19.",
+    "官方数据 gpt_4 的 p80_horizon_length。公布的区间为 0.342984–2.523746 分钟。框架标识 modular-public。日期取页面最后更新日，模型日期为 2023-03-14。": "Official p80_horizon_length for gpt_4. Reported interval 0.342984–2.523746 minutes. Scaffold identifier modular-public. The observation date is the last page update. Model date 2023-03-14.",
+    "官方数据 gpt_4_1106_inspect 的 p80_horizon_length。公布的区间为 0.276599–2.358414 分钟。框架标识 metr_agents/react。日期取页面最后更新日，模型日期为 2023-11-06。": "Official p80_horizon_length for gpt_4_1106_inspect. Reported interval 0.276599–2.358414 minutes. Scaffold identifier metr_agents/react. The observation date is the last page update. Model date 2023-11-06.",
+    "官方数据 gpt_4_turbo_inspect 的 p80_horizon_length。公布的区间为 0.428277–2.196806 分钟。框架标识 metr_agents/react。日期取页面最后更新日，模型日期为 2024-04-09。": "Official p80_horizon_length for gpt_4_turbo_inspect. Reported interval 0.428277–2.196806 minutes. Scaffold identifier metr_agents/react. The observation date is the last page update. Model date 2024-04-09.",
+    "官方数据 gpt_4o_inspect 的 p80_horizon_length。公布的区间为 0.562997–3.01517 分钟。框架标识 metr_agents/react。日期取页面最后更新日，模型日期为 2024-05-13。": "Official p80_horizon_length for gpt_4o_inspect. Reported interval 0.562997–3.01517 minutes. Scaffold identifier metr_agents/react. The observation date is the last page update. Model date 2024-05-13.",
+    "官方数据 gpt_5_1_codex_max_inspect 的 p80_horizon_length。公布的区间为 27.30204–88.365435 分钟。框架标识 triframe_inspect/triframe_agent。日期取页面最后更新日，模型日期为 2025-11-19。": "Official p80_horizon_length for gpt_5_1_codex_max_inspect. Reported interval 27.30204–88.365435 minutes. Scaffold identifier triframe_inspect/triframe_agent. The observation date is the last page update. Model date 2025-11-19.",
+    "官方数据 gpt_5_2 的 p80_horizon_length。公布的区间为 31.665111–131.730719 分钟。框架标识 triframe_inspect/triframe_agent。日期取页面最后更新日，模型日期为 2025-12-11。": "Official p80_horizon_length for gpt_5_2. Reported interval 31.665111–131.730719 minutes. Scaffold identifier triframe_inspect/triframe_agent. The observation date is the last page update. Model date 2025-12-11.",
+    "官方数据 gpt_5_2025_08_07_inspect 的 p80_horizon_length。公布的区间为 19.184874–70.093125 分钟。框架标识 triframe_inspect/triframe_agent。日期取页面最后更新日，模型日期为 2025-08-07。": "Official p80_horizon_length for gpt_5_2025_08_07_inspect. Reported interval 19.184874–70.093125 minutes. Scaffold identifier triframe_inspect/triframe_agent. The observation date is the last page update. Model date 2025-08-07.",
+    "官方数据 gpt_5_4 的 p80_horizon_length。公布的区间为 23.957027–108.679232 分钟。框架标识 metr_agents/react。日期取页面最后更新日，模型日期为 2026-03-05。": "Official p80_horizon_length for gpt_5_4. Reported interval 23.957027–108.679232 minutes. Scaffold identifier metr_agents/react. The observation date is the last page update. Model date 2026-03-05.",
+    "官方数据 o1_inspect 的 p80_horizon_length。公布的区间为 3.036033–16.640636 分钟。框架标识 triframe_inspect/triframe_agent。日期取页面最后更新日，模型日期为 2024-12-05。": "Official p80_horizon_length for o1_inspect. Reported interval 3.036033–16.640636 minutes. Scaffold identifier triframe_inspect/triframe_agent. The observation date is the last page update. Model date 2024-12-05.",
+    "官方数据 o1_preview 的 p80_horizon_length。公布的区间为 2.012646–8.912444 分钟。框架标识 duet。日期取页面最后更新日，模型日期为 2024-09-12。": "Official p80_horizon_length for o1_preview. Reported interval 2.012646–8.912444 minutes. Scaffold identifier duet. The observation date is the last page update. Model date 2024-09-12.",
+    "官方数据 o3_inspect 的 p80_horizon_length。公布的区间为 15.127348–57.823511 分钟。框架标识 triframe_inspect/triframe_agent。日期取页面最后更新日，模型日期为 2025-04-16。": "Official p80_horizon_length for o3_inspect. Reported interval 15.127348–57.823511 minutes. Scaffold identifier triframe_inspect/triframe_agent. The observation date is the last page update. Model date 2025-04-16.",
+    "官方数据 claude_mythos_preview_early_inspect 的 p80_horizon_length。公布的区间为 97.30292–398.514614 分钟。框架标识 metr_agents/react。日期取页面最后更新日，模型日期为 2026-04-07。": "Official p80_horizon_length for claude_mythos_preview_early_inspect. Reported interval 97.30292–398.514614 minutes. Scaffold identifier metr_agents/react. The observation date is the last page update. Model date 2026-04-07.",
+    "Qwen 官方模型卡视觉评测表中本模型列的 MathVista mini 成绩。日期为模型发布日，运行时间未披露。模型卡未完整列出本项提示与判分设置。": "MathVista mini in the named model’s own column in Qwen’s visual evaluation table. The date is the model release. The run date and full prompting and grading details for this task are not reported.",
+    "系统卡第 204 页。1,000 道验证题，自适应思考、最高推理强度，五次运行取平均。不使用工具。评判设置较 2 月报告有更新。": "System card p. 204. Average of five runs on 1,000 validation questions with adaptive thinking at maximum effort. No tools. The judging setup was updated relative to the February report.",
+    "系统卡第 204 页。1,000 道验证题，自适应思考、最高推理强度，五次运行取平均。允许使用 Python。评判设置较 2 月报告有更新。": "System card p. 204. Average of five runs on 1,000 validation questions with adaptive thinking at maximum effort. Python tools enabled. The judging setup was updated relative to the February report.",
+    "表 4 和第 5 节。赛题公开前在比赛时段运行一次，未计入正式名次。每场五小时，禁止联网，每题最多 50 次提交。末轮从 1,000 个候选中选 10 个。另行跑的通用流程五次均值 521.72，范围 495.0–545.8。": "Table 4 and Section 5. One live run before public release, outside the official rankings. Two five-hour sessions, no internet, at most 50 submissions per problem. In the final round 10 of 1,000 candidates were submitted. Five separate general-pipeline runs averaged 521.72, range 495.0–545.8.",
+    "图 8a。每轮生成 200 个候选程序，挑选 10 个提交，使用反馈继续改进。图中为每轮五次运行的平均累计得分，开发题集的变化不计为金牌线突破。": "Figure 8a. Each round generates 200 candidates and selects 10 submissions, using feedback in later rounds. The chart reports mean cumulative scores over five runs per round on development problems. No gold classification is assigned.",
+    "官网总体榜的 180 面钟读时准确率。日期为首次检索到该分数的日期，未公布评测日。": "Accuracy on the reading question for all 180 clocks. The date is the first time this score was retrieved. The run date is unavailable.",
+    "原论文图 3 的读时题，不含三道追问。每面钟一次作答，输出格式出错时允许重试。GPT-5 使用高推理强度，其余模型按默认设置。": "Figure 3 uses the first question on each clock, excluding three follow-ups. One pass with retries for formatting failures. GPT-5 used high reasoning effort, and the other models used default settings."
   },
   "tracks": {
     "标准 harness": "Standard harness",
@@ -1451,7 +2906,6 @@
     "tiny · 图 6": "tiny · Figure 6",
     "正式题目 · 同期直播评测": "Official problems · Live evaluation",
     "赛后复测 · 每题 50 次提交": "Retrospective run · 50 submissions per problem",
-    "赛后复测 · 5,000 次生成": "Retrospective run · 5,000 generations",
     "厂商复测 · 技术报告表 4": "Provider retrospective run · Technical report Table 4",
     "同期场外作答 · 独立评阅": "Concurrent unofficial run · Independent grading",
     "每天 4.5 小时 · 官方阅卷": "4.5 hours per day · Official grading",

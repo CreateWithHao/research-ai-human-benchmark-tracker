@@ -7,6 +7,7 @@ import io
 import json
 import re
 import sys
+from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timezone, timedelta
 from decimal import Decimal
@@ -15,13 +16,24 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 
+import arc_prize
+
 ROOT = Path(__file__).resolve().parent
 SIMPLEBENCH_SITE = "https://simple-bench.com/"
 SIMPLEBENCH = "https://epoch.ai/data/external_benchmarks/simplebench.csv"
 SQUAD = "https://rajpurkar.github.io/SQuAD-explorer/"
+CLOCKBENCH = "https://clockbench.ai/"
 FRONTIER_OPEN = "https://epoch.ai/frontiermath/open-problems"
 FRONTIER_BASELINE = "frontiermath-open-ai-solved"
 BASELINE_KINDS = {"human_mean", "gold_cutoff", "human_reference", "task_maximum", "raw_metric"}
+THRESHOLDS = {"human_mean", "gold_cutoff"}
+CONTEXTS = {
+    "cross": "跨地区与多语言", "international": "国际竞赛",
+    "east-asia": "东亚", "southeast-asia": "东南亚", "south-asia": "南亚",
+    "central-asia": "中亚", "mena": "西亚与北非", "africa": "非洲",
+    "europe": "欧洲", "latin-america": "拉丁美洲", "north-america": "北美",
+    "oceania": "大洋洲",
+}
 EVIDENCE = {
     "organizer": "测评方公开",
     "external_grading": "发布方披露外部评分",
@@ -35,7 +47,7 @@ STATUS = {
     "threshold_not_met": "未跨越门槛",
     "reference_only": "背景观测",
 }
-DATE_KINDS = {"year": "年份", "month": "月份", "published": "发布", "leaderboard": "榜单", "retrieved": "检索", "available": "公开可查", "model_release": "模型日期", "solution_date": "档案解题日期", "evaluated": "评测运行日期"}
+DATE_KINDS = {"year": "年份", "month": "月份", "published": "发布", "leaderboard": "榜单", "retrieved": "检索", "available": "公开可查", "model_release": "模型日期", "solution_date": "档案解题日期", "evaluated": "评测运行日期", "paper_version": "论文版本"}
 RECORD_FIELDS = ["id", "baseline", "model", "score", "date", "date_kind", "track", "protocol", "evidence", "sources"]
 MONTHS = dict(zip("Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(), range(1, 13)))
 
@@ -72,7 +84,7 @@ def score_value(value):
 
 
 def classify(score, target, kind, direction):
-    if kind not in {"human_mean", "gold_cutoff"}:
+    if kind not in THRESHOLDS:
         return "reference_only"
     better = score > target if direction == "higher" else score < target
     if kind == "human_mean" and better:
@@ -82,7 +94,7 @@ def classify(score, target, kind, direction):
     return "threshold_not_met"
 
 
-def build_results(baselines, observations):
+def build_results(baselines, observations, contexts=None):
     if not isinstance(baselines, dict) or not isinstance(observations, list):
         raise ValueError("Expected a baseline object and an observation array")
     for key, baseline in baselines.items():
@@ -93,6 +105,8 @@ def build_results(baselines, observations):
         target = None if baseline["kind"] == "raw_metric" else score_value(baseline["value"])
         if target is None and baseline["value"] is not None:
             raise ValueError(f"Raw metric must omit the reference value: {key}")
+        if baseline["kind"] == "task_maximum" and (target <= 0 or baseline["direction"] != "higher"):
+            raise ValueError(f"Expected a positive, higher-is-better maximum: {key}")
         if baseline["unit"] == "%" and target is not None and not 0 <= target <= 100:
             raise ValueError(f"Percentage out of range: {key}")
         require_sources(baseline["sources"])
@@ -105,6 +119,8 @@ def build_results(baselines, observations):
         if not re.fullmatch(r"[A-Za-z0-9_.:-]+", key) or key in seen:
             raise ValueError(f"Invalid or duplicate observation ID: {key}")
         seen.add(key)
+        if entry["baseline"] not in baselines:
+            raise ValueError(f"Unknown baseline for {key}: {entry['baseline']}")
         baseline = baselines[entry["baseline"]]
         if entry["date_kind"] not in DATE_KINDS or not valid_date(entry["date"], entry["date_kind"]):
             raise ValueError(f"Invalid observation date: {key}")
@@ -117,11 +133,18 @@ def build_results(baselines, observations):
         if baseline["unit"] == "%" and not 0 <= score <= 100:
             raise ValueError(f"Percentage out of range: {key}")
         target = None if baseline["kind"] == "raw_metric" else score_value(baseline["value"])
+        if baseline["kind"] == "task_maximum" and not 0 <= score <= target:
+            raise ValueError(f"Score outside task range: {key}")
+        margin = None
+        if baseline["kind"] in THRESHOLDS:
+            delta = score - target if baseline["direction"] == "higher" else target - score
+            margin = format(delta, "f")
         ratio = None
         if target is not None and baseline["direction"] == "higher" and score >= 0 and target > 0:
             ratio = f"{100 * score / target:.2f}"
         results.append({
-            **entry,
+            # Every filtered browser export takes its headers from its first row.
+            **{field: entry[field] for field in RECORD_FIELDS},
             "status": classify(score, target, baseline["kind"], baseline["direction"]),
             "benchmark": baseline["benchmark"],
             "project": baseline.get("project", baseline["benchmark"]),
@@ -134,8 +157,126 @@ def build_results(baselines, observations):
             "reference_sources": baseline["sources"],
             "direction": baseline["direction"],
             "ratio_pct": ratio,
+            "margin": margin,
+            "context": (contexts or {}).get(baseline.get("project")),
         })
     return sorted(results, key=lambda row: (row["date"], row["id"]), reverse=True)
+
+
+def project_groups(results):
+    """Partition projects by evidence. Multiple submissions cannot inflate counts."""
+    groups = defaultdict(set)
+    for row in results:
+        groups[row["project"]].add(row["status"])
+    return {
+        key: ("passed" if statuses & {"above_human_mean", "gold_standard"}
+              else "pending" if "threshold_not_met" in statuses else "context")
+        for key, statuses in groups.items()
+    }
+
+
+def check_catalog(catalog, catalog_en, baselines, evidence_en, results):
+    ids = {item["id"] for item in catalog}
+    if len(ids) != len(catalog) or not ids or set(catalog_en) != ids:
+        raise ValueError("Expected unique catalog IDs and matching English translations")
+    if any(b.get("project") not in ids for b in baselines.values()):
+        raise ValueError("Catalog IDs must cover every baseline")
+    if {row["project"] for row in results} != ids:
+        raise ValueError("Every counted project must have a score")
+    if set(evidence_en["baselines"]) != set(baselines):
+        raise ValueError("Baseline translations do not match the baseline list")
+    if set(evidence_en["observations"]) - {row["id"] for row in results}:
+        raise ValueError("Observation translations contain unknown IDs")
+    for group, allowed in (("baselines", {"benchmark", "edition", "metric", "reference", "unit"}),
+                           ("observations", {"model", "track", "protocol"})):
+        if any(set(values) - allowed for values in evidence_en[group].values()):
+            raise ValueError(f"Translations cannot override data in {group}")
+    if {row["baseline"] for row in results} != set(baselines):
+        raise ValueError("A baseline is missing observations")
+    for item in catalog:
+        key = item["id"]
+        if not re.fullmatch(r"[a-z0-9-]+", key) or not item["label"].strip():
+            raise ValueError(f"Invalid project ID or label: {key}")
+        if "context" in item and item["context"] not in CONTEXTS:
+            raise ValueError(f"Unknown regional context: {key}")
+        if set(catalog_en[key]) - {"name", "label", "category", "note"}:
+            raise ValueError(f"Unexpected catalog translation field: {key}")
+        if (bool(item.get("note")) != bool(catalog_en[key].get("note"))
+                or any(re.search(r"[\u3400-\u9fff]", value) for value in catalog_en[key].values())):
+            raise ValueError(f"Incomplete catalog translation: {key}")
+        if item["sources"]:
+            require_sources(item["sources"])
+        for language in (item, catalog_en[key]):
+            if not all(language.get(field, "").strip() for field in ("name", "category")):
+                raise ValueError(f"Incomplete project: {key}")
+    for row in results:
+        if row["date_kind"] == "paper_version":
+            if not re.fullmatch(r"https://arxiv\.org/pdf/\d{4}\.\d{4,5}v[1-9]\d*#page=[1-9]\d*", row["sources"][0]):
+                raise ValueError(f"Expected version and page in the primary arXiv link: {row['id']}")
+        translation = evidence_en["observations"].get(row["id"], {})
+        english = {**row, **evidence_en["baselines"][row["baseline"]], **translation}
+        if "protocol" not in translation:
+            english["protocol"] = evidence_en["protocols"].get(row["protocol"], row["protocol"])
+        if "track" not in translation:
+            english["track"] = evidence_en["tracks"].get(row["track"], row["track"])
+        if row["baseline"] == FRONTIER_BASELINE and row["date_kind"] == "retrieved":
+            english["model"] = "Epoch AI"
+        for field in ("benchmark", "edition", "metric", "unit", "reference", "protocol", "model", "track"):
+            if not english[field].strip() or re.search(r"[\u3400-\u9fff]", english[field]):
+                raise ValueError(f"Missing English {field} for {row['id']}")
+
+
+def check_views(comparisons, methods, results):
+    """Validate the sources and both languages before publishing any paired chart."""
+    by_baseline = defaultdict(list)
+    for row in results:
+        by_baseline[row["baseline"]].append(row)
+
+    def string_pair(pair):
+        return (isinstance(pair, list) and len(pair) == 2
+                and all(isinstance(s, str) and s.strip() for s in pair))
+
+    for items in (comparisons, methods):
+        if not items or len({item["id"] for item in items}) != len(items):
+            raise ValueError("Expected nonempty views with unique IDs")
+        for item in items:
+            if (not re.fullmatch(r"[a-z0-9-]+", item["id"])
+                    or not all(string_pair(item[k]) for k in ("title", "note"))):
+                raise ValueError(f"Invalid bilingual view: {item['id']}")
+    for item in methods:
+        if not all(string_pair(source) for source in item["sources"]):
+            raise ValueError(f"Invalid source label or link: {item['id']}")
+        require_sources([url for _, url in item["sources"]])
+    for item in comparisons:
+        key = item["id"]
+        columns = item["baselines"]
+        if (len(columns) < 2 or len(set(columns)) != len(columns) or len(item["labels"]) != len(columns)
+                or not all(string_pair(label) for label in item["labels"])):
+            raise ValueError(f"Invalid comparison columns: {key}")
+        if "defaultRight" in item and item["defaultRight"] not in columns[1:]:
+            raise ValueError(f"Invalid default comparison column: {key}")
+        evidence = item.get("evidence", "study")
+        if evidence not in {"study", "organizer", "provider"}:
+            raise ValueError(f"Invalid comparison evidence: {key}")
+        source = item.get("source")
+        if "source" in item:
+            if not isinstance(source, str) or "#" in source:
+                raise ValueError(f"Expected comparison source without a page anchor: {key}")
+            require_sources([source])
+        # A historical series can include the same model in several releases.
+        # Select a whole report, then require complete, unambiguous columns.
+        groups = [[row for row in by_baseline[col] if not source or row["sources"][0].split("#")[0] == source]
+                  for col in columns]
+        models = {row["model"] for row in groups[0]}
+        for rows in groups:
+            if not models or len(models) != len(rows) or models != {row["model"] for row in rows}:
+                raise ValueError(f"Expected one matched pair per model: {key}")
+        grouped = [row for rows in groups for row in rows]
+        settings = {(row["project"], row["sources"][0].split("#")[0], row["date"], row["date_kind"],
+                     row["unit"], row["direction"]) for row in grouped}
+        if len(settings) != 1 or any(row["evidence"] != evidence or score_value(row["score"]) < 0
+                                    for row in grouped):
+            raise ValueError(f"Comparison mixes sources, dates or scales: {key}")
 
 
 def download(url):
@@ -166,6 +307,11 @@ def simplebench_rows(text, observed):
         if row["Source"] not in {"SimpleBench Leaderboard", SIMPLEBENCH_SITE, "https://lmcouncil.ai/benchmarks"}:
             raise ValueError(f"Unrecognized SimpleBench source: {row['Source']}")
         model = row["Unique display name"].strip() or row["Model version"].strip()
+        # Some archival aliases collapse unspecified and explicitly budgeted runs.
+        alias = (row.get("Display name") or "").strip()
+        if (row["Model version"].strip().endswith("_unknown")
+                and "unknown" in alias.lower() and "unknown" not in model.lower()):
+            model = alias
         if not model:
             print(f"Skipping SimpleBench row with missing model identity: {row['id']}", file=sys.stderr)
             continue
@@ -292,6 +438,89 @@ def check_simplebench_baseline(text, target):
         raise ValueError("SimpleBench human MCQ baseline changed; review before updating")
 
 
+class ClockTable(HTMLParser):
+    """Read the visible leaderboard, excluding the duplicated chart and embedded JS."""
+    def __init__(self):
+        super().__init__()
+        self.labels = []
+        self.tables = []
+        self.in_table = False
+        self.row = None
+        self.cell = None
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "table":
+            self.in_table = True
+            self.tables.append([])
+        if not self.in_table:
+            return
+        if tag == "tr":
+            self.row = []
+        elif tag in {"td", "th"} and self.row is not None:
+            self.cell = ""
+
+    def handle_data(self, text):
+        if self.cell is not None:
+            self.cell += text
+        elif not self.in_table and 0 < len(text.strip()) < 32:
+            self.labels.append(text.strip())
+
+    def handle_endtag(self, tag):
+        if tag in {"td", "th"} and self.cell is not None:
+            self.row.append(" ".join(self.cell.split()))
+            self.cell = None
+        elif tag == "tr" and self.row is not None:
+            self.tables[-1].append(self.row)
+            self.row = None
+        elif tag == "table":
+            self.in_table = False
+
+
+def clockbench_rows(text, target, today, previous):
+    table = ClockTable()
+    table.feed(text)
+    labels = list(zip(table.labels, table.labels[1:]))
+    if ("Clocks", "180") not in labels or ("Questions", "720") not in labels:
+        raise ValueError("ClockBench dataset changed")
+    tables = [rows for rows in table.tables if rows and rows[0] == ["Rank", "Model", "Accuracy", "Lab"]]
+    if len(tables) != 1 or table.in_table:
+        raise ValueError("ClockBench leaderboard missing or ambiguous")
+    history = {(r["model"], score_value(r["score"])): r for r in previous
+               if r["baseline"] == "clockbench-human" and r["date_kind"] == "retrieved"}
+    results, means, seen = [], [], set()
+    for row in tables[0][1:]:
+        if len(row) != 4 or not row[2].endswith("%"):
+            raise ValueError("ClockBench leaderboard row changed")
+        rank, name, raw, lab = row
+        value = score_value(raw[:-1])
+        if not 0 <= value <= 100:
+            raise ValueError("ClockBench percentage out of range")
+        if not rank and name in {"Average Human Performance", "Top Human Performance"}:
+            if name == "Average Human Performance":
+                means.append(value)
+            continue
+        if lab == "OpenAI" and name in {"GTP-4o", "GTP-5 Nano"}:
+            name = name.replace("GTP-", "GPT-")
+        if not name or not lab or not rank.isdigit() or name in seen:
+            raise ValueError("Unknown or duplicate ClockBench model")
+        seen.add(name)
+        prior = history.get((name, value))
+        if prior:
+            results.append(prior)
+            continue
+        # No evaluation dates are published. Keep the first sighting of each distinct score.
+        identity = f"{name}|{value.normalize()}"
+        key = hashlib.sha256(identity.encode()).hexdigest()[:20]
+        results.append(record(
+            f"clockbench:{key}", "clockbench-human", name, raw[:-1], today, "retrieved",
+            "官方总体榜", "官网总体榜的 180 面钟读时准确率。日期为首次检索到该分数的日期，未公布评测日。",
+            "organizer", [CLOCKBENCH],
+        ))
+    if means != [score_value(target)] or not results:
+        raise ValueError("ClockBench human baseline changed or leaderboard empty")
+    return results
+
+
 def frontier_open_snapshot(text, today, previous):
     matches = set(re.findall(r"Solved\s*\(AI\)\s*\((\d+)\)", re.sub(r"<[^>]+>", " ", text)))
     if len(matches) != 1:
@@ -309,12 +538,14 @@ def frontier_open_snapshot(text, today, previous):
 
 
 def refresh(baselines, previous, today):
-    # Validate sources before writing. A changed or unavailable feed fails the run.
-    with ThreadPoolExecutor(max_workers=4) as pool:
+    # SimpleBench and SQuAD are required. Optional feeds keep their last valid data.
+    with ThreadPoolExecutor(max_workers=6) as pool:
         simple = pool.submit(download, SIMPLEBENCH)
         baseline_page = pool.submit(download, SIMPLEBENCH_SITE)
         squad = pool.submit(download, SQUAD)
         frontier = pool.submit(download, FRONTIER_OPEN)
+        arc = pool.submit(download, arc_prize.URL)
+        clocks = pool.submit(download, CLOCKBENCH)
         check_simplebench_baseline(baseline_page.result(), baselines["simplebench-mcq"]["value"])
         incoming = simplebench_rows(simple.result(), today) + squad_rows(squad.result(), baselines["squad11-em"]["value"])
         try:
@@ -324,6 +555,20 @@ def refresh(baselines, previous, today):
         else:
             if snapshot:
                 incoming.append(snapshot)
+        try:
+            verified = arc_prize.rows(arc.result(), today)
+            build_results(baselines, verified)
+        except (OSError, ValueError, TypeError, KeyError, IndexError, AttributeError) as exc:
+            print(f"ARC Prize unavailable; keeping previous results: {exc}", file=sys.stderr)
+        else:
+            incoming.extend(verified)
+        try:
+            scores = clockbench_rows(clocks.result(), baselines["clockbench-human"]["value"], today, previous)
+            build_results(baselines, scores)
+        except (OSError, ValueError) as exc:
+            print(f"ClockBench unavailable; keeping previous results: {exc}", file=sys.stderr)
+        else:
+            incoming.extend(scores)
     incoming_ids = set()
     indexed = {row["id"]: row for row in previous}
     for row in incoming:
@@ -343,19 +588,25 @@ def markdown_cell(text):
 
 
 def markdown(results):
+    groups = project_groups(results)
+    passed = sum(group == "passed" for group in groups.values())
+    pending = sum(group == "pending" for group in groups.values())
     lines = [
-        "# AI 人类水平追踪结果", "",
+        "# AI 与人类能力边界 · 追踪结果", "",
+        f"共 {len(groups)} 个有成绩的项目、{len(results)} 条观测。按项目去重，"
+        f"{passed} 项曾超过样本均值或达到金牌线，{pending} 项有门槛但暂无跨线记录，"
+        f"{len(groups) - passed - pending} 项仅有背景参照、任务分或原始指标。", "",
         "同一模型可在多个版本或条件下出现。跨线按原始分数判定，日期类型见各行。",
         "金牌线表示分数达到该届门槛。评分、参赛身份及评测条件见证据栏。",
-        "完整记录及逐条来源见 [CSV](results.csv) 或 [JSON](results.json)。背景观测按参照口径各展示最高分。", "",
+        "完整记录及逐条来源见 [CSV](results.csv) 或 [JSON](results.json)。背景观测与未过线观测按参照口径各取最优一条。", "",
     ]
     first = {}
     for row in reversed(results):
         if row["status"] in {"above_human_mean", "gold_standard"}:
             first.setdefault(row["baseline"], row)
     lines += [
-        "## 已收录的最早跨线年份", "",
-        "同一参照只列最早一条。首次收录日期标出的年份是证据入库时间。",
+        "## 跨线记录中标注日期最早的一条", "",
+        "每个参照单列。模型发布日期、论文版本日和检索日均不能确定实际首次跨线时间。",
         "",
         "| 年份 | 测评 | 判定 | 模型 | AI / 参照 |",
         "| --- | --- | --- | --- | --- |",
@@ -368,9 +619,11 @@ def markdown(results):
         ]
         lines.append("| " + " | ".join(map(markdown_cell, columns)) + f" [成绩]({row['sources'][0]}) |")
     lines.append("")
-    for group in ("above_human_mean", "gold_standard", "reference_only"):
+    for group in ("above_human_mean", "gold_standard", "threshold_not_met", "reference_only"):
         records = [row for row in results if row["status"] == group]
-        if group == "reference_only":
+        if group == "threshold_not_met":
+            records = [row for row in records if row["baseline"] not in first]
+        if group in {"threshold_not_met", "reference_only"}:
             best = {}
             for row in records:
                 prior = best.get(row["baseline"])
@@ -401,17 +654,22 @@ def markdown(results):
     return "\n".join(lines)
 
 
+def csv_cell(value):
+    if isinstance(value, list):
+        value = " ".join(value)
+    if (isinstance(value, str) and re.match(r"\s*[=+@-]", value)
+            and not re.fullmatch(r"-?\d+(?:\.\d+)?", value)):
+        return "'" + value
+    return value
+
+
 def output_files(results):
     columns = list(results[0])
     buffer = io.StringIO(newline="")
     writer = csv.DictWriter(buffer, fieldnames=columns, lineterminator="\n")
     writer.writeheader()
     for row in results:
-        writer.writerow({
-            **row,
-            "sources": " ".join(row["sources"]),
-            "reference_sources": " ".join(row["reference_sources"]),
-        })
+        writer.writerow({key: csv_cell(value) for key, value in row.items()})
     return {
         "results.json": json_text(results),
         "results.csv": buffer.getvalue(),
@@ -425,16 +683,19 @@ def main():
     args = parser.parse_args()
     baselines = read_json("data/baselines.json")
     catalog = read_json("data/catalog.json")
-    projects = {item["id"] for item in catalog}
-    if len(projects) != len(catalog) or any(baseline.get("project") not in projects for baseline in baselines.values()):
-        raise ValueError("Catalog IDs must be unique and cover every baseline")
+    contexts = {item["id"]: item.get("context") for item in catalog}
+    catalog_en = read_json("data/catalog-en.json")
+    evidence_en = read_json("data/evidence-en.json")
     curated = read_json("data/observations.json")
     auto = read_json("data/leaderboards.json")
-    results = build_results(baselines, curated + auto)
+    results = build_results(baselines, curated + auto, contexts)
+    check_catalog(catalog, catalog_en, baselines, evidence_en, results)
     if args.command == "update":
         today = datetime.now(timezone(timedelta(hours=8))).date().isoformat()
         auto = refresh(baselines, auto, today)
-        results = build_results(baselines, curated + auto)
+        results = build_results(baselines, curated + auto, contexts)
+        check_catalog(catalog, catalog_en, baselines, evidence_en, results)
+    check_views(read_json("data/comparisons.json"), read_json("data/methods.json"), results)
     files = output_files(results)
     if args.command == "update":
         files["data/leaderboards.json"] = json_text(auto)
@@ -448,7 +709,10 @@ def main():
             temp.write_text(content, encoding="utf-8")
             temp.replace(path)
     counts = {status: sum(row["status"] == status for row in results) for status in STATUS}
-    print(json.dumps(counts, ensure_ascii=False))
+    groups = project_groups(results)
+    print(json.dumps({"projects": len(groups), "baselines": len(baselines), "observations": len(results),
+                      "project_groups": {g: list(groups.values()).count(g) for g in ("passed", "pending", "context")},
+                      "observation_status": counts}, ensure_ascii=False))
 
 
 if __name__ == "__main__":

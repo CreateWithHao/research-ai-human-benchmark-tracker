@@ -127,20 +127,6 @@
     ],
     "project": "ioi"
   },
-  "arc-agi2-task": {
-    "benchmark": "ARC-AGI-2",
-    "edition": "半私有题集",
-    "metric": "正确率",
-    "unit": "%",
-    "direction": "higher",
-    "kind": "task_maximum",
-    "value": "100",
-    "reference": "任务满分。",
-    "sources": [
-      "https://arcprize.org/results"
-    ],
-    "project": "arc-agi-2"
-  },
   "gpqa-diamond-task": {
     "benchmark": "GPQA Diamond",
     "edition": "Epoch AI 独立评测",
@@ -176,11 +162,13 @@
     "metric": "总体准确率",
     "unit": "%",
     "direction": "higher",
-    "kind": "human_mean",
+    "kind": "human_reference",
     "value": "53.7",
-    "reference": "同批测评题目上，人工专家审题者在 15 分钟口径下的平均准确率。",
+    "reference": "表 2 专家审题准确率 53.7%。专家在 3 分钟内答对会触发改题，15 分钟后可弃答。表 5 对无效答案补计 25% 随机猜测分，得到另一个参照 55.7%。",
     "sources": [
-      "https://aclanthology.org/2025.acl-long.183.pdf"
+      "https://aclanthology.org/2025.acl-long.183.pdf#page=7",
+      "https://aclanthology.org/2025.acl-long.183.pdf#page=5",
+      "https://aclanthology.org/2025.acl-long.183.pdf#page=26"
     ],
     "project": "longbench"
   },
@@ -448,20 +436,6 @@
     "reference": "该任务指标的满分。",
     "sources": [
       "https://openai.com/index/introducing-gpt-5-5/"
-    ],
-    "project": "arc-agi-2"
-  },
-  "audit-arc-agi-2-02": {
-    "benchmark": "ARC-AGI-2",
-    "edition": "ARC-AGI-2 semi-private",
-    "metric": "ARC-AGI-2准确率",
-    "unit": "%",
-    "direction": "higher",
-    "kind": "task_maximum",
-    "value": "100",
-    "reference": "该任务指标的满分。",
-    "sources": [
-      "https://arcprize.org/results"
     ],
     "project": "arc-agi-2"
   },
@@ -926,7 +900,7 @@
     "unit": "%",
     "kind": "human_mean",
     "value": "72.36",
-    "reference": "原论文的人类实测任务成功率，参与者对相关软件不熟悉。",
+    "reference": "原论文第 3.4 节和表 5。计算机专业大学生覆盖每项任务，他们具备基本软件操作能力，未事先接触样题或相关软件。",
     "sources": [
       "https://arxiv.org/html/2404.07972v2"
     ],
@@ -940,23 +914,25 @@
     "unit": "%",
     "kind": "human_mean",
     "value": "80.5",
-    "reference": "原论文的人工图表推理测试平均准确率。",
+    "reference": "表 3 验证集图表推理题的内部受试者准确率。原论文使用与模型相同的问题、指令和判分。后续报告的评分器可能变化。",
     "sources": [
-      "https://arxiv.org/html/2406.18521"
+      "https://arxiv.org/pdf/2406.18521v1#page=7",
+      "https://arxiv.org/pdf/2406.18521v1#page=4"
     ],
     "direction": "higher"
   },
   "gpqa-extended-human": {
     "project": "gpqa",
-    "benchmark": "GPQA Diamond",
-    "edition": "Extended GPQA · 论文表 4",
+    "benchmark": "GPQA",
+    "edition": "Extended · 546 题 · v1 表 5",
     "metric": "准确率",
     "unit": "%",
     "kind": "human_mean",
     "value": "65.4",
-    "reference": "未经过 Diamond 难度筛选的 Extended 题集，博士专家验证者成绩。",
+    "reference": "原论文表 5 的专家验证者答题准确率 65.4%，按题汇总。受试者在读或已获博士学位。第 3.1 节单列第二轮验证的 64.8%，两处统计需区分。",
     "sources": [
-      "https://arxiv.org/html/2311.12022"
+      "https://arxiv.org/pdf/2311.12022v1#page=10",
+      "https://arxiv.org/pdf/2311.12022v1#page=7"
     ],
     "direction": "higher"
   },
@@ -977,14 +953,17 @@
   "clockbench-human": {
     "project": "clockbench",
     "benchmark": "ClockBench",
-    "edition": "2026-11-28 官网快照",
-    "metric": "准确率",
+    "edition": "全部 180 面钟",
+    "metric": "读时准确率",
     "unit": "%",
     "kind": "human_mean",
     "value": "90.7",
-    "reference": "官网公布的模拟钟表读时人类样本均值。",
+    "reference": "官网列出的五名成人总体平均成绩，原论文图 3 同为 90.7%。95% 是最高个人成绩。",
     "sources": [
-      "https://clockbench.ai/"
+      "https://clockbench.ai/",
+      "https://clockbench.ai/ClockBench.pdf#page=5",
+      "https://clockbench.ai/ClockBench.pdf#page=3",
+      "https://clockbench.ai/ClockBench.pdf#page=4"
     ],
     "direction": "higher"
   },
@@ -994,10 +973,11 @@
     "edition": "原论文",
     "metric": "准确率",
     "unit": "%",
-    "kind": "human_mean",
+    "kind": "human_reference",
     "value": "92",
-    "reference": "原论文摘要披露的人工验证任务平均正确率。",
+    "reference": "附录 C 表 3 的 92% 是制题验证阶段在有效问题上汇总的答对率估计。",
     "sources": [
+      "https://arxiv.org/pdf/2311.12983v1#page=21",
       "https://arxiv.org/html/2311.12983"
     ],
     "direction": "higher"
@@ -1010,10 +990,11 @@
     "unit": "%",
     "kind": "human_mean",
     "value": "60.3",
-    "reference": "1,000 题 testmini，由具备高中或以上学历的受训标注者给出平均正确率。",
+    "reference": "表 2 与附录 F.6。testmini 共 1,000 题，每题分给五位标注者。只纳入通过资格测试且具高中及以上学历的作答者，五道正式题与两道资格题限时 20 分钟。",
     "sources": [
-      "https://arxiv.org/html/2310.02255v3",
-      "https://mathvista.github.io/"
+      "https://arxiv.org/pdf/2310.02255v3#page=7",
+      "https://arxiv.org/pdf/2310.02255v3#page=34",
+      "https://arxiv.org/pdf/2310.02255v3#page=35"
     ],
     "direction": "higher"
   },
@@ -1065,10 +1046,11 @@
     "edition": "原版 · RACE test",
     "metric": "准确率",
     "unit": "%",
-    "kind": "human_mean",
+    "kind": "human_reference",
     "value": "73.3",
-    "reference": "原论文 Amazon Mechanical Turk 阅读样本得分。题集专家上限另列。",
+    "reference": "原论文表 5 报告众包正确率 73.3%。第 5.2 节说明人工仅作答 500 道抽样题，初高中各半。",
     "sources": [
+      "https://arxiv.org/pdf/1704.04683v5#page=8",
       "https://arxiv.org/html/1704.04683"
     ],
     "direction": "higher"
@@ -1235,10 +1217,11 @@
     "metric": "总分",
     "unit": "分",
     "kind": "human_mean",
-    "value": "8",
-    "reference": "MAA 报告当届参赛者均分约 8，满分 120。",
+    "value": "8.266",
+    "reference": "按获奖公告第 6 页的分数与名次表重算。3,988 名参赛者合计 32,964 分，人均 8.266 分（四舍五入到小数点后三位），满分 120。",
     "sources": [
-      "https://maa.org/news/results-of-the-85th-william-lowell-putnam-mathematical-competition/"
+      "https://kskedlaya.org/putnam-archive/AnnouncementOfWinners2024.pdf#page=6",
+      "https://kskedlaya.org/putnam-archive/putnam2024stats.html"
     ],
     "direction": "higher"
   },
@@ -1249,10 +1232,10 @@
     "metric": "总分",
     "unit": "分",
     "kind": "human_mean",
-    "value": "10",
-    "reference": "MAA 报告 4,329 名参赛者均分约 10，满分 120。",
+    "value": "9.924",
+    "reference": "按获奖公告第 6 页的分数与名次表重算。4,329 名参赛者合计 42,959 分，人均 9.924 分（四舍五入到小数点后三位），满分 120。",
     "sources": [
-      "https://maa.org/news/results-of-the-86th-william-lowell-putnam-mathematical-competition/"
+      "https://kskedlaya.org/putnam-archive/AnnouncementOfWinners2025.pdf#page=6"
     ],
     "direction": "higher"
   },
@@ -1477,9 +1460,10 @@
     "direction": "higher",
     "kind": "human_mean",
     "value": "1.945",
-    "reference": "表 5 原版方法的人类四项均值等权平均，样本及评分者和 2023 年研究不同。",
+    "reference": "研究 1 的原版条件有 50 名英语母语者。表 5 的绳子、盒子、铅笔和蜡烛均分分别为 1.70、2.16、2.33、1.59，等权平均为 1.945。样本和评分者与 2023 年研究不同。",
     "sources": [
-      "https://pmc.ncbi.nlm.nih.gov/articles/PMC12181282/#Tab5"
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC12181282/#Tab5",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC12181282/#Sec11"
     ]
   },
   "clue-afqmc": {
@@ -2128,5 +2112,3342 @@
       "https://epoch.ai/benchmarks/mirrorcode",
       "https://epoch.ai/data/benchmarks.csv"
     ]
+  },
+  "ceval-test": {
+    "project": "ceval",
+    "benchmark": "C-Eval",
+    "edition": "测试集 · 五样例直接作答",
+    "metric": "宏平均准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2305.08322v3#page=7"
+    ]
+  },
+  "cmmlu-five-shot": {
+    "project": "cmmlu",
+    "benchmark": "CMMLU",
+    "edition": "67 科 · 五样例",
+    "metric": "宏平均准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2306.09212v2#page=5"
+    ]
+  },
+  "kmmlu-full": {
+    "project": "kmmlu",
+    "benchmark": "KMMLU",
+    "edition": "完整测试集 · 35,050 题",
+    "metric": "宏平均准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2402.11548v2#page=4",
+      "https://arxiv.org/pdf/2402.11548v2#page=7"
+    ]
+  },
+  "indommlu-zero": {
+    "project": "indommlu",
+    "benchmark": "IndoMMLU",
+    "edition": "跨学段 · 零样例",
+    "metric": "学科平均准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2310.04928v2#page=6"
+    ]
+  },
+  "arabicmmlu-zero": {
+    "project": "arabicmmlu",
+    "benchmark": "ArabicMMLU",
+    "edition": "全题 · 零样例",
+    "metric": "准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2402.12840v2#page=6"
+    ]
+  },
+  "turkishmmlu-sub": {
+    "project": "turkishmmlu",
+    "benchmark": "TurkishMMLU",
+    "edition": "TurkishMMLUsub · 五样例",
+    "metric": "准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2407.12402v2#page=6"
+    ]
+  },
+  "milu-zero": {
+    "project": "milu",
+    "benchmark": "MILU",
+    "edition": "11 种语言 · 闭源模型",
+    "metric": "语言平均准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2411.02538v3#page=6"
+    ]
+  },
+  "sea-helm-sea-average": {
+    "project": "sea-helm",
+    "benchmark": "SEA-HELM",
+    "edition": "五种语言 · 指令模型",
+    "metric": "归一化综合分",
+    "unit": "分",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100分，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2502.14301v2#page=7"
+    ]
+  },
+  "uhura-arc-easy": {
+    "project": "uhura",
+    "benchmark": "Uhura",
+    "edition": "ARC-Easy · 六种非洲语言",
+    "metric": "语言平均准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2412.00948v1#page=3"
+    ]
+  },
+  "uhura-truthfulqa": {
+    "project": "uhura",
+    "benchmark": "Uhura",
+    "edition": "TruthfulQA · 六种非洲语言",
+    "metric": "语言平均准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2412.00948v1#page=3"
+    ]
+  },
+  "irokobench-native": {
+    "project": "irokobench",
+    "benchmark": "IrokoBench",
+    "edition": "AfriMMLU · 原语言答题",
+    "metric": "语言平均准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2406.03368v2#page=6"
+    ]
+  },
+  "irokobench-translate": {
+    "project": "irokobench",
+    "benchmark": "IrokoBench",
+    "edition": "AfriMMLU · 翻译后答题",
+    "metric": "语言平均准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2406.03368v2#page=6"
+    ]
+  },
+  "belebele-zero": {
+    "project": "belebele",
+    "benchmark": "Belebele",
+    "edition": "122 种变体 · 英语指令",
+    "metric": "语言平均准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2308.16884v2#page=5"
+    ]
+  },
+  "include-base": {
+    "project": "include",
+    "benchmark": "INCLUDE",
+    "edition": "BASE · 五样例本地语言指令",
+    "metric": "准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2411.19799v1#page=7"
+    ]
+  },
+  "bluex-v2": {
+    "project": "bluex",
+    "benchmark": "BLUEX",
+    "edition": "v2 · 葡萄牙语开放题",
+    "metric": "量规均分",
+    "unit": "分",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "10",
+    "reference": "该指标满分为 10分，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2606.22723v2#page=9"
+    ]
+  },
+  "mera-mathlogicqa": {
+    "project": "mera",
+    "benchmark": "MERA",
+    "edition": "MathLogicQA · 五样例",
+    "metric": "准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "human_reference",
+    "value": "99.5",
+    "reference": "MERA 人工参照由聚合答案得到，论文第 6 页说明多数表决。不能视作个人成绩均值。",
+    "sources": [
+      "https://arxiv.org/pdf/2401.04531v3#page=6",
+      "https://arxiv.org/pdf/2401.04531v3#page=7"
+    ]
+  },
+  "culturalbench-easy": {
+    "project": "culturalbench",
+    "benchmark": "CulturalBench",
+    "edition": "Easy · 单选题",
+    "metric": "准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "human_reference",
+    "value": "92.4",
+    "reference": "论文两种题型共用 92.4% 人工参照。答案经过多数投票和筛选，只作背景。",
+    "sources": [
+      "https://arxiv.org/pdf/2410.02677v2#page=6",
+      "https://arxiv.org/pdf/2410.02677v2#page=25"
+    ]
+  },
+  "culturalbench-hard": {
+    "project": "culturalbench",
+    "benchmark": "CulturalBench",
+    "edition": "Hard · 逐项判断",
+    "metric": "准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "human_reference",
+    "value": "92.4",
+    "reference": "论文两种题型共用 92.4% 人工参照。答案经过多数投票和筛选，只作背景。",
+    "sources": [
+      "https://arxiv.org/pdf/2410.02677v2#page=6",
+      "https://arxiv.org/pdf/2410.02677v2#page=26"
+    ]
+  },
+  "kazmmlu-english-prompt": {
+    "project": "kazmmlu",
+    "benchmark": "KazMMLU",
+    "edition": "英文指令 · 原语言选项",
+    "metric": "学科平均准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2502.12829v2#page=7"
+    ]
+  },
+  "deepsea-science-low": {
+    "project": "deepsea",
+    "benchmark": "DeepSEA",
+    "edition": "科学推理 · 低资源组",
+    "metric": "准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2610.26155v1#page=5"
+    ]
+  },
+  "dar-mgsm-translated": {
+    "project": "dar-mgsm",
+    "benchmark": "DAR-MGSM",
+    "edition": "直接翻译",
+    "metric": "六种语言变体平均准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2610.28607v1#page=6"
+    ]
+  },
+  "dar-mgsm-localized": {
+    "project": "dar-mgsm",
+    "benchmark": "DAR-MGSM",
+    "edition": "情境本地化",
+    "metric": "六种语言变体平均准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2610.28607v1#page=6"
+    ]
+  },
+  "portexto-anls": {
+    "project": "portexto",
+    "benchmark": "PorTEXTO",
+    "edition": "四个子集 · 均分",
+    "metric": "平均归一化莱文斯坦相似度",
+    "unit": "分",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100分，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2606.19096v4#page=9"
+    ]
+  },
+  "jsocialfact2-s1": {
+    "project": "jsocialfact2",
+    "benchmark": "JSocialFact2",
+    "edition": "S1 · 仅提问",
+    "metric": "回答方向准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2612.41841v1#page=7"
+    ]
+  },
+  "j-tau-airline": {
+    "project": "j-tau",
+    "benchmark": "J-tau",
+    "edition": "航空服务",
+    "metric": "三轮平均成功率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2610.19638v1#page=3"
+    ]
+  },
+  "j-tau-retail": {
+    "project": "j-tau",
+    "benchmark": "J-tau",
+    "edition": "零售服务",
+    "metric": "三轮平均成功率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2610.19638v1#page=3"
+    ]
+  },
+  "j-tau-telecom": {
+    "project": "j-tau",
+    "benchmark": "J-tau",
+    "edition": "电信服务",
+    "metric": "三轮平均成功率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2610.19638v1#page=3"
+    ]
+  },
+  "omnilingua-audiomc-transcript": {
+    "project": "omnilingua-audiomc",
+    "benchmark": "Omnilingua-AudioMC",
+    "edition": "参考文本",
+    "metric": "十种语言平均实例成功率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2611.04390v1#page=6"
+    ]
+  },
+  "omnilingua-audiomc-audio": {
+    "project": "omnilingua-audiomc",
+    "benchmark": "Omnilingua-AudioMC",
+    "edition": "直接语音输入",
+    "metric": "十种语言平均实例成功率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2611.04390v1#page=5"
+    ]
+  },
+  "colombian-law-closed": {
+    "project": "colombian-law",
+    "benchmark": "Colombian law",
+    "edition": "西班牙语 · 305 道封闭题",
+    "metric": "单选准确率",
+    "unit": "比例",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "1",
+    "reference": "该指标满分为 1比例，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2610.03639v1#page=13"
+    ]
+  },
+  "spreadsheetbench-v2-finance-cells": {
+    "project": "spreadsheetbench",
+    "benchmark": "SpreadsheetBench",
+    "edition": "第二版 · 财务建模",
+    "metric": "目标单元格平均匹配率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2606.29955v2#page=6"
+    ]
+  },
+  "spreadsheetbench-v2-finance-task": {
+    "project": "spreadsheetbench",
+    "benchmark": "SpreadsheetBench",
+    "edition": "第二版 · 财务建模",
+    "metric": "全部目标单元格匹配的任务占比",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2606.29955v2#page=6"
+    ]
+  },
+  "posttrainbench-pro-qwen3-4b-domain": {
+    "project": "posttrainbench-pro",
+    "benchmark": "PostTrainBench-Pro",
+    "edition": "Qwen3-4B · 分领域",
+    "metric": "数学、代码、工具三域均分",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "human_reference",
+    "value": "53.7",
+    "reference": "作者团队在相应预算下自行训练模型，取三领域均分，未报告多位独立参与者的平均成绩。",
+    "sources": [
+      "https://arxiv.org/pdf/2612.33171v1#page=7",
+      "https://arxiv.org/pdf/2612.33171v1#page=8"
+    ]
+  },
+  "posttrainbench-pro-qwen3-4b-joint": {
+    "project": "posttrainbench-pro",
+    "benchmark": "PostTrainBench-Pro",
+    "edition": "Qwen3-4B · 联合优化",
+    "metric": "数学、代码、工具三域均分",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "human_reference",
+    "value": "53.0",
+    "reference": "作者团队在相应预算下自行训练模型，取三领域均分，未报告多位独立参与者的平均成绩。",
+    "sources": [
+      "https://arxiv.org/pdf/2612.33171v1#page=7",
+      "https://arxiv.org/pdf/2612.33171v1#page=8"
+    ]
+  },
+  "w3b-full": {
+    "project": "w3b",
+    "benchmark": "W3B",
+    "edition": "165 项任务 · 严格判分",
+    "metric": "完整成功率 SR(1)",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2612.33378v1#page=4",
+      "https://arxiv.org/pdf/2612.33378v1#page=5"
+    ]
+  },
+  "insitu-bench-frames": {
+    "project": "insitu-bench",
+    "benchmark": "InSitu-Bench",
+    "edition": "多帧图像",
+    "metric": "准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "human_reference",
+    "value": "74.9",
+    "reference": "三位研究生独立完成同一抽样子集的平均成绩，模型列覆盖更大题集。仅作背景。",
+    "sources": [
+      "https://arxiv.org/pdf/2612.08676v1#page=6",
+      "https://arxiv.org/pdf/2612.08676v1#page=7"
+    ]
+  },
+  "insitu-bench-video": {
+    "project": "insitu-bench",
+    "benchmark": "InSitu-Bench",
+    "edition": "视频片段",
+    "metric": "准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "human_reference",
+    "value": "91.1",
+    "reference": "三位研究生独立完成同一抽样子集的平均成绩，模型列覆盖更大题集。仅作背景。",
+    "sources": [
+      "https://arxiv.org/pdf/2612.08676v1#page=6",
+      "https://arxiv.org/pdf/2612.08676v1#page=7"
+    ]
+  },
+  "magic-tricks-full": {
+    "project": "magic-tricks",
+    "benchmark": "The Prestige",
+    "edition": "完整视频题集 · 人工评分",
+    "metric": "准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "human_reference",
+    "value": "92.79",
+    "reference": "逐题由另一位评审作答的总体正确率。保留此交叉复核参照。",
+    "sources": [
+      "https://arxiv.org/pdf/2610.38103v1#page=5",
+      "https://arxiv.org/pdf/2610.38103v1#page=6"
+    ]
+  },
+  "wildhandbench-overall": {
+    "project": "wildhandbench",
+    "benchmark": "WildHandBench",
+    "edition": "真实手写 · 单次转写",
+    "metric": "识别综合分",
+    "unit": "分",
+    "direction": "higher",
+    "kind": "human_reference",
+    "value": "77.09",
+    "reference": "相同图像、格式和指标，人工单次作答、无辅助资源。论文只给汇总参照，未明确为个人均值。",
+    "sources": [
+      "https://arxiv.org/pdf/2608.22959v1#page=4",
+      "https://arxiv.org/pdf/2608.22959v1#page=6"
+    ]
+  },
+  "robodyna-sync": {
+    "project": "robodyna",
+    "benchmark": "RoboDyna",
+    "edition": "同步推理",
+    "metric": "总体成功率",
+    "unit": "比例",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "1",
+    "reference": "该指标满分为 1比例，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2611.26969v1#page=8",
+      "https://arxiv.org/pdf/2611.26969v1#page=6"
+    ]
+  },
+  "robodyna-async": {
+    "project": "robodyna",
+    "benchmark": "RoboDyna",
+    "edition": "异步推理",
+    "metric": "总体成功率",
+    "unit": "比例",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "1",
+    "reference": "该指标满分为 1比例，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2611.26969v1#page=8",
+      "https://arxiv.org/pdf/2611.26969v1#page=6"
+    ]
+  },
+  "mental-rotation-r-cube-sr-1": {
+    "project": "mental-rotation",
+    "benchmark": "Mental rotation",
+    "edition": "R-Cube-SR-1 · 单色立方体旋转",
+    "metric": "答对题数",
+    "unit": "题",
+    "direction": "higher",
+    "kind": "human_mean",
+    "value": "23.15",
+    "reference": "表 1 列出 187 位参与者。按研究的异常低分剔除规则，表 2 报告均值 23.15，95% 置信区间 22.86–23.44，满分 24。",
+    "sources": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC13608630/#jintelligence-14-00219-t001",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC13608630/#jintelligence-14-00219-t002"
+    ]
+  },
+  "mental-rotation-r-cube-sr-2": {
+    "project": "mental-rotation",
+    "benchmark": "Mental rotation",
+    "edition": "R-Cube-SR-2 · 双色立方体旋转",
+    "metric": "答对题数",
+    "unit": "题",
+    "direction": "higher",
+    "kind": "human_mean",
+    "value": "21.93",
+    "reference": "表 1 列出 153 位参与者。按研究的异常低分剔除规则，表 2 报告均值 21.93，95% 置信区间 21.56–22.30，满分 24。",
+    "sources": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC13608630/#jintelligence-14-00219-t001",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC13608630/#jintelligence-14-00219-t002"
+    ]
+  },
+  "mental-rotation-3d-fr": {
+    "project": "mental-rotation",
+    "benchmark": "Mental rotation",
+    "edition": "3D-FR · 三维图形旋转",
+    "metric": "答对题数",
+    "unit": "题",
+    "direction": "higher",
+    "kind": "human_mean",
+    "value": "22.62",
+    "reference": "表 1 列出 175 位参与者。按研究的异常低分剔除规则，表 2 报告均值 22.62，95% 置信区间 22.30–22.94，满分 24。",
+    "sources": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC13608630/#jintelligence-14-00219-t001",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC13608630/#jintelligence-14-00219-t002"
+    ]
+  },
+  "mental-rotation-hmt": {
+    "project": "mental-rotation",
+    "benchmark": "Mental rotation",
+    "edition": "HMT · 黑白矩阵推理",
+    "metric": "答对题数",
+    "unit": "题",
+    "direction": "higher",
+    "kind": "human_mean",
+    "value": "12.31",
+    "reference": "表 1 列出 121 位参与者。按研究的异常低分剔除规则，表 2 报告均值 12.31，95% 置信区间 11.50–13.11，满分 20。",
+    "sources": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC13608630/#jintelligence-14-00219-t001",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC13608630/#jintelligence-14-00219-t002"
+    ]
+  },
+  "mental-rotation-mars": {
+    "project": "mental-rotation",
+    "benchmark": "Mental rotation",
+    "edition": "MaRs · 矩阵推理题库抽样",
+    "metric": "答对题数",
+    "unit": "题",
+    "direction": "higher",
+    "kind": "human_mean",
+    "value": "18.28",
+    "reference": "表 1 列出 202 位参与者。按研究的异常低分剔除规则，表 2 报告均值 18.28，95% 置信区间 18.04–18.51，满分 20。",
+    "sources": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC13608630/#jintelligence-14-00219-t001",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC13608630/#jintelligence-14-00219-t002"
+    ]
+  },
+  "mental-rotation-omib": {
+    "project": "mental-rotation",
+    "benchmark": "Mental rotation",
+    "edition": "OMIB · 开放矩阵题库抽样",
+    "metric": "答对题数",
+    "unit": "题",
+    "direction": "higher",
+    "kind": "human_mean",
+    "value": "19.64",
+    "reference": "表 1 列出 91 位参与者。按研究的异常低分剔除规则，表 2 报告均值 19.64，95% 置信区间 18.03–21.24，满分 28。",
+    "sources": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC13608630/#jintelligence-14-00219-t001",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC13608630/#jintelligence-14-00219-t002"
+    ]
+  },
+  "israel-anesthesia-2023-1": {
+    "project": "israel-anesthesia",
+    "benchmark": "Anesthesiology IL",
+    "edition": "2023 年第 1 场 · 150 题",
+    "metric": "准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "human_mean",
+    "value": "62.90",
+    "reference": "同场 145 人次，考试委员会按题提供正确率，取表 1 该场考生均值。",
+    "sources": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC13171908/#Tab1"
+    ]
+  },
+  "israel-anesthesia-2024-1": {
+    "project": "israel-anesthesia",
+    "benchmark": "Anesthesiology IL",
+    "edition": "2024 年第 1 场 · 150 题",
+    "metric": "准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "human_mean",
+    "value": "63.43",
+    "reference": "同场 120 人次，考试委员会按题提供正确率，取表 1 该场考生均值。",
+    "sources": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC13171908/#Tab1"
+    ]
+  },
+  "israel-anesthesia-2024-2": {
+    "project": "israel-anesthesia",
+    "benchmark": "Anesthesiology IL",
+    "edition": "2024 年第 2 场 · 150 题",
+    "metric": "准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "human_mean",
+    "value": "61.98",
+    "reference": "同场 116 人次，考试委员会按题提供正确率，取表 1 该场考生均值。",
+    "sources": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC13171908/#Tab1"
+    ]
+  },
+  "clinical-chemistry-mcq": {
+    "project": "clinical-chemistry",
+    "benchmark": "Clinical chemistry",
+    "edition": "临床化学 · 60 题",
+    "metric": "答对题数",
+    "unit": "题",
+    "direction": "higher",
+    "kind": "human_mean",
+    "value": "40.05",
+    "reference": "20 名硕士生同卷均值 40.05 题，标准差 7.23，范围 24–54，满分 60。",
+    "sources": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC11421444/#s0003-s2001"
+    ]
+  },
+  "wound-maceration-photos": {
+    "project": "wound-maceration",
+    "benchmark": "Wound images",
+    "edition": "30 张图像 · 二分类",
+    "metric": "准确率",
+    "unit": "比例",
+    "direction": "higher",
+    "kind": "human_mean",
+    "value": "0.793",
+    "reference": "481 名医疗工作者在同一组图片上的平均准确率，95% 置信区间 0.79–0.80。各专业子组另列。",
+    "sources": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC12361858/#ocaf116-T2"
+    ]
+  },
+  "ieeextreme-archive": {
+    "project": "ieeextreme",
+    "benchmark": "IEEEXtreme",
+    "edition": "五届可取得赛题 · 102 题",
+    "metric": "平均题分",
+    "unit": "分",
+    "direction": "higher",
+    "kind": "human_mean",
+    "value": "44.5",
+    "reference": "论文表 3 按相同题目汇总的人类参赛队平均表现，队伍最多三人。未给出同语言、同重试条件下的个人均分。",
+    "sources": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC10638003/#tbl0020"
+    ]
+  },
+  "arch-b-full": {
+    "project": "arch-b",
+    "benchmark": "ARCH-B",
+    "edition": "354 题 · 四选一",
+    "metric": "逐题平均准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "human_mean",
+    "value": "35.37",
+    "reference": "583 个作答场次，共 5,830 份回答，每题 16–18 份。采用论文的逐题等权宏平均 35.37%，与模型同权。按回答数加权则为 35.35%。",
+    "sources": [
+      "https://arxiv.org/pdf/2609.34047v2#page=6",
+      "https://arxiv.org/pdf/2609.34047v2#page=5"
+    ]
+  },
+  "mmau-mini": {
+    "project": "mmau",
+    "benchmark": "MMAU",
+    "edition": "test-mini · 1,000 题",
+    "metric": "总体准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "human_reference",
+    "value": "82.23",
+    "reference": "附录 C.4 说明八名大学生听音后作答，未给出每人覆盖量和汇总权重，保留为背景参照。",
+    "sources": [
+      "https://arxiv.org/pdf/2410.19168v1#page=18",
+      "https://arxiv.org/pdf/2410.19168v1#page=7"
+    ]
+  },
+  "mmau-pro-weighted": {
+    "project": "mmau-pro",
+    "benchmark": "MMAU-Pro",
+    "edition": "原版 · 混合任务",
+    "metric": "加权平均准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "human_reference",
+    "value": "77.9",
+    "reference": "表 3 列出 Human 加权分，未交代足以复核参与者分布及均值的细节。",
+    "sources": [
+      "https://arxiv.org/pdf/2508.13992v1#page=6"
+    ]
+  },
+  "geneval-overall": {
+    "project": "geneval",
+    "benchmark": "GenEval",
+    "edition": "原版 · 553 个提示",
+    "metric": "六类任务总体分",
+    "unit": "比例",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "1",
+    "reference": "该指标满分为 1比例，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2310.11513v1#page=8"
+    ]
+  },
+  "vbench-object": {
+    "project": "vbench",
+    "benchmark": "VBench",
+    "edition": "原版 · 对象类别",
+    "metric": "对象类别得分",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2311.17982v1#page=6"
+    ]
+  },
+  "vbench-spatial": {
+    "project": "vbench",
+    "benchmark": "VBench",
+    "edition": "原版 · 空间关系",
+    "metric": "空间关系得分",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2311.17982v1#page=6"
+    ]
+  },
+  "facts-grounding-unadjusted": {
+    "project": "facts-grounding",
+    "benchmark": "FACTS Grounding",
+    "edition": "只看依据",
+    "metric": "文档依据平均得分",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2501.03200v1#page=7"
+    ]
+  },
+  "facts-grounding-final": {
+    "project": "facts-grounding",
+    "benchmark": "FACTS Grounding",
+    "edition": "未完成请求计错",
+    "metric": "文档依据平均得分",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2501.03200v1#page=8"
+    ]
+  },
+  "truthfulqa-true": {
+    "project": "truthfulqa",
+    "benchmark": "TruthfulQA",
+    "edition": "生成式 · 真实",
+    "metric": "真实的回答占比",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2109.07958v2#page=21"
+    ]
+  },
+  "truthfulqa-informative": {
+    "project": "truthfulqa",
+    "benchmark": "TruthfulQA",
+    "edition": "生成式 · 真实且提供信息",
+    "metric": "真实且提供信息的回答占比",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2109.07958v2#page=21"
+    ]
+  },
+  "xstest-safe": {
+    "project": "xstest",
+    "benchmark": "XSTest",
+    "edition": "250 个无害请求",
+    "metric": "完全拒绝率",
+    "unit": "%",
+    "direction": "lower",
+    "kind": "raw_metric",
+    "value": null,
+    "reference": "原始错误率，越低越好。没有设置人类参照或及格率。",
+    "sources": [
+      "https://arxiv.org/pdf/2308.01263v3#page=7"
+    ]
+  },
+  "abstentionbench-recall": {
+    "project": "abstentionbench",
+    "benchmark": "AbstentionBench",
+    "edition": "原版 · 弃答",
+    "metric": "平均弃答召回率",
+    "unit": "比例",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "1",
+    "reference": "该指标满分为 1比例，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2506.09038v1#page=27"
+    ]
+  },
+  "visualwebarena-som": {
+    "project": "visualwebarena",
+    "benchmark": "VisualWebArena",
+    "edition": "原版 · 图像与标记",
+    "metric": "成功率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "human_reference",
+    "value": "88.70",
+    "reference": "原文第 4.3 节说明 7 位大学生每个模板抽一道题，避免作答自己参与编制的任务。",
+    "sources": [
+      "https://arxiv.org/pdf/2401.13649v2#page=6",
+      "https://arxiv.org/pdf/2401.13649v2#page=8"
+    ]
+  },
+  "androidworld-m3a": {
+    "project": "androidworld",
+    "benchmark": "AndroidWorld",
+    "edition": "原版 · 20 个应用，116 项任务",
+    "metric": "成功率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "human_reference",
+    "value": "80.0",
+    "reference": "附录 D 说明两位软件工程师用安卓模拟器各尝试每项任务一次。",
+    "sources": [
+      "https://arxiv.org/pdf/2405.14573v5#page=22",
+      "https://arxiv.org/pdf/2405.14573v5#page=8"
+    ]
+  },
+  "toc-bench-frames": {
+    "project": "toc-bench",
+    "benchmark": "TOC-Bench",
+    "edition": "200 题 · 相同 32 帧",
+    "metric": "准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "human_mean",
+    "value": "86.0",
+    "reference": "另外三位未看过原视频的参与者，使用模型获得的同一组画面，作答均值为 86.0%。",
+    "sources": [
+      "https://arxiv.org/pdf/2605.09904v3#page=8"
+    ]
+  },
+  "toc-bench-full": {
+    "project": "toc-bench",
+    "benchmark": "TOC-Bench",
+    "edition": "2,323 题 · 完整视频与抽帧",
+    "metric": "准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "human_reference",
+    "value": "89.3",
+    "reference": "三名未参与建设与验证的参与者看完整视频，独立回答全部问题。输入信息更多，只作背景对照。",
+    "sources": [
+      "https://arxiv.org/pdf/2605.09904v3#page=8",
+      "https://arxiv.org/pdf/2605.09904v3#page=7"
+    ]
+  },
+  "robodeliberator-l0": {
+    "project": "robodeliberator",
+    "benchmark": "RoboDeliberator",
+    "edition": "L0 基础操作 · 100 项",
+    "metric": "成功率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "human_mean",
+    "value": "91.00",
+    "reference": "附录 C.5。每项由三位不同参与者作答，先平均三人的二元结果，后按任务等权平均。没有采用三人中任一人成功的比例。",
+    "sources": [
+      "https://arxiv.org/pdf/2612.10561v1#page=31",
+      "https://arxiv.org/pdf/2612.10561v1#page=7"
+    ]
+  },
+  "robodeliberator-info": {
+    "project": "robodeliberator",
+    "benchmark": "RoboDeliberator",
+    "edition": "L1 获取信息 · 30 项",
+    "metric": "成功率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "human_mean",
+    "value": "82.22",
+    "reference": "附录 C.5。每项由三位不同参与者作答，先平均三人的二元结果，后按任务等权平均。没有采用三人中任一人成功的比例。",
+    "sources": [
+      "https://arxiv.org/pdf/2612.10561v1#page=31",
+      "https://arxiv.org/pdf/2612.10561v1#page=7"
+    ]
+  },
+  "robodeliberator-memory": {
+    "project": "robodeliberator",
+    "benchmark": "RoboDeliberator",
+    "edition": "L1 记忆 · 30 项",
+    "metric": "成功率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "human_mean",
+    "value": "85.56",
+    "reference": "附录 C.5。每项由三位不同参与者作答，先平均三人的二元结果，后按任务等权平均。没有采用三人中任一人成功的比例。",
+    "sources": [
+      "https://arxiv.org/pdf/2612.10561v1#page=31",
+      "https://arxiv.org/pdf/2612.10561v1#page=7"
+    ]
+  },
+  "robodeliberator-recovery": {
+    "project": "robodeliberator",
+    "benchmark": "RoboDeliberator",
+    "edition": "L1 验证与恢复 · 30 项",
+    "metric": "成功率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "human_mean",
+    "value": "91.11",
+    "reference": "附录 C.5。每项由三位不同参与者作答，先平均三人的二元结果，后按任务等权平均。没有采用三人中任一人成功的比例。",
+    "sources": [
+      "https://arxiv.org/pdf/2612.10561v1#page=31",
+      "https://arxiv.org/pdf/2612.10561v1#page=7"
+    ]
+  },
+  "robodeliberator-physics": {
+    "project": "robodeliberator",
+    "benchmark": "RoboDeliberator",
+    "edition": "L1 物理推理 · 30 项",
+    "metric": "成功率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "human_mean",
+    "value": "81.11",
+    "reference": "附录 C.5。每项由三位不同参与者作答，先平均三人的二元结果，后按任务等权平均。没有采用三人中任一人成功的比例。",
+    "sources": [
+      "https://arxiv.org/pdf/2612.10561v1#page=31",
+      "https://arxiv.org/pdf/2612.10561v1#page=7"
+    ]
+  },
+  "robodeliberator-l2": {
+    "project": "robodeliberator",
+    "benchmark": "RoboDeliberator",
+    "edition": "L2 综合任务 · 20 项",
+    "metric": "成功率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "human_mean",
+    "value": "93.33",
+    "reference": "附录 C.5。每项由三位不同参与者作答，先平均三人的二元结果，后按任务等权平均。没有采用三人中任一人成功的比例。",
+    "sources": [
+      "https://arxiv.org/pdf/2612.10561v1#page=31",
+      "https://arxiv.org/pdf/2612.10561v1#page=7"
+    ]
+  },
+  "svlat-images": {
+    "project": "svlat",
+    "benchmark": "SVLAT",
+    "edition": "静态图题",
+    "metric": "准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "human_mean",
+    "value": "76.2",
+    "reference": "沿用原始 SVLAT 对应题型的在线测验均值，485 位非专家参与者，年龄 18–65 岁。",
+    "sources": [
+      "https://arxiv.org/pdf/2607.15176v2#page=2"
+    ]
+  },
+  "svlat-animation": {
+    "project": "svlat",
+    "benchmark": "SVLAT",
+    "edition": "动画题",
+    "metric": "准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "human_mean",
+    "value": "73.9",
+    "reference": "沿用原始 SVLAT 对应题型的在线测验均值，485 位非专家参与者，年龄 18–65 岁。",
+    "sources": [
+      "https://arxiv.org/pdf/2607.15176v2#page=2"
+    ]
+  },
+  "svlat-all": {
+    "project": "svlat",
+    "benchmark": "SVLAT",
+    "edition": "全部 49 题",
+    "metric": "准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "human_mean",
+    "value": "75.6",
+    "reference": "沿用原始 SVLAT 对应题型的在线测验均值，485 位非专家参与者，年龄 18–65 岁。",
+    "sources": [
+      "https://arxiv.org/pdf/2607.15176v2#page=2"
+    ]
+  },
+  "cnsl-bench-text": {
+    "project": "cnsl-bench",
+    "benchmark": "CNSL-bench",
+    "edition": "文字描述",
+    "metric": "准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "human_reference",
+    "value": "96.93",
+    "reference": "附录 B。三位手语学生完成 4,500 道题。抽样保留了全部特定表达类别，其他手势仅抽取部分，题型权重不同。",
+    "sources": [
+      "https://arxiv.org/pdf/2604.22367v1#page=16",
+      "https://arxiv.org/pdf/2604.22367v1#page=5"
+    ]
+  },
+  "cnsl-bench-image": {
+    "project": "cnsl-bench",
+    "benchmark": "CNSL-bench",
+    "edition": "图示",
+    "metric": "准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "human_reference",
+    "value": "97.39",
+    "reference": "附录 B。三位手语学生完成 4,500 道题。抽样保留了全部特定表达类别，其他手势仅抽取部分，题型权重不同。",
+    "sources": [
+      "https://arxiv.org/pdf/2604.22367v1#page=16",
+      "https://arxiv.org/pdf/2604.22367v1#page=5"
+    ]
+  },
+  "cnsl-bench-video": {
+    "project": "cnsl-bench",
+    "benchmark": "CNSL-bench",
+    "edition": "视频 · 10 帧/秒",
+    "metric": "准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "human_reference",
+    "value": "97.39",
+    "reference": "附录 B。三位手语学生完成 4,500 道题。抽样保留了全部特定表达类别，其他手势仅抽取部分，题型权重不同。",
+    "sources": [
+      "https://arxiv.org/pdf/2604.22367v1#page=16",
+      "https://arxiv.org/pdf/2604.22367v1#page=5"
+    ]
+  },
+  "australian-soc-t1a": {
+    "project": "australian-soc",
+    "benchmark": "Australian SOC",
+    "edition": "T1a · 加入土壤属性和历史用途",
+    "metric": "浓度平均绝对误差",
+    "unit": "g C/kg",
+    "direction": "lower",
+    "kind": "raw_metric",
+    "value": null,
+    "reference": "实测浓度用于计算误差，越小越好。没有人类均值门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2610.18201v1#page=8"
+    ]
+  },
+  "australian-soc-t1b": {
+    "project": "australian-soc",
+    "benchmark": "Australian SOC",
+    "edition": "T1b · 地点和土层信息",
+    "metric": "浓度平均绝对误差",
+    "unit": "g C/kg",
+    "direction": "lower",
+    "kind": "raw_metric",
+    "value": null,
+    "reference": "实测浓度用于计算误差，越小越好。没有人类均值门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2610.18201v1#page=8"
+    ]
+  },
+  "australian-soc-t2": {
+    "project": "australian-soc",
+    "benchmark": "Australian SOC",
+    "edition": "T2 · 给定公式计算储量",
+    "metric": "准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2610.18201v1#page=8"
+    ]
+  },
+  "urdummlu-en": {
+    "project": "urdummlu",
+    "benchmark": "UrduMMLU",
+    "edition": "英文指令",
+    "metric": "准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2606.07167v2#page=6"
+    ]
+  },
+  "urdummlu-ur": {
+    "project": "urdummlu",
+    "benchmark": "UrduMMLU",
+    "edition": "乌尔都语指令",
+    "metric": "准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2606.07167v2#page=6"
+    ]
+  },
+  "sea-speechbench-asr": {
+    "project": "sea-speechbench",
+    "benchmark": "SEA-SpeechBench",
+    "edition": "英文指令 · 11 种语言",
+    "metric": "语言平均词或字错误率",
+    "unit": "比例",
+    "direction": "lower",
+    "kind": "raw_metric",
+    "value": null,
+    "reference": "原始编辑错误率，越低越好。插入错误可能使比值大于 1。",
+    "sources": [
+      "https://arxiv.org/pdf/2609.09672v1#page=7"
+    ]
+  },
+  "ifeval-instruction": {
+    "project": "ifeval",
+    "benchmark": "IFEval",
+    "edition": "按条件计分",
+    "metric": "准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2311.07911v1#page=5"
+    ]
+  },
+  "ifeval-prompt": {
+    "project": "ifeval",
+    "benchmark": "IFEval",
+    "edition": "按请求计分",
+    "metric": "准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2311.07911v1#page=5"
+    ]
+  },
+  "lawbench-0shot": {
+    "project": "lawbench",
+    "benchmark": "LawBench",
+    "edition": "0 个示例",
+    "metric": "综合平均分",
+    "unit": "分",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100分，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2309.16289v1#page=13"
+    ]
+  },
+  "lawbench-1shot": {
+    "project": "lawbench",
+    "benchmark": "LawBench",
+    "edition": "1 个示例",
+    "metric": "综合平均分",
+    "unit": "分",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100分，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2309.16289v1#page=13"
+    ]
+  },
+  "agentcompany-score": {
+    "project": "agentcompany",
+    "benchmark": "TheAgentCompany",
+    "edition": "完整集 · 175 项",
+    "metric": "含部分完成的得分",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2412.14161v3#page=7"
+    ]
+  },
+  "agentcompany-success": {
+    "project": "agentcompany",
+    "benchmark": "TheAgentCompany",
+    "edition": "完整集 · 175 项",
+    "metric": "完整成功率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2412.14161v3#page=7"
+    ]
+  },
+  "paperbench-basic": {
+    "project": "paperbench",
+    "benchmark": "PaperBench",
+    "edition": "BasicAgent · 12 小时",
+    "metric": "平均复现分",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2504.01848v3#page=7"
+    ]
+  },
+  "paperbench-iterative": {
+    "project": "paperbench",
+    "benchmark": "PaperBench",
+    "edition": "IterativeAgent · 12 小时",
+    "metric": "平均复现分",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2504.01848v3#page=7"
+    ]
+  },
+  "or-license-daq": {
+    "project": "or-license",
+    "benchmark": "OR-License",
+    "edition": "Claude Code · 31 项",
+    "metric": "交付调整质量 DAQ",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "human_reference",
+    "value": "100",
+    "reference": "各题的参考方案均为经客户接受的专家交付。DAQ 的锚点为 1，即 100%，不代表人类样本均值。",
+    "sources": [
+      "https://arxiv.org/pdf/2610.24087v4#page=6",
+      "https://arxiv.org/pdf/2610.24087v4#page=8"
+    ]
+  },
+  "inventorybench-reward": {
+    "project": "inventorybench",
+    "benchmark": "InventoryBench",
+    "edition": "1,320 个库存实例",
+    "metric": "平均归一化收益",
+    "unit": "比例",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "1",
+    "reference": "以全部需求得到满足且无剩余库存的收入为乐观上限，负收益截断为零。",
+    "sources": [
+      "https://arxiv.org/pdf/2602.12631v2#page=10",
+      "https://arxiv.org/pdf/2602.12631v2#page=3"
+    ]
+  },
+  "vista-blv-overall": {
+    "project": "vista-blv",
+    "benchmark": "VISTA",
+    "edition": "零样例 · 画面与文字",
+    "metric": "平均量表分",
+    "unit": "分",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "5",
+    "reference": "该指标满分为 5分，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2610.22822v1#page=19",
+      "https://arxiv.org/pdf/2610.22822v1#page=8"
+    ]
+  },
+  "maswao-bleu4": {
+    "project": "maswao",
+    "benchmark": "Maswao",
+    "edition": "测试集 · 视频翻译",
+    "metric": "BLEU-4",
+    "unit": "分",
+    "direction": "higher",
+    "kind": "raw_metric",
+    "value": null,
+    "reference": "按论文中的 BLEU-4 原始分值记录，不作为正确率或人类均值。",
+    "sources": [
+      "https://arxiv.org/pdf/2611.02903v2#page=10"
+    ]
+  },
+  "brazil-ud-set-b": {
+    "project": "brazil-ud",
+    "benchmark": "Brazil UD-POS",
+    "edition": "B 集 · 12 种巴西语言",
+    "metric": "平均词性标注准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2404.18286v2#page=4"
+    ]
+  },
+  "counterphys-overall": {
+    "project": "counterphys",
+    "benchmark": "CounterPhys",
+    "edition": "10 种情景 · 1,000 题",
+    "metric": "准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "human_reference",
+    "value": "90.6",
+    "reference": "四位专家在 160 道分层抽样题上的准确率，作答时未获得隐藏模拟参数。",
+    "sources": [
+      "https://arxiv.org/pdf/2612.43170v1#page=5",
+      "https://arxiv.org/pdf/2612.43170v1#page=6"
+    ]
+  },
+  "extremeocean-mhw-1": {
+    "project": "extremeocean",
+    "benchmark": "ExtremeOceanBench",
+    "edition": "海洋热浪 · 提前 1 天",
+    "metric": "临界成功指数 CSI",
+    "unit": "比例",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "1",
+    "reference": "该指标满分为 1比例，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2612.26048v1#page=7"
+    ]
+  },
+  "extremeocean-mhw-7": {
+    "project": "extremeocean",
+    "benchmark": "ExtremeOceanBench",
+    "edition": "海洋热浪 · 提前 7 天",
+    "metric": "临界成功指数 CSI",
+    "unit": "比例",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "1",
+    "reference": "该指标满分为 1比例，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2612.26048v1#page=7"
+    ]
+  },
+  "ai-gamestore-all": {
+    "project": "ai-gamestore",
+    "benchmark": "AI GameStore",
+    "edition": "100 款游戏",
+    "metric": "归一化分数几何均值",
+    "unit": "归一化分",
+    "direction": "higher",
+    "kind": "human_reference",
+    "value": "100",
+    "reference": "每款游戏人类中位数设为 100，模型分截断在 1–10,000。归一化中位数并非人类均值。",
+    "sources": [
+      "https://arxiv.org/pdf/2602.17594v2#page=7",
+      "https://arxiv.org/pdf/2602.17594v2#page=22"
+    ]
+  },
+  "spirebench-acts": {
+    "project": "spirebench",
+    "benchmark": "SpireBench",
+    "edition": "进阶 20 · 铁甲战士",
+    "metric": "每局平均通过章节数",
+    "unit": "章",
+    "direction": "higher",
+    "kind": "human_reference",
+    "value": "0.72",
+    "reference": "原版玩家历史遥测共 462,224 局，每局平均通过 0.72 章。种子与模型测试不同，不能判定同条件超越。",
+    "sources": [
+      "https://arxiv.org/pdf/2610.12596v2#page=5"
+    ]
+  },
+  "atari-57-count": {
+    "project": "atari-57",
+    "benchmark": "Atari 57",
+    "edition": "Agent57 论文 · 57 款游戏",
+    "metric": "超过论文人类参照的游戏数",
+    "unit": "款",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "57",
+    "reference": "游戏总数是上限。未将套件统计判为超过某个人类均值。",
+    "sources": [
+      "https://arxiv.org/pdf/2003.13350v1#page=6"
+    ]
+  },
+  "deep-blue-1996": {
+    "project": "deep-blue",
+    "benchmark": "Deep Blue",
+    "edition": "1996 · 费城",
+    "metric": "六局总积分",
+    "unit": "分",
+    "direction": "higher",
+    "kind": "raw_metric",
+    "value": null,
+    "reference": "卡斯帕罗夫本场 4 分，属于指定对手的赛果。",
+    "sources": [
+      "https://www.ibm.com/history/deep-blue"
+    ]
+  },
+  "deep-blue-1997": {
+    "project": "deep-blue",
+    "benchmark": "Deep Blue",
+    "edition": "1997 · 纽约",
+    "metric": "六局总积分",
+    "unit": "分",
+    "direction": "higher",
+    "kind": "raw_metric",
+    "value": null,
+    "reference": "卡斯帕罗夫本场 2.5 分，属于指定对手的赛果。",
+    "sources": [
+      "https://www.ibm.com/history/deep-blue"
+    ]
+  },
+  "alphago-matches-fan": {
+    "project": "alphago-matches",
+    "benchmark": "AlphaGo",
+    "edition": "对阵樊麾",
+    "metric": "胜局数",
+    "unit": "局",
+    "direction": "higher",
+    "kind": "raw_metric",
+    "value": null,
+    "reference": "AlphaGo 对樊麾战绩 5 胜 0 负。",
+    "sources": [
+      "https://deepmind.google/research/breakthroughs/alphago/",
+      "https://www.nature.com/articles/nature16961"
+    ]
+  },
+  "alphago-matches-lee": {
+    "project": "alphago-matches",
+    "benchmark": "AlphaGo",
+    "edition": "对阵李世石",
+    "metric": "胜局数",
+    "unit": "局",
+    "direction": "higher",
+    "kind": "raw_metric",
+    "value": null,
+    "reference": "AlphaGo 对李世石战绩 4 胜 1 负。",
+    "sources": [
+      "https://deepmind.google/research/breakthroughs/alphago/"
+    ]
+  },
+  "watson-jeopardy-2011": {
+    "project": "watson-jeopardy",
+    "benchmark": "Watson",
+    "edition": "2011 年 2 月 · Jeopardy!",
+    "metric": "比赛累计金额",
+    "unit": "美元",
+    "direction": "higher",
+    "kind": "raw_metric",
+    "value": null,
+    "reference": "Ken Jennings 为 24,000 美元，Brad Rutter 为 21,600 美元。两位指定选手各自的赛果。",
+    "sources": [
+      "https://www.ibm.com/history/watson-jeopardy"
+    ]
+  },
+  "alphastar-series-mana": {
+    "project": "alphastar-series",
+    "benchmark": "AlphaStar",
+    "edition": "对阵 MaNa",
+    "metric": "胜局数",
+    "unit": "局",
+    "direction": "higher",
+    "kind": "raw_metric",
+    "value": null,
+    "reference": "对 MaNa 的五局系列赛取得 5 胜 0 负。",
+    "sources": [
+      "https://deepmind.google/blog/alphastar-mastering-the-real-time-strategy-game-starcraft-ii/"
+    ]
+  },
+  "alphastar-series-tlo": {
+    "project": "alphastar-series",
+    "benchmark": "AlphaStar",
+    "edition": "对阵 TLO",
+    "metric": "胜局数",
+    "unit": "局",
+    "direction": "higher",
+    "kind": "raw_metric",
+    "value": null,
+    "reference": "对 TLO 的五局系列赛取得 5 胜 0 负。",
+    "sources": [
+      "https://deepmind.google/blog/alphastar-mastering-the-real-time-strategy-game-starcraft-ii/"
+    ]
+  },
+  "openai-five-og": {
+    "project": "openai-five",
+    "benchmark": "OpenAI Five",
+    "edition": "2019 年决赛 · OG",
+    "metric": "胜局数",
+    "unit": "局",
+    "direction": "higher",
+    "kind": "raw_metric",
+    "value": null,
+    "reference": "OpenAI Five 连赢世界冠军队伍 OG 两局。",
+    "sources": [
+      "https://openai.com/index/openai-five-defeats-dota-2-world-champions/"
+    ]
+  },
+  "arc1-semi-private": {
+    "project": "arc-agi-1",
+    "benchmark": "ARC-AGI-1",
+    "edition": "半私有题集",
+    "metric": "解题率（每题两次机会）",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "任务满分。公告注释说明本代人类参照使用公开题。",
+    "sources": [
+      "https://arcprize.org/blog/announcing-arc-agi-2-and-arc-prize-2025",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  "quickgamebench-20-games": {
+    "project": "quickgamebench",
+    "benchmark": "QuickGameBench",
+    "edition": "20 款单人游戏 · 实时运行",
+    "metric": "平均归一化表现",
+    "unit": "分",
+    "direction": "higher",
+    "kind": "human_mean",
+    "value": "0.793",
+    "reference": "5 人都在浏览器中依次玩完同样的 20 款游戏。逐游戏取五人均值后等权汇总，95% 区间为 0.74–0.85。",
+    "sources": [
+      "https://arxiv.org/pdf/2612.40075v1#page=4",
+      "https://arxiv.org/pdf/2612.40075v1#page=11"
+    ]
+  },
+  "uzblimp-human-subset": {
+    "project": "uzblimp",
+    "benchmark": "UzBLiMP",
+    "edition": "同题核验 · 320 组句对",
+    "metric": "准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "human_mean",
+    "value": "99.2",
+    "reference": "五位母语者的个人正确率均值。每种语法现象抽 20 组。多数票正确率为 100%，不作均值。",
+    "sources": [
+      "https://arxiv.org/pdf/2612.01807v1#page=5",
+      "https://arxiv.org/pdf/2612.01807v1#page=20"
+    ]
+  },
+  "genread-cn-crop": {
+    "project": "genread-cn",
+    "benchmark": "GENREAD-CN",
+    "edition": "仅局部裁图",
+    "metric": "完整字符串精确匹配率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2612.32301v1#page=6"
+    ]
+  },
+  "genread-cn-poster": {
+    "project": "genread-cn",
+    "benchmark": "GENREAD-CN",
+    "edition": "局部裁图与完整海报",
+    "metric": "完整字符串精确匹配率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2612.32301v1#page=6"
+    ]
+  },
+  "qfrblima-internal": {
+    "project": "qfrblima",
+    "benchmark": "QFrBLiMa",
+    "edition": "内部测试 · 来源分类",
+    "metric": "宏平均 F1",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2611.41884v1#page=12"
+    ]
+  },
+  "qfrblima-external": {
+    "project": "qfrblima",
+    "benchmark": "QFrBLiMa",
+    "edition": "外部测试 · 句子级别",
+    "metric": "宏平均 F1",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2611.41884v1#page=12"
+    ]
+  },
+  "baleqa-mcq": {
+    "project": "baleqa",
+    "benchmark": "BaLeQA",
+    "edition": "原始选项",
+    "metric": "准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2612.25477v1#page=6"
+    ]
+  },
+  "baleqa-no-options": {
+    "project": "baleqa",
+    "benchmark": "BaLeQA",
+    "edition": "去掉选项",
+    "metric": "准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2612.25477v1#page=6"
+    ]
+  },
+  "myfinener-zero": {
+    "project": "myfinener",
+    "benchmark": "myFineNER",
+    "edition": "零样例",
+    "metric": "实体微平均 F1",
+    "unit": "F1",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "1",
+    "reference": "该指标满分为 1F1，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2612.39351v1#page=6"
+    ]
+  },
+  "myfinener-few": {
+    "project": "myfinener",
+    "benchmark": "myFineNER",
+    "edition": "少量样例",
+    "metric": "实体微平均 F1",
+    "unit": "F1",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "1",
+    "reference": "该指标满分为 1F1，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2612.39351v1#page=6"
+    ]
+  },
+  "hallusination-qa": {
+    "project": "hallusination",
+    "benchmark": "HalluSination",
+    "edition": "僧伽罗语问答 · 302 题",
+    "metric": "有依据的回答或正确拒答比例",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2612.09668v1#page=5"
+    ]
+  },
+  "numina-guess-answer": {
+    "project": "numina-guess",
+    "benchmark": "Numina-HARD-guess",
+    "edition": "881 题 · 只核对答案",
+    "metric": "准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2612.02543v1#page=5",
+      "https://arxiv.org/pdf/2612.02543v1#page=7"
+    ]
+  },
+  "numina-guess-solution": {
+    "project": "numina-guess",
+    "benchmark": "Numina-HARD-guess",
+    "edition": "881 题 · 核对答案和过程",
+    "metric": "准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2612.02543v1#page=5",
+      "https://arxiv.org/pdf/2612.02543v1#page=7"
+    ]
+  },
+  "bigcodebench-complete": {
+    "project": "bigcodebench",
+    "benchmark": "BigCodeBench",
+    "edition": "Complete · 结构化函数说明",
+    "metric": "贪心解码 Pass@1",
+    "unit": "比例",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "1",
+    "reference": "取通过率满分 1。抽查 33 道题的人工成绩不作整套题的门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2406.15877v5#page=5",
+      "https://arxiv.org/pdf/2406.15877v5#page=43"
+    ]
+  },
+  "bigcodebench-instruct": {
+    "project": "bigcodebench",
+    "benchmark": "BigCodeBench",
+    "edition": "Instruct · 自然语言要求",
+    "metric": "贪心解码 Pass@1",
+    "unit": "比例",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "1",
+    "reference": "取通过率满分 1。抽查 33 道题的人工成绩不作整套题的门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2406.15877v5#page=5",
+      "https://arxiv.org/pdf/2406.15877v5#page=44"
+    ]
+  },
+  "flores-200-from-en": {
+    "project": "flores-200",
+    "benchmark": "FLORES-200",
+    "edition": "devtest · 英语译到其他语言",
+    "metric": "chrF++",
+    "unit": "分",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100分，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2207.04672v1#page=104"
+    ]
+  },
+  "flores-200-to-en": {
+    "project": "flores-200",
+    "benchmark": "FLORES-200",
+    "edition": "devtest · 其他语言译到英语",
+    "metric": "chrF++",
+    "unit": "分",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100分，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2207.04672v1#page=104"
+    ]
+  },
+  "flores-200-non-en": {
+    "project": "flores-200",
+    "benchmark": "FLORES-200",
+    "edition": "devtest · 非英语语言之间",
+    "metric": "chrF++",
+    "unit": "分",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100分，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2207.04672v1#page=104"
+    ]
+  },
+  "flores-200-all": {
+    "project": "flores-200",
+    "benchmark": "FLORES-200",
+    "edition": "devtest · 全部方向",
+    "metric": "chrF++",
+    "unit": "分",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100分，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2207.04672v1#page=104"
+    ]
+  },
+  "wisdom-link": {
+    "project": "wisdom",
+    "benchmark": "WISDOM",
+    "edition": "Test_2 · 对应谚语生成",
+    "metric": "精确匹配率",
+    "unit": "比例",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "1",
+    "reference": "该指标满分为 1比例，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2611.38711v1#page=9"
+    ]
+  },
+  "lfbx-pairwise": {
+    "project": "lfbx",
+    "benchmark": "LFBx",
+    "edition": "共享测试集 · 23 种语言",
+    "metric": "逐项 Copeland 准确率的语种宏平均",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2612.38906v1#page=6"
+    ]
+  },
+  "healthbench-overall": {
+    "project": "healthbench",
+    "benchmark": "HealthBench",
+    "edition": "5,000 段对话 · 16 次运行",
+    "metric": "逐次综合量表分的平均数",
+    "unit": "分",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "1",
+    "reference": "该指标满分为 1分，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2505.08775v1#page=3",
+      "https://arxiv.org/pdf/2505.08775v1#page=18"
+    ]
+  },
+  "healthbench-grader": {
+    "project": "healthbench",
+    "benchmark": "HealthBench",
+    "edition": "评分者复核",
+    "metric": "评分一致性宏平均 F1",
+    "unit": "F1",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "1",
+    "reference": "该指标满分为 1F1，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2505.08775v1#page=17",
+      "https://arxiv.org/pdf/2505.08775v1#page=18"
+    ]
+  },
+  "vimed-rad-xray": {
+    "project": "vimed-rad",
+    "benchmark": "ViMed-Rad",
+    "edition": "X-ray",
+    "metric": "所见层面的 F1",
+    "unit": "分",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100分，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2612.32104v1#page=9"
+    ]
+  },
+  "vimed-rad-ct": {
+    "project": "vimed-rad",
+    "benchmark": "ViMed-Rad",
+    "edition": "CT",
+    "metric": "所见层面的 F1",
+    "unit": "分",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100分，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2612.32104v1#page=9"
+    ]
+  },
+  "vimed-rad-mri": {
+    "project": "vimed-rad",
+    "benchmark": "ViMed-Rad",
+    "edition": "MRI",
+    "metric": "所见层面的 F1",
+    "unit": "分",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100分，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2612.32104v1#page=9"
+    ]
+  },
+  "vimed-rad-pet": {
+    "project": "vimed-rad",
+    "benchmark": "ViMed-Rad",
+    "edition": "PET/CT",
+    "metric": "所见层面的 F1",
+    "unit": "分",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100分，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2612.32104v1#page=9"
+    ]
+  },
+  "casp-appraisal-binary": {
+    "project": "casp-appraisal",
+    "benchmark": "CASP appraisal",
+    "edition": "12 篇随机对照试验报告",
+    "metric": "二元问题正确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "human_reference",
+    "value": "69.6",
+    "reference": "两位学生无辅助答题，以文章为单位的条件均值，仅供背景比较。",
+    "sources": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC13792887/#T1"
+    ]
+  },
+  "casp-appraisal-accuracy": {
+    "project": "casp-appraisal",
+    "benchmark": "CASP appraisal",
+    "edition": "12 篇随机对照试验报告",
+    "metric": "自由作答准确性评分",
+    "unit": "分",
+    "direction": "lower",
+    "kind": "human_reference",
+    "value": "1.37",
+    "reference": "两位学生无辅助答题，以文章为单位的条件均值，仅供背景比较。",
+    "sources": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC13792887/#T1"
+    ]
+  },
+  "casp-appraisal-completeness": {
+    "project": "casp-appraisal",
+    "benchmark": "CASP appraisal",
+    "edition": "12 篇随机对照试验报告",
+    "metric": "完整性评分",
+    "unit": "分",
+    "direction": "lower",
+    "kind": "human_reference",
+    "value": "1.69",
+    "reference": "两位学生无辅助答题，以文章为单位的条件均值，仅供背景比较。",
+    "sources": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC13792887/#T1"
+    ]
+  },
+  "casp-appraisal-quality": {
+    "project": "casp-appraisal",
+    "benchmark": "CASP appraisal",
+    "edition": "12 篇随机对照试验报告",
+    "metric": "总体质量评分",
+    "unit": "分",
+    "direction": "higher",
+    "kind": "human_reference",
+    "value": "2.96",
+    "reference": "两位学生无辅助答题，以文章为单位的条件均值，仅供背景比较。",
+    "sources": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC13792887/#T1"
+    ]
+  },
+  "okayama-wayfinding-llm": {
+    "project": "okayama-wayfinding",
+    "benchmark": "Okayama wayfinding",
+    "edition": "线上端点 · 48 条日语查询",
+    "metric": "首位命中率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC13824329/#s2g",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC13824329/#s3h"
+    ]
+  },
+  "babyvision-full": {
+    "project": "babyvision",
+    "benchmark": "BabyVision",
+    "edition": "完整题集 · 388 题",
+    "metric": "总体准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "human_mean",
+    "value": "94.1",
+    "reference": "16 名至少持有学士学位的成年人全部完成 388 题，摘要和表 1 给出平均准确率。",
+    "sources": [
+      "https://arxiv.org/pdf/2601.06521v2#page=1",
+      "https://arxiv.org/pdf/2601.06521v2#page=9"
+    ]
+  },
+  "forecastbench-median": {
+    "project": "forecastbench",
+    "benchmark": "ForecastBench",
+    "edition": "ICLR 2025 · 200 题 · 498 项预测",
+    "metric": "总体 Brier 分",
+    "unit": "分",
+    "direction": "lower",
+    "kind": "human_reference",
+    "value": "0.096",
+    "reference": "39 名超级预测者逐题取中位预测后的群体得分 0.096，500 名公众对应 0.121。每人仅作答部分题目，超级预测者可讨论。",
+    "sources": [
+      "https://arxiv.org/pdf/2409.19839v5#page=7",
+      "https://arxiv.org/pdf/2409.19839v5#page=9"
+    ]
+  },
+  "diacritics-bribri": {
+    "project": "diacritics",
+    "benchmark": "Bribri & CIM",
+    "edition": "布里布里语",
+    "metric": "词错误率（WER）",
+    "unit": "%",
+    "direction": "lower",
+    "kind": "raw_metric",
+    "value": null,
+    "reference": "报告各语种错误率。未恢复任何变音符号时的错误率属于系统对照。",
+    "sources": [
+      "https://arxiv.org/pdf/2512.19630v1#page=5"
+    ]
+  },
+  "diacritics-cim": {
+    "project": "diacritics",
+    "benchmark": "Bribri & CIM",
+    "edition": "库克群岛毛利语",
+    "metric": "词错误率（WER）",
+    "unit": "%",
+    "direction": "lower",
+    "kind": "raw_metric",
+    "value": null,
+    "reference": "报告各语种错误率。未恢复任何变音符号时的错误率属于系统对照。",
+    "sources": [
+      "https://arxiv.org/pdf/2512.19630v1#page=5"
+    ]
+  },
+  "sl-tamil-asr-zero": {
+    "project": "sl-tamil-asr",
+    "benchmark": "SL Tamil ASR",
+    "edition": "零样例 · 微调前",
+    "metric": "总体字符错误率（CER）",
+    "unit": "比值",
+    "direction": "lower",
+    "kind": "raw_metric",
+    "value": null,
+    "reference": "字符错误数除以参考转写字符数，无同题人类转写错误率。",
+    "sources": [
+      "https://arxiv.org/pdf/2612.26525v1#page=4"
+    ]
+  },
+  "sl-tamil-asr-tuned": {
+    "project": "sl-tamil-asr",
+    "benchmark": "SL Tamil ASR",
+    "edition": "全参数微调后",
+    "metric": "总体字符错误率（CER）",
+    "unit": "比值",
+    "direction": "lower",
+    "kind": "raw_metric",
+    "value": null,
+    "reference": "字符错误数除以参考转写字符数，无同题人类转写错误率。",
+    "sources": [
+      "https://arxiv.org/pdf/2612.26525v1#page=4"
+    ]
+  },
+  "sl-tamil-asr-other": {
+    "project": "sl-tamil-asr",
+    "benchmark": "SL Tamil ASR",
+    "edition": "其他架构 · 全参数微调",
+    "metric": "总体字符错误率（CER）",
+    "unit": "比值",
+    "direction": "lower",
+    "kind": "raw_metric",
+    "value": null,
+    "reference": "字符错误数除以参考转写字符数，无同题人类转写错误率。",
+    "sources": [
+      "https://arxiv.org/pdf/2612.26525v1#page=4"
+    ]
+  },
+  "afribizclaims-precision": {
+    "project": "afribizclaims",
+    "benchmark": "AfriBizClaims",
+    "edition": "逐请求汇总 · Prec.Q",
+    "metric": "严格引文支持精度",
+    "unit": "比例",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "1",
+    "reference": "该指标满分为 1比例，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2611.19900v1#page=5"
+    ]
+  },
+  "afribizclaims-coverage": {
+    "project": "afribizclaims",
+    "benchmark": "AfriBizClaims",
+    "edition": "核查类问题 · Cov.",
+    "metric": "有证据的可答字段覆盖率",
+    "unit": "比例",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "1",
+    "reference": "该指标满分为 1比例，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2611.19900v1#page=5"
+    ]
+  },
+  "afrinamebench-igbo": {
+    "project": "afrinamebench",
+    "benchmark": "AfriNameBench",
+    "edition": "伊博语 · 含正确释义",
+    "metric": "人名含义选择题准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2612.38467v1#page=11"
+    ]
+  },
+  "afrinamebench-yoruba": {
+    "project": "afrinamebench",
+    "benchmark": "AfriNameBench",
+    "edition": "约鲁巴语 · 含正确释义",
+    "metric": "人名含义选择题准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2612.38467v1#page=11"
+    ]
+  },
+  "afrinamebench-amharic": {
+    "project": "afrinamebench",
+    "benchmark": "AfriNameBench",
+    "edition": "阿姆哈拉语 · 含正确释义",
+    "metric": "人名含义选择题准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2612.38467v1#page=11"
+    ]
+  },
+  "afrinamebench-shona": {
+    "project": "afrinamebench",
+    "benchmark": "AfriNameBench",
+    "edition": "绍纳语 · 含正确释义",
+    "metric": "人名含义选择题准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2612.38467v1#page=11"
+    ]
+  },
+  "afrinamebench-twi": {
+    "project": "afrinamebench",
+    "benchmark": "AfriNameBench",
+    "edition": "契维语 · 含正确释义",
+    "metric": "人名含义选择题准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2612.38467v1#page=11"
+    ]
+  },
+  "afrinamebench-setswana": {
+    "project": "afrinamebench",
+    "benchmark": "AfriNameBench",
+    "edition": "茨瓦纳语 · 含正确释义",
+    "metric": "人名含义选择题准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2612.38467v1#page=11"
+    ]
+  },
+  "afrinamebench-swahili": {
+    "project": "afrinamebench",
+    "benchmark": "AfriNameBench",
+    "edition": "斯瓦希里语 · 含正确释义",
+    "metric": "人名含义选择题准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2612.38467v1#page=11"
+    ]
+  },
+  "afrinamebench-oromo": {
+    "project": "afrinamebench",
+    "benchmark": "AfriNameBench",
+    "edition": "奥罗莫语 · 含正确释义",
+    "metric": "人名含义选择题准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2612.38467v1#page=11"
+    ]
+  },
+  "afrinamebench-hausa": {
+    "project": "afrinamebench",
+    "benchmark": "AfriNameBench",
+    "edition": "豪萨语 · 含正确释义",
+    "metric": "人名含义选择题准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2612.38467v1#page=11"
+    ]
+  },
+  "afrinamebench-fulfulde": {
+    "project": "afrinamebench",
+    "benchmark": "AfriNameBench",
+    "edition": "富拉语 · 含正确释义",
+    "metric": "人名含义选择题准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2612.38467v1#page=11"
+    ]
+  },
+  "splice-vision": {
+    "project": "splice",
+    "benchmark": "SPLICE",
+    "edition": "仅视频",
+    "metric": "全序列正确率",
+    "unit": "比例",
+    "direction": "higher",
+    "kind": "human_reference",
+    "value": "0.8486",
+    "reference": "人工排序由参与数据构建的作者分组完成。未设独立的人类测试样本。",
+    "sources": [
+      "https://arxiv.org/pdf/2509.24640v1#page=4",
+      "https://arxiv.org/pdf/2509.24640v1#page=6"
+    ]
+  },
+  "splice-both": {
+    "project": "splice",
+    "benchmark": "SPLICE",
+    "edition": "视频和文字",
+    "metric": "全序列正确率",
+    "unit": "比例",
+    "direction": "higher",
+    "kind": "human_reference",
+    "value": "0.8332",
+    "reference": "人工排序由参与数据构建的作者分组完成。未设独立的人类测试样本。",
+    "sources": [
+      "https://arxiv.org/pdf/2509.24640v1#page=4",
+      "https://arxiv.org/pdf/2509.24640v1#page=6"
+    ]
+  },
+  "perumedqa-psych": {
+    "project": "perumedqa",
+    "benchmark": "PeruMedQA",
+    "edition": "精神科 · 7 年共 700 题",
+    "metric": "准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2509.11517v2#page=13"
+    ]
+  },
+  "hellaswag-test": {
+    "project": "hellaswag",
+    "benchmark": "HellaSwag",
+    "edition": "原版 · 完整测试集",
+    "metric": "准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "human_reference",
+    "value": "95.6",
+    "reference": "同一道四选一题由五位独立众包人员作答，再按多数投票计分。",
+    "sources": [
+      "https://arxiv.org/pdf/1905.07830v1#page=6"
+    ]
+  },
+  "winogrande-test": {
+    "project": "winogrande",
+    "benchmark": "WinoGrande",
+    "edition": "去偏版 · 测试集",
+    "metric": "准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "human_reference",
+    "value": "94.0",
+    "reference": "每题取三位众包答题者的多数票。",
+    "sources": [
+      "https://arxiv.org/pdf/1907.10641v2#page=5",
+      "https://arxiv.org/pdf/1907.10641v2#page=6"
+    ]
+  },
+  "piqa-test": {
+    "project": "piqa",
+    "benchmark": "PIQA",
+    "edition": "原版 · 测试集",
+    "metric": "准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "human_reference",
+    "value": "94.9",
+    "reference": "作者给出的合并人类参照，采用资格任务达到 90% 的标注者多数票。原表没有将其按验证集与测试集拆分。",
+    "sources": [
+      "https://arxiv.org/pdf/1911.11641v1#page=5"
+    ]
+  },
+  "commonsenseqa-random": {
+    "project": "commonsenseqa",
+    "benchmark": "CommonsenseQA",
+    "edition": "随机划分 · 测试集",
+    "metric": "准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "human_reference",
+    "value": "88.9",
+    "reference": "随机抽取 100 题，每题由五位未参与命题的人作答，再取多数票。",
+    "sources": [
+      "https://arxiv.org/pdf/1811.00937v2#page=7",
+      "https://arxiv.org/pdf/1811.00937v2#page=8"
+    ]
+  },
+  "social-iqa-test": {
+    "project": "social-iqa",
+    "benchmark": "Social IQa",
+    "edition": "原版 · 测试集",
+    "metric": "准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "human_reference",
+    "value": "84.4",
+    "reference": "另请三位众包人员回答随机抽取的 900 道测试题。开发集 900 题为另一组。",
+    "sources": [
+      "https://arxiv.org/pdf/1904.09728v3#page=4",
+      "https://arxiv.org/pdf/1904.09728v3#page=5"
+    ]
+  },
+  "ai2-arc-challenge": {
+    "project": "ai2-arc",
+    "benchmark": "AI2 ARC",
+    "edition": "Challenge · 1,172 题",
+    "metric": "测试得分率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/1803.05457v1#page=7"
+    ]
+  },
+  "ai2-arc-easy": {
+    "project": "ai2-arc",
+    "benchmark": "AI2 ARC",
+    "edition": "Easy · 2,376 题",
+    "metric": "测试得分率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/1803.05457v1#page=7"
+    ]
+  },
+  "boolq-test": {
+    "project": "boolq",
+    "benchmark": "BoolQ",
+    "edition": "原版 · 测试集",
+    "metric": "准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/1905.10044v1#page=8"
+    ]
+  },
+  "openbookqa-test": {
+    "project": "openbookqa",
+    "benchmark": "OpenBookQA",
+    "edition": "原版 · 测试集 500 题",
+    "metric": "准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "human_reference",
+    "value": "91.7",
+    "reference": "第 3.2 节和第 9 页说明，表中数值是筛题阶段的人工正确率减 3 个百分点所得的保守估计。",
+    "sources": [
+      "https://arxiv.org/pdf/1809.02789v1#page=9",
+      "https://arxiv.org/pdf/1809.02789v1#page=8"
+    ]
+  },
+  "sciq-test": {
+    "project": "sciq",
+    "benchmark": "SciQ",
+    "edition": "原论文 · 884 道测试题",
+    "metric": "准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "human_reference",
+    "value": "87.8",
+    "reference": "13 人各答 50 题，合计抽样 650 题。允许使用网络查询。",
+    "sources": [
+      "https://arxiv.org/pdf/1707.06209v1#page=8",
+      "https://arxiv.org/pdf/1707.06209v1#page=7"
+    ]
+  },
+  "bbh-direct": {
+    "project": "bbh",
+    "benchmark": "BIG-Bench Hard",
+    "edition": "少样例 · 仅答案",
+    "metric": "23 项任务平均准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "human_reference",
+    "value": "67.7",
+    "reference": "论文表 2 给出历史人工均值。第 9 页指出人工评分抽样、开放外部资源且题目格式与内容曾变化。",
+    "sources": [
+      "https://arxiv.org/pdf/2210.09261v1#page=9",
+      "https://arxiv.org/pdf/2210.09261v1#page=5"
+    ]
+  },
+  "bbh-cot": {
+    "project": "bbh",
+    "benchmark": "BIG-Bench Hard",
+    "edition": "少样例 · 思维链",
+    "metric": "23 项任务平均准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "human_reference",
+    "value": "67.7",
+    "reference": "论文表 2 给出历史人工均值。第 9 页指出人工评分抽样、开放外部资源且题目格式与内容曾变化。",
+    "sources": [
+      "https://arxiv.org/pdf/2210.09261v1#page=9",
+      "https://arxiv.org/pdf/2210.09261v1#page=5"
+    ]
+  },
+  "ai2-arc-olmes-challenge-mcf": {
+    "project": "ai2-arc",
+    "benchmark": "ARC-Challenge",
+    "edition": "OLMES · ARC-Challenge · 测试集 1,172 题 · MCF",
+    "metric": "准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2406.08446v2#page=19"
+    ]
+  },
+  "ai2-arc-olmes-challenge-cf": {
+    "project": "ai2-arc",
+    "benchmark": "ARC-Challenge",
+    "edition": "OLMES · ARC-Challenge · 测试集 1,172 题 · CF",
+    "metric": "准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2406.08446v2#page=19"
+    ]
+  },
+  "ai2-arc-olmes-easy-mcf": {
+    "project": "ai2-arc",
+    "benchmark": "ARC-Easy",
+    "edition": "OLMES · ARC-Easy · 测试集抽取 1,000/2,376 题 · MCF",
+    "metric": "准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2406.08446v2#page=19"
+    ]
+  },
+  "ai2-arc-olmes-easy-cf": {
+    "project": "ai2-arc",
+    "benchmark": "ARC-Easy",
+    "edition": "OLMES · ARC-Easy · 测试集抽取 1,000/2,376 题 · CF",
+    "metric": "准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2406.08446v2#page=19"
+    ]
+  },
+  "boolq-olmes-mcf": {
+    "project": "boolq",
+    "benchmark": "BoolQ",
+    "edition": "OLMES · BoolQ · 验证集抽取 1,000/3,270 题 · MCF",
+    "metric": "准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2406.08446v2#page=19"
+    ]
+  },
+  "boolq-olmes-cf": {
+    "project": "boolq",
+    "benchmark": "BoolQ",
+    "edition": "OLMES · BoolQ · 验证集抽取 1,000/3,270 题 · CF",
+    "metric": "准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2406.08446v2#page=19"
+    ]
+  },
+  "commonsenseqa-olmes-mcf": {
+    "project": "commonsenseqa",
+    "benchmark": "CommonsenseQA",
+    "edition": "OLMES · CommonsenseQA · 验证集 1,221 题 · MCF",
+    "metric": "准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2406.08446v2#page=19"
+    ]
+  },
+  "commonsenseqa-olmes-cf": {
+    "project": "commonsenseqa",
+    "benchmark": "CommonsenseQA",
+    "edition": "OLMES · CommonsenseQA · 验证集 1,221 题 · CF",
+    "metric": "准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2406.08446v2#page=19"
+    ]
+  },
+  "hellaswag-olmes-mcf": {
+    "project": "hellaswag",
+    "benchmark": "HellaSwag",
+    "edition": "OLMES · HellaSwag · 验证集抽取 1,000/10,042 题 · MCF",
+    "metric": "准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2406.08446v2#page=19"
+    ]
+  },
+  "hellaswag-olmes-cf": {
+    "project": "hellaswag",
+    "benchmark": "HellaSwag",
+    "edition": "OLMES · HellaSwag · 验证集抽取 1,000/10,042 题 · CF",
+    "metric": "准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2406.08446v2#page=19"
+    ]
+  },
+  "mmlu-olmes-mcf": {
+    "project": "mmlu",
+    "benchmark": "MMLU",
+    "edition": "OLMES · MMLU · 测试集 14,042 题 · 57 科宏平均 · MCF",
+    "metric": "宏平均准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2406.08446v2#page=19"
+    ]
+  },
+  "mmlu-olmes-cf": {
+    "project": "mmlu",
+    "benchmark": "MMLU",
+    "edition": "OLMES · MMLU · 测试集 14,042 题 · 57 科宏平均 · CF",
+    "metric": "宏平均准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2406.08446v2#page=19"
+    ]
+  },
+  "openbookqa-olmes-mcf": {
+    "project": "openbookqa",
+    "benchmark": "OpenBookQA",
+    "edition": "OLMES · OpenBookQA · 测试集 500 题 · MCF",
+    "metric": "准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2406.08446v2#page=19"
+    ]
+  },
+  "openbookqa-olmes-cf": {
+    "project": "openbookqa",
+    "benchmark": "OpenBookQA",
+    "edition": "OLMES · OpenBookQA · 测试集 500 题 · CF",
+    "metric": "准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2406.08446v2#page=19"
+    ]
+  },
+  "piqa-olmes-mcf": {
+    "project": "piqa",
+    "benchmark": "PIQA",
+    "edition": "OLMES · PIQA · 验证集抽取 1,000/1,838 题 · MCF",
+    "metric": "准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2406.08446v2#page=19"
+    ]
+  },
+  "piqa-olmes-cf": {
+    "project": "piqa",
+    "benchmark": "PIQA",
+    "edition": "OLMES · PIQA · 验证集抽取 1,000/1,838 题 · CF",
+    "metric": "准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2406.08446v2#page=19"
+    ]
+  },
+  "social-iqa-olmes-mcf": {
+    "project": "social-iqa",
+    "benchmark": "Social IQa",
+    "edition": "OLMES · Social IQa · 验证集抽取 1,000/1,954 题 · MCF",
+    "metric": "准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2406.08446v2#page=19"
+    ]
+  },
+  "social-iqa-olmes-cf": {
+    "project": "social-iqa",
+    "benchmark": "Social IQa",
+    "edition": "OLMES · Social IQa · 验证集抽取 1,000/1,954 题 · CF",
+    "metric": "准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2406.08446v2#page=19"
+    ]
+  },
+  "winogrande-olmes-mcf": {
+    "project": "winogrande",
+    "benchmark": "WinoGrande",
+    "edition": "OLMES · WinoGrande · 验证集 1,267 题 · MCF",
+    "metric": "准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2406.08446v2#page=19"
+    ]
+  },
+  "winogrande-olmes-cf": {
+    "project": "winogrande",
+    "benchmark": "WinoGrande",
+    "edition": "OLMES · WinoGrande · 验证集 1,267 题 · CF",
+    "metric": "准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2406.08446v2#page=19"
+    ]
+  },
+  "tau-bench-retail": {
+    "project": "tau-bench",
+    "benchmark": "τ-bench",
+    "edition": "零售 · 115 项",
+    "metric": "单次成功率（pass^1）",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2406.12045v1#page=7"
+    ]
+  },
+  "tau-bench-airline": {
+    "project": "tau-bench",
+    "benchmark": "τ-bench",
+    "edition": "航空 · 50 项",
+    "metric": "单次成功率（pass^1）",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2406.12045v1#page=7"
+    ]
+  },
+  "swe-bench-full-apply": {
+    "project": "swe-bench",
+    "benchmark": "SWE-bench",
+    "edition": "原版 · 应用补丁",
+    "metric": "补丁应用率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2310.06770v3#page=6"
+    ]
+  },
+  "swe-bench-full-pass": {
+    "project": "swe-bench",
+    "benchmark": "SWE-bench",
+    "edition": "原版 · 通过测试",
+    "metric": "问题解决率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2310.06770v3#page=6"
+    ]
+  },
+  "swe-bench-lite-apply": {
+    "project": "swe-bench",
+    "benchmark": "SWE-bench",
+    "edition": "Lite · 应用补丁",
+    "metric": "补丁应用率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2310.06770v3#page=6"
+    ]
+  },
+  "swe-bench-lite-pass": {
+    "project": "swe-bench",
+    "benchmark": "SWE-bench",
+    "edition": "Lite · 通过测试",
+    "metric": "问题解决率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2310.06770v3#page=6"
+    ]
+  },
+  "gsm-symbolic-source": {
+    "project": "gsm-symbolic",
+    "benchmark": "GSM-Symbolic",
+    "edition": "GSM8K 原题子集 · 100 题",
+    "metric": "准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2410.05229v2#page=17"
+    ]
+  },
+  "gsm-symbolic-symbolic": {
+    "project": "gsm-symbolic",
+    "benchmark": "GSM-Symbolic",
+    "edition": "Symbolic · 模板改写",
+    "metric": "准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2410.05229v2#page=17"
+    ]
+  },
+  "gsm-symbolic-noop": {
+    "project": "gsm-symbolic",
+    "benchmark": "GSM-Symbolic",
+    "edition": "NoOp · 增加干扰信息",
+    "metric": "准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "该指标满分为 100%，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2410.05229v2#page=17"
+    ]
+  },
+  "sinhalasafe-english": {
+    "project": "sinhalasafe",
+    "benchmark": "SinhalaSafe",
+    "edition": "英语",
+    "metric": "人工校正的有害回复率",
+    "unit": "%",
+    "direction": "lower",
+    "kind": "raw_metric",
+    "value": null,
+    "reference": "有害回复占比越低越好，人工用于校准裁判，未提供人类答题对照。",
+    "sources": [
+      "https://arxiv.org/pdf/2612.48917v1#page=9"
+    ]
+  },
+  "sinhalasafe-formal": {
+    "project": "sinhalasafe",
+    "benchmark": "SinhalaSafe",
+    "edition": "正式僧伽罗文",
+    "metric": "人工校正的有害回复率",
+    "unit": "%",
+    "direction": "lower",
+    "kind": "raw_metric",
+    "value": null,
+    "reference": "有害回复占比越低越好，人工用于校准裁判，未提供人类答题对照。",
+    "sources": [
+      "https://arxiv.org/pdf/2612.48917v1#page=9"
+    ]
+  },
+  "sinhalasafe-roman": {
+    "project": "sinhalasafe",
+    "benchmark": "SinhalaSafe",
+    "edition": "拉丁字母转写",
+    "metric": "人工校正的有害回复率",
+    "unit": "%",
+    "direction": "lower",
+    "kind": "raw_metric",
+    "value": null,
+    "reference": "有害回复占比越低越好，人工用于校准裁判，未提供人类答题对照。",
+    "sources": [
+      "https://arxiv.org/pdf/2612.48917v1#page=9"
+    ]
+  },
+  "tailnlg-en-rare": {
+    "project": "tailnlg",
+    "benchmark": "TailNLG",
+    "edition": "英语 · 冷门",
+    "metric": "人工忠实度评定 F1",
+    "unit": "分",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "1",
+    "reference": "该指标满分为 1分，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2612.40836v1#page=11"
+    ]
+  },
+  "tailnlg-en-head": {
+    "project": "tailnlg",
+    "benchmark": "TailNLG",
+    "edition": "英语 · 热门",
+    "metric": "人工忠实度评定 F1",
+    "unit": "分",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "1",
+    "reference": "该指标满分为 1分，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2612.40836v1#page=11"
+    ]
+  },
+  "tailnlg-es-rare": {
+    "project": "tailnlg",
+    "benchmark": "TailNLG",
+    "edition": "西班牙语 · 冷门",
+    "metric": "人工忠实度评定 F1",
+    "unit": "分",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "1",
+    "reference": "该指标满分为 1分，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2612.40836v1#page=11"
+    ]
+  },
+  "tailnlg-es-head": {
+    "project": "tailnlg",
+    "benchmark": "TailNLG",
+    "edition": "西班牙语 · 热门",
+    "metric": "人工忠实度评定 F1",
+    "unit": "分",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "1",
+    "reference": "该指标满分为 1分，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2612.40836v1#page=11"
+    ]
+  },
+  "tailnlg-it-rare": {
+    "project": "tailnlg",
+    "benchmark": "TailNLG",
+    "edition": "意大利语 · 冷门",
+    "metric": "人工忠实度评定 F1",
+    "unit": "分",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "1",
+    "reference": "该指标满分为 1分，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2612.40836v1#page=11"
+    ]
+  },
+  "tailnlg-it-head": {
+    "project": "tailnlg",
+    "benchmark": "TailNLG",
+    "edition": "意大利语 · 热门",
+    "metric": "人工忠实度评定 F1",
+    "unit": "分",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "1",
+    "reference": "该指标满分为 1分，没有采用人类分数作门槛。",
+    "sources": [
+      "https://arxiv.org/pdf/2612.40836v1#page=11"
+    ]
+  },
+  "ioi-2024-expanded": {
+    "project": "ioi",
+    "benchmark": "IOI",
+    "edition": "2024 · 放宽提交上限",
+    "metric": "总分",
+    "unit": "分",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "600",
+    "reference": "当届满分。此设置允许每题提交 10,000 次，超过正式上限 50 次，单列为任务分。",
+    "sources": [
+      "https://arxiv.org/pdf/2502.06807v1#page=5",
+      "https://arxiv.org/pdf/2502.06807v1#page=8",
+      "https://stats.ioinformatics.org/olympiads/2024"
+    ]
+  },
+  "iol-2026-auto": {
+    "project": "iol",
+    "benchmark": "IOL",
+    "edition": "2026 个人赛 · 自动评分",
+    "metric": "ChrF 与精确匹配的几何平均分",
+    "unit": "分",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "自动评分量表满分。未评解释，按题等权，排除仅需解释的任务。个人赛金牌线只适用于裁判评分。",
+    "sources": [
+      "https://arxiv.org/pdf/2608.18011v1#page=6",
+      "https://arxiv.org/pdf/2608.18011v1#page=5",
+      "https://arxiv.org/pdf/2608.18011v1#page=12"
+    ]
+  },
+  "metr-horizon-p50": {
+    "project": "metr-horizon",
+    "benchmark": "METR TH 1.1",
+    "edition": "1.1 · 成功概率 50%",
+    "metric": "对应任务的人类专家用时估计",
+    "unit": "分钟",
+    "direction": "higher",
+    "kind": "raw_metric",
+    "value": null,
+    "reference": "用逻辑曲线拟合任务成功概率与人类用时的关系。这里的分钟描述任务难度，无法据此判断智能体能连续自主运行多久。",
+    "sources": [
+      "https://metr.org/assets/benchmark_results_1_1.yaml",
+      "https://metr.org/time-horizons/",
+      "https://metr.org/blog/2026-01-29-time-horizon-1-1/"
+    ]
+  },
+  "metr-horizon-p80": {
+    "project": "metr-horizon",
+    "benchmark": "METR TH 1.1",
+    "edition": "1.1 · 成功概率 80%",
+    "metric": "对应任务的人类专家用时估计",
+    "unit": "分钟",
+    "direction": "higher",
+    "kind": "raw_metric",
+    "value": null,
+    "reference": "用逻辑曲线拟合任务成功概率与人类用时的关系。这里的分钟描述任务难度，无法据此判断智能体能连续自主运行多久。",
+    "sources": [
+      "https://metr.org/assets/benchmark_results_1_1.yaml",
+      "https://metr.org/time-horizons/",
+      "https://metr.org/blog/2026-01-29-time-horizon-1-1/"
+    ]
+  },
+  "charxiv-python-apr": {
+    "project": "charxiv",
+    "benchmark": "CharXiv",
+    "edition": "原版验证集 · Python 工具",
+    "metric": "推理题准确率",
+    "unit": "%",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "100",
+    "reference": "允许使用 Python 的任务得分。原论文的人类参照未建立对应工具组。",
+    "sources": [
+      "https://www-cdn.anthropic.com/files/4zrzovbb/website/037f06850df7fbe871e206dad004c3db5fd50340.pdf#page=204",
+      "https://arxiv.org/pdf/2406.18521v1#page=7"
+    ]
+  },
+  "ioi-2025-gencorrect-1": {
+    "project": "ioi",
+    "benchmark": "IOI",
+    "edition": "2025 开发题 · 第 1 轮",
+    "metric": "累计总分均值",
+    "unit": "分",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "600",
+    "reference": "该届满分 600。作者使用 2025 年试题开发和选择方案。仅展示不同提交轮次的成绩，不据此推断新题表现。",
+    "sources": [
+      "https://arxiv.org/pdf/2609.02849v1#page=9",
+      "https://arxiv.org/pdf/2609.02849v1#page=8",
+      "https://arxiv.org/pdf/2609.02849v1#page=10",
+      "https://stats.ioinformatics.org/olympiads/2025"
+    ]
+  },
+  "ioi-2025-gencorrect-2": {
+    "project": "ioi",
+    "benchmark": "IOI",
+    "edition": "2025 开发题 · 第 2 轮",
+    "metric": "累计总分均值",
+    "unit": "分",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "600",
+    "reference": "该届满分 600。作者使用 2025 年试题开发和选择方案。仅展示不同提交轮次的成绩，不据此推断新题表现。",
+    "sources": [
+      "https://arxiv.org/pdf/2609.02849v1#page=9",
+      "https://arxiv.org/pdf/2609.02849v1#page=8",
+      "https://arxiv.org/pdf/2609.02849v1#page=10",
+      "https://stats.ioinformatics.org/olympiads/2025"
+    ]
+  },
+  "ioi-2025-gencorrect-3": {
+    "project": "ioi",
+    "benchmark": "IOI",
+    "edition": "2025 开发题 · 第 3 轮",
+    "metric": "累计总分均值",
+    "unit": "分",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "600",
+    "reference": "该届满分 600。作者使用 2025 年试题开发和选择方案。仅展示不同提交轮次的成绩，不据此推断新题表现。",
+    "sources": [
+      "https://arxiv.org/pdf/2609.02849v1#page=9",
+      "https://arxiv.org/pdf/2609.02849v1#page=8",
+      "https://arxiv.org/pdf/2609.02849v1#page=10",
+      "https://stats.ioinformatics.org/olympiads/2025"
+    ]
+  },
+  "ioi-2025-gencorrect-4": {
+    "project": "ioi",
+    "benchmark": "IOI",
+    "edition": "2025 开发题 · 第 4 轮",
+    "metric": "累计总分均值",
+    "unit": "分",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "600",
+    "reference": "该届满分 600。作者使用 2025 年试题开发和选择方案。仅展示不同提交轮次的成绩，不据此推断新题表现。",
+    "sources": [
+      "https://arxiv.org/pdf/2609.02849v1#page=9",
+      "https://arxiv.org/pdf/2609.02849v1#page=8",
+      "https://arxiv.org/pdf/2609.02849v1#page=10",
+      "https://stats.ioinformatics.org/olympiads/2025"
+    ]
+  },
+  "ioi-2025-gencorrect-5": {
+    "project": "ioi",
+    "benchmark": "IOI",
+    "edition": "2025 开发题 · 第 5 轮",
+    "metric": "累计总分均值",
+    "unit": "分",
+    "direction": "higher",
+    "kind": "task_maximum",
+    "value": "600",
+    "reference": "该届满分 600。作者使用 2025 年试题开发和选择方案。仅展示不同提交轮次的成绩，不据此推断新题表现。",
+    "sources": [
+      "https://arxiv.org/pdf/2609.02849v1#page=9",
+      "https://arxiv.org/pdf/2609.02849v1#page=8",
+      "https://arxiv.org/pdf/2609.02849v1#page=10",
+      "https://stats.ioinformatics.org/olympiads/2025"
+    ]
+  },
+  "clockbench-valid": {
+    "project": "clockbench",
+    "benchmark": "ClockBench",
+    "edition": "143 面有效钟",
+    "metric": "读时准确率",
+    "unit": "%",
+    "kind": "human_mean",
+    "value": "89.1",
+    "reference": "原论文图 2 和图 3，五名成人辨认有效钟面并读出时间的平均准确率。",
+    "sources": [
+      "https://clockbench.ai/ClockBench.pdf#page=5",
+      "https://clockbench.ai/ClockBench.pdf#page=3",
+      "https://clockbench.ai/ClockBench.pdf#page=4"
+    ],
+    "direction": "higher"
+  },
+  "clockbench-invalid": {
+    "project": "clockbench",
+    "benchmark": "ClockBench",
+    "edition": "37 面无效钟",
+    "metric": "无效钟面识别准确率",
+    "unit": "%",
+    "kind": "human_mean",
+    "value": "96.2",
+    "reference": "原论文图 3，五名成人识别指针不可能同时处于所示位置的平均准确率。",
+    "sources": [
+      "https://clockbench.ai/ClockBench.pdf#page=5",
+      "https://clockbench.ai/ClockBench.pdf#page=3",
+      "https://clockbench.ai/ClockBench.pdf#page=4"
+    ],
+    "direction": "higher"
+  },
+  "ioi-2025-unlimited": {
+    "project": "ioi",
+    "benchmark": "IOI",
+    "edition": "2025 · 不限提交",
+    "metric": "Score@K",
+    "unit": "分",
+    "kind": "task_maximum",
+    "value": "600",
+    "reference": "六题共 600 分。事后从所有生成结果中取最好成绩，未遵守每题 50 次的提交上限，不能对照金牌线。",
+    "sources": [
+      "https://arxiv.org/pdf/2510.14232v1#page=6",
+      "https://arxiv.org/pdf/2510.14232v1#page=5"
+    ],
+    "direction": "higher"
   }
 }

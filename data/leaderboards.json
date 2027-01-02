@@ -1,5 +1,2062 @@
 [
   {
+    "id": "arc:arc1-semi-private:anthropic-claude-fable-5-2-xhigh",
+    "baseline": "arc1-semi-private",
+    "model": "Claude Fable 5.2 (XHigh)",
+    "score": "98.5",
+    "date": "2026-11-09",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-1 · pass@2",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/anthropic-claude-fable-5-2",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc1-semi-private:anthropic-claude-haiku-5-5-max",
+    "baseline": "arc1-semi-private",
+    "model": "Claude Haiku 5.5 (Max)",
+    "score": "89.0",
+    "date": "2026-10-07",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-1 · pass@2",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。 官方标注该配置覆盖不全，计分分母仍为完整题集。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/anthropic-claude-haiku-5-5",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc1-semi-private:anthropic-claude-opus-5-5-high",
+    "baseline": "arc1-semi-private",
+    "model": "Claude Opus 5.5 (High)",
+    "score": "98.5",
+    "date": "2026-09-22",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-1 · pass@2",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/anthropic-claude-opus-5-5",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc1-semi-private:anthropic-claude-opus-5-6-low",
+    "baseline": "arc1-semi-private",
+    "model": "Claude Opus 5.6 (Low)",
+    "score": "98.5",
+    "date": "2026-12-21",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-1 · pass@2",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。 官方标注该配置覆盖不全，计分分母仍为完整题集。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/anthropic-claude-opus-5-6",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc1-semi-private:anthropic-claude-sonnet-5-5-xhigh",
+    "baseline": "arc1-semi-private",
+    "model": "Claude Sonnet 5.5 (XHigh)",
+    "score": "96.5",
+    "date": "2026-09-28",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-1 · pass@2",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/anthropic-claude-sonnet-5-5",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc1-semi-private:anthropic-claude-sonnet-5-6-high",
+    "baseline": "arc1-semi-private",
+    "model": "Claude Sonnet 5.6 (High)",
+    "score": "97.5",
+    "date": "2026-12-21",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-1 · pass@2",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。 官方标注该配置覆盖不全，计分分母仍为完整题集。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/anthropic-claude-sonnet-5-6",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc1-semi-private:deepseek-v4-1-flash-1017-high",
+    "baseline": "arc1-semi-private",
+    "model": "DeepSeek V4.1 Flash 1017 (High)",
+    "score": "94.5",
+    "date": "2026-10-17",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-1 · pass@2",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。 官方标注该配置覆盖不全，计分分母仍为完整题集。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/deepseek-v4-1-flash-1017",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc1-semi-private:deepseek-v4-1-flash-1214-max",
+    "baseline": "arc1-semi-private",
+    "model": "DeepSeek V4.1 Flash 1214 (Max)",
+    "score": "95.5",
+    "date": "2026-12-14",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-1 · pass@2",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/deepseek-v4-1-flash-1214",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc1-semi-private:deepseek-v4-1-flash-max",
+    "baseline": "arc1-semi-private",
+    "model": "DeepSeek V4.1 Flash (Max)",
+    "score": "94.5",
+    "date": "2026-09-10",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-1 · pass@2",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。 官方标注该配置覆盖不全，计分分母仍为完整题集。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/deepseek-v4-1-flash",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc1-semi-private:google-gemini-3-8-flash-high",
+    "baseline": "arc1-semi-private",
+    "model": "Gemini 3.8 Flash (High)",
+    "score": "98.5",
+    "date": "2026-09-02",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-1 · pass@2",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。 官方标注该配置覆盖不全，计分分母仍为完整题集。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/google-gemini-3-8-flash",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc1-semi-private:google-gemini-4-argon-medium",
+    "baseline": "arc1-semi-private",
+    "model": "Gemini 4 Argon (Medium)",
+    "score": "98.5",
+    "date": "2026-10-13",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-1 · pass@2",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。 官方标注该配置覆盖不全，计分分母仍为完整题集。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/google-gemini-4-argon",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc1-semi-private:google-gemini-4-carbon-medium",
+    "baseline": "arc1-semi-private",
+    "model": "Gemini 4 Carbon (Medium)",
+    "score": "98.5",
+    "date": "2026-11-10",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-1 · pass@2",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。 官方标注该配置覆盖不全，计分分母仍为完整题集。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/google-gemini-4-carbon",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc1-semi-private:google-gemini-4-hydrogen-high",
+    "baseline": "arc1-semi-private",
+    "model": "Gemini 4 Hydrogen (High)",
+    "score": "98.5",
+    "date": "2026-11-12",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-1 · pass@2",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/google-gemini-4-hydrogen",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc1-semi-private:google-gemini-4-neon-low",
+    "baseline": "arc1-semi-private",
+    "model": "Gemini 4 Neon (Low)",
+    "score": "98.5",
+    "date": "2026-11-18",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-1 · pass@2",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/google-gemini-4-neon",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc1-semi-private:inception-mercury-3-preview-high",
+    "baseline": "arc1-semi-private",
+    "model": "Mercury 3 Preview (High)",
+    "score": "88.5",
+    "date": "2026-10-19",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-1 · pass@2",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/inception-mercury-3-preview",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc1-semi-private:meta-muse-spark-open-xhigh",
+    "baseline": "arc1-semi-private",
+    "model": "Muse Spark Open (XHigh)",
+    "score": "89.0",
+    "date": "2026-10-15",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-1 · pass@2",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/meta-muse-spark-open",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc1-semi-private:nvidia-nemotron-3-5-super-vl-120b-a12b-high",
+    "baseline": "arc1-semi-private",
+    "model": "Nemotron 3.5 Super VL (High)",
+    "score": "22.7",
+    "date": "2026-10-15",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-1 · pass@2",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/nvidia-nemotron-3-5-super-vl-120b-a12b",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc1-semi-private:openai-gpt-6-1-sol-high",
+    "baseline": "arc1-semi-private",
+    "model": "GPT-6.1 Sol (High)",
+    "score": "98.5",
+    "date": "2026-09-29",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-1 · pass@2",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/openai-gpt-6-1-sol",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc1-semi-private:openai-gpt-6-2-astra-low",
+    "baseline": "arc1-semi-private",
+    "model": "GPT-6.2 Astra (Low)",
+    "score": "98.5",
+    "date": "2026-11-17",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-1 · pass@2",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/openai-gpt-6-2-astra",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc1-semi-private:openai-gpt-6-2-sol-high",
+    "baseline": "arc1-semi-private",
+    "model": "GPT-6.2 Sol (High)",
+    "score": "97.5",
+    "date": "2026-11-17",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-1 · pass@2",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/openai-gpt-6-2-sol",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc1-semi-private:openai-gpt-6-3-astra-medium",
+    "baseline": "arc1-semi-private",
+    "model": "GPT-6.3 Astra (Medium)",
+    "score": "98.5",
+    "date": "2026-12-11",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-1 · pass@2",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。 官方标注该配置覆盖不全，计分分母仍为完整题集。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/openai-gpt-6-3-astra",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc1-semi-private:openai-gpt-6-luna-max",
+    "baseline": "arc1-semi-private",
+    "model": "GPT-6 Luna (Max)",
+    "score": "86.7",
+    "date": "2026-09-22",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-1 · pass@2",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。 官方标注该配置覆盖不全，计分分母仍为完整题集。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/openai-gpt-6-luna",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc1-semi-private:openai-gpt-6-sol-max",
+    "baseline": "arc1-semi-private",
+    "model": "GPT-6 Sol (Max)",
+    "score": "95.5",
+    "date": "2026-09-22",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-1 · pass@2",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/openai-gpt-6-sol",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc1-semi-private:reflection-beam-1-0-xhigh",
+    "baseline": "arc1-semi-private",
+    "model": "Beam 1.0 (XHigh)",
+    "score": "74.0",
+    "date": "2026-10-16",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-1 · pass@2",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/reflection-beam-1-0",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc1-semi-private:thinky-inkling-2-mini-xhigh",
+    "baseline": "arc1-semi-private",
+    "model": "Inkling 2 Mini (XHigh)",
+    "score": "84.5",
+    "date": "2026-11-20",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-1 · pass@2",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/thinky-inkling-2-mini",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc1-semi-private:thinky-inkling-2-small-xhigh",
+    "baseline": "arc1-semi-private",
+    "model": "Inkling 2 Small (XHigh)",
+    "score": "96.5",
+    "date": "2026-11-05",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-1 · pass@2",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/thinky-inkling-2-small",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc1-semi-private:xai-grok-4-7-high",
+    "baseline": "arc1-semi-private",
+    "model": "Grok 4.7 (High)",
+    "score": "90.2",
+    "date": "2026-09-21",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-1 · pass@2",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。 官方标注该配置覆盖不全，计分分母仍为完整题集。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/xai-grok-4-7",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc2-semi-private-human:anthropic-claude-fable-5-2-xhigh",
+    "baseline": "arc2-semi-private-human",
+    "model": "Claude Fable 5.2 (XHigh)",
+    "score": "93.8",
+    "date": "2026-11-09",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-2 · pass@2",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/anthropic-claude-fable-5-2",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc2-semi-private-human:anthropic-claude-haiku-5-5-xhigh",
+    "baseline": "arc2-semi-private-human",
+    "model": "Claude Haiku 5.5 (XHigh)",
+    "score": "61.3",
+    "date": "2026-10-07",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-2 · pass@2",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。 官方标注该配置覆盖不全，计分分母仍为完整题集。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/anthropic-claude-haiku-5-5",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc2-semi-private-human:anthropic-claude-opus-5-5-high",
+    "baseline": "arc2-semi-private-human",
+    "model": "Claude Opus 5.5 (High)",
+    "score": "93.3",
+    "date": "2026-09-22",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-2 · pass@2",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/anthropic-claude-opus-5-5",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc2-semi-private-human:anthropic-claude-opus-5-6-max",
+    "baseline": "arc2-semi-private-human",
+    "model": "Claude Opus 5.6 (Max)",
+    "score": "95.4",
+    "date": "2026-12-21",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-2 · pass@2",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/anthropic-claude-opus-5-6",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc2-semi-private-human:anthropic-claude-sonnet-5-5-xhigh",
+    "baseline": "arc2-semi-private-human",
+    "model": "Claude Sonnet 5.5 (XHigh)",
+    "score": "83.9",
+    "date": "2026-09-28",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-2 · pass@2",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/anthropic-claude-sonnet-5-5",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc2-semi-private-human:anthropic-claude-sonnet-5-6-high",
+    "baseline": "arc2-semi-private-human",
+    "model": "Claude Sonnet 5.6 (High)",
+    "score": "92.1",
+    "date": "2026-12-21",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-2 · pass@2",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。 官方标注该配置覆盖不全，计分分母仍为完整题集。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/anthropic-claude-sonnet-5-6",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc2-semi-private-human:deepseek-v4-1-flash-1017-max",
+    "baseline": "arc2-semi-private-human",
+    "model": "DeepSeek V4.1 Flash 1017 (Max)",
+    "score": "78.1",
+    "date": "2026-10-17",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-2 · pass@2",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/deepseek-v4-1-flash-1017",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc2-semi-private-human:deepseek-v4-1-flash-1214-max",
+    "baseline": "arc2-semi-private-human",
+    "model": "DeepSeek V4.1 Flash 1214 (Max)",
+    "score": "80.8",
+    "date": "2026-12-14",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-2 · pass@2",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/deepseek-v4-1-flash-1214",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc2-semi-private-human:deepseek-v4-1-flash-max",
+    "baseline": "arc2-semi-private-human",
+    "model": "DeepSeek V4.1 Flash (Max)",
+    "score": "72.9",
+    "date": "2026-09-10",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-2 · pass@2",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。 官方标注该配置覆盖不全，计分分母仍为完整题集。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/deepseek-v4-1-flash",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc2-semi-private-human:google-gemini-3-8-flash-high",
+    "baseline": "arc2-semi-private-human",
+    "model": "Gemini 3.8 Flash (High)",
+    "score": "89.2",
+    "date": "2026-09-02",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-2 · pass@2",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。 官方标注该配置覆盖不全，计分分母仍为完整题集。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/google-gemini-3-8-flash",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc2-semi-private-human:google-gemini-4-argon-high",
+    "baseline": "arc2-semi-private-human",
+    "model": "Gemini 4 Argon (High)",
+    "score": "91.3",
+    "date": "2026-10-13",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-2 · pass@2",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。 官方标注该配置覆盖不全，计分分母仍为完整题集。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/google-gemini-4-argon",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc2-semi-private-human:google-gemini-4-carbon-medium",
+    "baseline": "arc2-semi-private-human",
+    "model": "Gemini 4 Carbon (Medium)",
+    "score": "94.2",
+    "date": "2026-11-10",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-2 · pass@2",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。 官方标注该配置覆盖不全，计分分母仍为完整题集。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/google-gemini-4-carbon",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc2-semi-private-human:google-gemini-4-hydrogen-xhigh",
+    "baseline": "arc2-semi-private-human",
+    "model": "Gemini 4 Hydrogen (XHigh)",
+    "score": "92.5",
+    "date": "2026-11-12",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-2 · pass@2",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/google-gemini-4-hydrogen",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc2-semi-private-human:google-gemini-4-neon-low",
+    "baseline": "arc2-semi-private-human",
+    "model": "Gemini 4 Neon (Low)",
+    "score": "93.8",
+    "date": "2026-11-18",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-2 · pass@2",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/google-gemini-4-neon",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc2-semi-private-human:inception-mercury-3-preview-high",
+    "baseline": "arc2-semi-private-human",
+    "model": "Mercury 3 Preview (High)",
+    "score": "61.8",
+    "date": "2026-10-19",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-2 · pass@2",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/inception-mercury-3-preview",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc2-semi-private-human:meta-muse-spark-open-xhigh",
+    "baseline": "arc2-semi-private-human",
+    "model": "Muse Spark Open (XHigh)",
+    "score": "57.5",
+    "date": "2026-10-15",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-2 · pass@2",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/meta-muse-spark-open",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc2-semi-private-human:nvidia-nemotron-3-5-super-vl-120b-a12b-medium",
+    "baseline": "arc2-semi-private-human",
+    "model": "Nemotron 3.5 Super VL (Medium)",
+    "score": "1.9",
+    "date": "2026-10-15",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-2 · pass@2",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。 官方标注该配置覆盖不全，计分分母仍为完整题集。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/nvidia-nemotron-3-5-super-vl-120b-a12b",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc2-semi-private-human:openai-gpt-6-1-sol-max",
+    "baseline": "arc2-semi-private-human",
+    "model": "GPT-6.1 Sol (Max)",
+    "score": "94.2",
+    "date": "2026-09-29",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-2 · pass@2",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/openai-gpt-6-1-sol",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc2-semi-private-human:openai-gpt-6-2-astra-xhigh",
+    "baseline": "arc2-semi-private-human",
+    "model": "GPT-6.2 Astra (XHigh)",
+    "score": "95.8",
+    "date": "2026-11-17",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-2 · pass@2",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/openai-gpt-6-2-astra",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc2-semi-private-human:openai-gpt-6-2-sol-high",
+    "baseline": "arc2-semi-private-human",
+    "model": "GPT-6.2 Sol (High)",
+    "score": "85.8",
+    "date": "2026-11-17",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-2 · pass@2",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/openai-gpt-6-2-sol",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc2-semi-private-human:openai-gpt-6-3-astra-max",
+    "baseline": "arc2-semi-private-human",
+    "model": "GPT-6.3 Astra (Max)",
+    "score": "95.8",
+    "date": "2026-12-11",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-2 · pass@2",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。 官方标注该配置覆盖不全，计分分母仍为完整题集。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/openai-gpt-6-3-astra",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc2-semi-private-human:openai-gpt-6-luna-max",
+    "baseline": "arc2-semi-private-human",
+    "model": "GPT-6 Luna (Max)",
+    "score": "59.3",
+    "date": "2026-09-22",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-2 · pass@2",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。 官方标注该配置覆盖不全，计分分母仍为完整题集。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/openai-gpt-6-luna",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc2-semi-private-human:openai-gpt-6-sol-max",
+    "baseline": "arc2-semi-private-human",
+    "model": "GPT-6 Sol (Max)",
+    "score": "89.6",
+    "date": "2026-09-22",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-2 · pass@2",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/openai-gpt-6-sol",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc2-semi-private-human:reflection-beam-1-0-xhigh",
+    "baseline": "arc2-semi-private-human",
+    "model": "Beam 1.0 (XHigh)",
+    "score": "23.5",
+    "date": "2026-10-16",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-2 · pass@2",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/reflection-beam-1-0",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc2-semi-private-human:thinky-inkling-2-mini-xhigh",
+    "baseline": "arc2-semi-private-human",
+    "model": "Inkling 2 Mini (XHigh)",
+    "score": "49.3",
+    "date": "2026-11-20",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-2 · pass@2",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/thinky-inkling-2-mini",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc2-semi-private-human:thinky-inkling-2-small-xhigh",
+    "baseline": "arc2-semi-private-human",
+    "model": "Inkling 2 Small (XHigh)",
+    "score": "81.7",
+    "date": "2026-11-05",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-2 · pass@2",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/thinky-inkling-2-small",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc2-semi-private-human:xai-grok-4-7-xhigh",
+    "baseline": "arc2-semi-private-human",
+    "model": "Grok 4.7 (XHigh)",
+    "score": "61.4",
+    "date": "2026-09-21",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-2 · pass@2",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。 官方标注该配置覆盖不全，计分分母仍为完整题集。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/xai-grok-4-7",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc3-rhae-adapter:anthropic-claude-fable-5-2-high-provider-adapter",
+    "baseline": "arc3-rhae-adapter",
+    "model": "Claude Fable 5.2 (High)",
+    "score": "97.7",
+    "date": "2026-11-09",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-3 · Provider Adapter",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/anthropic-claude-fable-5-2",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc3-rhae-adapter:anthropic-claude-haiku-5-5-max-provider-adapter",
+    "baseline": "arc3-rhae-adapter",
+    "model": "Claude Haiku 5.5 (Max)",
+    "score": "2.8",
+    "date": "2026-10-07",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-3 · Provider Adapter",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。 官方标注该配置覆盖不全，计分分母仍为完整题集。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/anthropic-claude-haiku-5-5",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc3-rhae-adapter:anthropic-claude-opus-5-6-xhigh-provider-adapter",
+    "baseline": "arc3-rhae-adapter",
+    "model": "Claude Opus 5.6 (XHigh)",
+    "score": "100.0",
+    "date": "2026-12-21",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-3 · Provider Adapter",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。 官方标注该配置覆盖不全，计分分母仍为完整题集。 部分第三代成绩缺少动作预算执行完毕的验证。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/anthropic-claude-opus-5-6",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc3-rhae-adapter:anthropic-claude-sonnet-5-5-xhigh-provider-adapter",
+    "baseline": "arc3-rhae-adapter",
+    "model": "Claude Sonnet 5.5 (XHigh)",
+    "score": "72.4",
+    "date": "2026-09-28",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-3 · Provider Adapter",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/anthropic-claude-sonnet-5-5",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc3-rhae-adapter:anthropic-claude-sonnet-5-6-xhigh-provider-adapter",
+    "baseline": "arc3-rhae-adapter",
+    "model": "Claude Sonnet 5.6 (XHigh)",
+    "score": "92.8",
+    "date": "2026-12-21",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-3 · Provider Adapter",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。 官方标注该配置覆盖不全，计分分母仍为完整题集。 部分第三代成绩缺少动作预算执行完毕的验证。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/anthropic-claude-sonnet-5-6",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc3-rhae-adapter:deepseek-v4-1-flash-1017-max-provider-adapter",
+    "baseline": "arc3-rhae-adapter",
+    "model": "DeepSeek V4.1 Flash 1017 (Max)",
+    "score": "5.8",
+    "date": "2026-10-17",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-3 · Provider Adapter",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/deepseek-v4-1-flash-1017",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc3-rhae-adapter:deepseek-v4-1-flash-1214-max-provider-adapter",
+    "baseline": "arc3-rhae-adapter",
+    "model": "DeepSeek V4.1 Flash 1214 (Max)",
+    "score": "16.1",
+    "date": "2026-12-14",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-3 · Provider Adapter",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/deepseek-v4-1-flash-1214",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc3-rhae-adapter:deepseek-v4-1-flash-low-provider-adapter",
+    "baseline": "arc3-rhae-adapter",
+    "model": "DeepSeek V4.1 Flash (Low)",
+    "score": "3.3",
+    "date": "2026-09-10",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-3 · Provider Adapter",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/deepseek-v4-1-flash",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc3-rhae-adapter:google-gemini-3-8-flash-high-provider-adapter",
+    "baseline": "arc3-rhae-adapter",
+    "model": "Gemini 3.8 Flash (High)",
+    "score": "35.0",
+    "date": "2026-09-02",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-3 · Provider Adapter",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。 官方标注该配置覆盖不全，计分分母仍为完整题集。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/google-gemini-3-8-flash",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc3-rhae-adapter:google-gemini-4-argon-low-provider-adapter",
+    "baseline": "arc3-rhae-adapter",
+    "model": "Gemini 4 Argon (Low)",
+    "score": "97.5",
+    "date": "2026-10-13",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-3 · Provider Adapter",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。 官方标注该配置覆盖不全，计分分母仍为完整题集。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/google-gemini-4-argon",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc3-rhae-adapter:google-gemini-4-carbon-medium-provider-adapter",
+    "baseline": "arc3-rhae-adapter",
+    "model": "Gemini 4 Carbon (Medium)",
+    "score": "99.1",
+    "date": "2026-11-10",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-3 · Provider Adapter",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。 官方标注该配置覆盖不全，计分分母仍为完整题集。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/google-gemini-4-carbon",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc3-rhae-adapter:google-gemini-4-neon-xhigh-provider-adapter",
+    "baseline": "arc3-rhae-adapter",
+    "model": "Gemini 4 Neon (XHigh)",
+    "score": "98.3",
+    "date": "2026-11-18",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-3 · Provider Adapter",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/google-gemini-4-neon",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc3-rhae-adapter:inception-mercury-3-preview-high-provider-adapter",
+    "baseline": "arc3-rhae-adapter",
+    "model": "Mercury 3 Preview (High)",
+    "score": "0.2",
+    "date": "2026-10-19",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-3 · Provider Adapter",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/inception-mercury-3-preview",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc3-rhae-adapter:meta-muse-spark-open-xhigh-provider-adapter",
+    "baseline": "arc3-rhae-adapter",
+    "model": "Muse Spark Open (XHigh)",
+    "score": "0.4",
+    "date": "2026-10-15",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-3 · Provider Adapter",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/meta-muse-spark-open",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc3-rhae-adapter:openai-gpt-6-1-sol-xhigh-provider-adapter",
+    "baseline": "arc3-rhae-adapter",
+    "model": "GPT-6.1 Sol (XHigh)",
+    "score": "96.4",
+    "date": "2026-09-29",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-3 · Provider Adapter",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/openai-gpt-6-1-sol",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc3-rhae-adapter:openai-gpt-6-2-astra-xhigh-provider-adapter",
+    "baseline": "arc3-rhae-adapter",
+    "model": "GPT-6.2 Astra (XHigh)",
+    "score": "100.0",
+    "date": "2026-11-17",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-3 · Provider Adapter",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/openai-gpt-6-2-astra",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc3-rhae-adapter:openai-gpt-6-2-sol-max-provider-adapter",
+    "baseline": "arc3-rhae-adapter",
+    "model": "GPT-6.2 Sol (Max)",
+    "score": "98.2",
+    "date": "2026-11-17",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-3 · Provider Adapter",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。 官方标注该配置覆盖不全，计分分母仍为完整题集。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/openai-gpt-6-2-sol",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc3-rhae-adapter:openai-gpt-6-3-astra-xhigh-provider-adapter",
+    "baseline": "arc3-rhae-adapter",
+    "model": "GPT-6.3 Astra (XHigh)",
+    "score": "100.0",
+    "date": "2026-12-11",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-3 · Provider Adapter",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/openai-gpt-6-3-astra",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc3-rhae-adapter:openai-gpt-6-luna-max-provider-adapter",
+    "baseline": "arc3-rhae-adapter",
+    "model": "GPT-6 Luna (Max)",
+    "score": "0.6",
+    "date": "2026-09-22",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-3 · Provider Adapter",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。 官方标注该配置覆盖不全，计分分母仍为完整题集。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/openai-gpt-6-luna",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc3-rhae-adapter:openai-gpt-6-sol-max-provider-adapter",
+    "baseline": "arc3-rhae-adapter",
+    "model": "GPT-6 Sol (Max)",
+    "score": "23.0",
+    "date": "2026-09-22",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-3 · Provider Adapter",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/openai-gpt-6-sol",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc3-rhae-adapter:thinky-inkling-2-small-xhigh-provider-adapter",
+    "baseline": "arc3-rhae-adapter",
+    "model": "Inkling 2 Small (XHigh)",
+    "score": "2.6",
+    "date": "2026-11-05",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-3 · Provider Adapter",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/thinky-inkling-2-small",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc3-rhae-adapter:xai-grok-4-7-high-provider-adapter",
+    "baseline": "arc3-rhae-adapter",
+    "model": "Grok 4.7 (High)",
+    "score": "10.0",
+    "date": "2026-09-21",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-3 · Provider Adapter",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。 官方标注该配置覆盖不全，计分分母仍为完整题集。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/xai-grok-4-7",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc3-rhae-standard:anthropic-claude-fable-5-2-xhigh",
+    "baseline": "arc3-rhae-standard",
+    "model": "Claude Fable 5.2 (XHigh)",
+    "score": "81.2",
+    "date": "2026-11-09",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-3 · Standard",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/anthropic-claude-fable-5-2",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc3-rhae-standard:anthropic-claude-haiku-5-5-max",
+    "baseline": "arc3-rhae-standard",
+    "model": "Claude Haiku 5.5 (Max)",
+    "score": "0.5",
+    "date": "2026-10-07",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-3 · Standard",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。 官方标注该配置覆盖不全，计分分母仍为完整题集。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/anthropic-claude-haiku-5-5",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc3-rhae-standard:anthropic-claude-opus-5-6-xhigh",
+    "baseline": "arc3-rhae-standard",
+    "model": "Claude Opus 5.6 (XHigh)",
+    "score": "86.6",
+    "date": "2026-12-21",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-3 · Standard",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。 官方标注该配置覆盖不全，计分分母仍为完整题集。 部分第三代成绩缺少动作预算执行完毕的验证。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/anthropic-claude-opus-5-6",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc3-rhae-standard:anthropic-claude-sonnet-5-5-xhigh",
+    "baseline": "arc3-rhae-standard",
+    "model": "Claude Sonnet 5.5 (XHigh)",
+    "score": "24.3",
+    "date": "2026-09-28",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-3 · Standard",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/anthropic-claude-sonnet-5-5",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc3-rhae-standard:anthropic-claude-sonnet-5-6-xhigh",
+    "baseline": "arc3-rhae-standard",
+    "model": "Claude Sonnet 5.6 (XHigh)",
+    "score": "70.7",
+    "date": "2026-12-21",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-3 · Standard",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。 官方标注该配置覆盖不全，计分分母仍为完整题集。 部分第三代成绩缺少动作预算执行完毕的验证。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/anthropic-claude-sonnet-5-6",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc3-rhae-standard:deepseek-v4-1-flash-1017-max",
+    "baseline": "arc3-rhae-standard",
+    "model": "DeepSeek V4.1 Flash 1017 (Max)",
+    "score": "0.2",
+    "date": "2026-10-17",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-3 · Standard",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/deepseek-v4-1-flash-1017",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc3-rhae-standard:deepseek-v4-1-flash-1214-max",
+    "baseline": "arc3-rhae-standard",
+    "model": "DeepSeek V4.1 Flash 1214 (Max)",
+    "score": "1.2",
+    "date": "2026-12-14",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-3 · Standard",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/deepseek-v4-1-flash-1214",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc3-rhae-standard:deepseek-v4-1-flash-max",
+    "baseline": "arc3-rhae-standard",
+    "model": "DeepSeek V4.1 Flash (Max)",
+    "score": "0.9",
+    "date": "2026-09-10",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-3 · Standard",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。 官方标注该配置覆盖不全，计分分母仍为完整题集。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/deepseek-v4-1-flash",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc3-rhae-standard:google-gemini-3-8-flash-high",
+    "baseline": "arc3-rhae-standard",
+    "model": "Gemini 3.8 Flash (High)",
+    "score": "10.4",
+    "date": "2026-09-02",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-3 · Standard",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。 官方标注该配置覆盖不全，计分分母仍为完整题集。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/google-gemini-3-8-flash",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc3-rhae-standard:google-gemini-4-argon-low",
+    "baseline": "arc3-rhae-standard",
+    "model": "Gemini 4 Argon (Low)",
+    "score": "49.8",
+    "date": "2026-10-13",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-3 · Standard",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。 官方标注该配置覆盖不全，计分分母仍为完整题集。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/google-gemini-4-argon",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc3-rhae-standard:google-gemini-4-carbon-low",
+    "baseline": "arc3-rhae-standard",
+    "model": "Gemini 4 Carbon (Low)",
+    "score": "65.1",
+    "date": "2026-11-10",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-3 · Standard",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/google-gemini-4-carbon",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc3-rhae-standard:inception-mercury-3-preview-high",
+    "baseline": "arc3-rhae-standard",
+    "model": "Mercury 3 Preview (High)",
+    "score": "0.1",
+    "date": "2026-10-19",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-3 · Standard",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/inception-mercury-3-preview",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc3-rhae-standard:meta-muse-spark-open-xhigh",
+    "baseline": "arc3-rhae-standard",
+    "model": "Muse Spark Open (XHigh)",
+    "score": "0.1",
+    "date": "2026-10-15",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-3 · Standard",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/meta-muse-spark-open",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc3-rhae-standard:openai-gpt-6-1-sol-max",
+    "baseline": "arc3-rhae-standard",
+    "model": "GPT-6.1 Sol (Max)",
+    "score": "52.7",
+    "date": "2026-09-29",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-3 · Standard",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/openai-gpt-6-1-sol",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc3-rhae-standard:openai-gpt-6-2-astra-max",
+    "baseline": "arc3-rhae-standard",
+    "model": "GPT-6.2 Astra (Max)",
+    "score": "70.3",
+    "date": "2026-11-17",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-3 · Standard",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/openai-gpt-6-2-astra",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc3-rhae-standard:openai-gpt-6-2-sol-max",
+    "baseline": "arc3-rhae-standard",
+    "model": "GPT-6.2 Sol (Max)",
+    "score": "54.9",
+    "date": "2026-11-17",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-3 · Standard",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。 官方标注该配置覆盖不全，计分分母仍为完整题集。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/openai-gpt-6-2-sol",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc3-rhae-standard:openai-gpt-6-3-astra-max",
+    "baseline": "arc3-rhae-standard",
+    "model": "GPT-6.3 Astra (Max)",
+    "score": "83.0",
+    "date": "2026-12-11",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-3 · Standard",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。 官方标注该配置覆盖不全，计分分母仍为完整题集。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/openai-gpt-6-3-astra",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc3-rhae-standard:openai-gpt-6-luna-medium",
+    "baseline": "arc3-rhae-standard",
+    "model": "GPT-6 Luna (Medium)",
+    "score": "0.2",
+    "date": "2026-09-22",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-3 · Standard",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/openai-gpt-6-luna",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc3-rhae-standard:openai-gpt-6-sol-max",
+    "baseline": "arc3-rhae-standard",
+    "model": "GPT-6 Sol (Max)",
+    "score": "4.6",
+    "date": "2026-09-22",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-3 · Standard",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/openai-gpt-6-sol",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc3-rhae-standard:thinky-inkling-2-small-xhigh",
+    "baseline": "arc3-rhae-standard",
+    "model": "Inkling 2 Small (XHigh)",
+    "score": "0.3",
+    "date": "2026-11-05",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-3 · Standard",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/thinky-inkling-2-small",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "arc:arc3-rhae-standard:xai-grok-4-7-xhigh",
+    "baseline": "arc3-rhae-standard",
+    "model": "Grok 4.7 (XHigh)",
+    "score": "1.8",
+    "date": "2026-09-21",
+    "date_kind": "model_release",
+    "track": "ARC-AGI-3 · Standard",
+    "protocol": "ARC Prize 半私有榜单所选配置，推理强度见模型名。日期为模型发布日期，各配置的预算不同。 官方标注该配置覆盖不全，计分分母仍为完整题集。",
+    "evidence": "organizer",
+    "sources": [
+      "https://arcprize.org/results/xai-grok-4-7",
+      "https://arcprize.org/leaderboard"
+    ]
+  },
+  {
+    "id": "clockbench-1",
+    "baseline": "clockbench-human",
+    "model": "Claude Fable 5.2 Max",
+    "score": "87.8",
+    "date": "2026-11-28",
+    "date_kind": "retrieved",
+    "track": "官方总体榜",
+    "protocol": "官网总体榜的 180 面钟读时准确率。日期为首次检索到该分数的日期，未公布评测日。",
+    "evidence": "organizer",
+    "sources": [
+      "https://clockbench.ai/"
+    ]
+  },
+  {
+    "id": "clockbench-2",
+    "baseline": "clockbench-human",
+    "model": "Gemini 4 Carbon High",
+    "score": "85.0",
+    "date": "2026-11-28",
+    "date_kind": "retrieved",
+    "track": "官方总体榜",
+    "protocol": "官网总体榜的 180 面钟读时准确率。日期为首次检索到该分数的日期，未公布评测日。",
+    "evidence": "organizer",
+    "sources": [
+      "https://clockbench.ai/"
+    ]
+  },
+  {
+    "id": "clockbench-3",
+    "baseline": "clockbench-human",
+    "model": "GPT-6 Astra Max",
+    "score": "75.0",
+    "date": "2026-11-28",
+    "date_kind": "retrieved",
+    "track": "官方总体榜",
+    "protocol": "官网总体榜的 180 面钟读时准确率。日期为首次检索到该分数的日期，未公布评测日。",
+    "evidence": "organizer",
+    "sources": [
+      "https://clockbench.ai/"
+    ]
+  },
+  {
+    "id": "clockbench:003b1b4ac85325af67bb",
+    "baseline": "clockbench-human",
+    "model": "Gemini 3.5 Flash",
+    "score": "34.4",
+    "date": "2027-01-01",
+    "date_kind": "retrieved",
+    "track": "官方总体榜",
+    "protocol": "官网总体榜的 180 面钟读时准确率。日期为首次检索到该分数的日期，未公布评测日。",
+    "evidence": "organizer",
+    "sources": [
+      "https://clockbench.ai/"
+    ]
+  },
+  {
+    "id": "clockbench:00ec7e67f46d5ca341dc",
+    "baseline": "clockbench-human",
+    "model": "Gemini 3.8 Flash",
+    "score": "66.7",
+    "date": "2027-01-01",
+    "date_kind": "retrieved",
+    "track": "官方总体榜",
+    "protocol": "官网总体榜的 180 面钟读时准确率。日期为首次检索到该分数的日期，未公布评测日。",
+    "evidence": "organizer",
+    "sources": [
+      "https://clockbench.ai/"
+    ]
+  },
+  {
+    "id": "clockbench:18cb09e27f339afd929e",
+    "baseline": "clockbench-human",
+    "model": "Gemini 3 Pro",
+    "score": "31.1",
+    "date": "2027-01-01",
+    "date_kind": "retrieved",
+    "track": "官方总体榜",
+    "protocol": "官网总体榜的 180 面钟读时准确率。日期为首次检索到该分数的日期，未公布评测日。",
+    "evidence": "organizer",
+    "sources": [
+      "https://clockbench.ai/"
+    ]
+  },
+  {
+    "id": "clockbench:1afd3d4df415f7838aaa",
+    "baseline": "clockbench-human",
+    "model": "Gemini 4 Argon High",
+    "score": "83.3",
+    "date": "2027-01-01",
+    "date_kind": "retrieved",
+    "track": "官方总体榜",
+    "protocol": "官网总体榜的 180 面钟读时准确率。日期为首次检索到该分数的日期，未公布评测日。",
+    "evidence": "organizer",
+    "sources": [
+      "https://clockbench.ai/"
+    ]
+  },
+  {
+    "id": "clockbench:22e968a71f1cace4adb9",
+    "baseline": "clockbench-human",
+    "model": "GPT-6.3 Astra Max",
+    "score": "85",
+    "date": "2027-01-01",
+    "date_kind": "retrieved",
+    "track": "官方总体榜",
+    "protocol": "官网总体榜的 180 面钟读时准确率。日期为首次检索到该分数的日期，未公布评测日。",
+    "evidence": "organizer",
+    "sources": [
+      "https://clockbench.ai/"
+    ]
+  },
+  {
+    "id": "clockbench:287a8c8cc40d39738766",
+    "baseline": "clockbench-human",
+    "model": "Grok 4.5",
+    "score": "21.7",
+    "date": "2027-01-01",
+    "date_kind": "retrieved",
+    "track": "官方总体榜",
+    "protocol": "官网总体榜的 180 面钟读时准确率。日期为首次检索到该分数的日期，未公布评测日。",
+    "evidence": "organizer",
+    "sources": [
+      "https://clockbench.ai/"
+    ]
+  },
+  {
+    "id": "clockbench:2b24f2940df7e74c85d7",
+    "baseline": "clockbench-human",
+    "model": "GPT-4o",
+    "score": "6.7",
+    "date": "2027-01-01",
+    "date_kind": "retrieved",
+    "track": "官方总体榜",
+    "protocol": "官网总体榜的 180 面钟读时准确率。日期为首次检索到该分数的日期，未公布评测日。",
+    "evidence": "organizer",
+    "sources": [
+      "https://clockbench.ai/"
+    ]
+  },
+  {
+    "id": "clockbench:2e4558322f48b1c7b7d0",
+    "baseline": "clockbench-human",
+    "model": "Claude Opus 4.6",
+    "score": "10",
+    "date": "2027-01-01",
+    "date_kind": "retrieved",
+    "track": "官方总体榜",
+    "protocol": "官网总体榜的 180 面钟读时准确率。日期为首次检索到该分数的日期，未公布评测日。",
+    "evidence": "organizer",
+    "sources": [
+      "https://clockbench.ai/"
+    ]
+  },
+  {
+    "id": "clockbench:35d7fbe13ba9ef8b5ab7",
+    "baseline": "clockbench-human",
+    "model": "Qwen 3-VL 235B Thinking",
+    "score": "14.4",
+    "date": "2027-01-01",
+    "date_kind": "retrieved",
+    "track": "官方总体榜",
+    "protocol": "官网总体榜的 180 面钟读时准确率。日期为首次检索到该分数的日期，未公布评测日。",
+    "evidence": "organizer",
+    "sources": [
+      "https://clockbench.ai/"
+    ]
+  },
+  {
+    "id": "clockbench:41bf930a4d6b6f7abeb7",
+    "baseline": "clockbench-human",
+    "model": "Gemini 3.1 Pro",
+    "score": "32.2",
+    "date": "2027-01-01",
+    "date_kind": "retrieved",
+    "track": "官方总体榜",
+    "protocol": "官网总体榜的 180 面钟读时准确率。日期为首次检索到该分数的日期，未公布评测日。",
+    "evidence": "organizer",
+    "sources": [
+      "https://clockbench.ai/"
+    ]
+  },
+  {
+    "id": "clockbench:444b510bd64c0cbc94da",
+    "baseline": "clockbench-human",
+    "model": "GPT-5.6 Sol Max",
+    "score": "68.3",
+    "date": "2027-01-01",
+    "date_kind": "retrieved",
+    "track": "官方总体榜",
+    "protocol": "官网总体榜的 180 面钟读时准确率。日期为首次检索到该分数的日期，未公布评测日。",
+    "evidence": "organizer",
+    "sources": [
+      "https://clockbench.ai/"
+    ]
+  },
+  {
+    "id": "clockbench:45352786b54d0c962904",
+    "baseline": "clockbench-human",
+    "model": "GPT-6.1 Sol Max",
+    "score": "74.4",
+    "date": "2027-01-01",
+    "date_kind": "retrieved",
+    "track": "官方总体榜",
+    "protocol": "官网总体榜的 180 面钟读时准确率。日期为首次检索到该分数的日期，未公布评测日。",
+    "evidence": "organizer",
+    "sources": [
+      "https://clockbench.ai/"
+    ]
+  },
+  {
+    "id": "clockbench:4a5763dd759ae9a84cbf",
+    "baseline": "clockbench-human",
+    "model": "GPT-5 High",
+    "score": "11.1",
+    "date": "2027-01-01",
+    "date_kind": "retrieved",
+    "track": "官方总体榜",
+    "protocol": "官网总体榜的 180 面钟读时准确率。日期为首次检索到该分数的日期，未公布评测日。",
+    "evidence": "organizer",
+    "sources": [
+      "https://clockbench.ai/"
+    ]
+  },
+  {
+    "id": "clockbench:58a18bef9af72aae577c",
+    "baseline": "clockbench-human",
+    "model": "GPT-5.4 High",
+    "score": "50.6",
+    "date": "2027-01-01",
+    "date_kind": "retrieved",
+    "track": "官方总体榜",
+    "protocol": "官网总体榜的 180 面钟读时准确率。日期为首次检索到该分数的日期，未公布评测日。",
+    "evidence": "organizer",
+    "sources": [
+      "https://clockbench.ai/"
+    ]
+  },
+  {
+    "id": "clockbench:59d04ea1acf4d8afceab",
+    "baseline": "clockbench-human",
+    "model": "Claude Opus 5.6 Max",
+    "score": "96.1",
+    "date": "2027-01-01",
+    "date_kind": "retrieved",
+    "track": "官方总体榜",
+    "protocol": "官网总体榜的 180 面钟读时准确率。日期为首次检索到该分数的日期，未公布评测日。",
+    "evidence": "organizer",
+    "sources": [
+      "https://clockbench.ai/"
+    ]
+  },
+  {
+    "id": "clockbench:5a3445d14cd0da469550",
+    "baseline": "clockbench-human",
+    "model": "o3 Pro",
+    "score": "14.4",
+    "date": "2027-01-01",
+    "date_kind": "retrieved",
+    "track": "官方总体榜",
+    "protocol": "官网总体榜的 180 面钟读时准确率。日期为首次检索到该分数的日期，未公布评测日。",
+    "evidence": "organizer",
+    "sources": [
+      "https://clockbench.ai/"
+    ]
+  },
+  {
+    "id": "clockbench:5fe87bdda6a6d7752949",
+    "baseline": "clockbench-human",
+    "model": "GPT-5 Nano",
+    "score": "3.9",
+    "date": "2027-01-01",
+    "date_kind": "retrieved",
+    "track": "官方总体榜",
+    "protocol": "官网总体榜的 180 面钟读时准确率。日期为首次检索到该分数的日期，未公布评测日。",
+    "evidence": "organizer",
+    "sources": [
+      "https://clockbench.ai/"
+    ]
+  },
+  {
+    "id": "clockbench:603d77875a6a81702f0c",
+    "baseline": "clockbench-human",
+    "model": "GPT-5.5 High",
+    "score": "46.1",
+    "date": "2027-01-01",
+    "date_kind": "retrieved",
+    "track": "官方总体榜",
+    "protocol": "官网总体榜的 180 面钟读时准确率。日期为首次检索到该分数的日期，未公布评测日。",
+    "evidence": "organizer",
+    "sources": [
+      "https://clockbench.ai/"
+    ]
+  },
+  {
+    "id": "clockbench:604e33745e01c1cfbe03",
+    "baseline": "clockbench-human",
+    "model": "Claude Fable 5.1 Max",
+    "score": "59.4",
+    "date": "2027-01-01",
+    "date_kind": "retrieved",
+    "track": "官方总体榜",
+    "protocol": "官网总体榜的 180 面钟读时准确率。日期为首次检索到该分数的日期，未公布评测日。",
+    "evidence": "organizer",
+    "sources": [
+      "https://clockbench.ai/"
+    ]
+  },
+  {
+    "id": "clockbench:630d975778063471bfc6",
+    "baseline": "clockbench-human",
+    "model": "Qwen 3-VL 235B Instruct",
+    "score": "39.4",
+    "date": "2027-01-01",
+    "date_kind": "retrieved",
+    "track": "官方总体榜",
+    "protocol": "官网总体榜的 180 面钟读时准确率。日期为首次检索到该分数的日期，未公布评测日。",
+    "evidence": "organizer",
+    "sources": [
+      "https://clockbench.ai/"
+    ]
+  },
+  {
+    "id": "clockbench:6bbe9d11dc1734262078",
+    "baseline": "clockbench-human",
+    "model": "Qwen 2.5-VL 72B",
+    "score": "6.1",
+    "date": "2027-01-01",
+    "date_kind": "retrieved",
+    "track": "官方总体榜",
+    "protocol": "官网总体榜的 180 面钟读时准确率。日期为首次检索到该分数的日期，未公布评测日。",
+    "evidence": "organizer",
+    "sources": [
+      "https://clockbench.ai/"
+    ]
+  },
+  {
+    "id": "clockbench:73f2500f18d998cba595",
+    "baseline": "clockbench-human",
+    "model": "GPT-5.2 High",
+    "score": "15.6",
+    "date": "2027-01-01",
+    "date_kind": "retrieved",
+    "track": "官方总体榜",
+    "protocol": "官网总体榜的 180 面钟读时准确率。日期为首次检索到该分数的日期，未公布评测日。",
+    "evidence": "organizer",
+    "sources": [
+      "https://clockbench.ai/"
+    ]
+  },
+  {
+    "id": "clockbench:79b490e981f5bae5b52e",
+    "baseline": "clockbench-human",
+    "model": "Mistral Medium 3.1",
+    "score": "10.6",
+    "date": "2027-01-01",
+    "date_kind": "retrieved",
+    "track": "官方总体榜",
+    "protocol": "官网总体榜的 180 面钟读时准确率。日期为首次检索到该分数的日期，未公布评测日。",
+    "evidence": "organizer",
+    "sources": [
+      "https://clockbench.ai/"
+    ]
+  },
+  {
+    "id": "clockbench:7d302f3fe99fd4c51946",
+    "baseline": "clockbench-human",
+    "model": "GPT-5 Mini",
+    "score": "8.9",
+    "date": "2027-01-01",
+    "date_kind": "retrieved",
+    "track": "官方总体榜",
+    "protocol": "官网总体榜的 180 面钟读时准确率。日期为首次检索到该分数的日期，未公布评测日。",
+    "evidence": "organizer",
+    "sources": [
+      "https://clockbench.ai/"
+    ]
+  },
+  {
+    "id": "clockbench:80691c6883abd8d67858",
+    "baseline": "clockbench-human",
+    "model": "Claude Sonnet 4.5",
+    "score": "7.8",
+    "date": "2027-01-01",
+    "date_kind": "retrieved",
+    "track": "官方总体榜",
+    "protocol": "官网总体榜的 180 面钟读时准确率。日期为首次检索到该分数的日期，未公布评测日。",
+    "evidence": "organizer",
+    "sources": [
+      "https://clockbench.ai/"
+    ]
+  },
+  {
+    "id": "clockbench:90d95f0328a76ba1e468",
+    "baseline": "clockbench-human",
+    "model": "Claude Fable 5",
+    "score": "37.2",
+    "date": "2027-01-01",
+    "date_kind": "retrieved",
+    "track": "官方总体榜",
+    "protocol": "官网总体榜的 180 面钟读时准确率。日期为首次检索到该分数的日期，未公布评测日。",
+    "evidence": "organizer",
+    "sources": [
+      "https://clockbench.ai/"
+    ]
+  },
+  {
+    "id": "clockbench:9a7aca60caedc7299d09",
+    "baseline": "clockbench-human",
+    "model": "Claude Opus 5.5 Max",
+    "score": "77.2",
+    "date": "2027-01-01",
+    "date_kind": "retrieved",
+    "track": "官方总体榜",
+    "protocol": "官网总体榜的 180 面钟读时准确率。日期为首次检索到该分数的日期，未公布评测日。",
+    "evidence": "organizer",
+    "sources": [
+      "https://clockbench.ai/"
+    ]
+  },
+  {
+    "id": "clockbench:a865de6d5733cc02787f",
+    "baseline": "clockbench-human",
+    "model": "Gemini 2.5 Pro",
+    "score": "18.9",
+    "date": "2027-01-01",
+    "date_kind": "retrieved",
+    "track": "官方总体榜",
+    "protocol": "官网总体榜的 180 面钟读时准确率。日期为首次检索到该分数的日期，未公布评测日。",
+    "evidence": "organizer",
+    "sources": [
+      "https://clockbench.ai/"
+    ]
+  },
+  {
+    "id": "clockbench:bd1d1d8f13acdd53787f",
+    "baseline": "clockbench-human",
+    "model": "Claude Opus 4.7",
+    "score": "15",
+    "date": "2027-01-01",
+    "date_kind": "retrieved",
+    "track": "官方总体榜",
+    "protocol": "官网总体榜的 180 面钟读时准确率。日期为首次检索到该分数的日期，未公布评测日。",
+    "evidence": "organizer",
+    "sources": [
+      "https://clockbench.ai/"
+    ]
+  },
+  {
+    "id": "clockbench:bd6f6012ef4740d395d7",
+    "baseline": "clockbench-human",
+    "model": "Gemini Robotics ER 1.5",
+    "score": "15",
+    "date": "2027-01-01",
+    "date_kind": "retrieved",
+    "track": "官方总体榜",
+    "protocol": "官网总体榜的 180 面钟读时准确率。日期为首次检索到该分数的日期，未公布评测日。",
+    "evidence": "organizer",
+    "sources": [
+      "https://clockbench.ai/"
+    ]
+  },
+  {
+    "id": "clockbench:d719d9db5549efe7360e",
+    "baseline": "clockbench-human",
+    "model": "Gemini 3.7 Flash",
+    "score": "53.3",
+    "date": "2027-01-01",
+    "date_kind": "retrieved",
+    "track": "官方总体榜",
+    "protocol": "官网总体榜的 180 面钟读时准确率。日期为首次检索到该分数的日期，未公布评测日。",
+    "evidence": "organizer",
+    "sources": [
+      "https://clockbench.ai/"
+    ]
+  },
+  {
+    "id": "clockbench:dad0efabaf5a3f6ea414",
+    "baseline": "clockbench-human",
+    "model": "Claude Opus 4.1",
+    "score": "8.9",
+    "date": "2027-01-01",
+    "date_kind": "retrieved",
+    "track": "官方总体榜",
+    "protocol": "官网总体榜的 180 面钟读时准确率。日期为首次检索到该分数的日期，未公布评测日。",
+    "evidence": "organizer",
+    "sources": [
+      "https://clockbench.ai/"
+    ]
+  },
+  {
+    "id": "clockbench:df1b15fb1e064019f048",
+    "baseline": "clockbench-human",
+    "model": "Claude Sonnet 4",
+    "score": "6.7",
+    "date": "2027-01-01",
+    "date_kind": "retrieved",
+    "track": "官方总体榜",
+    "protocol": "官网总体榜的 180 面钟读时准确率。日期为首次检索到该分数的日期，未公布评测日。",
+    "evidence": "organizer",
+    "sources": [
+      "https://clockbench.ai/"
+    ]
+  },
+  {
+    "id": "clockbench:e92ad11c4847080ffafb",
+    "baseline": "clockbench-human",
+    "model": "Grok 4 Fast",
+    "score": "3.3",
+    "date": "2027-01-01",
+    "date_kind": "retrieved",
+    "track": "官方总体榜",
+    "protocol": "官网总体榜的 180 面钟读时准确率。日期为首次检索到该分数的日期，未公布评测日。",
+    "evidence": "organizer",
+    "sources": [
+      "https://clockbench.ai/"
+    ]
+  },
+  {
+    "id": "clockbench:e95e4ba369b14bafa145",
+    "baseline": "clockbench-human",
+    "model": "Grok 4.6",
+    "score": "20",
+    "date": "2027-01-01",
+    "date_kind": "retrieved",
+    "track": "官方总体榜",
+    "protocol": "官网总体榜的 180 面钟读时准确率。日期为首次检索到该分数的日期，未公布评测日。",
+    "evidence": "organizer",
+    "sources": [
+      "https://clockbench.ai/"
+    ]
+  },
+  {
+    "id": "clockbench:ee0da4a384bde947a08a",
+    "baseline": "clockbench-human",
+    "model": "o3 High",
+    "score": "12.2",
+    "date": "2027-01-01",
+    "date_kind": "retrieved",
+    "track": "官方总体榜",
+    "protocol": "官网总体榜的 180 面钟读时准确率。日期为首次检索到该分数的日期，未公布评测日。",
+    "evidence": "organizer",
+    "sources": [
+      "https://clockbench.ai/"
+    ]
+  },
+  {
+    "id": "clockbench:ef49686d1fdb0d90a54a",
+    "baseline": "clockbench-human",
+    "model": "GPT-5 Pro",
+    "score": "11.1",
+    "date": "2027-01-01",
+    "date_kind": "retrieved",
+    "track": "官方总体榜",
+    "protocol": "官网总体榜的 180 面钟读时准确率。日期为首次检索到该分数的日期，未公布评测日。",
+    "evidence": "organizer",
+    "sources": [
+      "https://clockbench.ai/"
+    ]
+  },
+  {
+    "id": "clockbench:f4da5ffe7ce16286327b",
+    "baseline": "clockbench-human",
+    "model": "Claude Opus 5 Max",
+    "score": "65.5",
+    "date": "2027-01-01",
+    "date_kind": "retrieved",
+    "track": "官方总体榜",
+    "protocol": "官网总体榜的 180 面钟读时准确率。日期为首次检索到该分数的日期，未公布评测日。",
+    "evidence": "organizer",
+    "sources": [
+      "https://clockbench.ai/"
+    ]
+  },
+  {
+    "id": "clockbench:fd1d30bb975198605c7d",
+    "baseline": "clockbench-human",
+    "model": "Muse Spark 1.3",
+    "score": "42.2",
+    "date": "2027-01-01",
+    "date_kind": "retrieved",
+    "track": "官方总体榜",
+    "protocol": "官网总体榜的 180 面钟读时准确率。日期为首次检索到该分数的日期，未公布评测日。",
+    "evidence": "organizer",
+    "sources": [
+      "https://clockbench.ai/"
+    ]
+  },
+  {
+    "id": "clockbench:ff01a205768ce8bdd51c",
+    "baseline": "clockbench-human",
+    "model": "Gemini 2.5 Flash",
+    "score": "11.1",
+    "date": "2027-01-01",
+    "date_kind": "retrieved",
+    "track": "官方总体榜",
+    "protocol": "官网总体榜的 180 面钟读时准确率。日期为首次检索到该分数的日期，未公布评测日。",
+    "evidence": "organizer",
+    "sources": [
+      "https://clockbench.ai/"
+    ]
+  },
+  {
     "id": "frontiermath-open-20261128",
     "baseline": "frontiermath-open-ai-solved",
     "model": "Epoch AI 题库统计",
@@ -90,7 +2147,7 @@
   {
     "id": "simplebench:rec3Wopwym5wv8br0",
     "baseline": "simplebench-mcq",
-    "model": "Claude Sonnet 4.5 (59k thinking)",
+    "model": "Claude Sonnet 4.5 (unknown thinking)",
     "score": "54.3",
     "date": "2025-09-29",
     "date_kind": "model_release",
@@ -285,7 +2342,7 @@
   {
     "id": "simplebench:recAkNOio9nZhF4CL",
     "baseline": "simplebench-mcq",
-    "model": "Claude Sonnet 4 (12k thinking)",
+    "model": "Claude Sonnet 4 (unknown thinking)",
     "score": "45.5",
     "date": "2025-05-22",
     "date_kind": "model_release",
@@ -1710,7 +3767,7 @@
   {
     "id": "simplebench:recopfv8laJSj5Q6H",
     "baseline": "simplebench-mcq",
-    "model": "Claude 3.7 Sonnet (64k thinking)",
+    "model": "Claude 3.7 Sonnet (unknown thinking)",
     "score": "46.4",
     "date": "2025-02-24",
     "date_kind": "model_release",

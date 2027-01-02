@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Tracking narrow, public AI tests against human baselines—so we can see real progress clearly without losing sight of what belongs to people.">
+  <meta name="description" content="Explore global AI evaluations, human samples and contest cutoffs. Trace each score to its test conditions and sources.">
   <meta property="og:title" content="Where AI meets human benchmarks · Create with Hao">
-  <meta property="og:description" content="79 public AI benchmarks audited against primary sources—separating verified progress from hype, and showing what stays unmistakably human.">
+  <meta property="og:description" content="Explore global AI evaluations, human samples and contest cutoffs. Trace every score to the test, conditions and source.">
   <meta property="og:image" content="https://createwithhao.github.io/research-ai-human-benchmark-tracker/social-preview.png">
   <meta name="twitter:card" content="summary_large_image">
   <title>Where AI meets human benchmarks | Create with Hao</title>
@@ -20,15 +20,17 @@
   </script>
   <link rel="stylesheet" href="dashboard.css">
   <script src="i18n.js" defer></script>
+  <script src="evidence.js" defer></script>
   <script src="trend.js" defer></script>
   <script src="dashboard.js" defer></script>
 </head>
 <body>
   <header class="topbar">
     <div class="wrap topbar-inner">
-      <a class="brand" href="./">
+      <a class="brand" href="#top">
         <span aria-hidden="true" class="brand-mark"><i></i><i></i><i></i></span>
         <span class="brand-text" data-text="brandName">AI Benchmarks | Create with Hao</span>
+        <span class="brand-short" data-text="brandShort">AI Benchmarks</span>
       </a>
       <div class="topbar-actions">
         <button id="theme" type="button" class="icon-button" data-aria="themeToDark" aria-label="Switch to dark mode">
@@ -36,40 +38,55 @@
           <svg class="icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
         </button>
         <button id="language" type="button" class="language" lang="zh-CN" data-aria="language" aria-label="Switch to Chinese">中文</button>
+        <button id="menu" class="icon-button" type="button" aria-controls="nav-links" aria-expanded="false" data-aria="nav" aria-label="Page navigation">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16 M4 12h16 M4 18h16"/></svg>
+        </button>
       </div>
-      <nav aria-label="Page navigation" data-aria="nav">
+      <nav id="nav-links" aria-label="Page navigation" data-aria="nav">
         <a href="#trend" data-text="trends">Trends</a>
+        <a href="#conditions" data-text="conditions">Comparisons</a>
         <a href="#catalog" data-text="catalog">Benchmarks</a>
         <a href="#results" data-text="recordsNav">Records</a>
+        <a href="#guide" data-text="guideNav">Guide</a>
         <a href="#method" data-text="method">Method</a>
         <a href="https://github.com/CreateWithHao/research-ai-human-benchmark-tracker" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
     </div>
   </header>
 
-  <main class="wrap">
+  <main class="wrap" id="top">
     <header class="intro">
       <h1><span data-text="heroLead">Where AI meets</span> <span class="hero-subject" data-text="heroSubject">human benchmarks</span></h1>
-      <p data-text="intro">Tracking narrow, public tests against human baselines—so we can see real progress clearly without losing sight of what belongs to people.</p>
+      <p data-text="intro">Compare AI scores with human samples and contest cutoffs. Check the evidence behind each result.</p>
     </header>
 
-    <section class="metrics" aria-label="Coverage summary" data-aria="overview">
-      <button type="button" class="metric-card" id="metric-projects">
-        <strong id="project-count">—</strong>
-        <span data-text="benchmarkCount">Benchmarks tracked</span>
-      </button>
-      <button type="button" class="metric-card metric-mean" id="metric-mean">
-        <strong id="mean-count">—</strong>
-        <span data-text="meanCount">Scores above human mean</span>
-      </button>
-      <button type="button" class="metric-card metric-gold" id="metric-gold">
-        <strong id="gold-count">—</strong>
-        <span data-text="goldCount">Scores at gold level</span>
-      </button>
-      <button type="button" class="metric-card" id="metric-recent">
-        <strong id="last-date">—</strong>
-        <span data-text="recent">Latest observation</span>
-      </button>
+    <section class="overview" data-aria="overview" aria-label="Coverage summary">
+      <div class="metrics">
+        <button type="button" class="metric-card" data-group="all">
+          <strong id="project-count">—</strong>
+          <span data-text="benchmarkCount">Benchmarks tracked</span>
+          <small id="total-observations"></small>
+        </button>
+        <button type="button" class="metric-card" data-group="passed">
+          <strong id="passed-count">—</strong>
+          <span data-text="groupPassed">Threshold reached</span>
+          <small id="passed-summary"></small>
+        </button>
+        <button type="button" class="metric-card" data-group="pending">
+          <strong id="pending-count">—</strong>
+          <span data-text="groupPending">Threshold unmet</span>
+          <small data-text="pendingSummary">No pass recorded</small>
+        </button>
+        <button type="button" class="metric-card" data-group="context">
+          <strong id="context-count">—</strong>
+          <span data-text="groupContext">Context only</span>
+          <small data-text="contextSummary">No matched threshold</small>
+        </button>
+      </div>
+      <div class="counts overview-links">
+        <p id="overview-note"></p>
+        <button type="button" class="text-button" id="inspect-thresholds" hidden></button>
+      </div>
     </section>
 
     <section class="surface trend" id="trend" aria-labelledby="trend-heading">
@@ -79,17 +96,41 @@
           <p id="chart-caption" data-text="loading">Loading benchmark data…</p>
         </div>
         <div class="segments" role="group" aria-label="Chart metric" data-aria="chartModes">
-          <button type="button" id="reference-mode" aria-pressed="true" data-text="referenceMode">Human &amp; medal benchmarks</button>
+          <button type="button" id="overview-mode" aria-pressed="true" data-text="overviewMode">Overview</button>
+          <button type="button" id="reference-mode" aria-pressed="false" data-text="referenceMode">Mean &amp; gold</button>
+          <button type="button" id="background-mode" aria-pressed="false" data-text="backgroundMode">Context</button>
           <button type="button" id="task-mode" aria-pressed="false" data-text="taskMode">Task scores</button>
-          <button type="button" id="open-mode" aria-pressed="false" data-text="openMode">Open problems</button>
+          <button type="button" id="open-mode" aria-pressed="false" data-text="openMode">Open tasks</button>
         </div>
       </div>
 
+      <div class="series-controls" id="series-controls">
+        <div class="series-presets">
+          <div class="segments" id="featured-sizes" role="group" data-aria="featuredSize" aria-label="Featured benchmarks">
+            <button type="button" id="featured" data-text="featured" data-aria="resetFeatured" aria-pressed="true">Featured</button>
+            <button type="button" data-size="5" aria-pressed="false">5</button>
+            <button type="button" data-size="9" aria-pressed="false">9</button>
+            <button type="button" data-size="12" aria-pressed="false">12</button>
+          </div>
+          <button type="button" class="pill-action" id="all-series" aria-pressed="false" data-text="showAll">Show all</button>
+        </div>
+        <div class="series-lookup">
+          <input type="search" id="series-search" data-placeholder="findSeries" data-aria="findSeries" aria-controls="legend" autocomplete="off">
+          <button type="button" class="text-button" id="legend-expand" aria-expanded="false" aria-controls="series-options">All benchmarks</button>
+        </div>
+      </div>
+      <div id="series-options" hidden>
+        <div class="legend-domains" id="legend-domains" role="group" aria-label="Filter chart by field" data-aria="chartDomainFilter" hidden></div>
+        <div class="legend" id="legend" aria-label="Benchmark chart filters" data-aria="filters"></div>
+        <p class="chart-note" id="series-empty" role="status" data-text="noSeries" hidden>No matching benchmarks</p>
+      </div>
       <div class="chart-toolbar">
         <div class="plot-key" id="plot-key">
           <span id="reference-key"><i class="key-reference" aria-hidden="true"></i><span id="reference-label" data-text="refLine">100 = reference</span></span>
-          <span id="below-key"><i class="key-below" aria-hidden="true"></i><span data-text="belowLine">Threshold not passed</span></span>
-          <span><i class="key-changed" aria-hidden="true"></i><span data-text="changedLine">Protocol or edition changed</span></span>
+          <span id="below-key"><i class="key-below" aria-hidden="true">▲</i><span data-text="belowLine">Threshold not passed</span></span>
+          <span id="muted-key" hidden><i class="key-muted" aria-hidden="true"></i><span data-text="mutedSeries">Other scores</span></span>
+          <span id="background-key"><i class="key-background" aria-hidden="true"></i><span data-text="dottedLine">Context only</span></span>
+          <span id="changed-key"><i class="key-changed" aria-hidden="true"></i><span data-text="changedLine">Protocol or edition changed</span></span>
           <span><i class="key-hollow" aria-hidden="true"></i><span data-text="retrievedLine">Snapshot date</span></span>
         </div>
         <div class="chart-controls">
@@ -102,9 +143,11 @@
           <label class="period"><span data-text="time">Time</span>
             <select id="period">
               <option value="0" data-text="allYears">All years</option>
+              <option value="2010" data-year>Since 2010</option>
               <option value="2020" data-year>Since 2020</option>
               <option value="2024" data-year>Since 2024</option>
-              <option id="latest-period" value="2026" data-year>Since 2026</option>
+              <option value="2025" data-year>Since 2025</option>
+              <option value="2026" data-year>Since 2026</option>
             </select>
           </label>
         </div>
@@ -114,51 +157,96 @@
 
       <div class="plot-wrap is-loading" id="plot-wrap">
         <div class="plot-skeleton" id="plot-skeleton" aria-hidden="true"></div>
-        <canvas id="plot" role="img" aria-label="AI benchmark trend chart" aria-describedby="chart-caption scale-note chart-note" data-text="accessibleScores">Scores and sources are listed below.</canvas>
+        <canvas id="plot" role="img" aria-label="AI benchmark trend chart" aria-describedby="chart-caption scale-note series-note chart-note" data-text="accessibleScores">Scores and sources are listed below.</canvas>
         <div id="plot-tip" class="plot-tip" hidden aria-hidden="true"></div>
       </div>
 
-      <div id="chart-detail" class="chart-detail" hidden></div>
+      <div id="point-strip" class="point-strip" data-aria="pointStrip" role="group" aria-label="Highlight the latest plotted observation by benchmark"></div>
+      <p class="chart-note" id="series-note" hidden></p>
+      <div id="point-picker" class="period" hidden>
+        <label for="point-select" data-text="pointPicker">Inspect any plotted score</label>
+        <select id="point-project" data-aria="chooseBenchmark" aria-label="Choose benchmark" hidden></select>
+        <select id="point-select"></select>
+      </div>
+      <div id="chart-detail" class="chart-detail" aria-live="polite" hidden></div>
 
       <div class="legend-tools">
         <span id="legend-count" role="status"></span>
         <div class="legend-actions">
-          <button type="button" class="pill-action" id="featured" aria-pressed="true" data-text="featured">Featured</button>
-          <button type="button" class="pill-action" id="all-series" aria-pressed="false" data-text="showAll">Show all</button>
           <button type="button" class="text-button" id="clear-series" data-text="clear">Clear</button>
-          <button type="button" class="text-button" id="legend-expand" aria-expanded="false" aria-controls="legend">All benchmarks</button>
+          <button type="button" class="text-button share" data-section="trend" data-text="copyView">Copy link</button>
         </div>
       </div>
 
-      <div class="legend-domains" id="legend-domains" role="group" aria-label="Filter chart by field" data-aria="chartDomainFilter" hidden></div>
-
-      <div class="legend-wrap" id="legend-wrap">
-        <div class="legend" id="legend" aria-label="Benchmark chart filters" data-aria="filters"></div>
-      </div>
-
       <p class="chart-note" id="plot-coverage"></p>
-      <p class="chart-note" id="chart-note" data-text="chartNote">Competition curves can use exam editions, including retrospective evaluations. Some datasets compare models by release date. Hover or tap a point for date type and source details.</p>
+      <p class="chart-note" id="chart-note" data-text="chartNote">Contest years include retrospective tests. Other dates may refer to a model release or paper version. Select a point to inspect the date and protocol. Dense leaderboards show annual bests.</p>
       <p class="chart-note"><a href="#beyond" data-text="beyondLink">What these tests don’t measure →</a></p>
+    </section>
+
+    <section class="surface" id="conditions" aria-labelledby="conditions-heading">
+      <div class="section-header">
+        <div>
+          <h2 id="conditions-heading" data-text="conditionsHeading">How much does the setup matter?</h2>
+          <p data-text="conditionsIntro">Compare the same models within one study, model provider report or official data release. Select any score to inspect its source.</p>
+        </div>
+        <div class="exports">
+          <label class="period"><span data-text="caseStudy">Example</span><select id="case"></select></label>
+          <button type="button" class="text-button share" data-section="conditions" data-text="copyView">Copy link</button>
+        </div>
+      </div>
+      <div id="case-columns" class="exports" hidden>
+        <label class="period"><span data-text="leftColumn">Left</span><select id="case-left"></select></label>
+        <label class="period"><span data-text="rightColumn">Right</span><select id="case-right"></select></label>
+      </div>
+      <div id="case-body" aria-live="polite"></div>
     </section>
 
     <section class="surface" id="catalog" aria-labelledby="catalog-heading">
       <div class="section-header">
         <div><h2 id="catalog-heading" data-text="catalog">Benchmarks</h2><p id="catalog-caption"></p></div>
+        <div class="exports">
+          <button type="button" class="text-button" id="reset-catalog" data-text="resetFilters">Reset filters</button>
+          <button type="button" class="outline-button share" data-section="catalog" data-text="copyView">Copy link</button>
+        </div>
       </div>
+      <div id="group-filters" class="legend-domains" role="group" data-aria="outcomeFilter" aria-label="Filter benchmarks by outcome"></div>
       <div class="fields catalog-fields">
         <label><span data-text="area">Field</span><select id="category"><option value="" data-text="allAreas">All fields</option></select></label>
-        <label><span data-text="searchProject">Find a benchmark</span><input type="search" id="catalog-search" placeholder="Name, field, or abbreviation" data-placeholder="projectPlaceholder"></label>
+        <label><span data-text="contextLabel">Regional context</span><select id="context"><option value="" data-text="allContexts">All contexts</option></select></label>
+        <label><span data-text="searchProject">Find a benchmark</span><input type="search" id="catalog-search" placeholder="Name, task or language" data-placeholder="projectPlaceholder"></label>
       </div>
-      <p class="counts" id="catalog-count" role="status"></p>
+      <p class="chart-note" data-text="contextHint">Region refers to the task or dataset. It does not indicate where the model was built.</p>
+      <div class="record-tools">
+        <p class="counts" id="catalog-count" role="status"></p>
+        <div class="exports">
+          <label class="period"><span data-text="sortBy">Sort by</span>
+            <select id="catalog-order">
+              <option value="featured" data-text="featured">Featured</option>
+              <option value="date" data-text="byDate">Latest record</option>
+              <option value="name" data-text="byName">Name</option>
+            </select>
+          </label>
+          <button type="button" id="inspect-selection" class="text-button">View matching scores</button>
+        </div>
+      </div>
       <div class="project-grid" id="catalog-list"></div>
       <button type="button" class="outline-button" id="more-projects" hidden data-text="moreProjects">Show more benchmarks</button>
     </section>
 
     <section class="surface" id="results" aria-labelledby="results-heading">
       <div class="section-header">
-        <div><h2 id="results-heading" data-text="records">Score records</h2><p data-text="recordsIntro">Open a record to see the score, reference and original sources.</p></div>
-        <div class="exports"><a class="outline-button" href="results.csv" download>CSV</a><a class="outline-button" href="results.json" download>JSON</a></div>
+        <div><h2 id="results-heading" data-text="records">Score records</h2><p data-text="recordsIntro">Choose a benchmark to filter its editions. Expand a result for the protocol and sources.</p></div>
+        <div class="exports">
+          <button type="button" class="text-button" id="reset-records" data-text="resetFilters">Reset filters</button>
+          <button type="button" class="outline-button share" data-section="results" data-text="copyView">Copy link</button>
+        </div>
       </div>
+      <div class="record-scopes">
+        <label class="scope-toggle"><input type="checkbox" id="catalog-scope"><span id="scope-label">Limit to matching benchmarks</span></label>
+        <label class="scope-toggle"><input type="checkbox" id="threshold-best" aria-describedby="threshold-hint"><span data-text="onePerThreshold">Best score per threshold</span></label>
+      </div>
+      <p class="chart-note" id="threshold-hint" data-text="thresholdHint" hidden>Within the selected sources and search results, take one best score per human mean or gold cutoff, then filter by result. Ties use the most recent record.</p>
+      <div class="threshold-totals" id="threshold-totals" aria-live="polite" hidden></div>
       <div class="fields record-fields">
         <label><span data-text="project">Benchmark</span><select id="record-project"><option value="" data-text="allProjects">All benchmarks</option></select></label>
         <label><span data-text="status">Result</span>
@@ -168,33 +256,72 @@
             <option value="above_human_mean" data-text="above_human_mean">Above human mean</option>
             <option value="gold_standard" data-text="gold_standard">At gold level</option>
             <option value="reference_only" data-text="reference_only">Reference observation</option>
-            <option value="threshold_not_met" data-text="threshold_not_met">Below threshold</option>
+            <option value="threshold_not_met" data-text="threshold_not_met">Threshold unmet</option>
           </select>
         </label>
+        <label><span data-text="referenceType">Reference type</span><select id="basis">
+          <option value="" data-text="allReferences">All reference types</option>
+          <option value="human_mean" data-text="human_mean">Human sample mean</option>
+          <option value="gold_cutoff" data-text="gold_cutoff">Gold-medal cutoff</option>
+          <option value="human_reference" data-text="human_reference">Other human reference</option>
+          <option value="task_maximum" data-text="task_maximum">Maximum score</option>
+          <option value="raw_metric" data-text="raw_metric">Raw metric</option>
+        </select></label>
+        <label><span data-text="evidence">Evidence</span><select id="evidence">
+          <option value="" data-text="allSources">All sources</option>
+          <option value="exclude_provider" data-text="excludeProvider">Exclude provider reports</option>
+          <option value="study" data-text="study">Research paper</option>
+          <option value="organizer" data-text="organizer">Benchmark organizer</option>
+          <option value="provider" data-text="provider">Model provider report</option>
+          <option value="archived_leaderboard" data-text="archived_leaderboard">Archived leaderboard</option>
+          <option value="external_grading" data-text="external_grading">External grading disclosed by publisher</option>
+        </select></label>
+        <label id="baseline-filter" hidden><span data-text="versionMetric">Edition and metric</span><select id="record-baseline"></select></label>
         <label><span data-text="search">Search</span><input id="search" type="search" placeholder="Model, metric, or year" data-placeholder="recordPlaceholder"></label>
       </div>
-      <p class="counts" id="record-count" role="status"></p>
+      <div class="record-tools">
+        <p class="counts" id="record-count" role="status"></p>
+        <div class="exports">
+          <span id="download-scope"></span>
+          <button class="outline-button" id="download-csv" type="button">CSV</button>
+          <button class="outline-button" id="download-json" type="button">JSON</button>
+        </div>
+      </div>
       <div id="records"></div>
       <button type="button" class="outline-button" id="more-records" hidden data-text="moreRecords">Show more observations</button>
+    </section>
+
+    <section class="surface" id="guide" aria-labelledby="guide-heading">
+      <div class="section-header">
+        <div>
+          <h2 id="guide-heading" data-text="guideHeading">Which evaluation fits the question?</h2>
+          <p data-text="guideIntro">A guide to platforms, studies and tools. Links here do not add to benchmark or score counts.</p>
+        </div>
+      </div>
+      <div class="guide-grid" id="guide-list"></div>
     </section>
 
     <section class="surface method" id="method" aria-labelledby="method-heading">
       <h2 id="method-heading" data-text="readChart">How to read the chart</h2>
       <aside class="beyond-card" id="beyond" aria-labelledby="beyond-heading">
         <h3 id="beyond-heading" data-text="beyondTitle">Beyond the scoreboard</h3>
-        <p data-text="beyondBody">A benchmark only measures what can be graded on a bounded test. When a model passes a human average or reaches a contest gold line, it tells us something real about that specific exam—not about human worth, lived judgment, care, or the courage to ask a question nobody has graded yet. We track these numbers honestly so we can worry less about headlines, and spend more of our energy on the creative work that remains unmistakably human.</p>
+        <p data-text="beyondBody">A program can pass tests and still leave a developer with hours of review. A medical exam can measure knowledge while leaving patient care unexamined. When a score crosses a threshold, check what people and models were asked to do, what help they had and who judged success. Decisions about real work also need evidence about reliability, costs and consequences.</p>
       </aside>
       <dl class="rules">
-        <div><dt data-text="referenceMode">Human &amp; medal benchmarks</dt><dd data-text="readReference">A value of 100 marks the relevant reference. For metrics where higher is better, the index is the AI score divided by the reference and multiplied by 100. For errors and other metrics where lower is better, the index adds the percentage improvement to 100. The evidence identifies single-participant results, expert estimates, and other human samples.</dd></div>
+        <div><dt data-text="referenceMode">Mean &amp; gold</dt><dd data-text="readReference">A value of 100 marks the relevant reference. For metrics where higher is better, the index is the AI score divided by the reference and multiplied by 100. For errors and other metrics where lower is better, the index adds the percentage improvement to 100. The evidence identifies single-participant results, expert estimates, and other human samples.</dd></div>
         <div><dt data-text="taskMode">Task scores</dt><dd data-text="readTask">100% is the full score for the task. Original values for Elo, solved open problems, and composite scales are in the benchmark records.</dd></div>
-        <div><dt data-text="crossing">Threshold rules</dt><dd data-text="readCrossing">A score must be strictly better than the comparable human mean to count as exceeding it. Gold uses the official cutoff for the edition. Records describe retrospective testing, tool access, and scoring.</dd></div>
+        <div><dt data-text="crossing">Threshold rules</dt><dd data-text="readCrossing">Human means require a strictly better score. Gold includes ties at the official cutoff. A single qualifying record counts for its benchmark. This is a comparison of reported values. It does not establish statistical significance or performance beyond the test.</dd></div>
+        <div><dt data-text="evidence">Evidence</dt><dd data-text="readSources">Labels describe the type of source. Papers can include a model’s developers. Excluding provider reports removes only records with that label. These are published scores, with no independent rerun by this site.</dd></div>
       </dl>
       <div class="method-links">
+        <a id="offline-download" href="ai-human-benchmarks.html" download data-text="offlineDownload" hidden>Download offline dashboard</a>
+        <a href="https://github.com/CreateWithHao/research-ai-human-benchmark-tracker/blob/main/RESEARCH.md" data-text="researchNotes">Global research report (Chinese)</a>
         <a href="https://github.com/CreateWithHao/research-ai-human-benchmark-tracker/blob/main/README.md" data-text="fullMethod">Full methodology and updates</a>
         <a href="https://github.com/CreateWithHao/research-ai-human-benchmark-tracker/blob/main/candidates.md" data-text="openLeads">Unverified leads</a>
       </div>
     </section>
   </main>
+  <div id="notice" role="status" hidden></div>
 
   <footer class="wrap footer">
     <a href="https://createwithhao.com" target="_blank" rel="noopener noreferrer" data-text="footerBrand">Create with Hao · Zhuohao Wu</a>
