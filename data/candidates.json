@@ -1,5 +1,11 @@
 [
   [
+    "2027",
+    "Crossref",
+    "Detecting AI-Generated and AI-Obfuscated Text in Kazakh: A Low-Resource Language Benchmark of Multilingual Transformers",
+    "https://doi.org/10.1109/access.2026.3764112"
+  ],
+  [
     "2026-12-31",
     "arXiv",
     "What Benchmarks Measure and What They Miss: LLM Evaluation as Technical and Governance Infrastructure",
@@ -10,12 +16,6 @@
     "arXiv",
     "Auditing Human-AI Agreement in E-Commerce Evaluation",
     "https://arxiv.org/abs/2612.50085v1"
-  ],
-  [
-    "2026-12-31",
-    "Europe PMC",
-    "Solitude, loneliness, and social withdrawal in human-AI interaction: a blinded multi-turn benchmark of large language model calibration",
-    "https://pmc.ncbi.nlm.nih.gov/articles/PMC13920238/"
   ],
   [
     "2026-12-25",
@@ -64,6 +64,12 @@
     "arXiv",
     "Advances in Visual Document Retrieval: Architectures, Benchmarks, and Challenges",
     "https://arxiv.org/abs/2612.31527v1"
+  ],
+  [
+    "2026-12-16",
+    "Europe PMC",
+    "Solitude, loneliness, and social withdrawal in human-AI interaction: a blinded multi-turn benchmark of large language model calibration.",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC13920238/"
   ],
   [
     "2026-12-15",

@@ -4,9 +4,9 @@
 
 | 发布日期 | 索引 | 候选来源 |
 | --- | --- | --- |
+| 2027 | Crossref | [Detecting AI-Generated and AI-Obfuscated Text in Kazakh: A Low-Resource Language Benchmark of Multilingual Transformers](https://doi.org/10.1109/access.2026.3764112) |
 | 2026-12-31 | arXiv | [What Benchmarks Measure and What They Miss: LLM Evaluation as Technical and Governance Infrastructure](https://arxiv.org/abs/2612.50644v1) |
 | 2026-12-31 | arXiv | [Auditing Human-AI Agreement in E-Commerce Evaluation](https://arxiv.org/abs/2612.50085v1) |
-| 2026-12-31 | Europe PMC | [Solitude, loneliness, and social withdrawal in human-AI interaction: a blinded multi-turn benchmark of large language model calibration](https://pmc.ncbi.nlm.nih.gov/articles/PMC13920238/) |
 | 2026-12-25 | arXiv | [A Leakage-Aware Benchmark for Native-Script Urdu SMS Spam Detection: Corpus, Evaluation Protocol and From-Scratch Neural Baselines](https://arxiv.org/abs/2612.42015v1) |
 | 2026-12-23 | arXiv | [IndicDetX: A Suite of Detection Benchmarks for Indian-Language Text Pipelines](https://arxiv.org/abs/2612.38423v1) |
 | 2026-12-23 | arXiv | [BabelTox: A Multilingual Benchmark of Tool-Poisoning Defenses and Where They Fail](https://arxiv.org/abs/2612.39352v1) |
@@ -15,6 +15,7 @@
 | 2026-12-21 | arXiv | [The Ruler and the Judge: Benchmark-Conditional Evaluation of LLM-as-a-Judge](https://arxiv.org/abs/2612.34382v1) |
 | 2026-12-21 | arXiv | [BadPhoneAgent: Benchmarking and Jailbreaking Phone-Use Agents for Social Media Misuse](https://arxiv.org/abs/2612.34327v1) |
 | 2026-12-18 | arXiv | [Advances in Visual Document Retrieval: Architectures, Benchmarks, and Challenges](https://arxiv.org/abs/2612.31527v1) |
+| 2026-12-16 | Europe PMC | [Solitude, loneliness, and social withdrawal in human-AI interaction: a blinded multi-turn benchmark of large language model calibration.](https://pmc.ncbi.nlm.nih.gov/articles/PMC13920238/) |
 | 2026-12-15 | Europe PMC | [Comparison of human and artificial intelligence-based interpretation of Simpson grade after intracranial meningioma resection.](https://pmc.ncbi.nlm.nih.gov/articles/PMC13869827/) |
 | 2026-12-12 | arXiv | [BHASHAVEDA: Benchmarking Cultural Knowledge and Contextual Understanding Across Languages](https://arxiv.org/abs/2612.20240v2) |
 | 2026-12-10 | Europe PMC | [Automated annotation of verbal communication skills in objective structured clinical examinations using a retrieval-augmented large language model: a pilot comparison against human coders](https://pmc.ncbi.nlm.nih.gov/articles/PMC13844417/) |
