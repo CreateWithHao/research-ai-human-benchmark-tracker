@@ -150,6 +150,8 @@ test("the expanded overview distinguishes contest dates, retrospective studies a
 test("showing all keeps every observation, labels only the foreground and preserves click targets on hover", () => {
   const noOp = () => {};
   const ctx = new Proxy({measureText: name => ({width: name.length * 7})}, {get: (obj, key) => obj[key] ?? noOp});
+  const strokes = [];
+  ctx.bezierCurveTo = () => strokes.push({width: ctx.lineWidth, alpha: ctx.globalAlpha});
   const canvas = {clientWidth: 1180, clientHeight: 550, getContext: () => ctx,
     getBoundingClientRect: () => ({left: 0, top: 0, width: 1180}), style: {}, setAttribute: noOp, addEventListener: noOp};
   const chart = new api.TrendChart(canvas, {style: {}, offsetWidth: 110, offsetHeight: 50}, noOp, noOp, api.t);
@@ -165,7 +167,11 @@ test("showing all keeps every observation, labels only the foreground and preser
   assert.equal(chart.summary.projects, selected.size);
   assert.equal(chart.summary.connections, 13);
   assert.ok(chart.points.every(p => !api.secondaryTrack(p.row)));
+  strokes.length = 0;
   chart.update({...config, showAll: true});
+  const background = strokes.filter((_, index) => chart.curves[index].a.muted);
+  assert.ok(background.length && background.every(s => s.width >= 1.5 && s.alpha === 1));
+  assert.ok(strokes.filter((_, index) => !chart.curves[index].a.muted).every(s => s.width > background[0].width));
   assert.deepEqual(ids(chart.points), ids(groups.flat()));
   assert.deepEqual(ids(chart.points.filter(p => !p.muted)), foreground);
   assert.equal(chart.summary.highlighted, selected.size);
@@ -179,6 +185,24 @@ test("showing all keeps every observation, labels only the foreground and preser
   }
   chart.update({...config, showAll: true, from: 2026});
   assert.ok(chart.points.length > 0 && chart.points.every(p => p.time >= 2026));
+});
+
+test("unselected curves stay visible against both chart backgrounds in each theme", () => {
+  const luminance = hex => hex.slice(1).match(/../g).reduce((sum, byte, index) => {
+    const v = parseInt(byte, 16) / 255;
+    const linear = v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4;
+    return sum + linear * [.2126, .7152, .0722][index];
+  }, 0);
+  const themes = [...read("dashboard.css").matchAll(/:root(?:\[data-theme="dark"\])?\s*\{([^}]+)\}/g)];
+  assert.equal(themes.length, 2);
+  for (const [, block] of themes) {
+    const colors = new Map([...block.matchAll(/--(plot(?:-above|-secondary)?):\s*(#[\da-f]{6});/gi)]
+      .map(([, name, hex]) => [name, luminance(hex)]));
+    for (const background of ["plot", "plot-above"]) {
+      const a = colors.get("plot-secondary"), b = colors.get(background);
+      assert.ok((Math.max(a, b) + .05) / (Math.min(a, b) + .05) >= 3);
+    }
+  }
 });
 
 test("all models on a paper date remain points but there is just one line vertex", () => {
@@ -305,6 +329,14 @@ test("browser CSV matches the generated file including numeric signs and source 
   assert.equal(api.csvText([]), "");
   const data = api.csvText([{label: '=one, "two"', score: "-5.50", src: ["a", "b"]}]);
   assert.equal(data, 'label,score,src\n"\'=one, ""two""",-5.50,a b\n');
+});
+
+test("the headline matches the page title and keeps the Chinese phrase together", () => {
+  const {heroLead, heroSubject, pageTitle} = api.copy;
+  for (const [i, title] of pageTitle.entries()) {
+    assert.equal(`${heroLead[i]} ${heroSubject[i]}`, title.split(" | ")[0]);
+  }
+  assert.equal(heroLead[1], "AI");
 });
 
 test("static labels, dynamic keys, interpolation and both translations are available", () => {

@@ -39,6 +39,7 @@ def open_page(context, url, errors):
     page.goto(url)
     page.wait_for_selector("#catalog-list .project", state="attached")
     assert page.locator("#project-count").inner_text() == str(len(PROJECTS))
+    assert page.locator("h1").inner_text() == page.title().split(" | ")[0]
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     return page
 
@@ -60,6 +61,57 @@ def download(page, kind):
             return json.load(reader) if kind == "json" else list(csv.DictReader(reader))
 
 
+def check_study(page):
+    tested = {row["project"] for row in ROWS if row["status"] != "reference_only"}
+    passed = {row["project"] for row in ROWS if row["status"] in ("above_human_mean", "gold_standard")}
+    counts = [int(n) for n in page.locator("#plot-study strong").all_text_contents()]
+    assert counts == [len(PROJECTS), len(tested), len(passed), len(tested - passed)]
+    details = page.locator("#plot-study small").all_text_contents()
+    assert f"{len(ROWS):,}" in details[0] and str(len(PROJECTS) - len(tested)) in details[1]
+    assert page.evaluate("""() => {
+        const {projects, highlighted} = chart.summary;
+        const scope = byId("plot-scope").textContent;
+        return byId("plot-title").textContent === document.querySelector("h1").innerText
+            && scope.includes(t(mode + "Mode")) && scope.includes(t("plotShown", projects))
+            && (!chart.data.showAll || !highlighted || scope.includes(t("plotHighlighted", highlighted)));
+    }""")
+
+
+def check_plot_download(page):
+    # Both the image and the on-screen scope follow the current plot. Exporting
+    # from a phone must not change the live coordinates or the selected point.
+    check_study(page)
+    state = "() => [chart.selectedPoint, chart.points.map(p => [p.row.id, p.x, p.y])]"
+    before = page.evaluate(state)
+    page.evaluate("""() => {
+        const ctx = CanvasRenderingContext2D.prototype;
+        const original = ctx.fillText;
+        window.exportedText = [];
+        ctx.fillText = function(value, ...args) {
+            if (!this.canvas.isConnected) window.exportedText.push(String(value));
+            return original.call(this, value, ...args);
+        };
+        window.restorePaint = () => { ctx.fillText = original; };
+    }""")
+    try:
+        with page.expect_download() as event:
+            page.locator("#save-plot").click()
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / event.value.suggested_filename
+            event.value.save_as(path)
+            png = path.read_bytes()
+            assert path.suffix == ".png" and png.startswith(b"\x89PNG\r\n\x1a\n")
+            assert int.from_bytes(png[16:20], "big") == 2400
+            assert int.from_bytes(png[20:24], "big") >= 1400
+    finally:
+        page.evaluate("restorePaint()")
+    assert before == page.evaluate(state)
+    labels = page.locator("#plot-title, #plot-scope, #plot-study strong, #plot-study small").all_text_contents()
+    exported = page.evaluate("exportedText")
+    assert all(text in exported for text in labels)
+    assert page.locator("#plot-unit").text_content() in exported or page.evaluate("mode === 'open' && exportedText.includes(t('openCaption'))")
+
+
 def check_chart(page, errors, mobile):
     assert page.locator("#overview-mode").get_attribute("aria-pressed") == "true"
     assert page.locator("#background-key").is_visible()
@@ -67,6 +119,7 @@ def check_chart(page, errors, mobile):
     assert page.evaluate("chart.points.some(p => p.row.reference_kind === 'gold_cutoff')")
     assert page.evaluate("chart.points.some(p => p.row.reference_kind === 'human_mean')")
     assert page.evaluate("chart.summary.projects") == (5 if mobile else 12)
+    check_study(page)
     earliest = page.evaluate("""() => {
         const p = chart.points.reduce((a, b) => a.time < b.time ? a : b);
         return [p.row.project, p.row.id, p.row.date, p.row.status, p.x >= 0];
@@ -96,6 +149,7 @@ def check_chart(page, errors, mobile):
     shared.close()
     page.select_option("#period", "2020")
     assert page.evaluate("chart.points.length && chart.points.every(p => p.time >= 2020)")
+    check_study(page)
     page.select_option("#period", "2010")
     assert page.evaluate("chart.points.some(p => p.row.id === 'audit-imagenet-01')")
     page.select_option("#period", "0")
@@ -114,8 +168,10 @@ def check_chart(page, errors, mobile):
             assert page.evaluate("chart.summary.projects") == 1
             assert page.evaluate("chart.points.every(p => p.row.reference_kind === 'raw_metric')")
             assert page.locator("#point-select option").count() == page.evaluate("chart.points.length + 1")
+            check_plot_download(page)
             continue
         page.locator("#all-series").click()
+        check_study(page)
         kinds = page.evaluate("[...new Set(chart.points.map(p => p.row.reference_kind))]")
         assert set(kinds) == set(allowed), (mode, kinds)
         assert page.locator("#background-key").is_visible() == (mode in ("overview", "background"))
@@ -137,6 +193,8 @@ def check_chart(page, errors, mobile):
         }""")
         page.locator("#clear-series").click()
         assert page.locator("#point-picker").is_hidden()
+        assert page.locator("#save-plot").is_disabled()
+        assert page.locator("#plot-study").is_hidden()
         page.locator("#featured").click()
     point = page.evaluate("() => { const {x,y} = chart.points[0]; return {x,y}; }")
     page.locator("#plot").click(position=point)
@@ -189,6 +247,7 @@ def check_presets(page, errors, mobile):
     assert page.evaluate("chart.points.filter(p => secondaryTrack(p.row)).every(p => p.muted)")
     assert page.locator("#point-project").input_value() == "ioi"
     assert page.locator("#point-select").input_value() == "ioi-2024-o3-replay"
+    check_plot_download(page)
     old = page.evaluate("chart.points.find(p => p.row.baseline === 'ioi-retro-2011').row.id")
     page.select_option("#point-select", old)
     assert page.evaluate("byId('chart-detail').textContent.includes(t('ioiArchive'))")
@@ -214,6 +273,7 @@ def check_presets(page, errors, mobile):
     assert shared.locator("#point-select").input_value() == selected
     shared.locator("#language").click()
     assert shared.locator("#point-select").input_value() == selected
+    check_study(shared)
     shared.locator("#featured").click()
     assert shared.evaluate("chart.summary.projects === 12 && !chart.data.showAll")
     shared.close()

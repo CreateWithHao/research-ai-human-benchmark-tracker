@@ -24,6 +24,7 @@
   --mean-bg: #c9f3df;
   --mean-border: #8ad6b8;
   --plot: #fbfefc;
+  --plot-secondary: #7c8994;
   --plot-above: #ebf8f0;
   --plot-badge-bg: #d9f3e6;
   --plot-badge-ink: #084838;
@@ -64,6 +65,7 @@
   --mean-bg: #123b33;
   --mean-border: #206052;
   --plot: #0d1614;
+  --plot-secondary: #75858d;
   --plot-above: #11261f;
   --plot-badge-bg: #153c31;
   --plot-badge-ink: #b8f2e1;
@@ -195,7 +197,11 @@ h1 {
   font-weight: 700;
   letter-spacing: -.04em;
 }
-html[lang="zh-CN"] .hero-subject { font-size: .86em; letter-spacing: -.015em; }
+html[lang="zh-CN"] .hero-subject {
+  font-size: .86em;
+  letter-spacing: normal;
+  vertical-align: .05em;
+}
 .intro p { margin-top: .5rem; color: var(--muted); max-width: 50rem; font-size: 1.02rem; }
 
 /* Above-the-fold KPI strip */
@@ -319,6 +325,9 @@ h2 { font-size: 1.4rem; font-weight: 700; letter-spacing: -.018em; line-height: 
 .point-steps button:disabled, .series-chip button:disabled { opacity: .5; cursor: default; }
 
 /* Chart toolbar & canvas */
+.trend-title { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem .7rem; }
+#save-plot { padding: .2rem .5rem; gap: .3rem; white-space: nowrap; }
+#save-plot:disabled { color: var(--muted); opacity: .55; cursor: default; }
 .chart-toolbar {
   display: flex;
   justify-content: space-between;
@@ -340,7 +349,7 @@ h2 { font-size: 1.4rem; font-weight: 700; letter-spacing: -.018em; line-height: 
 .key-changed { border-color: var(--primary); }
 .key-background { width: 1.25rem; border-top: 3px dotted var(--primary); }
 .key-below { font-style: normal; font-size: .78rem; }
-.key-muted { border-top: 1.5px solid var(--below); }
+.key-muted { border-top: 2px solid var(--plot-secondary); }
 .key-hollow, .series-dot {
   border: 2px solid currentColor;
   border-radius: 100%;
@@ -352,13 +361,58 @@ h2 { font-size: 1.4rem; font-weight: 700; letter-spacing: -.018em; line-height: 
 .period select { min-height: 36px; min-width: 7.8rem; font-size: .875rem; }
 
 .plot-wrap {
-  position: relative;
+  container-type: inline-size;
   width: 100%;
-  margin-top: .35rem;
+  margin: .35rem 0 0;
   border-radius: .95rem;
   overflow: hidden;
   border: 1px solid var(--outline-soft);
   background: var(--plot);
+}
+.plot-stage { position: relative; }
+#plot-heading, #plot-study {
+  color: var(--muted);
+  font-size: .84rem;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+#plot-heading {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .3rem 1rem;
+  padding: .9rem 1.15rem .2rem;
+}
+#plot-title { font-size: 1.02rem; color: var(--text); }
+#plot-title:lang(en) { letter-spacing: -.025em; }
+#plot-unit { margin-left: auto; color: var(--gold); font-weight: 600; }
+#plot-study {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr 1.55fr;
+  padding: .8rem 0;
+  border-top: 1px solid var(--outline-soft);
+  background: var(--surface-low);
+}
+#plot-study > div { padding: 0 1.15rem; }
+#plot-study > div + div { border-left: 1px solid var(--outline-soft); }
+#plot-study > div > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem 1.25rem; }
+#plot-study span { font-weight: 600; color: var(--text); }
+#plot-study strong { font-size: 1.28rem; line-height: 1.2; }
+#plot-study small { display: block; margin-top: .2rem; font-size: .78rem; }
+@container (max-width: 52rem) {
+  #plot-heading { padding: .7rem .8rem .1rem; gap: .25rem .7rem; }
+  #plot-study > div { padding-inline: .8rem; }
+  #plot-study > div > div { column-gap: .8rem; }
+  #plot-study strong { font-size: 1.1rem; }
+}
+@container (max-width: 40rem) {
+  #plot-heading { font-size: .77rem; }
+  #plot-title { flex-basis: 100%; font-size: clamp(.825rem, 5cqi, .95rem); }
+  #plot-study { grid-template-columns: 1fr; padding: .7rem .8rem; gap: .35rem; font-size: .8rem; }
+  #plot-study > div { display: flex; flex-wrap: wrap; gap: .1rem .75rem; align-items: baseline; padding: 0; }
+  #plot-study > div + div { border: 0; }
+  #plot-study > div:last-child { border-top: 1px solid var(--outline-soft); padding-top: .4rem; }
+  #plot-study small { margin-top: 0; font-size: .75rem; }
 }
 #plot {
   display: block;
@@ -898,6 +952,9 @@ select, input[type="search"] {
   .remove-series { min-height: 36px; }
   .point-steps button { min-height: 40px; }
   #trend { display: flex; flex-direction: column; min-width: 0; }
+  .trend-title { justify-content: space-between; gap: .1rem .25rem; }
+  #trend-heading { font-size: clamp(1.14rem, 5.7vw, 1.4rem); }
+  #save-plot { padding-inline: .25rem; font-size: .8rem; }
   #trend > .section-header, #series-controls, #series-options, #scale-note, #plot-wrap,
   #point-strip, #series-note, #point-picker, #chart-detail { order: -1; }
   #trend > .section-header { margin-bottom: .2rem; }

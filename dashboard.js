@@ -347,6 +347,18 @@ function renderPointStrip() {
   }
 }
 
+function renderPlotHeading() {
+  const {projects, highlighted} = chart.summary;
+  byId("plot-heading").hidden = !projects;
+  byId("plot-study").hidden = !projects;
+  byId("save-plot").disabled = !projects;
+  const scope = [t(mode + "Mode"), t("plotShown", projects)];
+  if (chart.data.showAll && highlighted) scope.push(t("plotHighlighted", highlighted));
+  byId("plot-title").textContent = t("heroLead") + " " + t("heroSubject");
+  byId("plot-scope").textContent = scope.join(" · ");
+  byId("plot-unit").textContent = mode === "open" ? t("openUnit") : byId("reference-label").textContent;
+}
+
 function plot(keepPoint = null) {
   const view = currentView();
   const selected = selectedProjects();
@@ -354,6 +366,7 @@ function plot(keepPoint = null) {
   const names = new Map(eligible[mode].map(item => [item.id, benchmarkLabel(item.id)]));
   chart.update({groups: graphs[mode], selected, showAll: view.all, curated: !view.custom, mode,
     from: Number(byId("period").value), colors, focus, names});
+  renderPlotHeading();
   const {projects: shownProjects, highlighted, connections, timeDivider, scoreFocus} = chart.summary;
   byId("legend-count").textContent = view.all
     ? t("allCount", shownProjects, highlighted, connections)
@@ -493,6 +506,32 @@ function statusMeta(status) {
 
 const groupNames = {all: "allProjects", passed: "groupPassed", pending: "groupPending", context: "groupContext"};
 
+// The study counts cover all projects, independently of the chart's visible series and years.
+function renderPlotStudy(counts, total, mean, gold) {
+  const metric = (n, key, color = "text") => ({n, label: t(key), color});
+  const study = [
+    {detail: t("studyRecords", total), metrics: [metric(counts.all, "studyProjects")]},
+    {detail: t("studyContext", counts.context), metrics: [metric(counts.passed + counts.pending, "studyMatched")]},
+    {detail: t("studyBreakdown", mean, gold), metrics: [
+      metric(counts.passed, "studyPassed", "mean"), metric(counts.pending, "studyPending", "gold"),
+    ]},
+  ];
+  byId("plot-study").replaceChildren(...study.map(({detail, metrics}) => {
+    const block = element("div");
+    const line = element("div");
+    for (const {n, label, color} of metrics) {
+      const value = element("strong", n);
+      value.style.color = "var(--" + color + ")";
+      const span = element("span");
+      span.append(value, " " + label);
+      line.append(span);
+    }
+    block.append(line, element("small", detail));
+    return block;
+  }));
+  byId("save-plot").onclick = () => downloadPlot(study);
+}
+
 function renderOverview() {
   const all = [...summaries.values()];
   const counts = {all: all.length};
@@ -501,8 +540,11 @@ function renderOverview() {
     byId(kind + "-count").textContent = counts[kind];
   }
   byId("project-count").textContent = counts.all;
-  byId("total-observations").textContent = t("recordQuantity", records.length);
-  byId("passed-summary").textContent = t("passedSummary", all.filter(x => x.hasMean).length, all.filter(x => x.hasGold).length);
+  const total = new Intl.NumberFormat(language).format(records.length);
+  byId("total-observations").textContent = t("recordQuantity", total);
+  const mean = all.filter(x => x.hasMean).length, gold = all.filter(x => x.hasGold).length;
+  byId("passed-summary").textContent = t("passedSummary", mean, gold);
+  renderPlotStudy(counts, total, mean, gold);
   byId("overview-note").textContent = t("countingNote", counts.passed + counts.pending, records[0].date, t(records[0].date_kind));
   const thresholdCount = all.reduce((sum, item) => sum + item.testedCount, 0);
   byId("inspect-thresholds").hidden = !thresholdCount;
@@ -894,15 +936,41 @@ function openRecord(projectId, rowId) {
   }
 }
 
+function saveFile(blob, name) {
+  const anchor = element("a");
+  anchor.href = URL.createObjectURL(blob);
+  anchor.download = name;
+  anchor.click();
+  setTimeout(() => URL.revokeObjectURL(anchor.href), 1000);
+}
+
 function downloadRecords(type) {
   if (!filteredRecords.length) return;
   const text = type === "csv" ? "\ufeff" + csvText(filteredRecords) : JSON.stringify(filteredRecords, null, 2) + "\n";
   const blob = new Blob([text], {type: type === "csv" ? "text/csv;charset=utf-8" : "application/json"});
-  const anchor = element("a");
-  anchor.href = URL.createObjectURL(blob);
-  anchor.download = (filteredRecords.length === records.length ? "results" : "results-filtered") + "." + type;
-  anchor.click();
-  setTimeout(() => URL.revokeObjectURL(anchor.href), 1000);
+  saveFile(blob, (filteredRecords.length === records.length ? "results" : "results-filtered") + "." + type);
+}
+
+function downloadPlot(study) {
+  if (!chart.points.length) return;
+  const keys = [...byId("plot-key").children].filter(key => !key.hidden).map(key => ({
+    symbol: key.firstElementChild.className, label: key.lastElementChild.textContent,
+  }));
+  const notes = [byId("scale-note"), byId("series-note")].filter(node => !node.hidden).map(node => node.textContent);
+  if (mode === "open") {
+    keys.unshift({label: t("openCaption")});
+    notes.push(t("openNote"));
+  }
+  const name = `ai-benchmarks-${mode}-${language}-${records[0].date}.png`;
+  const image = trendImage(chart, {
+    title: byId("plot-title").textContent, scope: byId("plot-scope").textContent,
+    date: t("byDate") + " " + records[0].date + " (" + t(records[0].date_kind) + ")",
+    study, keys, notes,
+  });
+  image.toBlob(blob => {
+    if (blob) saveFile(blob, name);
+    else showNotice(t("savePlotError"));
+  });
 }
 
 const viewFields = ["context", "category", "catalog-search", "catalog-order", "record-project", "record-baseline", "status", "basis", "evidence", "search", "case", "period", "scale"];
@@ -985,15 +1053,19 @@ function restoreView() {
 }
 
 let noticeTimer;
-async function copyView(section, entry) {
-  const link = viewUrl(section, entry);
+function showNotice(text) {
   const notice = byId("notice");
   clearTimeout(noticeTimer);
+  notice.textContent = text;
+  notice.hidden = false;
+  noticeTimer = setTimeout(() => { notice.hidden = true; }, 2400);
+}
+
+async function copyView(section, entry) {
+  const link = viewUrl(section, entry);
   try {
     await navigator.clipboard.writeText(link);
-    notice.textContent = t(localFile ? "copiedLocal" : "copied");
-    notice.hidden = false;
-    noticeTimer = setTimeout(() => { notice.hidden = true; }, 2400);
+    showNotice(t(localFile ? "copiedLocal" : "copied"));
   } catch (_) {
     window.prompt(t("copyManually"), link);
   }

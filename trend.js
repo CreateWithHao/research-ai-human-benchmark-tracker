@@ -221,7 +221,7 @@ class TrendChart {
   readTheme() {
     const style = getComputedStyle(this.canvas);
     const keys = [
-      "muted", "outline", "outline-soft", "surface-white", "plot", "plot-above",
+      "muted", "outline", "outline-soft", "surface-white", "surface-low", "plot", "plot-above", "plot-secondary", "mean",
       "gold", "below", "primary", "plot-badge-bg", "plot-badge-ink", "text",
     ];
     this.ink = Object.fromEntries(keys.map(name => [name, style.getPropertyValue("--" + name).trim()]));
@@ -307,12 +307,33 @@ class TrendChart {
 
   draw() {
     this.readTheme();
-    const {groups, selected, mode, from, colors, focus, names, showAll, curated} = this.data;
     const activeId = this.activeProject();
     // In the overview a project can have both a matched score and a separate
     // contextual comparison. Highlight only the track the reader is inspecting.
     const activeSecondary = this.highlight ? this.hoverSecondary :
       this.points.some(p => p.row.id === this.selectedPoint && p.row.project === activeId && secondaryTrack(p.row));
+    const frame = new TrendFrame(this);
+    const resolution = Math.min(window.devicePixelRatio || 1, 2);
+    frame.paint(this.canvas, this.canvas.clientWidth, this.canvas.clientHeight, resolution,
+      activeId, activeSecondary, this.selectedPoint);
+    this.summary = frame.summary;
+    this.points = frame.points;
+    this.curves = frame.curves;
+    this.endLabels = frame.endLabels;
+  }
+}
+
+// The screen and the downloadable image share the same geometry. A separate
+// frame keeps export coordinates and highlights out of pointer hit testing.
+class TrendFrame {
+  constructor({data, ink, labels}) {
+    this.data = data;
+    this.ink = ink;
+    this.labels = labels;
+  }
+
+  paint(canvas, width, height, resolution, activeId = null, activeSecondary = false, selectedPoint = null) {
+    const {groups, selected, mode, from, colors, focus, names, showAll, curated} = this.data;
     const inFocus = row => selected.has(row.project) && !(curated && mode === "overview" && secondaryTrack(row));
     const lines = groups.filter(points => showAll || inFocus(points[0].row))
       .map(points => points.filter(point => point.time >= from)).filter(points => points.length)
@@ -333,17 +354,14 @@ class TrendChart {
     const connections = lines.filter(line => datedPoints(line.points, mode).length > 1).length;
     const highlighted = new Set(lines.filter(line => !line.muted).map(line => line.project)).size;
     this.summary = {projects: projectSet.size, highlighted, connections, timeDivider: null, scoreFocus: false};
-    const canvas = this.canvas;
-    const width = canvas.clientWidth, height = canvas.clientHeight;
+    this.points = [];
+    this.curves = [];
+    this.endLabels = [];
     if (!width || !height) return;
-    const resolution = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = Math.round(width * resolution);
     canvas.height = Math.round(height * resolution);
     const context = canvas.getContext("2d");
     context.setTransform(resolution, 0, 0, resolution, 0, 0);
-    this.points = [];
-    this.curves = [];
-    this.endLabels = [];
 
     if (!visible.length) {
       context.fillStyle = this.ink.plot;
@@ -474,17 +492,20 @@ class TrendChart {
     for (const line of lines) {
       const active = line.active;
       const faint = line.muted && !active;
-      const color = faint ? this.ink.muted : colors.get(line.project);
+      const color = faint ? this.ink["plot-secondary"] : colors.get(line.project);
       const pixels = line.points.map(point => ({
         ...point, below: line.below, muted: line.muted, x: x(point.time), y: y(point.value),
       }));
       const dated = datedPoints(pixels, mode);
       const vertices = new Set(dated);
       const tangents = monotoneTangents(dated);
-      const alpha = active ? 1 : faint ? .24 : activeId ? .28 : compact ? .72 : .94;
+      // Use the full contrast of the secondary ink until a project is inspected.
+      let alpha = compact && !faint ? .8 : 1;
+      if (active) alpha = 1;
+      else if (activeId) alpha = faint ? .38 : .44;
       context.globalAlpha = alpha;
       context.strokeStyle = color;
-      context.lineWidth = active ? 3.2 : faint ? 1 : compact ? 1.7 : 2.35;
+      context.lineWidth = active ? 3.4 : faint ? 1.55 : compact ? 2 : 2.55;
       for (let index = 1; index < dated.length; index++) {
         const a = dated[index - 1], b = dated[index];
         const dx = (b.x - a.x) / 3;
@@ -503,8 +524,8 @@ class TrendChart {
         const {x: col, y: row} = point;
         const hollow = point.row.date_kind === "retrieved";
         const prominent = vertices.has(point) || hollow;
-        const r = faint ? 1.25 : active ? 4.3 : !prominent ? 2.2 : compact ? 3 : 3.7;
-        context.globalAlpha = faint ? .34 : prominent || active ? alpha : alpha * .76;
+        const r = faint ? (prominent ? 2 : 1.65) : active ? 4.3 : !prominent ? 2.2 : compact ? 3 : 3.7;
+        context.globalAlpha = faint || prominent || active ? alpha : alpha * .76;
         context.beginPath();
         if (line.below && !faint) {
           context.moveTo(col, row - r * 1.35);
@@ -516,7 +537,7 @@ class TrendChart {
         context.fill();
         if (hollow || (!faint && prominent)) {
           context.strokeStyle = hollow ? color : this.ink.plot;
-          context.lineWidth = faint ? .8 : hollow ? 1.8 : 1;
+          context.lineWidth = faint ? 1.25 : hollow ? 1.8 : 1;
           context.stroke();
         }
         if (line.muted) continue;
@@ -527,7 +548,7 @@ class TrendChart {
       }
     }
 
-    const picked = this.points.find(point => point.row.id === this.selectedPoint);
+    const picked = this.points.find(point => point.row.id === selectedPoint);
     context.globalAlpha = 1;
     if (picked && picked.row.project === activeId) {
       context.beginPath();
@@ -537,14 +558,14 @@ class TrendChart {
       context.stroke();
     }
     if (names && ends.size) {
-      this.drawLabels(context, ends, activeId, picked?.row.project, {left, top, right, bottom, small, referenceY: counts ? null : y(100)});
+      this.drawLabels(context, ends, activeId, picked?.row.project, {left, top, right, bottom, width, small, referenceY: counts ? null : y(100)});
     }
     canvas.setAttribute("aria-label", this.labels("plotSummary", connections, this.points.length));
   }
 
-  drawLabels(context, ends, activeId, pinnedId, {left, top, right, bottom, small, referenceY}) {
+  drawLabels(context, ends, activeId, pinnedId, {left, top, right, bottom, width, small, referenceY}) {
     const {names, colors, selected} = this.data;
-    const limit = this.canvas.clientWidth < 510 ? 5 : 12;
+    const limit = width < 510 ? 5 : 12;
     const order = [...selected].filter(id => ends.has(id));
     // Hover changes the ink only. Moving a label under the pointer would
     // cause the following click to select a different observation.
@@ -604,4 +625,83 @@ class TrendChart {
     }
     context.globalAlpha = 1;
   }
+}
+
+// Use a desktop-size plot even on a phone. Repaint the series without transient
+// hover, pinned-point dimming or a tooltip, then add the same study figures.
+function trendImage(chart, {title, scope, date, study, keys, notes}) {
+  const width = 1200, inset = 26, plotHeight = 520, plotTop = 82, scale = 2;
+  const plot = document.createElement("canvas");
+  const frame = new TrendFrame(chart);
+  frame.paint(plot, width - 24, plotHeight, scale);
+  const {ink} = frame;
+  const image = document.createElement("canvas");
+  const ctx = image.getContext("2d");
+  const font = (size, weight = 400) => `${weight} ${size}px system-ui, sans-serif`;
+  ctx.font = font(13);
+  const lines = [];
+  for (const sentence of notes.join(" ").split(/(?<=[.。])\s+/)) {
+    if (!sentence) continue;
+    const joined = [lines.at(-1), sentence].join(" ");
+    if (lines.length && ctx.measureText(joined).width <= width - 2 * inset) lines[lines.length - 1] = joined;
+    else lines.push(sentence);
+  }
+  const band = plotTop + plotHeight + 4, footer = band + 87;
+  const height = footer + 46 + lines.length * 20;
+  image.width = width * scale;
+  image.height = height * scale;
+  ctx.scale(scale, scale);
+  ctx.fillStyle = ink.plot;
+  ctx.fillRect(0, 0, width, height);
+  ctx.drawImage(plot, 12, plotTop, width - 24, plotHeight);
+  function text(value, x, y, size, weight, color, align = "left") {
+    ctx.font = font(size, weight);
+    ctx.fillStyle = color;
+    ctx.textAlign = align;
+    ctx.fillText(value, x, y);
+    return x + ctx.measureText(value).width;
+  }
+  const titleEnd = text(title, inset, 38, 25, 700, ink.text);
+  text(scope, titleEnd + 24, 37, 15, 500, ink.muted);
+  text("Create with Hao", width - inset, 37, 16, 650, ink.primary, "right");
+
+  let x = inset;
+  ctx.lineCap = "round";
+  for (const {symbol, label} of keys) {
+    const y = 65;
+    const color = symbol === "key-reference" ? ink.gold : symbol === "key-muted" ? ink["plot-secondary"] : ink.primary;
+    if (symbol === "key-below" || symbol === "key-hollow") {
+      x = text(symbol === "key-below" ? "▲" : "○", x, y + 4, 14, 650, ink.muted) + 6;
+    } else if (symbol) {
+      ctx.strokeStyle = color;
+      ctx.lineWidth = symbol === "key-muted" ? 1.55 : 2.3;
+      ctx.setLineDash(symbol === "key-background" ? [1, 4] : symbol === "key-muted" ? [] : [5, 4]);
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(x + 22, y);
+      ctx.stroke();
+      x += 30;
+    }
+    x = text(label, x, y + 5, 13, 500, ink.muted) + 24;
+  }
+
+  ctx.fillStyle = ink["surface-low"];
+  ctx.fillRect(0, band, width, footer - band);
+  study.forEach(({metrics, detail}, i) => {
+    const start = [inset, 365, 736][i];
+    if (i) {
+      ctx.fillStyle = ink["outline-soft"];
+      ctx.fillRect(start - 24, band + 15, 1, 56);
+    }
+    let cursor = start;
+    for (const {n, label, color} of metrics) {
+      cursor = text(n, cursor, band + 37, 26, 700, ink[color]) + 6;
+      cursor = text(label, cursor, band + 36, 16, 600, ink.text) + 24;
+    }
+    text(detail, start, band + 64, 14, 400, ink.muted);
+  });
+  lines.forEach((line, i) => text(line, inset, footer + 22 + i * 20, 13, 400, ink.muted));
+  text(date, inset, height - 16, 13, 500, ink.muted);
+  text("createwithhao.github.io/research-ai-human-benchmark-tracker/", width - inset, height - 16, 13, 500, ink.primary, "right");
+  return image;
 }

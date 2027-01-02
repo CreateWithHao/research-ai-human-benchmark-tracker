@@ -51,7 +51,9 @@ python3 package_dashboard.py
 
 首页默认「总览」从 2010 年 ImageNet 的实际成绩开始，接续 SQuAD、MMLU 和近年的测评。指数 100 代表每项测评各自的参照。点线表示背景参照，例如 ImageNet 的单人抽样结果，即使超过 100 也不参与跨线判定。时间菜单可选「2010 年起」，也可按需缩短时间范围。
 
-「精选」可切换 5、9、12 项。桌面默认 12 项，宽度不超过 640 像素时默认 5 项。总览前五项为 ImageNet、SQuAD、MMLU、IMO、ARC-AGI-2，九项增加 GLUE、OSWorld 原版、SimpleBench 和 CharXiv，十二项再加入 GPQA Extended、HSS 和 IOI。可以搜索并加入其他项目，点名称看成绩，点 × 移除。切换档位时保留手动增删，点「精选」恢复当前档位。「显示全部」用浅灰色补上同一分类的其他观测，保留所选项目的颜色。复制链接可以保留档位、项目和所选观测。
+「精选」可切换 5、9、12 项。桌面默认 12 项，宽度不超过 640 像素时默认 5 项。总览前五项为 ImageNet、SQuAD、MMLU、IMO、ARC-AGI-2，九项增加 GLUE、OSWorld 原版、SimpleBench 和 CharXiv，十二项再加入 GPQA Extended、HSS 和 IOI。可以搜索并加入其他项目，点名称看成绩，点 × 移除。切换档位时保留手动增删，点「精选」恢复当前档位。「显示全部」用灰色曲线和散点补上同一分类的其他观测，保留所选项目的颜色。复制链接可以保留档位、项目和所选观测。
+
+图框顶部标明当前分类和图中项目数，底部汇总整项研究的测评、记录和跨线情况。切换分类、年份或精选项目只改变图中范围。点「保存 PNG」可导出宽 2,400 像素的图片，包含当前视图、图例、研究统计、最新记录日期和来源网址。导出沿用界面语言和配色，自动移除悬停提示及单点高亮。
 
 总览精选只画 GPQA Extended 的 546 题和 IOI 当届金牌线对应的观测。GPQA 超过专家均值的成绩来自五个模型实例协作。IOI 横轴按试卷届次绘制，部分成绩来自赛后复测，达到分数线不等于正式获奖。GPQA Diamond 和 2025 年研究中对 IOI 历年试题的回测可在「显示全部」或「背景参照」中查阅。回测横轴表示赛题届次。
 
@@ -72,7 +74,7 @@ python3 -m unittest discover -s tests -v
 node --test tests/*.test.js
 ```
 
-Node.js 仅用于前端测试。可选的端到端测试需要 Python Playwright 和 Chromium。先生成离线版，再执行 `python3 tests/browser_smoke.py`。测试在浏览器中拦截站点请求读取本地文件，并直接打开单文件版，检查中英文、触屏、复制链接、图表、对照表及 CSV 和 JSON 的实际下载。
+Node.js 仅用于前端测试。可选的端到端测试需要 Python Playwright 和 Chromium。先生成离线版，再执行 `python3 tests/browser_smoke.py`。测试在浏览器中拦截站点请求读取本地文件，并直接打开单文件版，检查中英文、触屏、复制链接、图表、对照表及 PNG、CSV 和 JSON 的实际下载。
 
 [GitHub Actions 工作流](.github/workflows/tracker.yml) 在推送和拉取请求时检查，在主分支定时或手动刷新时更新和部署。计划时间为每日 UTC 01:23，即北京时间 09:23，实际启动时间可能延迟。普通推送只触发检查。
 

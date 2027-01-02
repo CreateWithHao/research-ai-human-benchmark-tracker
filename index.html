@@ -92,7 +92,15 @@
     <section class="surface trend" id="trend" aria-labelledby="trend-heading">
       <div class="section-header">
         <div>
-          <h2 id="trend-heading" data-text="chartHeading">Benchmark trends</h2>
+          <div class="trend-title">
+            <h2 id="trend-heading" data-text="chartHeading">Benchmark trends</h2>
+            <button type="button" class="text-button" id="save-plot" data-aria="savePlotLabel" disabled>
+              <svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none" aria-hidden="true">
+                <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>
+              </svg>
+              <span data-text="savePlot">Save PNG</span>
+            </button>
+          </div>
           <p id="chart-caption" data-text="loading">Loading benchmark data…</p>
         </div>
         <div class="segments" role="group" aria-label="Chart metric" data-aria="chartModes">
@@ -155,11 +163,19 @@
 
       <p class="chart-note scale-note" id="scale-note" hidden></p>
 
-      <div class="plot-wrap is-loading" id="plot-wrap">
-        <div class="plot-skeleton" id="plot-skeleton" aria-hidden="true"></div>
-        <canvas id="plot" role="img" aria-label="AI benchmark trend chart" aria-describedby="chart-caption scale-note series-note chart-note" data-text="accessibleScores">Scores and sources are listed below.</canvas>
-        <div id="plot-tip" class="plot-tip" hidden aria-hidden="true"></div>
-      </div>
+      <figure class="plot-wrap is-loading" id="plot-wrap">
+        <figcaption id="plot-heading" hidden>
+          <strong id="plot-title"></strong>
+          <span id="plot-scope"></span>
+          <span id="plot-unit"></span>
+        </figcaption>
+        <div class="plot-stage">
+          <div class="plot-skeleton" id="plot-skeleton" aria-hidden="true"></div>
+          <canvas id="plot" role="img" aria-label="AI benchmark trend chart" aria-describedby="plot-heading chart-caption scale-note series-note chart-note" data-text="accessibleScores">Scores and sources are listed below.</canvas>
+          <div id="plot-tip" class="plot-tip" hidden aria-hidden="true"></div>
+        </div>
+        <div id="plot-study" hidden></div>
+      </figure>
 
       <div id="point-strip" class="point-strip" data-aria="pointStrip" role="group" aria-label="Highlight the latest plotted observation by benchmark"></div>
       <p class="chart-note" id="series-note" hidden></p>
